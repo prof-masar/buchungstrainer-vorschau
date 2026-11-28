@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
+<!-- cache-buster ?v=2026112806 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1298,6 +1299,13 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-thema.an{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 #lehrerstart .ls-thema h3{margin:0;font-size:16px;line-height:1.25;font-weight:800}
 #lehrerstart .ls-thema p{margin:4px 0 0;font-size:13px;color:#5d6778}
+#lehrerstart .ls-thema{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 8px}
+#lehrerstart .ls-thema-wahl{appearance:none;border:0;background:transparent;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0;grid-column:1}
+#lehrerstart .ls-thema-wahl:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+#lehrerstart .ls-video{appearance:none;border:1px solid var(--accent,#2f6f73);background:#fff;color:var(--accent,#2f6f73);border-radius:8px;padding:3px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;align-self:end}
+#lehrerstart .ls-video:hover,#lehrerstart .ls-video:focus-visible{background:#e8f6ee;outline:3px solid var(--accent);outline-offset:1px}
+.viddauer{color:#cfd6dc;font-weight:500;font-size:0.9rem;margin-right:auto}
+
 #lehrerstart .ls-code-karte{background:#fff;border:1px solid #d8dee6;border-radius:16px;padding:16px 14px;text-align:center}
 #lehrerstart .ls-code-karte .lk-code,#lehrerstart #ls-live-code .lk-code{font-size:36px;letter-spacing:.12em;font-weight:800;color:#1F4E79}
 #lehrerstart .ls-nachbereitung{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px}
@@ -1549,6 +1557,15 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 .bl.a4 .fuss>span:last-child{text-align:right}
 .bl.ka .kfuss{overflow-wrap:anywhere}
 
+#lehrerstart .ls-themen-stufen{display:flex;flex-direction:column;gap:16px;overflow:auto;min-height:0;padding:2px}
+#lehrerstart .ls-stufe-titel{margin:0 0 2px;font-size:20px;font-weight:800;letter-spacing:-0.02em}
+#lehrerstart .ls-stufe[data-stufe="aufbau"] .ls-stufe-titel,
+#lehrerstart .ls-stufe[data-stufe="vertiefung"] .ls-stufe-titel{font-size:18px;color:#2a3340}
+#lehrerstart .ls-stufe-leit{margin:0 0 8px;font-size:13px;color:#5d6778;line-height:1.35}
+#lehrerstart .ls-stufe .ls-themen-grid{overflow:visible}
+@media (max-width:800px){
+  #lehrerstart .ls-stufe-titel{font-size:18px}
+}
 </style>
 </head>
 <body class="beamer ls-hub bm-am-start">
@@ -1592,8 +1609,38 @@ const CONFIG = {
   kontenplanPdf: "docs/Kontenplan_Buchungstrainer.pdf", // eigener Kontenplan, Link im Footer
   klassenLive: { aktiv: true, server: "https://profmasar.at/live" }, // LIVE-LEHRERANSICHT: Server-Ordner mit sitzung.php/fall.php/klasse.php. aktiv:false = kein Knopf, kein Netzwerk
   lizenz: {"aktiv":  false, "pflicht":  false, "server":  "https://profmasar.at/lizenz", "schluessel":  "hPIe9Y7wg5qx37fb3G+RdsA+BcdGa4Sx/+KOrFzhvjU="}, // LIZENZ-CONFIG: aktiv:false = App wie bisher, kein Netzwerk. pflicht:true = Buchen nur mit Schlüssel. schluessel = öffentlicher Ed25519-Schlüssel vom Lizenzserver
-  // v10: selbst gehostete Erklärvideos (Datei im Repo, kein externer Dienst). Kleines Vorschaubild in der Einheitenkarte (vorEinheit), ohne Beschreibungszeile.
-  erklaervideos: [], // Erklärvideos ausgeblendet (Aufnahmen mit echten Firmen, bis zur Neuvertonung nicht im Deploy).
+  // v10: selbst gehostete Erklärvideos (Datei im Repo, kein externer Dienst). Kleines Vorschaubild in der Einheitenkarte (vorEinheit), ohne Beschreibungszeile. Neue Aufnahmen mit fiktiven Firmen.
+  erklaervideos: [
+    { datei: "videos/erklaervideo_wareneinkauf_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_wareneinkauf_fiktiv_v1.jpg", titel: "Wareneinkauf", dauer: "3:09", vorEinheit: 1, einheiten: [1] },
+    { datei: "videos/erklaervideo_einkauf_ruecksendung_zahlung_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_einkauf_ruecksendung_zahlung_fiktiv_v1.jpg", titel: "Einkauf: Rücksendung und Zahlung", dauer: "1:29", vorEinheit: 1, einheiten: [1] },
+    { datei: "videos/erklaervideo_warenverkauf_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_warenverkauf_fiktiv_v1.jpg", titel: "Warenverkauf", dauer: "2:49", vorEinheit: 2, einheiten: [2] },
+    { datei: "videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v1.jpg", titel: "Verkauf: Rücksendung und Privatentnahme", dauer: "1:49", vorEinheit: 2, einheiten: [2] },
+    { datei: "videos/erklaervideo_bezugskosten_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_bezugskosten_fiktiv_v1.jpg", titel: "Bezugskosten", dauer: "3:54", vorEinheit: 3, einheiten: [3] },
+    { datei: "videos/erklaervideo_ausgangsfrachten_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_ausgangsfrachten_fiktiv_v1.jpg", titel: "Versandkosten: Ausgangsfrachten", dauer: "2:17", vorEinheit: 4, einheiten: [4] },
+    { datei: "videos/erklaervideo_paketgebuehren_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_paketgebuehren_fiktiv_v1.jpg", titel: "Versandkosten: Paketgebühren", dauer: "1:45", vorEinheit: 4, einheiten: [4] },
+    { datei: "videos/erklaervideo_sofortrabatt_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_sofortrabatt_fiktiv_v1.jpg", titel: "Rabatte: Sofortrabatt", dauer: "1:59", vorEinheit: 5, einheiten: [5] },
+    { datei: "videos/erklaervideo_lieferantenrabatt_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_lieferantenrabatt_fiktiv_v1.jpg", titel: "Rabatte: Lieferantenrabatt", dauer: "1:15", vorEinheit: 5, einheiten: [5] },
+    { datei: "videos/erklaervideo_kunden_nachlaesse_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_kunden_nachlaesse_fiktiv_v1.jpg", titel: "Rabatte: Nachlass an Kunden", dauer: "1:41", vorEinheit: 5, einheiten: [5] },
+    { datei: "videos/erklaervideo_bankueberweisung_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_bankueberweisung_fiktiv_v1.jpg", titel: "Zahlung per Banküberweisung", dauer: "1:49", vorEinheit: 6, einheiten: [6] },
+    { datei: "videos/erklaervideo_kartenzahlung_kunde_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_kartenzahlung_kunde_fiktiv_v1.jpg", titel: "Kartenzahlung: Kunde zahlt mit Karte", dauer: "2:52", vorEinheit: 7, einheiten: [7] },
+    { datei: "videos/erklaervideo_kartenzahlung_firmenkarte_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_kartenzahlung_firmenkarte_fiktiv_v1.jpg", titel: "Kartenzahlung: Firmenkarte", dauer: "1:56", vorEinheit: 7, einheiten: [7] },
+    { datei: "videos/erklaervideo_lieferantenskonto_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_lieferantenskonto_fiktiv_v1.jpg", titel: "Lieferantenskonto", dauer: "3:11", vorEinheit: 8, einheiten: [8] },
+    { datei: "videos/erklaervideo_kundenskonto_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_kundenskonto_fiktiv_v1.jpg", titel: "Kundenskonto", dauer: "1:24", vorEinheit: 9, einheiten: [9] },
+    { datei: "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v1.jpg", titel: "Verzugszinsen und Mahnspesen", dauer: "3:41", vorEinheit: 10, einheiten: [10] },
+    { datei: "videos/erklaervideo_bareinzahlung_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_bareinzahlung_fiktiv_v1.jpg", titel: "Barverkehr: Bareinzahlung", dauer: "3:04", vorEinheit: 11, einheiten: [11] },
+    { datei: "videos/erklaervideo_barbehebung_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_barbehebung_fiktiv_v1.jpg", titel: "Barverkehr: Barbehebung", dauer: "1:38", vorEinheit: 11, einheiten: [11] },
+    { datei: "videos/erklaervideo_bankabschluss_habenzinsen_kest_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_bankabschluss_habenzinsen_kest_fiktiv_v1.jpg", titel: "Bankabschluss: Habenzinsen und KESt", dauer: "2:10", vorEinheit: 12, einheiten: [12] },
+    { datei: "videos/erklaervideo_bankabschluss_sollzinsen_spesen_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_bankabschluss_sollzinsen_spesen_fiktiv_v1.jpg", titel: "Bankabschluss: Sollzinsen und Spesen", dauer: "2:25", vorEinheit: 12, einheiten: [12] },
+    { datei: "videos/erklaervideo_betriebssteuern_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_betriebssteuern_fiktiv_v1.jpg", titel: "Steuern: Betriebssteuern", dauer: "1:45", vorEinheit: 13, einheiten: [13] },
+    { datei: "videos/erklaervideo_privatsteuern_zahllast_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_privatsteuern_zahllast_fiktiv_v1.jpg", titel: "Steuern: Privatsteuern und USt-Zahllast", dauer: "1:34", vorEinheit: 13, einheiten: [13] },
+    { datei: "videos/erklaervideo_grundstueckkauf_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_grundstueckkauf_fiktiv_v1.jpg", titel: "Steuern: Grundstückkauf", dauer: "1:32", vorEinheit: 13, einheiten: [13] },
+    { datei: "videos/erklaervideo_kfz_betriebskosten_pkw_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_kfz_betriebskosten_pkw_fiktiv_v1.jpg", titel: "Kfz-Betriebskosten: Pkw", dauer: "2:00", vorEinheit: 14, einheiten: [14] },
+    { datei: "videos/erklaervideo_kfz_betriebskosten_lkw_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_kfz_betriebskosten_lkw_fiktiv_v1.jpg", titel: "Kfz-Betriebskosten: Lkw", dauer: "1:21", vorEinheit: 14, einheiten: [14] },
+    { datei: "videos/erklaervideo_kfz_kauf_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_kfz_kauf_fiktiv_v1.jpg", titel: "Kfz-Kauf", dauer: "2:20", vorEinheit: 15, einheiten: [15] },
+    { datei: "videos/erklaervideo_lkw_kauf_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_lkw_kauf_fiktiv_v1.jpg", titel: "Lkw-Kauf", dauer: "0:57", vorEinheit: 15, einheiten: [15] },
+    { datei: "videos/erklaervideo_sonstiges_material_kauf_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_sonstiges_material_kauf_fiktiv_v1.jpg", titel: "Kauf sonstiges Material", dauer: "2:30", vorEinheit: 16, einheiten: [16] },
+    { datei: "videos/erklaervideo_sonstiges_material_inventur_fiktiv_v1.mp4", vorschaubild: "videos/erklaervideo_sonstiges_material_inventur_fiktiv_v1.jpg", titel: "Inventur und Bestandsveränderung", dauer: "2:19", vorEinheit: 17, einheiten: [17] }
+  ],
 };
 /* ===================================================================== */
 
@@ -2710,6 +2757,7 @@ function init() {
   document.addEventListener("keydown", ev => { if (ev.key === "Escape") { closeSheet(); schliesseVideo(); } });
   $("#vidmodal").onclick = ev => { if (ev.target.id === "vidmodal") schliesseVideo(); };
   renderStart();
+  if (typeof qsVideosLaden === "function") qsVideosLaden();
 }
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */
 const MOT = (() => {
@@ -3565,6 +3613,7 @@ init = function () {
   S.auswahl = new Set();
   S.aufgabenWahl = null;
   renderStart();
+  if (typeof qsVideosLaden === "function") qsVideosLaden();
 };
 function ovOffen() { const ov = document.getElementById("bmov"); return ov && !ov.hidden; }
 
@@ -4278,13 +4327,107 @@ const BM_TYP_TITEL = {
   TEXT: "Textaufgabe"
 };
 
-function bmKategorien() {
-  const themen = EINHEITEN.map(e => ({
-    id: "e-" + e.nr,
-    gruppe: "thema",
-    titel: "E" + e.nr + " · " + e.titel,
-    filter: a => a.einheit === e.nr
+/* ---------- Quick-Start-Themen v2 (28.11.2026) ---------- */
+const QS_STUFEN = [{"id":"kern","titel":"Kern","reihenfolge":1,"leitidee":"Zuerst üben: der Warenkreislauf von Einkauf und Verkauf bis zur Zahlung ohne Skonto, inklusive der ersten Umkehrungen und der typischen Bezugskosten."},{"id":"aufbau","titel":"Aufbau","reihenfolge":2,"leitidee":"Danach: Zahlungswege und Nachlässe mit eigenem Konto (Karten, Skonto, Mahnungen) sowie der Barverkehr mit der Bank."},{"id":"vertiefung","titel":"Vertiefung","reihenfolge":3,"leitidee":"Zuletzt: Periodenabschluss, Steuern, Anlagevermögen, sonstiges Material und Inventur."}];
+const QS_KACHELN = [{"nr":1,"id":"qs-01","titel":"Wareneinkauf","stufe":"kern","faelle":["E1-01","E1-02","E1-03","E1-08","E1-09","E1-10","E1-12"],"kapitel":[1],"gedanke":"Handelsware kommt hinein: immer 5000 und Vorsteuer, Ziel und bar ändern nur die Zahlungsseite.","video":{"src":"videos/erklaervideo_wareneinkauf_fiktiv_v1.mp4","titel":"Wareneinkauf","dauer":"3:09","vorschaubild":"videos/erklaervideo_wareneinkauf_fiktiv_v1.jpg"}},{"nr":2,"id":"qs-02","titel":"Rücksendung Einkauf","stufe":"kern","faelle":["E1-04","E1-06"],"kapitel":[1],"gedanke":"Der Einkaufssatz kehrt sich um: Lieferant, 5000 und Vorsteuer gehen zurück.","video":{"src":"videos/erklaervideo_einkauf_ruecksendung_zahlung_fiktiv_v1.mp4","titel":"Einkauf: Rücksendung und Zahlung","dauer":"1:29","vorschaubild":"videos/erklaervideo_einkauf_ruecksendung_zahlung_fiktiv_v1.jpg"}},{"nr":3,"id":"qs-03","titel":"Warenverkauf","stufe":"kern","faelle":["E2-01","E2-02","E2-03","E2-04","E2-09","E2-10","E2-12"],"kapitel":[2],"gedanke":"Handelsware geht hinaus: immer 4000 und Umsatzsteuer; die Tageslosung ist der gesammelte Barverkauf.","video":{"src":"videos/erklaervideo_warenverkauf_fiktiv_v1.mp4","titel":"Warenverkauf","dauer":"2:49","vorschaubild":"videos/erklaervideo_warenverkauf_fiktiv_v1.jpg"}},{"nr":4,"id":"qs-04","titel":"Rücksendung Verkauf","stufe":"kern","faelle":["E2-05","E2-06","E2-11"],"kapitel":[2],"gedanke":"Der Verkaufssatz kehrt sich um, weil die Ware vom Kunden zurückkommt.","video":{"src":"videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v1.mp4","titel":"Verkauf: Rücksendung und Privatentnahme","dauer":"1:49","vorschaubild":"videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v1.jpg"}},{"nr":5,"id":"qs-05","titel":"Privatentnahme Waren","stufe":"kern","faelle":["E2-07","E2-08"],"kapitel":[2],"gedanke":"Der Inhaber entnimmt Ware: 9600 gegen 4900 und Umsatzsteuer, nicht gegen 4000.","video":{"src":"videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v1.mp4","titel":"Verkauf: Rücksendung und Privatentnahme","dauer":"1:49","vorschaubild":"videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v1.jpg"}},{"nr":6,"id":"qs-06","titel":"Bezugskosten","stufe":"kern","faelle":["E3-01","E3-02","E3-03","E3-04","E3-05","E3-06","E3-07","E3-08","E3-09","E3-10","E3-11"],"kapitel":[3],"gedanke":"Fracht beim Einkauf erhöht 5000 und die Vorsteuer, unabhängig davon ob sie auf der Warenrechnung steht oder gesondert kommt.","video":{"src":"videos/erklaervideo_bezugskosten_fiktiv_v1.mp4","titel":"Bezugskosten","dauer":"3:54","vorschaubild":"videos/erklaervideo_bezugskosten_fiktiv_v1.jpg"}},{"nr":7,"id":"qs-07","titel":"Ausgangsfrachten","stufe":"kern","faelle":["E4-01","E4-02","E4-03","E4-08","E4-09","E4-11"],"kapitel":[4],"gedanke":"Fracht beim Verkauf ist Aufwand 7300 mit Vorsteuer, nicht Wareneinsatz.","video":{"src":"videos/erklaervideo_ausgangsfrachten_fiktiv_v1.mp4","titel":"Versandkosten: Ausgangsfrachten","dauer":"2:17","vorschaubild":"videos/erklaervideo_ausgangsfrachten_fiktiv_v1.jpg"}},{"nr":8,"id":"qs-08","titel":"Paketgebühren","stufe":"kern","faelle":["E4-04","E4-05","E4-06","E4-07","E4-10"],"kapitel":[4],"gedanke":"Beim Universaldienstbetreiber entscheidet das Gewicht über 20 % mit Vorsteuer oder 0 % ohne Vorsteuer.","video":{"src":"videos/erklaervideo_paketgebuehren_fiktiv_v1.mp4","titel":"Versandkosten: Paketgebühren","dauer":"1:45","vorschaubild":"videos/erklaervideo_paketgebuehren_fiktiv_v1.jpg"}},{"nr":9,"id":"qs-09","titel":"Sofortrabatt","stufe":"kern","faelle":["E5-01","E5-02","E5-03","E5-04","E5-11","E5-12"],"kapitel":[5],"gedanke":"Es wird nur der Nettobetrag nach Abzug des Sofortrabatts gebucht, kein eigenes Rabattkonto.","video":{"src":"videos/erklaervideo_sofortrabatt_fiktiv_v1.mp4","titel":"Rabatte: Sofortrabatt","dauer":"1:59","vorschaubild":"videos/erklaervideo_sofortrabatt_fiktiv_v1.jpg"}},{"nr":10,"id":"qs-10","titel":"Lieferantenrabatt","stufe":"kern","faelle":["E5-05","E5-06","E5-10","E5-13"],"kapitel":[5],"gedanke":"Nachträglicher Nachlass, die Ware bleibt: 5000 und Vorsteuer mindern sich.","video":{"src":"videos/erklaervideo_lieferantenrabatt_fiktiv_v1.mp4","titel":"Rabatte: Lieferantenrabatt","dauer":"1:15","vorschaubild":"videos/erklaervideo_lieferantenrabatt_fiktiv_v1.jpg"}},{"nr":11,"id":"qs-11","titel":"Kunden-Nachlässe","stufe":"kern","faelle":["E5-07","E5-08","E5-09","E5-14"],"kapitel":[5],"gedanke":"Bleibt die Ware beim Kunden, berichtigt 4400 den Erlös; kommt sie zurück, kehrt 4000 den Verkauf um.","video":{"src":"videos/erklaervideo_kunden_nachlaesse_fiktiv_v1.mp4","titel":"Rabatte: Nachlass an Kunden","dauer":"1:41","vorschaubild":"videos/erklaervideo_kunden_nachlaesse_fiktiv_v1.jpg"}},{"nr":12,"id":"qs-12","titel":"Zahlung Lieferant","stufe":"kern","faelle":["E1-05","E1-07","E1-11","E3-12","E4-12","E6-01","E6-03","E6-06","E6-08","E6-10","E16-02"],"kapitel":[1,3,4,6,16],"gedanke":"Die offene Lieferantenverbindlichkeit geht ohne Abzug gegen die Bank.","video":{"src":"videos/erklaervideo_bankueberweisung_fiktiv_v1.mp4","titel":"Zahlung per Banküberweisung","dauer":"1:49","vorschaubild":"videos/erklaervideo_bankueberweisung_fiktiv_v1.jpg"}},{"nr":13,"id":"qs-13","titel":"Zahlung Kunde","stufe":"kern","faelle":["E2-13","E6-02","E6-04","E6-05","E6-07","E6-09","E6-11"],"kapitel":[2,6],"gedanke":"Die offene Kundenforderung geht ohne Abzug auf die Bank.","video":{"src":"videos/erklaervideo_bankueberweisung_fiktiv_v1.mp4","titel":"Zahlung per Banküberweisung","dauer":"1:49","vorschaubild":"videos/erklaervideo_bankueberweisung_fiktiv_v1.jpg"}},{"nr":14,"id":"qs-14","titel":"Kartenzahlung Kunden","stufe":"aufbau","faelle":["E7-01","E7-03","E7-09","E7-10"],"kapitel":[7],"gedanke":"Der Kundenumsatz steht zuerst auf 2880 (Kreditkarte) oder 2885 (Debitkarte), noch nicht auf der Bank.","video":{"src":"videos/erklaervideo_kartenzahlung_kunde_fiktiv_v1.mp4","titel":"Kartenzahlung: Kunde zahlt mit Karte","dauer":"2:52","vorschaubild":"videos/erklaervideo_kartenzahlung_kunde_fiktiv_v1.jpg"}},{"nr":15,"id":"qs-15","titel":"Kartengutschrift","stufe":"aufbau","faelle":["E7-02","E7-04","E7-05","E7-11","E7-12","E7-13"],"kapitel":[7],"gedanke":"Das Geld kommt auf die Bank: mit Gebühr im selben Satz, ohne Gebühr oder mit späterer Abbuchung der Debitgebühren (7792 plus Vorsteuer).","video":{"src":"videos/erklaervideo_kartenzahlung_kunde_fiktiv_v1.mp4","titel":"Kartenzahlung: Kunde zahlt mit Karte","dauer":"2:52","vorschaubild":"videos/erklaervideo_kartenzahlung_kunde_fiktiv_v1.jpg"}},{"nr":16,"id":"qs-16","titel":"Firmenkarte","stufe":"aufbau","faelle":["E7-06","E7-07","E7-08","E7-14","E7-15"],"kapitel":[7],"gedanke":"Der Einkauf steht im Haben auf 3180 (Kredit) oder 3190 (Debitkarte), nie auf der Kassa; später gleicht die Bank die Verbindlichkeit aus.","video":{"src":"videos/erklaervideo_kartenzahlung_firmenkarte_fiktiv_v1.mp4","titel":"Kartenzahlung: Firmenkarte","dauer":"1:56","vorschaubild":"videos/erklaervideo_kartenzahlung_firmenkarte_fiktiv_v1.jpg"}},{"nr":17,"id":"qs-17","titel":"Lieferantenskonto","stufe":"aufbau","faelle":["E8-01","E8-02","E8-03","E8-04","E8-05","E8-06","E8-07","E8-09","E8-11","E8-13"],"kapitel":[8],"gedanke":"Bei pünktlicher Zahlung mindern 5880 und die Vorsteuerkorrektur die Zahlung; nach der Frist geht der volle Betrag an die Bank.","video":{"src":"videos/erklaervideo_lieferantenskonto_fiktiv_v1.mp4","titel":"Lieferantenskonto","dauer":"3:11","vorschaubild":"videos/erklaervideo_lieferantenskonto_fiktiv_v1.jpg"}},{"nr":18,"id":"qs-18","titel":"Kundenskonto","stufe":"aufbau","faelle":["E9-01","E9-02","E9-03","E9-04","E9-05","E9-06","E9-07","E9-09","E9-11","E9-13"],"kapitel":[9],"gedanke":"Der Kunde zieht Skonto: 4410 und Umsatzsteuerkorrektur; zahlt er zu spät, kommt der volle Betrag.","video":{"src":"videos/erklaervideo_kundenskonto_fiktiv_v1.mp4","titel":"Kundenskonto","dauer":"1:24","vorschaubild":"videos/erklaervideo_kundenskonto_fiktiv_v1.jpg"}},{"nr":19,"id":"qs-19","titel":"Mahnspesen","stufe":"aufbau","faelle":["E10-01","E10-02","E10-05","E10-08"],"kapitel":[10],"gedanke":"Nur Mahnspesen, ohne Umsatzsteuer: an den Kunden über 4890, vom Lieferanten über 8321.","video":{"src":"videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v1.mp4","titel":"Verzugszinsen und Mahnspesen","dauer":"3:41","vorschaubild":"videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v1.jpg"}},{"nr":20,"id":"qs-20","titel":"Verzugszinsen","stufe":"aufbau","faelle":["E10-03","E10-04","E10-06","E10-11"],"kapitel":[10],"gedanke":"Nur Verzugszinsen, ohne Umsatzsteuer: an den Kunden über 8055, vom Lieferanten über 8320.","video":{"src":"videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v1.mp4","titel":"Verzugszinsen und Mahnspesen","dauer":"3:41","vorschaubild":"videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v1.jpg"}},{"nr":21,"id":"qs-21","titel":"Spesen und Zinsen","stufe":"aufbau","faelle":["E10-07","E10-09","E10-10"],"kapitel":[10],"gedanke":"Auf einem Mahnbeleg stehen beide Posten und werden auf die jeweiligen Konten verteilt.","video":{"src":"videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v1.mp4","titel":"Verzugszinsen und Mahnspesen","dauer":"3:41","vorschaubild":"videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v1.jpg"}},{"nr":22,"id":"qs-22","titel":"Bareinzahlung","stufe":"aufbau","faelle":["E11-01","E11-02","E11-05","E11-07","E11-08","E11-10"],"kapitel":[11],"gedanke":"Bargeld wandert über 2870 von der Kassa zur Bank; Kassen- und Bankbeleg sind zwei Buchungen desselben Weges.","video":{"src":"videos/erklaervideo_bareinzahlung_fiktiv_v1.mp4","titel":"Barverkehr: Bareinzahlung","dauer":"3:04","vorschaubild":"videos/erklaervideo_bareinzahlung_fiktiv_v1.jpg"}},{"nr":23,"id":"qs-23","titel":"Barbehebung","stufe":"aufbau","faelle":["E11-03","E11-04","E11-06","E11-09","E11-11"],"kapitel":[11],"gedanke":"Bargeld wandert über 2870 von der Bank in die Kassa; wieder sind beide Belege zu buchen.","video":{"src":"videos/erklaervideo_barbehebung_fiktiv_v1.mp4","titel":"Barverkehr: Barbehebung","dauer":"1:38","vorschaubild":"videos/erklaervideo_barbehebung_fiktiv_v1.jpg"}},{"nr":24,"id":"qs-24","titel":"Habenzinsen","stufe":"vertiefung","faelle":["E12-01","E12-02","E12-05","E12-06","E12-08","E12-09"],"kapitel":[12],"gedanke":"Habenzinsen werden brutto auf 8050 gebucht, die KESt privat auf 9600, nie als Aufwand.","video":{"src":"videos/erklaervideo_bankabschluss_habenzinsen_kest_fiktiv_v1.mp4","titel":"Bankabschluss: Habenzinsen und KESt","dauer":"2:10","vorschaubild":"videos/erklaervideo_bankabschluss_habenzinsen_kest_fiktiv_v1.jpg"}},{"nr":25,"id":"qs-25","titel":"Bankaufwand","stufe":"vertiefung","faelle":["E12-03","E12-04","E12-07","E12-10","E12-11","E12-12"],"kapitel":[12],"gedanke":"Sollzinsen stehen auf 8310, Bankspesen auf 7790, beide ohne Vorsteuer.","video":{"src":"videos/erklaervideo_bankabschluss_sollzinsen_spesen_fiktiv_v1.mp4","titel":"Bankabschluss: Sollzinsen und Spesen","dauer":"2:25","vorschaubild":"videos/erklaervideo_bankabschluss_sollzinsen_spesen_fiktiv_v1.jpg"}},{"nr":26,"id":"qs-26","titel":"Betriebssteuern","stufe":"vertiefung","faelle":["E13-01","E13-02","E13-07","E13-09","E13-12"],"kapitel":[13],"gedanke":"Grundsteuer (7100) und Kammerumlage (7780) sind Betriebsaufwand.","video":{"src":"videos/erklaervideo_betriebssteuern_fiktiv_v1.mp4","titel":"Steuern: Betriebssteuern","dauer":"1:45","vorschaubild":"videos/erklaervideo_betriebssteuern_fiktiv_v1.jpg"}},{"nr":27,"id":"qs-27","titel":"Privatsteuern","stufe":"vertiefung","faelle":["E13-03","E13-08","E13-11"],"kapitel":[13],"gedanke":"Die Einkommensteuer des Inhabers geht auf 9600, sie darf den Gewinn nicht mindern.","video":{"src":"videos/erklaervideo_privatsteuern_zahllast_fiktiv_v1.mp4","titel":"Steuern: Privatsteuern und USt-Zahllast","dauer":"1:34","vorschaubild":"videos/erklaervideo_privatsteuern_zahllast_fiktiv_v1.jpg"}},{"nr":28,"id":"qs-28","titel":"USt-Zahllast","stufe":"vertiefung","faelle":["E13-04","E13-10"],"kapitel":[13],"gedanke":"Die Zahllast auf 3520 wird an das Finanzamt überwiesen und schließt den Steuerkreislauf aus 2500 und 3500.","video":{"src":"videos/erklaervideo_privatsteuern_zahllast_fiktiv_v1.mp4","titel":"Steuern: Privatsteuern und USt-Zahllast","dauer":"1:34","vorschaubild":"videos/erklaervideo_privatsteuern_zahllast_fiktiv_v1.jpg"}},{"nr":29,"id":"qs-29","titel":"Grundstückkauf","stufe":"vertiefung","faelle":["E13-05","E13-06"],"kapitel":[13],"gedanke":"Kaufpreis und Grunderwerbsteuer stehen gemeinsam auf 0200, die GrESt ist keine Steueraufwandbuchung.","video":{"src":"videos/erklaervideo_grundstueckkauf_fiktiv_v1.mp4","titel":"Steuern: Grundstückkauf","dauer":"1:32","vorschaubild":"videos/erklaervideo_grundstueckkauf_fiktiv_v1.jpg"}},{"nr":30,"id":"qs-30","titel":"Pkw-Kosten","stufe":"vertiefung","faelle":["E14-01","E14-02","E14-06","E14-07","E14-09","E14-12"],"kapitel":[14],"gedanke":"Pkw-Betriebskosten (Benzin oder Diesel) stehen brutto auf 7320, ohne Vorsteuer, Zahlung oft über die Firmen-Debitkarte 3190 oder die Bank.","video":{"src":"videos/erklaervideo_kfz_betriebskosten_pkw_fiktiv_v1.mp4","titel":"Kfz-Betriebskosten: Pkw","dauer":"2:00","vorschaubild":"videos/erklaervideo_kfz_betriebskosten_pkw_fiktiv_v1.jpg"}},{"nr":31,"id":"qs-31","titel":"Lkw-Kosten","stufe":"vertiefung","faelle":["E14-04","E14-05","E14-08","E14-10","E14-11","E14-13"],"kapitel":[14],"gedanke":"Lkw-Betriebskosten stehen auf 7330; Tanken und Service haben Vorsteuer, die Versicherung mit motorbezogener Versicherungssteuer nicht.","video":{"src":"videos/erklaervideo_kfz_betriebskosten_lkw_fiktiv_v1.mp4","titel":"Kfz-Betriebskosten: Lkw","dauer":"1:21","vorschaubild":"videos/erklaervideo_kfz_betriebskosten_lkw_fiktiv_v1.jpg"}},{"nr":32,"id":"qs-32","titel":"Lkw-Kauf","stufe":"vertiefung","faelle":["E15-04","E15-11"],"kapitel":[15],"gedanke":"Der Lkw kommt mit Vorsteuer auf 0640; Pkw mit NoVA und Elektro-Pkw bleiben im Schüler-Quick-Start ausgeblendet.","video":{"src":"videos/erklaervideo_lkw_kauf_fiktiv_v1.mp4","titel":"Lkw-Kauf","dauer":"0:57","vorschaubild":"videos/erklaervideo_lkw_kauf_fiktiv_v1.jpg"}},{"nr":33,"id":"qs-33","titel":"Materialverbrauch","stufe":"vertiefung","faelle":["E16-01","E16-03","E16-04","E16-05","E16-06","E16-07","E16-08"],"kapitel":[16],"gedanke":"Verpackung, Reinigung, Heizöl und Büromaterial gehen sofort in den Aufwand; nur was unverändert weiterverkauft wird, steht auf 5000.","video":{"src":"videos/erklaervideo_sonstiges_material_kauf_fiktiv_v1.mp4","titel":"Kauf sonstiges Material","dauer":"2:30","vorschaubild":"videos/erklaervideo_sonstiges_material_kauf_fiktiv_v1.jpg"}},{"nr":34,"id":"qs-34","titel":"Bestandsveränderung","stufe":"vertiefung","faelle":["E17-01","E17-02","E17-03","E17-04","E17-05","E17-06","E17-07","E17-08"],"kapitel":[17],"gedanke":"Gebucht wird nur die Differenz zwischen Endbestand und Anfangsbestand, nicht der ganze Endbestand.","video":{"src":"videos/erklaervideo_sonstiges_material_inventur_fiktiv_v1.mp4","titel":"Inventur und Bestandsveränderung","dauer":"2:19","vorschaubild":"videos/erklaervideo_sonstiges_material_inventur_fiktiv_v1.jpg"}}];
+const QS_GESPERRT = ["E14-03","E15-01","E15-02","E15-03","E15-05","E15-06","E15-07","E15-08","E15-09","E15-10"];
+const QS_AUSGELASSEN = ["E8-08","E8-10","E8-12","E9-08","E9-10","E9-12"];
+function qsKachel(id) { return QS_KACHELN.find(k => k.id === id); }
+
+function qsVideo(k) {
+  const v = k && k.video;
+  return (v && v.src) ? v : null;
+}
+function qsVideosAnwenden(liste) {
+  if (!Array.isArray(liste)) return;
+  const byId = {};
+  liste.forEach(x => { if (x && x.id) byId[x.id] = x.video; });
+  QS_KACHELN.forEach(k => {
+    if (Object.prototype.hasOwnProperty.call(byId, k.id)) k.video = byId[k.id];
+  });
+}
+function qsVideosLaden() {
+  return fetch("docs/kachel_videos.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!data || !Array.isArray(data.kacheln)) return false;
+      const vorher = QS_KACHELN.map(k => ((qsVideo(k) || {}).src || "")).join("|");
+      qsVideosAnwenden(data.kacheln);
+      const nachher = QS_KACHELN.map(k => ((qsVideo(k) || {}).src || "")).join("|");
+      return vorher !== nachher;
+    })
+    .catch(() => false)
+    .then(geaendert => {
+      if (!geaendert) return;
+      if (typeof renderThemenwahl === "function" && (typeof S === "object") && S.lehrerScreen === "themen") renderThemenwahl();
+      else if (typeof renderStart === "function" && document.querySelector("#app.qs-start")) renderStart();
+    });
+}
+function qsVideoBtnHtml(k, klasse) {
+  const v = qsVideo(k);
+  if (!v) return "";
+  const titel = v.titel || k.titel;
+  const dauer = v.dauer ? " (" + v.dauer + ")" : "";
+  return `<button type="button" class="${klasse}" data-qs-video="${esc(k.id)}" aria-label="Video: ${esc(titel)}${esc(dauer)}">Video</button>`;
+}
+function oeffneKachelVideo(btn) {
+  const id = btn && btn.dataset.qsVideo;
+  const k = QS_KACHELN.find(x => x.id === id);
+  const v = qsVideo(k);
+  if (!v) return;
+  schliesseVideo();
+  const m = $("#vidmodal");
+  if (!m) return;
+  videoVon = btn;
+  const titel = v.titel || k.titel;
+  const dauer = v.dauer ? `<span class="viddauer">${esc(v.dauer)}</span>` : "";
+  m.innerHTML = `<div class="vidbox" role="dialog" aria-modal="true" aria-label="${esc(titel)}">
+    <div class="vidkopf"><b>${esc(titel)}</b>${dauer}<button type="button" class="vidzu" id="vidzu" aria-label="Video schließen">Schließen ✕</button></div>
+    <div class="vidbuehne"><video id="vid" controls preload="none" playsinline${v.vorschaubild ? ` poster="${esc(v.vorschaubild)}"` : ""} src="${esc(v.src)}">Dein Browser kann dieses Video nicht abspielen.</video>
+      <div class="vidende" id="vidende" hidden>
+        <div class="vetitel">Fertig angeschaut!</div>
+        <button type="button" class="linkbtn venochmal" id="vidnochmal">Video noch einmal ansehen</button>
+      </div>
+    </div>
+  </div>`;
+  m.classList.add("open"); document.body.classList.add("vidoffen");
+  const el = $("#vid"), ende = $("#vidende");
+  el.addEventListener("ended", () => {
+    try { if (document.fullscreenElement) document.exitFullscreen(); else if (el.webkitDisplayingFullscreen && el.webkitExitFullscreen) el.webkitExitFullscreen(); } catch (e) { }
+    ende.hidden = false; m.classList.add("fertig");
+  });
+  $("#vidnochmal").onclick = () => { ende.hidden = true; m.classList.remove("fertig"); try { el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { } };
+  $("#vidzu").onclick = schliesseVideo; $("#vidzu").focus();
+}
+function qsVideoKnoepfeBinden(wurzel) {
+  const root = wurzel || document;
+  root.querySelectorAll("[data-qs-video]").forEach(b => {
+    b.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); oeffneKachelVideo(b); };
+  });
+}
+
+function qsThemenKats() {
+  return QS_KACHELN.map(k => ({
+    id: k.id, gruppe: "thema", titel: k.titel, stufe: k.stufe, kapitel: k.kapitel || [],
+    nMax: (k.faelle || []).length, video: k.video || null,
+    filter: a => (k.faelle || []).indexOf(a.id) >= 0
   }));
+}
+function qsIstGesperrtId(id) { return QS_GESPERRT.indexOf(id) >= 0; }
+function qsVarianteErlaubt(a) {
+  if (!a || !a.id) return false;
+  if (qsIstGesperrtId(a.id)) return false;
+  const s = ((a.text || "") + " " + JSON.stringify(a.beleg || a)).toLowerCase();
+  if (/(elektro-pkw|elektroantrieb|reiner elektro)/i.test(s)) return false;
+  const ohneNova = s.replace(/ohne\s+nova|keine\s+nova/gi, " ");
+  if (/\bnova\b/i.test(ohneNova)) return false;
+  const ohneAn = s.replace(/ohne\s+anmeldekosten|keine\s+anmeldekosten/gi, " ");
+  if (/anmeldekosten/i.test(ohneAn)) return false;
+  return true;
+}
+
+function bmKategorien() {
+  const themen = qsThemenKats();
   const typen = Object.keys(BM_TYP_TITEL).map(typ => ({
     id: "t-" + typ,
     gruppe: "art",
@@ -4301,7 +4444,7 @@ function bmPasstModus(a) {
   return S.bmModus === "mit" ? mit : true;
 }
 function bmPool(kat) {
-  return DATA.aufgaben.filter(a => bmPasstModus(a) && kat.filter(a));
+  return DATA.aufgaben.filter(a => bmPasstModus(a) && kat.filter(a) && !(typeof qsIstGesperrtId === "function" && qsIstGesperrtId(a.id)));
 }
 function bmVerfuegbar(kat) { return bmPool(kat).length; }
 
@@ -4543,9 +4686,9 @@ function lsVariantenTypListe() {
   return out;
 }
 function lsIstVariantenId(id) {
-  return typeof id === "string" && /^V[0-9A-Z]{0,3}-[0-9A-Z]{1,6}$/.test(id);
+  return typeof id === "string" && /^V[0-9A-Z]{0,3}-[0-9A-Z]{1,6}(?:-(MS|VZ|BE))?$/.test(id);
 }
-function lsVariantenId(typId, seed) {
+function lsVariantenId(typId, seed, art) {
   const typen = lsVariantenTypListe();
   const idx = typen.indexOf(typId);
   if (idx < 0) return null;
@@ -4554,7 +4697,11 @@ function lsVariantenId(typId, seed) {
   let suf = Math.abs(seed | 0).toString(36).toUpperCase();
   if (!suf) suf = "1";
   if (suf.length > 6) suf = suf.slice(-6);
-  return "V" + typCode + "-" + suf;
+  let id = "V" + typCode + "-" + suf;
+  if (art === "mahnspesen") id += "-MS";
+  else if (art === "verzugszinsen") id += "-VZ";
+  else if (art === "beide") id += "-BE";
+  return id;
 }
 function lsVarianteEintragen(aufg, id) {
   if (!aufg || !id) return null;
@@ -4568,14 +4715,17 @@ function lsVarianteAusId(id) {
   if (!id) return null;
   if (typeof AUFG === "object" && AUFG[id]) return AUFG[id];
   if (!lsIstVariantenId(id) || typeof BEMA !== "object" || typeof BEMA.generate !== "function") return null;
-  const m = String(id).match(/^V([0-9A-Z]{0,3})-([0-9A-Z]{1,6})$/);
+  const m = String(id).match(/^V([0-9A-Z]{0,3})-([0-9A-Z]{1,6})(?:-(MS|VZ|BE))?$/);
   if (!m) return null;
   const typen = lsVariantenTypListe();
   const typIdx = parseInt(m[1] || "0", 36);
   const typId = typen[typIdx];
   const seed = parseInt(m[2], 36);
   if (!typId || !isFinite(seed)) return null;
-  const g = BEMA.generate(typId, { seed: seed, twist: false });
+  const artMap = { MS: "mahnspesen", VZ: "verzugszinsen", BE: "beide" };
+  const opts = { seed: seed, twist: false };
+  if (m[3] && artMap[m[3]]) opts.art = [artMap[m[3]]];
+  const g = BEMA.generate(typId, opts);
   if (!g || !g.ok || !g.aufgabe) return null;
   if (typeof BEMA.pruefeFall === "function") {
     const errs = BEMA.pruefeFall(g.fall || {});
@@ -4583,11 +4733,73 @@ function lsVarianteAusId(id) {
   }
   return lsVarianteEintragen(g.aufgabe, id);
 }
-function lsErzeugeVariante(typId, seed) {
-  const id = lsVariantenId(typId, seed);
-  return id ? lsVarianteAusId(id) : null;
+function lsErzeugeVariante(typId, seed, extra) {
+  const arts = extra && extra.art;
+  const artEine = Array.isArray(arts) && arts.length === 1 ? arts[0] : (!Array.isArray(arts) && arts ? arts : null);
+  if (artEine) return lsVarianteAusId(lsVariantenId(typId, seed, artEine));
+  const id0 = lsVariantenId(typId, seed);
+  if (!id0) return null;
+  if (Array.isArray(arts) && arts.length && typeof BEMA === "object" && typeof BEMA.generate === "function") {
+    const opts = { seed: seed, twist: false, art: arts };
+    const typen = (typeof lsVariantenTypListe === "function") ? lsVariantenTypListe() : [];
+    if (typen.indexOf(typId) < 0) return null;
+    const g = BEMA.generate(typId, opts);
+    if (!g || !g.ok || !g.aufgabe) return null;
+    if (typeof BEMA.pruefeFall === "function") {
+      const errs = BEMA.pruefeFall(g.fall || {});
+      if (errs && errs.length) return null;
+    }
+    const erkannt = (g.fall && g.fall.mahnung_art) || (typeof qsMahnungArtDerAufgabe === "function" && qsMahnungArtDerAufgabe(g.aufgabe));
+    const id = lsVariantenId(typId, seed, erkannt) || id0;
+    return lsVarianteEintragen(g.aufgabe, id);
+  }
+  return lsVarianteAusId(id0);
 }
 
+
+
+function qsMahnungArtDerAufgabe(a) {
+  const loes = (a && a.loesung) || [];
+  const konten = loes.map(z => String(z.konto));
+  const spesen = konten.indexOf("4890") >= 0 || konten.indexOf("8321") >= 0;
+  const zinsen = konten.indexOf("8055") >= 0 || konten.indexOf("8320") >= 0;
+  if (spesen && zinsen) return "beide";
+  if (spesen) return "mahnspesen";
+  if (zinsen) return "verzugszinsen";
+  if (a && a.bema && a.bema.mahnung_art) return a.bema.mahnung_art;
+  return null;
+}
+function qsMahnungArten(quellen) {
+  const arts = [];
+  (quellen || []).forEach(a => {
+    const art = qsMahnungArtDerAufgabe(a);
+    if (art && arts.indexOf(art) < 0) arts.push(art);
+  });
+  return arts;
+}
+function qsTypenDerQuellen(quellen) {
+  const typListe = [];
+  if (typeof BEMA !== "object" || typeof BEMA.typIdFuerAufgabe !== "function") return typListe;
+  (quellen || []).forEach(a => {
+    const m = BEMA.typIdFuerAufgabe(a);
+    const typId = m && !m.verboten && !m.luecke && (m.typId || m.id);
+    if (typId && typListe.indexOf(typId) < 0) typListe.push(typId);
+  });
+  return typListe;
+}
+function qsVariantePasstZumTyp(aufg, typListe, artListe) {
+  if (!aufg || !typListe || !typListe.length) return false;
+  if (typeof qsVarianteErlaubt === "function" && !qsVarianteErlaubt(aufg)) return false;
+  if (typeof BEMA !== "object" || typeof BEMA.typIdFuerAufgabe !== "function") return false;
+  const m = BEMA.typIdFuerAufgabe(aufg);
+  const typId = m && !m.verboten && (m.typId || m.id);
+  if (!typId || typListe.indexOf(typId) < 0) return false;
+  if (/^E10_mahnung_/.test(typId) && artListe && artListe.length) {
+    const art = qsMahnungArtDerAufgabe(aufg);
+    if (!art || artListe.indexOf(art) < 0) return false;
+  }
+  return true;
+}
 function lsMischPlan(themenIds, n) {
   n = lsClampZahl(n || lsStandardZahl());
   const vorher = S.bmModus;
@@ -4619,25 +4831,19 @@ function lsMischPlan(themenIds, n) {
     });
   }
   if (ids.length < n && typeof BEMA === "object" && typeof BEMA.typIdFuerAufgabe === "function") {
-    const typListe = [];
-    quellen.forEach(a => {
-      const m = BEMA.typIdFuerAufgabe(a);
-      if (m && m.typId && !m.verboten && !m.luecke && typListe.indexOf(m.typId) < 0) typListe.push(m.typId);
-    });
-    if (typeof BEMA.typenFuerEinheiten === "function") {
-      const nrs = [];
-      quellen.forEach(a => { if (a.einheit && nrs.indexOf(a.einheit) < 0) nrs.push(a.einheit); });
-      (BEMA.typenFuerEinheiten(nrs) || []).forEach(typ => {
-        if (typ && typ.id && typListe.indexOf(typ.id) < 0) typListe.push(typ.id);
-      });
-    }
+    const typListe = (typeof qsTypenDerQuellen === "function") ? qsTypenDerQuellen(quellen) : [];
+    const artListe = (typeof qsMahnungArten === "function") ? qsMahnungArten(quellen) : [];
     let k = 0, attempts = 0;
     while (ids.length < n && typListe.length && attempts < n * 30) {
       const typId = typListe[k % typListe.length];
       const seed = 10007 + attempts * 9973 + k * 17;
-      const aufg = lsErzeugeVariante(typId, seed);
+      const extra = (/^E10_mahnung_/.test(typId) && artListe.length) ? { art: artListe } : null;
+      const aufg = lsErzeugeVariante(typId, seed, extra);
       k++; attempts++;
       if (!aufg) continue;
+      if (typeof qsVariantePasstZumTyp === "function") {
+        if (!qsVariantePasstZumTyp(aufg, typListe, artListe)) continue;
+      } else if (typeof qsVarianteErlaubt === "function" && !qsVarianteErlaubt(aufg)) continue;
       if (S.lehrerModus === "lzk" && !(aufg.beleg || aufg.zusatzbeleg)) continue;
       if (used.has(aufg.id)) continue;
       used.add(aufg.id);
@@ -4869,13 +5075,26 @@ function renderThemenwahl() {
          <p class="ls-mini-hinweis">Die Klasse kann sich schon einklinken. Themen sind noch wählbar.</p>`
       : `<div class="lk-klein">Klassencode</div><p class="ls-mini-hinweis">Code wird erzeugt …</p>`
   }</aside>`;
-  const kacheln = kats.map(k => {
-    const an = lsThemaAn(k.id);
-    const nMax = (() => { const vorher = S.bmModus; S.bmModus = "mit"; let list = typeof bmPool === "function" ? bmPool(k) : []; if (S.lehrerModus === "lzk") list = list.filter(a => a.beleg || a.zusatzbeleg); S.bmModus = vorher; return list.length; })();
-    return `<button type="button" class="ls-thema${an ? " an" : ""}" data-thema="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}">
-      <h3>${esc(k.titel)}</h3>
-      <p>${nMax} Aufgabe${nMax === 1 ? "" : "n"}</p>
-    </button>`;
+  const stufenHtml = (typeof QS_STUFEN !== "undefined" ? QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge) : [{ id: "alle", titel: "Themen", leitidee: "" }]).map(s => {
+    const liste = s.id === "alle" ? kats : kats.filter(k => k.stufe === s.id);
+    if (!liste.length) return "";
+    const kacheln = liste.map(k => {
+      const an = lsThemaAn(k.id);
+      const nMax = (k.nMax != null) ? k.nMax : (() => { const vorher = S.bmModus; S.bmModus = "mit"; let list = typeof bmPool === "function" ? bmPool(k) : []; if (S.lehrerModus === "lzk") list = list.filter(a => a.beleg || a.zusatzbeleg); S.bmModus = vorher; return list.length; })();
+      const kachel = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.find(x => x.id === k.id) : k);
+      return `<div class="ls-thema${an ? " an" : ""}">
+        <button type="button" class="ls-thema-wahl" data-thema="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}">
+          <h3>${esc(k.titel)}</h3>
+          <p>${nMax} Aufgabe${nMax === 1 ? "" : "n"}</p>
+        </button>
+        ${typeof qsVideoBtnHtml === "function" ? qsVideoBtnHtml(kachel || k, "ls-video") : ""}
+      </div>`;
+    }).join("");
+    return `<section class="ls-stufe" data-stufe="${esc(s.id)}">
+      <h2 class="ls-stufe-titel">${esc(s.titel)}</h2>
+      ${s.leitidee ? `<p class="ls-stufe-leit">${esc(s.leitidee)}</p>` : ""}
+      <div class="ls-themen-grid">${kacheln}</div>
+    </section>`;
   }).join("");
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
       <div class="bm-wahl-aktionen">
@@ -4907,7 +5126,7 @@ function renderThemenwahl() {
       <p class="ls-lead">${hinweis}</p>
     </div>
     <div class="ls-themen-layout">
-      <div class="ls-themen-grid" id="ls-themen">${kacheln}</div>
+      <div class="ls-themen-stufen" id="ls-themen">${stufenHtml}</div>
       ${seite}
     </div>
     </div>
@@ -4915,6 +5134,7 @@ function renderThemenwahl() {
   app().querySelectorAll("[data-thema]").forEach(b => {
     b.onclick = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); renderThemenwahl(); };
   });
+  if (typeof qsVideoKnoepfeBinden === "function") qsVideoKnoepfeBinden(app());
   const zur = document.getElementById("ls-zur-uebersicht");
   if (zur) zur.onclick = () => { S.lehrerScreen = "hub"; renderStart(); };
   const zahlFeld = document.getElementById("ls-zahl-wert");
@@ -5132,7 +5352,8 @@ const LS_KLASSEN = (() => {
     einheiten.forEach(info => {
       let h = (ziel.history || []).find(x => +x.einheit === info.einheit && x.datum === tag);
       if (!h) {
-        h = { id: neueId("h_"), einheit: info.einheit, themaId: "e-" + info.einheit, titel: info.titel, datum: tag, recordedAt: jetztISO(), modus, aufgaben: [] };
+        const qsIds = (S.lehrerThemen || []).filter(id => String(id).indexOf("qs-") === 0);
+        h = { id: neueId("h_"), einheit: info.einheit, themaId: qsIds.length ? qsIds.join(",") : ("e-" + info.einheit), titel: (qsIds.length && typeof lsThemenTitel === "function" && lsThemenTitel()) || info.titel, datum: tag, recordedAt: jetztISO(), modus, aufgaben: [] };
         ziel.history.push(h);
       }
       h.titel = info.titel;
@@ -6552,7 +6773,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   const WAREN = {
     elektronik: {
       "33010": ["Fernseher Nadelstrom Bild 55 (NB-55)", "Fernseher Nadelstrom Bild 65 (NB-65)", "Nadelstrom Soundbar NS-210", "Spielkonsole", "Nadelstrom Smartphone", "HDMI-Kabel 2 m", "USB-C-Ladekabel"],
-      "33020": ["Schallkern Kopfhörer SK-300, kabellos", "Schallkern Kopfhörer SK-300, Sport", "Schallkern Kopfhörer SK-300, kabellos", "Kopfhörer-Ersatzkabel"],
+      "33020": ["Schallkern Kopfhörer SK-300, kabellos", "Schallkern Kopfhörer SK-300, Sport", "Kopfhörer-Ersatzkabel"],
       verkauf: ["Fernseher 55 Zoll", "Fernseher 65 Zoll", "Soundbar", "Kopfhörer, kabellos", "Funk-Lautsprecher", "Funk-Kopfhörer", "Smartphone", "Laptop 15 Zoll", "Spielkonsole", "HDMI-Kabel 2 m", "USB-C-Ladekabel"]
     },
     outdoor: {
@@ -7435,7 +7656,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
     const rng = mulberry(opts.seed || (Date.now() % 1e9));
     const einheit = typ.einheit;
-    const v = typ.variierbar || {};
+    const v = Object.assign({}, typ.variierbar || {}, opts.variierbar || {});
+    if (opts.art != null) v.art = Array.isArray(opts.art) ? opts.art.slice() : [opts.art];
     let wirStr = wirAnpassenAnTyp(typId, opts.wir || defaultWir(rng, typId === "E2_eigenverbrauch"));
     if (typId === "E2_eigenverbrauch") {
       const eu = wirObjekt(wirStr);
@@ -7935,47 +8157,110 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const art = pick(rng, v.art || ["mahnspesen", "verzugszinsen"]);
       const kto = pickKonto(["20010", "20020", "20030"]);
       partner = partnerVonKonto(kto);
-      const bet = betragMitAbstand(rng, basis, 5, art === "verzugszinsen" ? 80 : 40, 0, vermeide);
-      brutto = bet; netto = bet; ust = 0; ustSatz = 0;
-      const habenKto = art === "verzugszinsen" ? "8055" : "4890";
       beleggruppe = "AR"; belegtyp = "Mahnung"; zahlungsweg = "ziel";
-      positionen = [{ bezeichnung: art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen", betrag: bet }];
-      loesung = [z("Soll", partner.konto, bet), z("Haben", habenKto, bet)];
-      beleg = a4Beleg("Mahnung", wir, partner, {
-        nummer: neueNummer("M", rng, opts, wir), datum: datum,
-        positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
-        zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
-        faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
-      });
-      beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
-      g = { was: "Wir mahnen " + partner.name + " (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
-        konten: "Soll " + partner.konto + ", Haben " + habenKto + ".",
-        art: "Forderung steigt (Soll), Ertrag im Haben.",
-        steuer: "Keine USt (weder Mahnspesen noch Verzugszinsen).",
-        bg: "AR", warum: "Im Trainer nicht steuerbar." };
+      ust = 0; ustSatz = 0;
+      const bank = bankFuer(wir.name, rng);
+      const reDatum = plusTage(datum, -45);
+      const reFaellig = plusTage(datum, -30);
+      const reNr = neueNummer("AR", rng, opts, wir);
+      let faelligAm = plusTage(datum, 7);
+      if (parseDatum(faelligAm) > parseDatum("30.11.2026")) faelligAm = "30.11.2026";
+      opts._mahnung_art = art;
+      if (art === "beide") {
+        const spesen = betragMitAbstand(rng, basis, 5, 40, 0, vermeide);
+        const zinsen = betragMitAbstand(rng, basis, 5, 80, 0, (vermeide || []).concat([spesen]));
+        const sum = r2(spesen + zinsen);
+        brutto = sum; netto = sum;
+        positionen = [{ bezeichnung: "Mahnspesen", betrag: spesen }, { bezeichnung: "Verzugszinsen", betrag: zinsen }];
+        loesung = [z("Soll", partner.konto, sum), z("Haben", "4890", spesen), z("Haben", "8055", zinsen)];
+        beleg = a4Beleg("Mahnung", wir, partner, {
+          nummer: neueNummer("M", rng, opts, wir), datum: datum,
+          positionen: positionen, ust_satz: 0, netto: sum, ust: 0, brutto: sum,
+          zahlungsbedingungen: "Bitte überweisen Sie den offenen Betrag samt Spesen und Zinsen innerhalb von 7 Tagen.",
+          faellig_am: faelligAm,
+          bezug: "2. Mahnung: Rechnung " + reNr + " vom " + reDatum + " über " + euro(r2(800 + rng() * 3200)) + ", fällig am " + reFaellig,
+          konto: { iban: bank.iban, bic: bank.bic }
+        });
+        beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
+        text = partner.name + " zahlt sehr spät. Mit der Mahnung verrechnen wir dem Kunden " + euro(spesen) + " Mahnspesen und " + euro(zinsen) + " Verzugszinsen.";
+        g = { was: "Wir mahnen " + partner.name + " (Mahnspesen und Verzugszinsen).",
+          konten: "Soll " + partner.konto + " (" + euro(sum) + "), Haben 4890 (" + euro(spesen) + ") und 8055 (" + euro(zinsen) + ").",
+          art: "Forderung steigt um beide Beträge, zwei Erträge im Haben.",
+          steuer: "Keine USt (weder Mahnspesen noch Verzugszinsen). Summe = Brutto.",
+          bg: "AR", warum: "Im Trainer nicht steuerbar." };
+      } else {
+        const bet = betragMitAbstand(rng, basis, 5, art === "verzugszinsen" ? 80 : 40, 0, vermeide);
+        brutto = bet; netto = bet;
+        const habenKto = art === "verzugszinsen" ? "8055" : "4890";
+        positionen = [{ bezeichnung: art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen", betrag: bet }];
+        loesung = [z("Soll", partner.konto, bet), z("Haben", habenKto, bet)];
+        beleg = a4Beleg("Mahnung", wir, partner, {
+          nummer: neueNummer("M", rng, opts, wir), datum: datum,
+          positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
+          zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
+          faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
+        });
+        beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
+        g = { was: "Wir mahnen " + partner.name + " (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
+          konten: "Soll " + partner.konto + ", Haben " + habenKto + ".",
+          art: "Forderung steigt (Soll), Ertrag im Haben.",
+          steuer: "Keine USt (weder Mahnspesen noch Verzugszinsen).",
+          bg: "AR", warum: "Im Trainer nicht steuerbar." };
+      }
     }
 
     else if (typId === "E10_mahnung_lieferant") {
       const art = pick(rng, v.art || ["mahnspesen", "verzugszinsen"]);
       const kto = pickKonto(["33010", "33020", "33030", "33040"]);
       partner = partnerVonKonto(kto);
-      const bet = betragMitAbstand(rng, basis, 5, art === "verzugszinsen" ? 80 : 40, 0, vermeide);
-      brutto = bet; netto = bet; ust = 0; ustSatz = 0;
-      const sollKto = art === "verzugszinsen" ? "8320" : "8321";
       beleggruppe = "ER"; belegtyp = "Mahnung"; zahlungsweg = "ziel";
-      positionen = [{ bezeichnung: art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen", betrag: bet }];
-      loesung = [z("Soll", sollKto, bet), z("Haben", partner.konto, bet)];
-      beleg = a4Beleg("Mahnung", partner, wir, {
-        nummer: neueNummer("M", rng, opts, wir), datum: datum,
-        positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
-        zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
-        faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
-      });
-      g = { was: partner.name + " mahnt uns (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
-        konten: "Soll " + sollKto + ", Haben " + partner.konto + ".",
-        art: "Aufwand im Soll, Schuld steigt im Haben.",
-        steuer: "Keine USt.",
-        bg: "ER", warum: "8321 Mahnspesen bzw. 8320 Verzugszinsen; kein 3500." };
+      ust = 0; ustSatz = 0;
+      const bank = bankFuer(partner && partner.name ? partner.name : wir.name, rng);
+      const reDatum = plusTage(datum, -45);
+      const reFaellig = plusTage(datum, -30);
+      const reNr = neueNummer("ER", rng, opts, partner || wir);
+      let faelligAm = plusTage(datum, 7);
+      if (parseDatum(faelligAm) > parseDatum("30.11.2026")) faelligAm = "30.11.2026";
+      opts._mahnung_art = art;
+      if (art === "beide") {
+        const spesen = betragMitAbstand(rng, basis, 5, 40, 0, vermeide);
+        const zinsen = betragMitAbstand(rng, basis, 5, 80, 0, (vermeide || []).concat([spesen]));
+        const sum = r2(spesen + zinsen);
+        brutto = sum; netto = sum;
+        positionen = [{ bezeichnung: "Mahnspesen", betrag: spesen }, { bezeichnung: "Verzugszinsen", betrag: zinsen }];
+        loesung = [z("Soll", "8321", spesen), z("Soll", "8320", zinsen), z("Haben", partner.konto, sum)];
+        beleg = a4Beleg("Mahnung", partner, wir, {
+          nummer: neueNummer("M", rng, opts, wir), datum: datum,
+          positionen: positionen, ust_satz: 0, netto: sum, ust: 0, brutto: sum,
+          zahlungsbedingungen: "Zahlbar sofort ohne Abzug",
+          faellig_am: faelligAm,
+          bezug: "2. Mahnung: Rechnung " + reNr + " vom " + reDatum + ", fällig am " + reFaellig,
+          konto: { iban: bank.iban, bic: bank.bic }
+        });
+        text = partner.name + " verrechnet uns " + euro(spesen) + " Mahnspesen und " + euro(zinsen) + " Verzugszinsen.";
+        g = { was: partner.name + " mahnt uns (Mahnspesen und Verzugszinsen).",
+          konten: "Soll 8321 (" + euro(spesen) + ") und 8320 (" + euro(zinsen) + "), Haben " + partner.konto + " (" + euro(sum) + ").",
+          art: "Zwei Aufwände im Soll, Schuld steigt um die Summe im Haben.",
+          steuer: "Keine USt. Summe = Brutto.",
+          bg: "ER", warum: "8321 Mahnspesen und 8320 Verzugszinsen; kein 3500." };
+      } else {
+        const bet = betragMitAbstand(rng, basis, 5, art === "verzugszinsen" ? 80 : 40, 0, vermeide);
+        brutto = bet; netto = bet;
+        const sollKto = art === "verzugszinsen" ? "8320" : "8321";
+        positionen = [{ bezeichnung: art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen", betrag: bet }];
+        loesung = [z("Soll", sollKto, bet), z("Haben", partner.konto, bet)];
+        beleg = a4Beleg("Mahnung", partner, wir, {
+          nummer: neueNummer("M", rng, opts, wir), datum: datum,
+          positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
+          zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
+          faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
+        });
+        g = { was: partner.name + " mahnt uns (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
+          konten: "Soll " + sollKto + ", Haben " + partner.konto + ".",
+          art: "Aufwand im Soll, Schuld steigt im Haben.",
+          steuer: "Keine USt.",
+          bg: "ER", warum: "8321 Mahnspesen bzw. 8320 Verzugszinsen; kein 3500." };
+      }
     }
 
     else if (typId === "E11_bareinzahlung" || typId === "E11_barbehebung") {
@@ -8169,7 +8454,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       setSteuer(nettoIm("netto_eur", 20000, 60000, 20), 20);
       partner = partnerOhneKonto("Autohaus Spurweite GmbH");
       zahlungsweg = "bank"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [{ bezeichnung: "Lkw, neu, eindeutig (ohne NoVA, ohne Elektro, ohne Anmeldekosten)", menge: 1, einzelpreis: netto }];
+      positionen = [{ bezeichnung: "Klein-Lkw Kastenwagen 3,5 t, neu", menge: 1, einzelpreis: netto }];
       loesung = [z("Soll", "0640", netto), z("Soll", "2500", ust), z("Haben", "2800", brutto)];
       beleg = erBeleg(partner, positionen, "Sofort per Bank überwiesen");
       g = { was: "Wir kaufen einen eindeutigen Lkw bei " + partner.name + " und überweisen.",
@@ -8375,7 +8660,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       habenzinsen: opts._habenzinsen || undefined,
       skonto_prozent: opts._skonto_prozent || undefined,
       karte: opts._karte || undefined,
-      ursprungsrechnung_netto: opts._ursprung_netto || undefined
+      ursprungsrechnung_netto: opts._ursprung_netto || undefined,
+      mahnung_art: opts._mahnung_art || undefined
     };
     const ang = baueAngabe(fall);
     fall.angabe = ang.mitWir;

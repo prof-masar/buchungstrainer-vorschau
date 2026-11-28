@@ -934,7 +934,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
     const rng = mulberry(opts.seed || (Date.now() % 1e9));
     const einheit = typ.einheit;
-    const v = typ.variierbar || {};
+    const v = Object.assign({}, typ.variierbar || {}, opts.variierbar || {});
+    if (opts.art != null) v.art = Array.isArray(opts.art) ? opts.art.slice() : [opts.art];
     let wirStr = wirAnpassenAnTyp(typId, opts.wir || defaultWir(rng, typId === "E2_eigenverbrauch"));
     if (typId === "E2_eigenverbrauch") {
       const eu = wirObjekt(wirStr);
@@ -1440,47 +1441,110 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const art = pick(rng, v.art || ["mahnspesen", "verzugszinsen"]);
       const kto = pickKonto(["20010", "20020", "20030"]);
       partner = partnerVonKonto(kto);
-      const bet = betragMitAbstand(rng, basis, 5, art === "verzugszinsen" ? 80 : 40, 0, vermeide);
-      brutto = bet; netto = bet; ust = 0; ustSatz = 0;
-      const habenKto = art === "verzugszinsen" ? "8055" : "4890";
       beleggruppe = "AR"; belegtyp = "Mahnung"; zahlungsweg = "ziel";
-      positionen = [{ bezeichnung: art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen", betrag: bet }];
-      loesung = [z("Soll", partner.konto, bet), z("Haben", habenKto, bet)];
-      beleg = a4Beleg("Mahnung", wir, partner, {
-        nummer: neueNummer("M", rng, opts, wir), datum: datum,
-        positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
-        zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
-        faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
-      });
-      beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
-      g = { was: "Wir mahnen " + partner.name + " (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
-        konten: "Soll " + partner.konto + ", Haben " + habenKto + ".",
-        art: "Forderung steigt (Soll), Ertrag im Haben.",
-        steuer: "Keine USt (weder Mahnspesen noch Verzugszinsen).",
-        bg: "AR", warum: "Im Trainer nicht steuerbar." };
+      ust = 0; ustSatz = 0;
+      const bank = bankFuer(wir.name, rng);
+      const reDatum = plusTage(datum, -45);
+      const reFaellig = plusTage(datum, -30);
+      const reNr = neueNummer("AR", rng, opts, wir);
+      let faelligAm = plusTage(datum, 7);
+      if (parseDatum(faelligAm) > parseDatum("30.11.2026")) faelligAm = "30.11.2026";
+      opts._mahnung_art = art;
+      if (art === "beide") {
+        const spesen = betragMitAbstand(rng, basis, 5, 40, 0, vermeide);
+        const zinsen = betragMitAbstand(rng, basis, 5, 80, 0, (vermeide || []).concat([spesen]));
+        const sum = r2(spesen + zinsen);
+        brutto = sum; netto = sum;
+        positionen = [{ bezeichnung: "Mahnspesen", betrag: spesen }, { bezeichnung: "Verzugszinsen", betrag: zinsen }];
+        loesung = [z("Soll", partner.konto, sum), z("Haben", "4890", spesen), z("Haben", "8055", zinsen)];
+        beleg = a4Beleg("Mahnung", wir, partner, {
+          nummer: neueNummer("M", rng, opts, wir), datum: datum,
+          positionen: positionen, ust_satz: 0, netto: sum, ust: 0, brutto: sum,
+          zahlungsbedingungen: "Bitte überweisen Sie den offenen Betrag samt Spesen und Zinsen innerhalb von 7 Tagen.",
+          faellig_am: faelligAm,
+          bezug: "2. Mahnung: Rechnung " + reNr + " vom " + reDatum + " über " + euro(r2(800 + rng() * 3200)) + ", fällig am " + reFaellig,
+          konto: { iban: bank.iban, bic: bank.bic }
+        });
+        beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
+        text = partner.name + " zahlt sehr spät. Mit der Mahnung verrechnen wir dem Kunden " + euro(spesen) + " Mahnspesen und " + euro(zinsen) + " Verzugszinsen.";
+        g = { was: "Wir mahnen " + partner.name + " (Mahnspesen und Verzugszinsen).",
+          konten: "Soll " + partner.konto + " (" + euro(sum) + "), Haben 4890 (" + euro(spesen) + ") und 8055 (" + euro(zinsen) + ").",
+          art: "Forderung steigt um beide Beträge, zwei Erträge im Haben.",
+          steuer: "Keine USt (weder Mahnspesen noch Verzugszinsen). Summe = Brutto.",
+          bg: "AR", warum: "Im Trainer nicht steuerbar." };
+      } else {
+        const bet = betragMitAbstand(rng, basis, 5, art === "verzugszinsen" ? 80 : 40, 0, vermeide);
+        brutto = bet; netto = bet;
+        const habenKto = art === "verzugszinsen" ? "8055" : "4890";
+        positionen = [{ bezeichnung: art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen", betrag: bet }];
+        loesung = [z("Soll", partner.konto, bet), z("Haben", habenKto, bet)];
+        beleg = a4Beleg("Mahnung", wir, partner, {
+          nummer: neueNummer("M", rng, opts, wir), datum: datum,
+          positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
+          zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
+          faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
+        });
+        beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
+        g = { was: "Wir mahnen " + partner.name + " (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
+          konten: "Soll " + partner.konto + ", Haben " + habenKto + ".",
+          art: "Forderung steigt (Soll), Ertrag im Haben.",
+          steuer: "Keine USt (weder Mahnspesen noch Verzugszinsen).",
+          bg: "AR", warum: "Im Trainer nicht steuerbar." };
+      }
     }
 
     else if (typId === "E10_mahnung_lieferant") {
       const art = pick(rng, v.art || ["mahnspesen", "verzugszinsen"]);
       const kto = pickKonto(["33010", "33020", "33030", "33040"]);
       partner = partnerVonKonto(kto);
-      const bet = betragMitAbstand(rng, basis, 5, art === "verzugszinsen" ? 80 : 40, 0, vermeide);
-      brutto = bet; netto = bet; ust = 0; ustSatz = 0;
-      const sollKto = art === "verzugszinsen" ? "8320" : "8321";
       beleggruppe = "ER"; belegtyp = "Mahnung"; zahlungsweg = "ziel";
-      positionen = [{ bezeichnung: art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen", betrag: bet }];
-      loesung = [z("Soll", sollKto, bet), z("Haben", partner.konto, bet)];
-      beleg = a4Beleg("Mahnung", partner, wir, {
-        nummer: neueNummer("M", rng, opts, wir), datum: datum,
-        positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
-        zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
-        faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
-      });
-      g = { was: partner.name + " mahnt uns (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
-        konten: "Soll " + sollKto + ", Haben " + partner.konto + ".",
-        art: "Aufwand im Soll, Schuld steigt im Haben.",
-        steuer: "Keine USt.",
-        bg: "ER", warum: "8321 Mahnspesen bzw. 8320 Verzugszinsen; kein 3500." };
+      ust = 0; ustSatz = 0;
+      const bank = bankFuer(partner && partner.name ? partner.name : wir.name, rng);
+      const reDatum = plusTage(datum, -45);
+      const reFaellig = plusTage(datum, -30);
+      const reNr = neueNummer("ER", rng, opts, partner || wir);
+      let faelligAm = plusTage(datum, 7);
+      if (parseDatum(faelligAm) > parseDatum("30.11.2026")) faelligAm = "30.11.2026";
+      opts._mahnung_art = art;
+      if (art === "beide") {
+        const spesen = betragMitAbstand(rng, basis, 5, 40, 0, vermeide);
+        const zinsen = betragMitAbstand(rng, basis, 5, 80, 0, (vermeide || []).concat([spesen]));
+        const sum = r2(spesen + zinsen);
+        brutto = sum; netto = sum;
+        positionen = [{ bezeichnung: "Mahnspesen", betrag: spesen }, { bezeichnung: "Verzugszinsen", betrag: zinsen }];
+        loesung = [z("Soll", "8321", spesen), z("Soll", "8320", zinsen), z("Haben", partner.konto, sum)];
+        beleg = a4Beleg("Mahnung", partner, wir, {
+          nummer: neueNummer("M", rng, opts, wir), datum: datum,
+          positionen: positionen, ust_satz: 0, netto: sum, ust: 0, brutto: sum,
+          zahlungsbedingungen: "Zahlbar sofort ohne Abzug",
+          faellig_am: faelligAm,
+          bezug: "2. Mahnung: Rechnung " + reNr + " vom " + reDatum + ", fällig am " + reFaellig,
+          konto: { iban: bank.iban, bic: bank.bic }
+        });
+        text = partner.name + " verrechnet uns " + euro(spesen) + " Mahnspesen und " + euro(zinsen) + " Verzugszinsen.";
+        g = { was: partner.name + " mahnt uns (Mahnspesen und Verzugszinsen).",
+          konten: "Soll 8321 (" + euro(spesen) + ") und 8320 (" + euro(zinsen) + "), Haben " + partner.konto + " (" + euro(sum) + ").",
+          art: "Zwei Aufwände im Soll, Schuld steigt um die Summe im Haben.",
+          steuer: "Keine USt. Summe = Brutto.",
+          bg: "ER", warum: "8321 Mahnspesen und 8320 Verzugszinsen; kein 3500." };
+      } else {
+        const bet = betragMitAbstand(rng, basis, 5, art === "verzugszinsen" ? 80 : 40, 0, vermeide);
+        brutto = bet; netto = bet;
+        const sollKto = art === "verzugszinsen" ? "8320" : "8321";
+        positionen = [{ bezeichnung: art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen", betrag: bet }];
+        loesung = [z("Soll", sollKto, bet), z("Haben", partner.konto, bet)];
+        beleg = a4Beleg("Mahnung", partner, wir, {
+          nummer: neueNummer("M", rng, opts, wir), datum: datum,
+          positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
+          zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
+          faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
+        });
+        g = { was: partner.name + " mahnt uns (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
+          konten: "Soll " + sollKto + ", Haben " + partner.konto + ".",
+          art: "Aufwand im Soll, Schuld steigt im Haben.",
+          steuer: "Keine USt.",
+          bg: "ER", warum: "8321 Mahnspesen bzw. 8320 Verzugszinsen; kein 3500." };
+      }
     }
 
     else if (typId === "E11_bareinzahlung" || typId === "E11_barbehebung") {
@@ -1674,7 +1738,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       setSteuer(nettoIm("netto_eur", 20000, 60000, 20), 20);
       partner = partnerOhneKonto("Autohaus Spurweite GmbH");
       zahlungsweg = "bank"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [{ bezeichnung: "Lkw, neu, eindeutig (ohne NoVA, ohne Elektro, ohne Anmeldekosten)", menge: 1, einzelpreis: netto }];
+      positionen = [{ bezeichnung: "Klein-Lkw Kastenwagen 3,5 t, neu", menge: 1, einzelpreis: netto }];
       loesung = [z("Soll", "0640", netto), z("Soll", "2500", ust), z("Haben", "2800", brutto)];
       beleg = erBeleg(partner, positionen, "Sofort per Bank überwiesen");
       g = { was: "Wir kaufen einen eindeutigen Lkw bei " + partner.name + " und überweisen.",
@@ -1880,7 +1944,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       habenzinsen: opts._habenzinsen || undefined,
       skonto_prozent: opts._skonto_prozent || undefined,
       karte: opts._karte || undefined,
-      ursprungsrechnung_netto: opts._ursprung_netto || undefined
+      ursprungsrechnung_netto: opts._ursprung_netto || undefined,
+      mahnung_art: opts._mahnung_art || undefined
     };
     const ang = baueAngabe(fall);
     fall.angabe = ang.mitWir;
