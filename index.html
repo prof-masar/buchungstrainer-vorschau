@@ -562,6 +562,11 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 .qs-video:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
 .qs-kachel.an{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .qs-kachel h3{margin:0;font-size:16px;line-height:1.25;font-weight:800}
+.qs-kachel.zu{border-style:dashed;border-color:#b9c0c9;background:#f4f5f7}
+.qs-kachel.zu h3{color:#3d4552}
+.qs-kachel.zu .qs-zu{display:flex;align-items:center;gap:5px;color:#6b3a00;font-weight:700}
+.qs-kachel.zu .qs-zu svg{flex:none;width:14px;height:14px}
+.thf .fgdemo{margin:0 0 8px}
 .qs-kachel p{margin:4px 0 0;font-size:13px;color:#5d6778}
 .qs-video{appearance:none;border:1px solid var(--accent,#2f6f73);background:#fff;color:var(--accent,#2f6f73);border-radius:8px;padding:3px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;align-self:end}
 
@@ -602,7 +607,7 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 @media (max-width:480px){.qs-grid{grid-template-columns:1fr}.qs-stufe-titel{font-size:1.2rem}}
 .qs-stufe-titel{font-size:1.2rem}}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026112817">
+<link rel="stylesheet" href="bf.css?v=2026112818">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -611,11 +616,11 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026112817"></script>
-<script src="bf.js?v=2026112817"></script>
-<script src="bema-gen.js?v=2026112817"></script>
-<script src="startlektion.js?v=2026112817"></script>
-<script src="lizenz-test.js?v=2026112817"></script>
+<script src="konfig.js?v=2026112818"></script>
+<script src="bf.js?v=2026112818"></script>
+<script src="bema-gen.js?v=2026112818"></script>
+<script src="startlektion.js?v=2026112818"></script>
+<script src="lizenz-test.js?v=2026112818"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -725,6 +730,8 @@ const LZ = (() => {
     zu_viele_versuche: "Zu viele Versuche. Bitte warte 15 Minuten.",
     testbetrieb: "Im Testmodus gelten nur Testschlüssel (BT-TEST-…).",
     keine_lehrkraft: "Das ist kein Schlüssel für Lehrkräfte.",
+    schulschluessel: "Das ist der Schulschlüssel für Lehrkräfte. Schülerinnen und Schüler brauchen den Klassencode ihrer Lehrkraft.",
+    zugang_gesperrt: "Dieser Lehrkraft-Zugang ist gesperrt. Bitte frag die Administration deiner Schule.",
     lehrkraft: bis => `Lehrkraft-Lizenz bis ${bis}. Bei jeder Aufgabe kannst du die Lösung aufklappen.`,
     abgemeldet: "Dieses Gerät ist abgemeldet. Der Platz ist wieder frei.",
     nicht_verfuegbar: "Schlüsselprüfung derzeit nicht verfügbar. Bitte später noch einmal versuchen.",
@@ -1389,6 +1396,7 @@ function qsClampZahl(n) {
 }
 function qsGewaehlt() {
   if (!Array.isArray(S.qsThemen)) S.qsThemen = [];
+  if (typeof FG === "object" && FG.demo()) S.qsThemen = S.qsThemen.filter(id => !FG.gesperrt(id));   // Demo ohne Klassencode: gesperrte Themen nie in der Auswahl
   return S.qsThemen;
 }
 function qsThemaAn(id) { return qsGewaehlt().indexOf(id) >= 0; }
@@ -1568,9 +1576,18 @@ function qsStufenHtml() {
   if (typeof FG === "object" && FG.begrenzt()) {   // Freigabe der Lehrkraft: nur diese Themen, ohne Stufen und ohne ausgegraute Reste
     return `<section class="qs-stufe" id="fg-themen"><div class="qs-grid">${FG.kacheln().map(kachelHtml).join("")}</div></section>`;
   }
+  // Demo ohne Klassencode: gesperrte Themen bleiben sichtbar, klar beschriftet (Text + Schloss, nicht nur Farbe). Klick führt zur Code-Eingabe.
+  const schloss = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z"/></svg>`;
+  const zuHtml = k => `<div class="qs-kachel zu">
+        <button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">
+          <h3>${esc(k.titel)}</h3>
+          <p class="qs-zu">${schloss}<span>Gesperrt · Klassencode deiner Lehrkraft eingeben</span></p>
+        </button>
+      </div>`;
   return QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).map(s => {
     const kats = QS_KACHELN.filter(k => k.stufe === s.id);
     const kacheln = kats.map(k => {
+      if (typeof FG === "object" && FG.gesperrt(k.id)) return zuHtml(k);
       const an = qsThemaAn(k.id);
       return `<div class="qs-kachel${an ? " an" : ""}">
         <button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}" title="${esc(k.gedanke || k.titel)}">
@@ -1637,7 +1654,7 @@ function renderStart() {
     if (typeof KL === "object") KL.bind();
     return;
   }
-  if (typeof FG === "object" && FG.begrenzt()) S.startAnsicht = "themen";
+  if (typeof FG === "object" && (FG.begrenzt() || FG.demo())) S.startAnsicht = "themen";
   if (typeof FG === "object" && FG.nurBox()) {   // ohne Freigabe: nur Code-Eingabe bzw. Hinweis
     qsStartLeisteWeg();
     app().innerHTML = testHinweis() + FG.htmlOben() + (typeof KL === "object" ? KL.htmlOben() : "")
@@ -1656,7 +1673,7 @@ function renderStart() {
     let h = testHinweis() + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + MOT.startHtml() + `<div class="qs-kopf">
       <div class="qs-kopf-titel">
         <h2>Was möchtest du üben?</h2>
-        ${typeof FG === "object" && FG.begrenzt() ? "" : `<div class="row-btns qs-wechsel"><button type="button" class="linkbtn" id="qs-nach-einheiten">Nach Einheiten</button></div>`}
+        ${typeof FG === "object" && (FG.begrenzt() || FG.demo()) ? "" : `<div class="row-btns qs-wechsel"><button type="button" class="linkbtn" id="qs-nach-einheiten">Nach Einheiten</button></div>`}
       </div>
       <div class="qs-zahl" role="group" aria-labelledby="qs-zahl-label">
         <p class="qs-zahl-label" id="qs-zahl-label">Wie viele Geschäftsfälle?</p>
@@ -1679,6 +1696,7 @@ function renderStart() {
     app().querySelectorAll("[data-qs]").forEach(b => {
       b.onclick = () => { S.qsHinweis = ""; qsThemaKlick(b.dataset.qs); renderStart(); };
     });
+    app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
     qsVideoKnoepfeBinden(app());
     const nachE = document.getElementById("qs-nach-einheiten");
     if (nachE) nachE.onclick = () => { S.startAnsicht = "einheiten"; renderStart(); };
@@ -1980,8 +1998,14 @@ function videoThumbsHtml(nr) {
 }
 let videoVon = null;
 function uebeEinheit(nr) {
-  schliesseVideo(); S.auswahl = new Set([nr]); speichereAuswahl();
-  starte(DATA.aufgaben.filter(a => a.einheit === nr).map(a => a.id));
+  schliesseVideo();
+  let ids = DATA.aufgaben.filter(a => a.einheit === nr).map(a => a.id);
+  if (typeof FG === "object" && FG.demo()) {   // Demo ohne Klassencode: nur Fälle der freien Themen
+    const frei = new Set(QS_KACHELN.filter(k => !FG.gesperrt(k.id)).flatMap(k => k.faelle || []));
+    ids = ids.filter(id => frei.has(id));
+    if (!ids.length) { FG.zuKlick(); return; }
+  } else { S.auswahl = new Set([nr]); speichereAuswahl(); }
+  starte(ids);
 }
 function oeffneVideo(btn) {
   const liste = videoListe();
@@ -2321,8 +2345,17 @@ const FG = (() => {
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
   const begrenzt = () => !!(C && st && Array.isArray(st.themen));
   const blockiert = () => !!(C && C.pflicht && !st);
+  /* Demo ohne Zugang: Ohne Klassencode und ohne gültige Freischaltung (kein Token) gibt es nur die Startlektion qs-00 und die ersten 4 Themen im Kern.
+     Jede gültige Freischaltung schaltet wie bisher alles frei: Klassencode, Lehrkraft-Gerät, direkt eingelöster Schüler-/Einzel-Schlüssel, Demo-Schlüssel
+     (mit seiner eigenen Zählung). Ist das Token offline abgelaufen, bleibt es erhalten (LZ sperrt dann wie bisher das Buchen bis zum Check-in).
+     Erst wenn der Server die Freischaltung beendet (abgelaufen, freigegeben, gesperrt), ist wieder Demo. Fortschritt liegt in eigenen Schlüsseln und bleibt.
+     Grenze: reine Sperre im Browser (die App ist eine statische Seite). Wer den Code der Seite ändert, kommt an die Aufgaben; sie sind nicht geheim. */
+  const DEMO = ["qs-00"].concat(QS_KACHELN.filter(k => k.stufe === "kern").slice(0, 4).map(k => k.id));
+  const demo = () => !!(C && !C.pflicht && !st && !LZ.status());
+  const gesperrt = id => demo() && DEMO.indexOf(id) < 0;
+  let demoGezeichnet = null;
   const nurBox = () => !!(C && (blockiert() || (st && Array.isArray(st.themen) && st.themen.length === 0) || (!st && status === "laden")));
-  const erlaubt = id => !begrenzt() || st.themen.indexOf(id) >= 0;
+  const erlaubt = id => !gesperrt(id) && (!begrenzt() || st.themen.indexOf(id) >= 0);
   const kacheln = () => QS_KACHELN.filter(k => erlaubt(k.id));
   const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : ""]);
   const lehrkraftOhneKlasse = () => !st && LZ.lehrkraft();
@@ -2338,6 +2371,9 @@ const FG = (() => {
     renderStart();
   }
   const klasseAus = k => ({ name: String((k && k.name) || "").slice(0, 40), themen: k && Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +(k && k.stand) || 0 });
+  /* Live-Stunde der eigenen Klasse (Update 7): Die Lehrkraft bindet die Stunde in beamer.html an genau eine Klasse. Der Server liefert den Code
+     nur an Geräte dieser Klasse (Check-in/Beitritt). Die App bietet ihn als „Eine Live-Stunde läuft“ an, Schüler tippen keinen Code. */
+  const liveMelden = k => { if (typeof KL === "object") KL.setzeAngebot(k && typeof k.live === "string" ? k.live : "", "klasse"); };
   function fehlerText(r) {
     const bis = r.gueltig_bis ? ` (${LZ.datumAT(r.gueltig_bis)})` : "";
     return ({
@@ -2362,7 +2398,7 @@ const FG = (() => {
           st = null; speichern(); status = ""; msg = "Dieses Gerät ist mit deinem Lehrkraft-Schlüssel angemeldet und belegt keinen Platz in der Klasse."; msgBad = false; offen = false; eingabe = "";
         } else if (r.ok && LZ.status()) {
           st = Object.assign({ cid: LZ.status().cid }, klasseAus(r.klasse)); speichern();
-          status = "ok"; msg = ""; offen = false; eingabe = ""; themenAbgleichen();
+          status = "ok"; msg = ""; offen = false; eingabe = ""; themenAbgleichen(); liveMelden(r.klasse);
         } else { if (!st) status = ""; msg = fehlerText(r); msgBad = true; offen = true; }
       }
     } catch (e) { msg = "Keine Verbindung. Bitte versuche es gleich noch einmal."; msgBad = true; offen = true; }
@@ -2375,6 +2411,7 @@ const FG = (() => {
     const vorher = zustand();
     if (d.weg) {
       if (!st) return;
+      liveMelden(null);
       st = null; speichern(); status = ""; offen = true; msgBad = d.weg !== "abgemeldet";
       msg = ({ freigegeben: "Deine Lehrkraft hat die Plätze der Klasse freigegeben. Gib den Klassencode noch einmal ein.",
                abgelaufen: "Die Lizenz deiner Klasse ist abgelaufen. Bitte sag es deiner Lehrkraft.",
@@ -2383,7 +2420,7 @@ const FG = (() => {
     } else if (st) {
       const z = LZ.status();
       if (!z || z.cid !== st.cid || !z.kl) { st = null; speichern(); status = ""; }
-      else if (d.klasse) { Object.assign(st, klasseAus(d.klasse)); speichern(); status = "ok"; themenAbgleichen(); }
+      else if (d.klasse) { Object.assign(st, klasseAus(d.klasse)); speichern(); status = "ok"; themenAbgleichen(); liveMelden(d.klasse); }
     }
     neuZeichnen(vorher);
   }
@@ -2398,6 +2435,7 @@ const FG = (() => {
     (async () => {
       try { await (window.BT_LZ && window.BT_LZ.bereit); } catch (e) { }
       if (st) { const z = LZ.status(); if (!z || z.cid !== st.cid || !z.kl) { st = null; speichern(); status = ""; neuZeichnen(); } }
+      if (demoGezeichnet !== null && demoGezeichnet !== demo()) neuZeichnen();   // Freischaltung erst nach dem ersten Zeichnen gelesen
       if (urlCode) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { } beitreten(urlCode); }
       else if (st) nachfragen();
     })();
@@ -2409,6 +2447,7 @@ const FG = (() => {
       <div class="thfmsg ${msgBad ? "bad" : ""}" id="fgmsg" role="status">${esc(msg)}</div>`;
   function htmlOben() {
     if (!C) return "";
+    demoGezeichnet = demo();
     if (st) {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
       const z = LZ.status(), bis = z && z.bis ? ` · freigeschaltet bis ${esc(LZ.datumAT(z.bis))}` : "";
@@ -2421,7 +2460,14 @@ const FG = (() => {
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
-    return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).${C.pflicht ? "" : " Ohne Code kannst du trotzdem alles üben."}</p>${formHtml()}</div>`;
+    if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p class="fgdemo">Ohne Klassencode übst du die Demo: die Startlektion und die ersten 4 Themen im Kern. Alle anderen Themen schaltest du mit dem Klassencode deiner Lehrkraft frei.</p><p>Gib den Klassencode ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
+    return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
+  }
+  /** Klick auf ein gesperrtes Thema: direkt zur Code-Eingabe */
+  function zuKlick() {
+    offen = true; msg = "Dieses Thema ist gesperrt. Gib den Klassencode deiner Lehrkraft ein."; msgBad = false;
+    renderStart();
+    const f = document.getElementById("fgcode"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); }
   }
   function bind() {
     const neu = document.getElementById("fgneu");
@@ -2446,7 +2492,7 @@ const FG = (() => {
       };
     }
   }
-  return { aktiv: () => !!C, begrenzt, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, get status() { return status; }, get stand() { return st; } };
+  return { aktiv: () => !!C, begrenzt, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------
