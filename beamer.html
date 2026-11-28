@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026112810 -->
+<!-- cache-buster ?v=2026112811 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1601,7 +1601,8 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="startlektion.js?v=2026112810"></script>
+<script src="startlektion.js?v=2026112811"></script>
+<script src="konfig.js?v=2026112811"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1615,8 +1616,8 @@ const CONFIG = {
   kontenAuswahl: 8,                          // Anzahl Konten-Chips pro Aufgabe (Lösung + Ablenker + weitere)
   falschBetraege: 2,                         // Anzahl zusätzlicher plausibler Falschbeträge (1–2)
   kontenplanPdf: "docs/Kontenplan_Buchungstrainer.pdf", // eigener Kontenplan, Link im Footer
-  klassenLive: { aktiv: true, server: "https://profmasar.at/live" }, // LIVE-LEHRERANSICHT: Server-Ordner mit sitzung.php/fall.php/klasse.php. aktiv:false = kein Knopf, kein Netzwerk
-  lizenz: {"aktiv":  false, "pflicht":  false, "server":  "https://profmasar.at/lizenz", "schluessel":  "hPIe9Y7wg5qx37fb3G+RdsA+BcdGa4Sx/+KOrFzhvjU="}, // LIZENZ-CONFIG: aktiv:false = App wie bisher, kein Netzwerk. pflicht:true = Buchen nur mit Schlüssel. schluessel = öffentlicher Ed25519-Schlüssel vom Lizenzserver
+  klassenLive: { aktiv: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer), server: (window.BT_KONFIG && window.BT_KONFIG.liveServer) || "" }, // LIVE-LEHRERANSICHT: Adresse nur in konfig.js (liveServer). Ohne Adresse: kein Knopf, kein Netzwerk
+  lizenz: { aktiv: false, pflicht: false, server: "", schluessel: "" }, // Beamer: keine Lizenzprüfung (Adressen stehen in konfig.js)
   // v10: selbst gehostete Erklärvideos (Datei im Repo, kein externer Dienst). Kleines Vorschaubild in der Einheitenkarte (vorEinheit), ohne Beschreibungszeile. Neue Aufnahmen mit fiktiven Firmen.
   erklaervideos: [
     { datei: "videos/erklaervideo_wareneinkauf_fiktiv_v2.mp4", vorschaubild: "videos/erklaervideo_wareneinkauf_fiktiv_v2.jpg", titel: "Wareneinkauf", dauer: "3:09", vorEinheit: 1, einheiten: [1] },
@@ -2787,7 +2788,9 @@ const MOT = (() => {
     const d = leer(); Object.keys(d).forEach(k => { if (m[k] == null || typeof m[k] !== typeof d[k]) m[k] = d[k]; });
     return m;
   }
-  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) { } }
+  // Gespeichert wird nur der Lernstand (Punkte je Aufgabe, Sterne je Einheit). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
+  // (§ 165 Abs 3 TKG 2021: im Gerät nur, was für die gewünschte App unbedingt nötig ist).
+  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten })); } catch (e) { } }
   let M = null; M = laden();
 
   /* Sterne: 60 / 80 / 100 % der Punkte einer Einheit (richtig = 1, mit Tipp = ½), je Aufgabe zählt das beste Ergebnis */
@@ -2943,7 +2946,7 @@ const MOT = (() => {
    Der Endpoint ist derselbe Ordner wie die Live-Klasse (CONFIG.klassenLive.server).
    ===================================================================== */
 const FEEDBACK_CONFIG = {
-  nachEinheiten: 3,        // automatisch fragen, sobald so viele Einheiten vollständig gelöst sind (einmal pro Browser)
+  nachEinheiten: 3,        // derzeit ohne Wirkung: Die App fragt nicht mehr von selbst (kein Merker im Browser), Feedback nur über den Link in der Fußzeile
   fragen: [                // keine Pflichtfragen
     { name: "gefallen",     frage: "Wie gefällt dir die App?",      typ: "text" },
     { name: "schwer",       frage: "Wie schwer ist sie?",           typ: "wahl", optionen: ["zu leicht", "passt", "zu schwer"] },
@@ -2963,13 +2966,14 @@ const FB = (() => {
     C.fragen.every(q => /^[a-z]{2,20}$/.test(q.name || "") && q.frage && (q.typ === "text" || (q.typ === "wahl" && Array.isArray(q.optionen) && q.optionen.length)));
   const NACH = (C && C.nachEinheiten) || 3;
   const KEY = SKEY + ":feedback";
-  const lade = () => { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } };   // "" | gefragt | uebersprungen | gesendet | fehler
-  const setze = st => { try { localStorage.setItem(KEY, st); } catch (e) { } };
+  // Nichts im Browser speichern (§ 165 Abs 3 TKG 2021): Der Stand gilt nur bis zum Schließen, und die App fragt nie von selbst nach Feedback.
+  let fbStand = "";
+  try { localStorage.removeItem(KEY); } catch (e) { }   // alter Merker aus früheren Versionen
+  const lade = () => fbStand;   // "" | uebersprungen | gesendet | fehler
+  const setze = st => { fbStand = st; };
   const fertigeEinheiten = () => EINHEITEN.filter(e => { const auf = DATA.aufgaben.filter(a => a.einheit === e.nr); return auf.length && auf.every(a => progress[a.id]); }).length;
   let offen = null, vorher = null;
-  function pruefen() {   // am Ergebnisbildschirm
-    if (aktiv && !offen && !lade() && fertigeEinheiten() >= NACH) { setze("gefragt"); zeige(); }
-  }
+  function pruefen() { }   // früher: automatische Frage nach 3 Einheiten. Entfällt (kein Merker im Browser); Feedback über den Link in der Fußzeile.
   function footerHtml() {
     if (!aktiv) return "";
     return lade() === "gesendet" ? `<br><span class="fbfoot" id="fbdank">Danke für dein Feedback</span>` : `<br><button type="button" class="linkbtn fbfoot" id="fblink">Feedback geben</button>`;

@@ -436,7 +436,7 @@ body.vidoffen{overflow:hidden}
 
 /* ===== KLASSE-LIVE v2: Klassencode + Nickname (nur mit CONFIG.klassenLive.aktiv); Fall kommt von der Lehrkraft ===== */
 .kl{border:1px dashed var(--line);background:#fbfcfd}
-.kl.an{border:1px solid #cfe3d6;background:#f3faf5}
+.kl.an{border:1px solid #cfe3d6;background:#f3faf5;font-size:1rem;font-style:normal;font-weight:400;color:var(--text)}
 .kl .klkopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
 .kl .klzeile{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
 .kl label{display:flex;flex-direction:column;font-size:.8rem;font-weight:600;color:var(--muted);gap:3px}
@@ -446,6 +446,43 @@ body.vidoffen{overflow:hidden}
 .kl .klmsg{margin-top:6px;font-size:.85rem;min-height:1.2em}
 .kl .klmsg.bad{color:var(--bad)}
 .kl .klhinweis{font-size:.82rem;color:var(--muted);margin-top:6px}
+/* Themenfreigabe */
+.thf{border:1px solid var(--line);background:#fbfcfd}
+.thf.ok{border-color:#cfe3d6;background:#f3faf5}
+.thf .thfzeile{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.thf .thftext{font-weight:600;min-width:0;flex:1 1 14rem}
+.thf .thftext small{display:block;font-weight:400;color:var(--muted);font-size:.84rem}
+.thf h2{margin:0 0 4px;font-size:1.15rem}
+.thf p{margin:0 0 8px}
+.thf form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
+.thf label{display:flex;flex-direction:column;font-size:.8rem;font-weight:600;color:var(--muted);gap:3px}
+.thf input{font:inherit;font-size:1.05rem;padding:8px 10px;border:1px solid #c9ced6;border-radius:10px;background:#fff;color:var(--text);width:8.5em;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.thf .thfmsg{margin-top:6px;font-size:.88rem;min-height:1.2em}
+.thf .thfmsg.bad{color:var(--bad)}
+.thf .thfwarn{color:#7a5200;font-size:.84rem;font-weight:400;display:block}
+#app.qs-start .thf{padding:8px 12px;margin-bottom:8px}
+.thf .fgknoepfe{display:flex;gap:4px 14px;flex-wrap:wrap;margin:0}
+.thf.fgfeld{border:2px solid var(--accent,#1f6feb);background:#fff}
+.thf.fgfeld h2{font-size:1.15rem}
+.thf.fgfeld input{width:9.5em}
+details.lzzu{padding:10px 14px}
+details.lzzu > summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:32px;display:flex;align-items:center}
+details.lzzu[open] > summary{margin-bottom:8px}
+.lzlehrer{border-color:#cfe3d6;background:#f3faf5}
+.lklsg{margin-top:10px;border:1px solid #e3d9b8;background:#fffaf0;border-radius:10px;padding:8px 12px}
+.lklsg > summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
+.tsbanner{border:2px dashed #b36b00;background:#fff8ec;padding:10px 14px}
+.tsbanner .tskopf{font-size:.95rem}
+.tsbanner .tskopf b{color:#8a4b00;letter-spacing:.04em}
+.tsbanner details{margin-top:6px}
+.tsbanner summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.tsbanner table{border-collapse:collapse;margin-top:4px;font-size:.92rem}
+.tsbanner th{text-align:left;font-weight:400;color:var(--muted);padding:3px 12px 3px 0;vertical-align:top}
+.tsbanner td{padding:3px 0}
+.tsbanner code{font-weight:700;letter-spacing:.04em;user-select:all}
+.tsbanner .tsknoepfe{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:4px}
+.tsbanner .tsmsg{margin:4px 0 0;font-size:.9rem}
+.tsbanner .tsmsg:empty{display:none}
 .klemo{display:inline-flex;align-items:center;justify-content:center;width:1.8em;height:1.8em;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:1.05em;line-height:1}
 .kllink{display:block;margin:2px 0 10px;font-size:.9rem}
 .pill.zielpill{display:inline-flex;align-items:center;gap:6px;background:#fff4e0;color:#8a4d00}
@@ -566,8 +603,10 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="bema-gen.js?v=2026112810"></script>
-<script src="startlektion.js?v=2026112810"></script>
+<script src="bema-gen.js?v=2026112811"></script>
+<script src="startlektion.js?v=2026112811"></script>
+<script src="konfig.js?v=2026112811"></script>
+<script src="lizenz-test.js?v=2026112811"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -581,8 +620,10 @@ const CONFIG = {
   kontenAuswahl: 8,                          // Anzahl Konten-Chips pro Aufgabe (Lösung + Ablenker + weitere)
   falschBetraege: 2,                         // Anzahl zusätzlicher plausibler Falschbeträge (1–2)
   kontenplanPdf: "docs/Kontenplan_Buchungstrainer.pdf", // eigener Kontenplan, Link im Footer
-  lizenz: {"aktiv":  true, "pflicht":  false, "server":  "https://profmasar.at/lizenz", "schluessel":  "hPIe9Y7wg5qx37fb3G+RdsA+BcdGa4Sx/+KOrFzhvjU="}, // LIZENZ-CONFIG: aktiv:false = App wie bisher, kein Netzwerk. pflicht:true = Buchen nur mit Schlüssel. schluessel = öffentlicher Ed25519-Schlüssel vom Lizenzserver
-  klassenLive: { aktiv: true, server: "https://profmasar.at/live" }, // KLASSE-LIVE: optionaler Klassencode für die Live-Klasse. Ohne eingegebenen Code: kein einziger Request. server = Ordner mit sitzung.php/fall.php/versuch.php (Platzhalter, noch nicht eingerichtet)
+  // Server-Adressen und Lizenz-Schlüssel stehen NUR in konfig.js (window.BT_KONFIG). testmodus:true = Testumgebung im Browser (lizenz-test.js), kein Server.
+  lizenz: (() => { const K = window.BT_KONFIG || {}, T = K.testmodus ? window.BT_TESTSERVER : null; return { aktiv: !!(T || (K.lizenzServer && K.lizenzSchluessel)), pflicht: false, test: !!T, server: T ? "" : (K.lizenzServer || ""), schluessel: T ? T.schluessel : (K.lizenzSchluessel || "") }; })(),
+  klassencode: { aktiv: true, pflicht: false },   // Klassencode der Lehrkraft (8 Zeichen) auf der Startseite: Platz in der Klasse + Themenfreigabe, über den Lizenzserver
+  klassenLive: { aktiv: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer), server: (window.BT_KONFIG && window.BT_KONFIG.liveServer) || "" }, // KLASSE-LIVE: Live-Stunde mit 6-stelligem Code. Ohne eingegebenen Code: kein einziger Request.
   // v10: selbst gehostete Erklärvideos (Datei im Repo, kein externer Dienst). Kleines Vorschaubild in der Einheitenkarte (vorEinheit), ohne Beschreibungszeile. Neue Aufnahmen mit fiktiven Firmen.
   erklaervideos: [
     { datei: "videos/erklaervideo_wareneinkauf_fiktiv_v2.mp4", vorschaubild: "videos/erklaervideo_wareneinkauf_fiktiv_v2.jpg", titel: "Wareneinkauf", dauer: "3:09", vorEinheit: 1, einheiten: [1] },
@@ -639,7 +680,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
    Haken für die App: LZ.html(), LZ.bind(), LZ.darfBuchen(id), LZ.gebucht(id), LZ.hinweis(). */
 const LZ = (() => {
   const C = (typeof CONFIG === "object" && CONFIG.lizenz) || {};
-  if (!C.aktiv) return { aktiv: false, html: () => "", bind() {}, status: () => null, darfBuchen: () => true, gebucht() {}, hinweis() {} };
+  if (!C.aktiv) return { aktiv: false, html: () => "", bind() {}, status: () => null, darfBuchen: () => true, gebucht() {}, hinweis() {}, lehrkraft: () => false };
   const P_ = "buchungstrainer:lizenz:";
   const K_GER = P_ + "geraet", K_TOK = P_ + "token", K_CHK = P_ + "check", K_DEMO = P_ + "demo:";
   const K_ZEIT = P_ + "zeit", K_SKEW = P_ + "uhrabweichung";   // Offline-Frist: höchste gesehene Zeit + Abweichung Geräteuhr/Server
@@ -668,6 +709,9 @@ const LZ = (() => {
     freigegeben: "Dieses Gerät ist nicht mehr freigeschaltet. Gib den Schlüssel noch einmal ein.",
     token_ungueltig: "Die Freischaltung ist ungültig. Gib den Schlüssel noch einmal ein.",
     zu_viele_versuche: "Zu viele Versuche. Bitte warte 15 Minuten.",
+    testbetrieb: "Im Testmodus gelten nur Testschlüssel (BT-TEST-…).",
+    keine_lehrkraft: "Das ist kein Schlüssel für Lehrkräfte.",
+    lehrkraft: bis => `Lehrkraft-Lizenz bis ${bis}. Bei jeder Aufgabe kannst du die Lösung aufklappen.`,
     abgemeldet: "Dieses Gerät ist abgemeldet. Der Platz ist wieder frei.",
     nicht_verfuegbar: "Schlüsselprüfung derzeit nicht verfügbar. Bitte später noch einmal versuchen.",
     fehler: "Das hat nicht geklappt. Bitte später noch einmal versuchen."
@@ -780,9 +824,11 @@ const LZ = (() => {
     ls.set(K_CHK, String(Date.now()));
     laeuft = (async () => {
       const j = await post("/api/refresh.php", { token: t, geraet: geraet() });
-      if (j.ok && await annehmen(j.token)) { meldung = null; return true; }
-      if (["inaktiv", "abgelaufen", "freigegeben", "ungueltig", "token_ungueltig", "voll", "noch_nicht_gueltig"].includes(j.fehler)) {
-        ls.del(K_TOK); zustand = null; meldung = { art: "err", text: TEXT[j.fehler] };
+      if (j.ok && await annehmen(j.token)) { meldung = null; klasseMelden({ klasse: j.klasse || null }); return true; }
+      if (["inaktiv", "abgelaufen", "freigegeben", "ungueltig", "token_ungueltig", "voll", "noch_nicht_gueltig", "testbetrieb"].includes(j.fehler)) {
+        const warKlasse = !!(zustand && zustand.kl);
+        ls.del(K_TOK); zustand = null; meldung = warKlasse ? null : { art: "err", text: TEXT[j.fehler] };
+        klasseMelden({ weg: j.fehler });
       }   // Server nicht erreichbar: Token behalten, Frist läuft weiter, keine Fehlermeldung
       return false;
     })().finally(() => { laeuft = null; });
@@ -813,6 +859,7 @@ const LZ = (() => {
 
   /* --- Server --- */
   async function post(pfad, daten) {
+    if (C.test) { try { return await window.BT_TESTSERVER.post(pfad, daten); } catch (e) { return { ok: false, fehler: "nicht_verfuegbar" }; } }
     const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 10000);
     try {
       const r = await fetch(C.server.replace(/\/$/, "") + pfad, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -823,7 +870,13 @@ const LZ = (() => {
     } catch (e) { return { ok: false, fehler: "nicht_verfuegbar" }; }   // offline, DNS, CORS, Zeitüberschreitung
     finally { clearTimeout(to); }
   }
-  const ausToken = p => ({ cid: p.cid, typ: p.typ, lim: p.lim || 0, bis: p.cb, exp: p.exp, iat: p.iat, gesperrt: false });
+  const ausToken = p => ({ cid: p.cid, typ: p.typ, lim: p.lim || 0, bis: p.cb, exp: p.exp, iat: p.iat, gesperrt: false,
+    rol: p.rol === "lehrer" ? "lehrer" : "schueler", kl: Number.isInteger(p.kl) ? p.kl : 0, test: !!p.test });
+  // Klasse (Name, Themen) an das Klassencode-Modul melden: nach jedem Check-in, oder wenn die Freischaltung weg ist
+  const klasseMelden = d => { try { window.dispatchEvent(new CustomEvent("bt-lizenz", { detail: d })); } catch (e) { } };
+  // Anonyme Zählung: „Aufrufe pro Tag“ (nur eine Tagessumme am Server, ohne Token, ohne Geräte-ID). Nur mit Freischaltung, höchstens 1x pro Seitenaufruf.
+  let gezaehlt = false;
+  function zaehleAufruf() { if (gezaehlt || !zustand) return; gezaehlt = true; post("/api/aufruf.php", { test: !!zustand.test }); }
   /** Neues Token vom Server (= erfolgreicher Check-in): speichern, Server-Zeit merken. */
   async function annehmen(token) {
     const p = await tokenLesen(token);
@@ -838,14 +891,32 @@ const LZ = (() => {
     const schluessel = norm(eingabe);
     if (!schluessel) { meldung = { art: "err", text: TEXT.format }; return; }
     const j = await post("/api/activate.php", { schluessel, geraet: geraet() });
-    if (j.ok && await annehmen(j.token)) { meldung = { art: "ok", text: TEXT.ok(datumAT(j.gueltig_bis)) }; return; }
+    if (j.ok && await annehmen(j.token)) { meldung = { art: "ok", text: TEXT.ok(datumAT(j.gueltig_bis)) }; zaehleAufruf(); klasseMelden({ klasse: null, schluessel: true }); return; }
     meldung = j.ok ? { art: "info", text: TEXT.nicht_verfuegbar } : fehlerMeldung(j.fehler);   // ok ohne gültiges Token = falscher öffentlicher Schlüssel
   }
-  async function abmelden() {
+  async function abmelden(still) {
     const t = ls.get(K_TOK);
     const j = t ? await post("/api/release.php", { token: t, geraet: geraet() }) : { ok: true };
-    if (j.ok || ["freigegeben", "token_ungueltig", "ungueltig"].includes(j.fehler)) { ls.del(K_TOK); zustand = null; meldung = { art: "ok", text: TEXT.abgemeldet }; }
-    else meldung = fehlerMeldung(j.fehler);
+    if (j.ok || ["freigegeben", "token_ungueltig", "ungueltig"].includes(j.fehler)) { ls.del(K_TOK); zustand = null; meldung = still ? null : { art: "ok", text: TEXT.abgemeldet }; return true; }
+    meldung = still ? null : fehlerMeldung(j.fehler); return false;
+  }
+  /** Klassencode (8 Zeichen) einlösen: Platz in der Klasse der Lehrkraft. War das Gerät mit einer ANDEREN Lizenz freigeschaltet, wird der alte Platz danach freigegeben. */
+  async function klasseBeitreten(code) {
+    const altTok = ls.get(K_TOK), alt = zustand;
+    const j = await post("/api/klasse.php", { aktion: "beitreten", code, geraet: geraet() });
+    if (j.ok && await annehmen(j.token)) {
+      if (altTok && alt && alt.cid !== zustand.cid && alt.rol !== "lehrer") post("/api/release.php", { token: altTok, geraet: geraet() });
+      meldung = null; zaehleAufruf();
+      return { ok: true, klasse: j.klasse || { name: "", themen: null, stand: 0 }, rolle: zustand.rol, bis: zustand.bis };
+    }
+    return { ok: false, fehler: j.ok ? "nicht_verfuegbar" : (j.fehler || "nicht_verfuegbar"), plaetze: j.plaetze, gueltig_bis: j.gueltig_bis };
+  }
+  /** Themen der Klasse neu holen (Check-in). null = gerade erst gefragt, true = ok, false = kein Server/keine Freischaltung. */
+  let letzteAkt = 0;
+  function klasseAktualisieren() {
+    if (!ls.get(K_TOK)) return Promise.resolve(false);
+    if (Date.now() - letzteAkt < 20000) return Promise.resolve(null);
+    letzteAkt = Date.now(); ls.del(K_CHK); return checkin(false);
   }
   // Beim Start: vorhandenes Token lokal prüfen (offline, Signatur + Frist). Online Check-in, wenn der letzte
   // älter als 6 h ist oder die Frist abgelaufen ist. Ohne Netz läuft die App bis exp (offline_stunden, Standard 1 Woche, nach dem letzten Check-in).
@@ -855,6 +926,7 @@ const LZ = (() => {
     if (!p) { ls.del(K_TOK); return; }
     zustand = ausToken(p); bewerten();
     if (zustand.gesperrt || uhr().t - p.iat > CHECKIN_AB) await checkin(!!zustand.gesperrt);
+    zaehleAufruf();
   }
 
   /* --- Anzeige --- */
@@ -869,15 +941,20 @@ const LZ = (() => {
       bewerten();
       if (zustand.gesperrt) return `<div class="card lz" id="lz"><p class="lzmsg err" id="lzstatus">${escH(statusText())}</p>
         <div class="lzlinks"><button type="button" class="linkbtn" id="lzcheck">Jetzt prüfen</button></div></div>`;
-      return `<div class="card lz" id="lz">${meldung ? m : ""}<p class="lzmsg ok" id="lzstatus">${escH(statusText())}</p>
+      if (zustand.kl) { }   // Schülergerät einer Klasse: Status steht in der Klassen-Box oben; hier nur das eingeklappte Feld für Lehrkräfte
+      else if (zustand.rol === "lehrer") return `<div class="card lz lzlehrer" id="lz">${meldung && meldung.art === "ok" ? "" : m}<p class="lzmsg ok" id="lzstatus">${escH(TEXT.lehrkraft(datumAT(zustand.bis)))}</p>
+        <div class="lzlinks"><a class="linkbtn" id="lzseite" href="lehrkraft.html">Lizenzseite: Klassen und Plätze</a><button type="button" class="linkbtn" id="lzneu">Anderen Schlüssel eingeben</button><button type="button" class="linkbtn" id="lzab">Gerät abmelden</button></div></div>`;
+      else return `<div class="card lz" id="lz">${meldung ? m : ""}<p class="lzmsg ok" id="lzstatus">${escH(statusText())}</p>
         <div class="lzlinks"><button type="button" class="linkbtn" id="lzneu">Anderen Schlüssel eingeben</button>${istDemo() ? "" : `<button type="button" class="linkbtn" id="lzab">Gerät abmelden</button>`}</div></div>`;
     }
-    return `<div class="card lz" id="lz"><form id="lzform" novalidate>
+    return `<details class="card lz lzzu" id="lz"${meldung || offenLK ? " open" : ""}><summary>Für Lehrkräfte: Lizenzschlüssel eingeben</summary><form id="lzform" novalidate>
       <label for="lzcode">Schlüssel eingeben</label>
       <div class="lzrow"><input id="lzcode" name="schluessel" placeholder="BT-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
       <button class="btn primary" id="lzok" type="submit">Freischalten</button></div>
-      ${m}<p class="small muted lzinfo">${C.pflicht ? "Den Schlüssel bekommst du von deiner Lehrkraft." : "Du kannst auch ohne Schlüssel alles üben."}</p></form></div>`;
+      ${m}<p class="small muted lzinfo">${C.pflicht ? "Den Schlüssel bekommst du von deiner Lehrkraft." : "Schülerinnen und Schüler brauchen keinen Schlüssel: Sie geben oben den Klassencode ein."}</p></form>
+      <p class="small lzinfo"><a href="lehrkraft.html" id="lzseite">Zur Lizenzseite für Lehrkräfte</a></p></details>`;
   }
+  let offenLK = false;   // eingeklapptes Schlüsselfeld bleibt nach „Anderen Schlüssel eingeben“ offen
   function neuZeichnen() { const el = document.getElementById("lz"); if (el) { el.outerHTML = html(); bind(); } }
   function bind() {
     const f = document.getElementById("lzform");
@@ -890,15 +967,17 @@ const LZ = (() => {
       if (alt) { const i = document.getElementById("lzcode"); if (i) i.value = alt; }
     };
     const n = document.getElementById("lzneu");
-    if (n) n.onclick = () => { zustand = null; meldung = null; neuZeichnen(); const i = document.getElementById("lzcode"); if (i) i.focus(); };
+    if (n) n.onclick = () => { zustand = null; meldung = null; offenLK = true; neuZeichnen(); const i = document.getElementById("lzcode"); if (i) i.focus(); };
     const c = document.getElementById("lzcheck");
     if (c) c.onclick = async () => { c.disabled = true; c.textContent = "Prüfe …"; ls.del(K_CHK); const ok = await checkin(true); if (!ok && zustand) meldung = null; neuZeichnen(); };
     const a = document.getElementById("lzab");
-    if (a) a.onclick = async () => { if (!confirm("Dieses Gerät abmelden? Der Platz wird für andere frei.")) return; a.disabled = true; await abmelden(); neuZeichnen(); };
+    if (a) a.onclick = async () => { if (!confirm("Dieses Gerät abmelden? Der Platz wird für andere frei.")) return; a.disabled = true; await abmelden(); klasseMelden({ weg: "abgemeldet" }); neuZeichnen(); };
   }
   const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); });
   window.BT_LZ = { bereit, status: () => (bewerten(), zustand), demoGezaehlt: () => demoListe().length, _verifyJS: verifyJS, _tokenLesen: tokenLesen };
-  return { aktiv: true, pflicht: !!C.pflicht, html, bind, status: () => zustand, darfBuchen, gebucht, hinweis };
+  return { aktiv: true, pflicht: !!C.pflicht, test: !!C.test, html, bind, status: () => zustand, darfBuchen, gebucht, hinweis,
+    lehrkraft: () => !!(zustand && zustand.rol === "lehrer" && (bewerten(), !zustand.gesperrt)),
+    klasseBeitreten, klasseAktualisieren, abmelden, datumAT };
 })();
 const r2 = x => Math.round(x * 100) / 100;
 const cents = x => Math.round(x * 100);
@@ -1461,6 +1540,19 @@ function qsStufenHtml() {
     const n = (k.faelle || []).length;
     return n + " Aufgabe" + (n === 1 ? "" : "n");
   };
+  const kachelHtml = k => {
+      const an = qsThemaAn(k.id);
+      return `<div class="qs-kachel${an ? " an" : ""}">
+        <button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}" title="${esc(k.gedanke || k.titel)}">
+          <h3>${esc(k.titel)}</h3>
+          <p>${zahlInfo(k)}</p>
+        </button>
+        ${qsVideoBtnHtml(k, "qs-video")}
+      </div>`;
+  };
+  if (typeof FG === "object" && FG.begrenzt()) {   // Freigabe der Lehrkraft: nur diese Themen, ohne Stufen und ohne ausgegraute Reste
+    return `<section class="qs-stufe" id="fg-themen"><div class="qs-grid">${FG.kacheln().map(kachelHtml).join("")}</div></section>`;
+  }
   return QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).map(s => {
     const kats = QS_KACHELN.filter(k => k.stufe === s.id);
     const kacheln = kats.map(k => {
@@ -1513,6 +1605,9 @@ function aktualisiereStartAuswahl() {
     start.textContent = text;
   }
 }
+/* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
+const testHinweis = () => (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) ? window.BT_TESTSERVER.bannerHtml(true) : "";
+const testHinweisBinden = () => { if (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) window.BT_TESTSERVER.bannerBinden(); };
 function renderStart() {
   window.scrollTo(0, 0);
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
@@ -1527,16 +1622,26 @@ function renderStart() {
     if (typeof KL === "object") KL.bind();
     return;
   }
+  if (typeof FG === "object" && FG.begrenzt()) S.startAnsicht = "themen";
+  if (typeof FG === "object" && FG.nurBox()) {   // ohne Freigabe: nur Code-Eingabe bzw. Hinweis
+    qsStartLeisteWeg();
+    app().innerHTML = testHinweis() + FG.htmlOben() + (typeof KL === "object" ? KL.htmlOben() : "")
+      + `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, kein Tracking.</footer>`;
+    FG.bind();
+    if (typeof KL === "object") KL.bind();
+    testHinweisBinden();
+    return;
+  }
   if (S.startAnsicht !== "einheiten") {
     const zahl = qsGewuenschteZahl();
     const vorrat = qsVorrat().length;
     const maxTxt = vorrat > 0
       ? `<p class="qs-zahl-max">1 bis ${QS_ZAHL_MAX} Fälle. Mehr als im Thema: ähnliche Fälle werden gemischt.</p>`
       : `<p class="qs-zahl-max">Zuerst ein Thema wählen. Mehr als im Thema: ähnliche Fälle werden gemischt.</p>`;
-    let h = (typeof KL === "object" ? KL.htmlOben() : "") + MOT.startHtml() + `<div class="qs-kopf">
+    let h = testHinweis() + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + MOT.startHtml() + `<div class="qs-kopf">
       <div class="qs-kopf-titel">
         <h2>Was möchtest du üben?</h2>
-        <div class="row-btns qs-wechsel"><button type="button" class="linkbtn" id="qs-nach-einheiten">Nach Einheiten</button></div>
+        ${typeof FG === "object" && FG.begrenzt() ? "" : `<div class="row-btns qs-wechsel"><button type="button" class="linkbtn" id="qs-nach-einheiten">Nach Einheiten</button></div>`}
       </div>
       <div class="qs-zahl" role="group" aria-labelledby="qs-zahl-label">
         <p class="qs-zahl-label" id="qs-zahl-label">Wie viele Geschäftsfälle?</p>
@@ -1592,11 +1697,14 @@ function renderStart() {
       S.qsHinweis = "";
       starte(plan, true);
     };
+    if (typeof FG === "object") FG.bind();
     if (typeof KL === "object") KL.bind();
+    if (typeof LZ === "object") LZ.bind();
+    testHinweisBinden();
     qsStartLeisteSetzen();
     return;
   }
-  let h = (typeof KL === "object" ? KL.htmlOben() : "") + MOT.startHtml() + `<h2>Was möchtest du üben?</h2>
+  let h = testHinweis() + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + MOT.startHtml() + `<h2>Was möchtest du üben?</h2>
     <div class="row-btns" style="margin:-2px 0 4px"><button type="button" class="linkbtn" id="qs-nach-themen">Zu den Themen</button><button type="button" class="linkbtn js-alle">Alle auswählen</button><button type="button" class="linkbtn js-keine">Keine</button></div>`;
   EINHEITEN.forEach(e => {
     const auf = DATA.aufgaben.filter(a => a.einheit === e.nr);
@@ -1635,7 +1743,9 @@ function renderStart() {
   if (typeof FB === "object") FB.bindFooter();
   MOT.bind();
   if (typeof LZ === "object") LZ.bind();
+  if (typeof FG === "object") FG.bind();
   if (typeof KL === "object") KL.bind();
+  testHinweisBinden();
   app().querySelectorAll(".vidthumb").forEach(vk => vk.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); oeffneVideo(vk); });
   const nachT = document.getElementById("qs-nach-themen");
   if (nachT) nachT.onclick = () => { S.startAnsicht = "themen"; renderStart(); };
@@ -1714,6 +1824,7 @@ function drawAufgabe() {
       ${a.zusatzbeleg ? `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>` : ""}
       ${a.beleg ? `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>` : ""}
       <div id="tipps">${tippHtml()}</div>
+      ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
     </div>
     ${c.rz ? rechenzeileHtml() : ""}
     ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div>
@@ -2166,20 +2277,174 @@ function init() {
   $("#vidmodal").onclick = ev => { if (ev.target.id === "vidmodal") schliesseVideo(); };
   renderStart();
   qsVideosLaden();
+  if (typeof FG === "object") FG.start();
 }
+/* ---------- KLASSENCODE (OeAD-Kernversion 28.11.2026): EIN Code der Lehrkraft für Platz, Lizenz und Themen ----------
+   Die Lehrkraft legt auf lehrkraft.html Klassen an und bekommt je Klasse einen Klassencode (8 Zeichen, z. B. ABCD-EFGH).
+   Schülerinnen und Schüler geben ihn einmal ein: Das Gerät belegt einen Platz der Lehrkraft-Lizenz (Standard 30) und ist bis zum
+   Lizenzende (31.08.) freigeschaltet. Gesendet werden nur der Code und die zufällige Gerätekennung (siehe Lizenz-Modul), keine Namen.
+   Gespeichert wird hier NUR Name und Themen der Klasse (nicht der Code). Gibt die Lehrkraft Themen frei, zeigt die Startseite nur diese.
+   Ein 6-stelliger Code ist der Code einer Live-Stunde (Klasse-Live). Ohne Code: kein einziger Request. */
+const FG = (() => {
+  const C = (CONFIG.klassencode && CONFIG.klassencode.aktiv && typeof LZ === "object" && LZ.aktiv) ? CONFIG.klassencode : null;
+  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 60000;
+  const ZEICHEN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]+$/;
+  const norm = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const istKlasse = c => c.length === 8 && ZEICHEN.test(c), istLive = c => c.length === 6 && ZEICHEN.test(c);
+  const zeit = ts => { try { return new Date(ts * 1000).toLocaleString("de-AT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", ""); } catch (e) { return ""; } };
+  let st = null;            // { cid, name, themen: null (= alle) | [ids], stand }
+  let status = "";          // "" | laden | ok | offline
+  let msg = "", msgBad = false, offen = false, busy = false, eingabe = "", holt = false;
+  const urlCode = (() => { try { const c = norm(new URLSearchParams(location.search).get("klasse")); return istKlasse(c) || istLive(c) ? c : ""; } catch (e) { return ""; } })();
+  if (C) {
+    try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
+    if (!st || typeof st !== "object" || !Number.isInteger(st.cid) || typeof st.name !== "string" || !(st.themen === null || Array.isArray(st.themen))) st = null;
+    if (st) status = "ok";
+    else if (urlCode) { status = "laden"; eingabe = urlCode; }
+  }
+  const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
+  const begrenzt = () => !!(C && st && Array.isArray(st.themen));
+  const blockiert = () => !!(C && C.pflicht && !st);
+  const nurBox = () => !!(C && (blockiert() || (st && Array.isArray(st.themen) && st.themen.length === 0) || (!st && status === "laden")));
+  const erlaubt = id => !begrenzt() || st.themen.indexOf(id) >= 0;
+  const kacheln = () => QS_KACHELN.filter(k => erlaubt(k.id));
+  const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : ""]);
+  const lehrkraftOhneKlasse = () => !st && LZ.lehrkraft();
+
+  function themenAbgleichen() {
+    if (!begrenzt()) return;
+    S.qsThemen = (Array.isArray(S.qsThemen) ? S.qsThemen : []).filter(id => st.themen.indexOf(id) >= 0);
+    S.startAnsicht = "themen";
+  }
+  function neuZeichnen(vorher) {
+    if (!document.getElementById("fg") && !document.getElementById("kl") && !document.getElementById("lz")) return;   // nur auf der Startseite, nie mitten in einer Übung
+    if (vorher !== undefined && vorher === zustand()) return;
+    renderStart();
+  }
+  const klasseAus = k => ({ name: String((k && k.name) || "").slice(0, 40), themen: k && Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +(k && k.stand) || 0 });
+  function fehlerText(r) {
+    const bis = r.gueltig_bis ? ` (${LZ.datumAT(r.gueltig_bis)})` : "";
+    return ({
+      klasse_unbekannt: "Diesen Klassencode gibt es nicht. Bitte prüfe ihn noch einmal.",
+      voll: `Die Klasse ist voll: Alle ${r.plaetze || ""} Plätze sind belegt. Bitte sag es deiner Lehrkraft.`.replace("Alle  Plätze", "Alle Plätze"),
+      abgelaufen: `Die Lizenz dieser Klasse ist abgelaufen${bis}. Bitte sag es deiner Lehrkraft.`,
+      noch_nicht_gueltig: "Die Lizenz dieser Klasse gilt noch nicht.",
+      inaktiv: "Die Lizenz dieser Klasse ist gesperrt. Bitte sag es deiner Lehrkraft.",
+      testbetrieb: "Im Testmodus gelten nur Test-Klassencodes.",
+      zu_viele_versuche: "Zu viele Versuche. Bitte warte 15 Minuten."
+    })[r.fehler] || "Keine Verbindung. Bitte versuche es gleich noch einmal.";
+  }
+  async function beitreten(code) {
+    if (holt) return; holt = true; busy = true; msg = "Einen Moment …"; msgBad = false; neuZeichnen();
+    try {
+      if (istLive(code)) {   // Code einer Live-Stunde (6 Zeichen, von der Lehrkraft an der Tafel)
+        if (typeof KL === "object" && await KL.pruefeLive(code)) { msg = ""; offen = false; eingabe = ""; KL.setzeAngebot(code, "direkt"); }
+        else { msg = "Diesen Code gibt es nicht. Der Klassencode hat 8 Zeichen, z. B. ABCD-EFGH."; msgBad = true; offen = true; }
+      } else {
+        const r = await LZ.klasseBeitreten(code);
+        if (r.ok && LZ.status() && !LZ.status().kl) {   // Gerät der Lehrkraft (eigener Schlüssel): bleibt Lehrkraft, belegt keinen Platz
+          st = null; speichern(); status = ""; msg = "Dieses Gerät ist mit deinem Lehrkraft-Schlüssel angemeldet und belegt keinen Platz in der Klasse."; msgBad = false; offen = false; eingabe = "";
+        } else if (r.ok && LZ.status()) {
+          st = Object.assign({ cid: LZ.status().cid }, klasseAus(r.klasse)); speichern();
+          status = "ok"; msg = ""; offen = false; eingabe = ""; themenAbgleichen();
+        } else { if (!st) status = ""; msg = fehlerText(r); msgBad = true; offen = true; }
+      }
+    } catch (e) { msg = "Keine Verbindung. Bitte versuche es gleich noch einmal."; msgBad = true; offen = true; }
+    busy = false; holt = false;
+    renderStart();
+  }
+  // Meldungen des Lizenz-Moduls: neue Themen nach dem Check-in, oder der Platz ist weg (freigegeben, abgelaufen, gesperrt)
+  function vomLizenzModul(d) {
+    if (!d || !C) return;
+    const vorher = zustand();
+    if (d.weg) {
+      if (!st) return;
+      st = null; speichern(); status = ""; offen = true; msgBad = d.weg !== "abgemeldet";
+      msg = ({ freigegeben: "Deine Lehrkraft hat die Plätze der Klasse freigegeben. Gib den Klassencode noch einmal ein.",
+               abgelaufen: "Die Lizenz deiner Klasse ist abgelaufen. Bitte sag es deiner Lehrkraft.",
+               inaktiv: "Die Lizenz deiner Klasse ist gesperrt. Bitte sag es deiner Lehrkraft.",
+               abgemeldet: "Dieses Gerät ist abgemeldet." })[d.weg] || "Bitte gib den Klassencode noch einmal ein.";
+    } else if (st) {
+      const z = LZ.status();
+      if (!z || z.cid !== st.cid || !z.kl) { st = null; speichern(); status = ""; }
+      else if (d.klasse) { Object.assign(st, klasseAus(d.klasse)); speichern(); status = "ok"; themenAbgleichen(); }
+    }
+    neuZeichnen(vorher);
+  }
+  function nachfragen() {
+    if (!C || !st || document.hidden || holt || !document.getElementById("fg")) return;
+    const vorher = zustand();
+    LZ.klasseAktualisieren().then(ok => { if (ok === null || !st) return; status = ok ? "ok" : "offline"; neuZeichnen(vorher); });
+  }
+  function start() {
+    if (!C) return;
+    window.addEventListener("bt-lizenz", ev => vomLizenzModul(ev.detail));
+    (async () => {
+      try { await (window.BT_LZ && window.BT_LZ.bereit); } catch (e) { }
+      if (st) { const z = LZ.status(); if (!z || z.cid !== st.cid || !z.kl) { st = null; speichern(); status = ""; neuZeichnen(); } }
+      if (urlCode) { try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { } beitreten(urlCode); }
+      else if (st) nachfragen();
+    })();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) nachfragen(); });
+    setInterval(nachfragen, NACHFRAGEN_MS);
+  }
+  const formHtml = () => `<form id="fgform" autocomplete="off" novalidate><label>Klassencode<input id="fgcode" maxlength="11" value="${esc(eingabe)}" placeholder="ABCD-EFGH" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="fgmsg"></label>
+      <button class="btn primary" id="fgok" type="submit"${busy ? " disabled" : ""}>Weiter</button></form>
+      <div class="thfmsg ${msgBad ? "bad" : ""}" id="fgmsg" role="status">${esc(msg)}</div>`;
+  function htmlOben() {
+    if (!C) return "";
+    if (st) {
+      const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
+      const z = LZ.status(), bis = z && z.bis ? ` · freigeschaltet bis ${esc(LZ.datumAT(z.bis))}` : "";
+      const knoepfe = `<div class="row-btns fgknoepfe"><button type="button" class="linkbtn" id="fgneu">Anderen Klassencode eingeben</button><button type="button" class="linkbtn" id="fgweg">Klasse verlassen</button></div>`;
+      if (Array.isArray(st.themen) && st.themen.length === 0) {
+        return `<div class="card thf" id="fg"><h2>${klasse}</h2><p>Für deine Klasse sind noch keine Themen freigegeben. Bitte frage deine Lehrkraft.</p>${knoepfe}${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
+      }
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}<small>${Array.isArray(st.themen) ? `Themen vom ${esc(zeit(st.stand))}` : "Alle Themen"}${bis}</small>
+        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Themen vom letzten Mal.</span>` : ""}</div>${knoepfe}</div>${offen ? formHtml() : ""}</div>`;
+    }
+    if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
+    if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
+    return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).${C.pflicht ? "" : " Ohne Code kannst du trotzdem alles üben."}</p>${formHtml()}</div>`;
+  }
+  function bind() {
+    const neu = document.getElementById("fgneu");
+    if (neu) neu.onclick = () => { offen = true; msg = ""; msgBad = false; eingabe = ""; renderStart(); const f = document.getElementById("fgcode"); if (f) f.focus(); };
+    const weg = document.getElementById("fgweg");
+    if (weg) weg.onclick = async () => {
+      if (!confirm("Klasse verlassen? Dein Platz wird für andere frei.")) return;
+      weg.disabled = true;
+      const ok = await LZ.abmelden(true);
+      if (ok) { st = null; speichern(); status = ""; msg = "Du hast die Klasse verlassen. Dein Platz ist wieder frei."; msgBad = false; offen = false; }
+      else { msg = "Keine Verbindung. Bitte versuche es gleich noch einmal."; msgBad = true; offen = true; }
+      renderStart();
+    };
+    const form = document.getElementById("fgform");
+    if (form) {
+      const feld = document.getElementById("fgcode");
+      form.onsubmit = ev => {
+        ev.preventDefault();
+        const c = norm(feld.value); eingabe = feld.value;
+        if (!istKlasse(c) && !istLive(c)) { msg = "Der Klassencode hat 8 Zeichen, z. B. ABCD-EFGH. Bitte prüfe ihn noch einmal."; msgBad = true; const m = document.getElementById("fgmsg"); if (m) { m.textContent = msg; m.className = "thfmsg bad"; } return; }
+        beitreten(c);
+      };
+    }
+  }
+  return { aktiv: () => !!C, begrenzt, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, get status() { return status; }, get stand() { return st; } };
+})();
+
 /* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------
-   Die Box „Mit der Klasse üben“ steht oben auf der Startseite. Nur wenn Code + Nickname eingegeben und „Mitmachen“ getippt wird, spricht die App mit dem Server. Die Lehrkraft gibt den Fall vor:
+   Die Box „Eine Live-Stunde läuft“ steht oben auf der Startseite, sobald die Klasse (über den Klassencode, siehe FG) eine Live-Stunde hat. Schüler tippen nur ihren Nickname. Erst mit „Mitmachen“ spricht die App mit dem Live-Server. Die Lehrkraft gibt den Fall vor:
    die App fragt alle 3 s fall.php (ETag/304) und öffnet den Fall automatisch. Gesendet wird pro Prüfen nur: Code, Nickname,
-   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Code/Nickname/Schlüssel liegen im localStorage (bis „Verlassen“ oder Stundenende). */
+   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Live-Code/Nickname/Schlüssel liegen im localStorage (bis „Verlassen“ oder Stundenende). */
 const KL = (() => {
   const C = (CONFIG.klassenLive && CONFIG.klassenLive.aktiv && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
   const KEY = "buchungstrainer:klasse", POLL_MS = 3000;
   const ALPH = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
-  const urlCode = (() => { try { const c = (new URLSearchParams(location.search).get("klasse") || "").toUpperCase().trim(); return ALPH.test(c) ? c : ""; } catch (e) { return ""; } })();
-  let st = null, offen = !!urlCode, msg = "", msgBad = false, busy = false, timer = null, eingabe = { code: urlCode, name: "" };
+  let st = null, msg = "", msgBad = false, busy = false, timer = null, eingabe = { name: "" };
+  let angebot = "", angebotQuelle = "";   // Code der laufenden Live-Stunde, den die App anbietet (kommt vom Klassencode; Schüler tippen ihn nie ein)
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
   if (!st || !ALPH.test(st.code || "") || !st.name || !st.t) st = null;
-  if (st && urlCode && urlCode !== st.code) st = null;   // neuer Code per QR: neu mitmachen
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
   const srv = p => C.server.replace(/\/+$/, "") + "/" + p;
   const OPT = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
@@ -2209,31 +2474,49 @@ const KL = (() => {
         : st.modus === "tempo" && st.fertig ? "Du hast alle Belege dieser Einheit geschafft."
         : st.modus === "tempo" ? (`Im eigenen Tempo` + (st.von ? `: Beleg ${st.pos || 1} von ${st.von}` : "") + ".")
         : st.phase === "fall" ? "Die Lehrkraft hat einen Fall verteilt." : st.phase === "abschluss" ? "Fall beendet. Warte auf den nächsten Fall." : "Warte auf den ersten Fall der Lehrkraft …";
-      return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span class="klemo" aria-hidden="true">${emoji(st.name)}</span><span>${esc(st.name)} · Klasse ${esc(st.code)}</span>
+      return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span class="klemo" aria-hidden="true">${emoji(st.name)}</span><span>${esc(st.name)} · Live-Stunde</span>
         <button type="button" class="linkbtn" id="klweg" style="margin-left:auto">Verlassen</button></div>
         <div class="klhinweis" id="klstatus">${t}</div>${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
         ${aktiv() && st.phase === "fall" && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Fall</button></div>` : ""}</div>`;
     }
-    return `<div class="card kl" id="kl"><div class="klkopf">Mit der Klasse üben</div>
-      <form class="klzeile" id="klform" autocomplete="off"><label>Klassencode<input id="klcode" maxlength="6" value="${esc(eingabe.code)}" autocapitalize="characters" spellcheck="false"></label>
+    if (!angebot) return "";
+    return `<div class="card kl an" id="kl"><div class="klkopf">Eine Live-Stunde läuft</div>
+      <div class="klhinweis">Denk dir einen Nickname aus und mach mit.</div>
+      <form class="klzeile" id="klform" autocomplete="off">
         <label>Dein Nickname<input id="klname" maxlength="20" value="${esc(eingabe.name)}" spellcheck="false" placeholder="z. B. Turbo-Tom"></label>
         <button class="btn primary" id="klok" type="submit" ${busy ? "disabled" : ""}>Mitmachen</button></form>
       <div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
   }
+  /* Angebot der Live-Stunde: kommt vom Klassencode (Quelle „klasse“) oder – wie früher – von einem direkt eingegebenen Live-Code (Quelle „direkt“). */
+  function setzeAngebot(code, quelle) {
+    if (!C) return;
+    if (quelle === "klasse" && angebotQuelle === "direkt" && !code) return;
+    angebot = ALPH.test(code || "") ? code : ""; angebotQuelle = angebot ? quelle : "";
+    if (angebot && st && st.code !== angebot) { st = null; clearTimeout(timer); speichern(); }   // neue Stunde: neu mitmachen
+    if (!angebot) msg = "";
+  }
+  async function pruefeLive(code) {
+    if (!C || !ALPH.test(code)) return false;
+    try {
+      const r = await fetch(srv("sitzung.php?code=" + encodeURIComponent(code)), { ...OPT, method: "GET", cache: "no-store" });
+      const j = await r.json().catch(() => ({}));
+      return !!(r.ok && j.ok && j.offen);
+    } catch (e) { return false; }
+  }
   function htmlUnten() { return ""; }
   async function beitreten(code, name) {
-    busy = true; msg = "Einen Moment …"; msgBad = false; eingabe = { code, name }; renderStart();
+    busy = true; msg = "Einen Moment …"; msgBad = false; eingabe = { name }; renderStart();
     try {
       const r = await fetch(srv("sitzung.php"), { ...OPT, method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ aktion: "beitreten", code, name }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         st = { code, name: j.name, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live", pos: j.pos || 0, von: j.von || 0, erledigt: j.erledigt || 0, fertig: !!j.fertig };
-        offen = false; msg = ""; speichern(); busy = false;
+        angebot = ""; angebotQuelle = ""; msg = ""; speichern(); busy = false;
         if ((st.modus === "tempo" || st.modus === "lzk") && st.fall && hatFall(st.fall)) { renderStart(); starte([st.fall]); poll(); return; }
         renderStart(); poll(); return;
       }
       msgBad = true;
-      msg = r.status === 409 ? `„${name}“ ist in dieser Klasse schon vergeben. Bitte wähle einen anderen Nickname.` : r.status === 404 ? "Diesen Klassencode gibt es nicht. Bitte noch einmal abschreiben."
+      msg = r.status === 409 ? `„${name}“ ist in dieser Klasse schon vergeben. Bitte wähle einen anderen Nickname.` : r.status === 404 ? "Diese Live-Stunde gibt es nicht mehr."
         : r.status === 410 ? "Diese Stunde ist schon beendet." : j.grund === "name_ungueltig" ? "Dieser Nickname geht leider nicht (1 bis 20 Zeichen)." : "Das hat nicht geklappt. Du kannst trotzdem normal üben.";
     } catch (e) { msgBad = true; msg = "Keine Verbindung zum Server. Du kannst trotzdem normal üben."; }
     busy = false; renderStart();
@@ -2284,21 +2567,17 @@ const KL = (() => {
   document.addEventListener("visibilitychange", () => { if (!document.hidden && aktiv()) poll(); });
   function bind() {
     if (!C) return;
-    const l = $("#kllink"); if (l) l.onclick = () => { offen = true; msg = ""; renderStart(); const i = $("#klcode"); if (i) i.focus(); };
-    const z = $("#klzu"); if (z) z.onclick = () => { offen = false; msg = ""; renderStart(); };
     const f = $("#klform");
     if (f) {
-      if (urlCode && !$("#klname").value) setTimeout(() => { const n = $("#klname"); if (n) n.focus(); }, 0);
       f.onsubmit = ev => {
         ev.preventDefault();
-        const code = $("#klcode").value.toUpperCase().replace(/\s/g, ""), name = nameNorm($("#klname").value);
+        const name = nameNorm($("#klname").value);
         const fehler = t => { msg = t; msgBad = true; $("#klmsg").textContent = t; $("#klmsg").className = "klmsg bad"; };
-        if (!ALPH.test(code)) return fehler("Der Klassencode hat 6 Zeichen (Buchstaben und Ziffern).");
         if (!name || [...name].length > 20) return fehler("Bitte einen Nickname mit 1 bis 20 Zeichen eingeben.");
-        beitreten(code, name);
+        beitreten(angebot, name);
       };
     }
-    const w = $("#klweg"); if (w) w.onclick = () => { st = null; offen = false; clearTimeout(timer); speichern(); renderStart(); };
+    const w = $("#klweg"); if (w) w.onclick = () => { st = null; clearTimeout(timer); speichern(); renderStart(); };
     const zf = $("#klzumfall"); if (zf) zf.onclick = () => { if (hatFall(st.fall)) starte([st.fall]); };
     if (aktiv() && !timer) poll();
   }
@@ -2395,7 +2674,7 @@ const KL = (() => {
     return `<div class="klhinweis" id="kl-lzk-hinweis">Lernzielkontrolle: je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt (mindestens 0). Keine Musterlösung.</div>`;
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
-  return { htmlOben, htmlUnten, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, get stand() { return st; } };
+  return { htmlOben, htmlUnten, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, angebot: () => angebot, setzeAngebot, pruefeLive, get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */
@@ -2418,7 +2697,9 @@ const MOT = (() => {
     const d = leer(); Object.keys(d).forEach(k => { if (m[k] == null || typeof m[k] !== typeof d[k]) m[k] = d[k]; });
     return m;
   }
-  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify(M)); } catch (e) { } }
+  // Gespeichert wird nur der Lernstand (Punkte je Aufgabe, Sterne je Einheit). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
+  // (§ 165 Abs 3 TKG 2021: im Gerät nur, was für die gewünschte App unbedingt nötig ist).
+  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten })); } catch (e) { } }
   let M = null; M = laden();
 
   /* Sterne: 60 / 80 / 100 % der Punkte einer Einheit (richtig = 1, mit Tipp = ½), je Aufgabe zählt das beste Ergebnis */
@@ -2577,7 +2858,7 @@ const MOT = (() => {
    Der Endpoint ist derselbe Ordner wie die Live-Klasse (CONFIG.klassenLive.server).
    ===================================================================== */
 const FEEDBACK_CONFIG = {
-  nachEinheiten: 3,        // automatisch fragen, sobald so viele Einheiten vollständig gelöst sind (einmal pro Browser)
+  nachEinheiten: 3,        // derzeit ohne Wirkung: Die App fragt nicht mehr von selbst (kein Merker im Browser), Feedback nur über den Link in der Fußzeile
   fragen: [                // keine Pflichtfragen
     { name: "gefallen",     frage: "Wie gefällt dir die App?",      typ: "text" },
     { name: "schwer",       frage: "Wie schwer ist sie?",           typ: "wahl", optionen: ["zu leicht", "passt", "zu schwer"] },
@@ -2597,13 +2878,14 @@ const FB = (() => {
     C.fragen.every(q => /^[a-z]{2,20}$/.test(q.name || "") && q.frage && (q.typ === "text" || (q.typ === "wahl" && Array.isArray(q.optionen) && q.optionen.length)));
   const NACH = (C && C.nachEinheiten) || 3;
   const KEY = SKEY + ":feedback";
-  const lade = () => { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } };   // "" | gefragt | uebersprungen | gesendet | fehler
-  const setze = st => { try { localStorage.setItem(KEY, st); } catch (e) { } };
+  // Nichts im Browser speichern (§ 165 Abs 3 TKG 2021): Der Stand gilt nur bis zum Schließen, und die App fragt nie von selbst nach Feedback.
+  let fbStand = "";
+  try { localStorage.removeItem(KEY); } catch (e) { }   // alter Merker aus früheren Versionen
+  const lade = () => fbStand;   // "" | uebersprungen | gesendet | fehler
+  const setze = st => { fbStand = st; };
   const fertigeEinheiten = () => EINHEITEN.filter(e => { const auf = DATA.aufgaben.filter(a => a.einheit === e.nr); return auf.length && auf.every(a => progress[a.id]); }).length;
   let offen = null, vorher = null;
-  function pruefen() {   // am Ergebnisbildschirm
-    if (aktiv && !offen && !lade() && fertigeEinheiten() >= NACH) { setze("gefragt"); zeige(); }
-  }
+  function pruefen() { }   // früher: automatische Frage nach 3 Einheiten. Entfällt (kein Merker im Browser); Feedback über den Link in der Fußzeile.
   function footerHtml() {
     if (!aktiv) return "";
     return lade() === "gesendet" ? `<br><span class="fbfoot" id="fbdank">Danke für dein Feedback</span>` : `<br><button type="button" class="linkbtn fbfoot" id="fblink">Feedback geben</button>`;
