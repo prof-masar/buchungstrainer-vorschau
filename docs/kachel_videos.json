@@ -1,5 +1,5 @@
 {
-  "hinweis": "Erklärvideos je Quick-Start-Kachel, passend zu den 34 Kacheln aus QuickStart_Themen_v2. Dateien liegen unter videos/erklaervideo_*_fiktiv_v2.mp4 (mit passendem Vorschaubild .jpg). Ein Film kann mehreren Kacheln zugeordnet sein. Das Feld video ist {\"src\":\"videos/erklaervideo_….mp4\",\"titel\":\"…\",\"dauer\":\"3:09\",\"vorschaubild\":\"videos/….jpg\"}. Das Video „Kfz-Kauf“ (kacheln leer) steht nur in CONFIG.erklaervideos für die Einheitenansicht E15, nicht auf einer Kachel. Keine alten Einheiten-Videos und keine Aufnahmen mit echten Firmen verwenden. Ist video null, zeigt die App keinen Knopf, keinen Platzhalter und keinen Hinweis „kommt bald“.",
+  "hinweis": "Erklärvideos je Quick-Start-Kachel, passend zu den 33 Kacheln aus QuickStart_Themen_v2. Dateien liegen unter videos/erklaervideo_*_fiktiv_v2.mp4 (mit passendem Vorschaubild .jpg). Ein Film kann mehreren Kacheln zugeordnet sein. Das Feld video ist {\"src\":\"videos/erklaervideo_….mp4\",\"titel\":\"…\",\"dauer\":\"3:09\",\"vorschaubild\":\"videos/….jpg\"}. Das Video „Kfz-Kauf“ (kacheln leer) steht nur in CONFIG.erklaervideos für die Einheitenansicht E15, nicht auf einer Kachel. Keine alten Einheiten-Videos und keine Aufnahmen mit echten Firmen verwenden. Ist video null, zeigt die App keinen Knopf, keinen Platzhalter und keinen Hinweis „kommt bald“.",
   "kacheln": [
     {
       "nr": 1,
@@ -214,17 +214,6 @@
       "nr": 20,
       "id": "qs-20",
       "titel": "Verzugszinsen",
-      "video": {
-        "src": "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v2.mp4",
-        "titel": "Verzugszinsen und Mahnspesen",
-        "dauer": "3:48",
-        "vorschaubild": "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v2.jpg"
-      }
-    },
-    {
-      "nr": 21,
-      "id": "qs-21",
-      "titel": "Spesen und Zinsen",
       "video": {
         "src": "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v2.mp4",
         "titel": "Verzugszinsen und Mahnspesen",
