@@ -109,7 +109,7 @@
       <div class="knoepfe">
         ${code ? `<button type="button" class="linkbtn" data-a="kopieren">Code kopieren</button><button type="button" class="linkbtn" data-a="link">Link für die Klasse kopieren</button>` : ""}
         <button type="button" class="linkbtn" data-a="code_neu">Code neu erzeugen</button>
-        ${k.belegt ? `<button type="button" class="linkbtn" data-a="plaetze_frei">Plätze freigeben (${k.belegt})</button>` : ""}
+        ${k.belegt ? `<button type="button" class="linkbtn" data-a="plaetze_frei">Plätze freigeben</button>` : ""}
         ${T ? `<button type="button" class="linkbtn" data-a="testgeraet">+1 Testgerät</button>` : ""}
         <button type="button" class="linkbtn" data-a="klasse_loeschen">Klasse löschen</button>
       </div>
