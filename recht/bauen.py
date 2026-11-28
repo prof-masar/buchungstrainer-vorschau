@@ -111,6 +111,12 @@ footer a{color:inherit;font-weight:600}
 """.strip()
 
 
+def buster() -> str:
+    """Cache-Buster der App (steht in index.html), damit bf.css/bf.js/konfig.js auf den Rechtsseiten mitgezogen werden."""
+    m = re.search(r'bf\.js\?v=(\d+)', (ROOT / "index.html").read_text(encoding="utf-8"))
+    return m.group(1) if m else "1"
+
+
 def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf: bool, bf_url: str = "") -> str:
     if variante == "app":
         home_href, home_text = "index.html", "Zurück zum Buchungstrainer"
@@ -122,6 +128,9 @@ def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf
         home_href, home_text = "./", "Zurück zur Startseite"
         marke, ort = "Prof. Masar", "profmasar.at"
 
+    # In der App: derselbe Schalter „Barrierefreiheit“ wie auf den anderen Seiten (bf.css, konfig.js, bf.js); auf anderen Hostern ohne.
+    bf_kopf = f'<link rel="stylesheet" href="bf.css?v={buster()}">\n' if variante == "app" else ""
+    bf_skripte = f'<script src="konfig.js?v={buster()}"></script>\n<script src="bf.js?v={buster()}"></script>\n' if variante == "app" else ""
     robots = "noindex, nofollow" if entwurf else "noindex"
     banner_note = " – Entwurf" if entwurf else ""
     nav = []
@@ -149,7 +158,7 @@ def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf
 <style>
 {css()}
 </style>
-</head>
+{bf_kopf}</head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header class="top">
@@ -178,7 +187,7 @@ def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf
     <span>Kein Tracking, keine Werbung.</span>
   </div>
 </footer>
-</body>
+{bf_skripte}</body>
 </html>
 """
 
@@ -489,13 +498,16 @@ def datenschutz_body(d: dict) -> str:
   <h3>2.9 Speicherung im Browser (Local Storage)</h3>
   <p>Die App speichert auf deinem Gerät, in deinem Browser (Local Storage), nur was für die Nutzung nötig ist:</p>
   <ul>
-    <li>deinen <strong>Lernstand</strong> und die <strong>Themenauswahl</strong>;</li>
+    <li>deinen <strong>Lernstand</strong> und die <strong>Themenauswahl</strong>, dazu deine <strong>Punkte und Sterne je Einheit</strong>;</li>
     <li>das <strong>Lizenz-Token</strong> und die zufällige <strong>Gerätekennung</strong>, dazu die technischen Werte für die Offline-Prüfung (letzter Check, Uhrzeit, Abweichung der Geräteuhr) und bei einer Demo die lokal gezählten Belege;</li>
     <li>die <strong>Klasse ohne Klassencode</strong> (Name und freigegebene Themen; der Klassencode selbst wird im Browser der Schülerinnen und Schüler nicht gespeichert);</li>
-    <li>die Einstellungen zur <strong>Barrierefreiheit</strong> (Schalter und einzelne Teile, Schlüssel <code>bt-barrierefreiheit</code>) und in der Lehrkraftversion <strong>Zoom</strong> sowie die Satzlage am Beamer;</li>
+    <li>die Einstellungen zur <strong>Barrierefreiheit</strong> (Schalter und einzelne Teile, Schlüssel <code>bt-barrierefreiheit</code>);</li>
     <li>in der Lehrkraftversion außerdem die lokal geführten Klassen, die letzten Stunden und – wenn genutzt – die Anmeldeinformationen des Lehrer-Kontos;</li>
-    <li>in der <strong>Live-Klasse</strong> auf dem Schülergerät den 6-stelligen Sitzungscode, den Spitznamen und den Teilnahme-Schlüssel.</li>
+    <li>auf der <strong>Lizenzseite der Lehrkraft</strong> die Gerätekennung, das Lizenz-Token und die <strong>Klassencodes im Klartext</strong>, damit die Lehrkraft sie an die Klasse weitergeben kann (am Server liegt nur ein Hash des Klassencodes, siehe 2.4); bitte das Gerät daher nicht mit anderen teilen bzw. die Website-Daten nach der Nutzung an einem fremden Gerät löschen (auf der Lizenzseite gibt es dafür den Knopf „Lokale Daten löschen“);</li>
+    <li>am <strong>Beamer</strong> (Lehrkraftversion) die Fenster-Verbindung zwischen Steuer- und Beamerfenster, die Zoom-Leiste und die Satzlage;</li>
+    <li>in der <strong>Live-Klasse</strong> auf dem Schülergerät den 6-stelligen Sitzungscode, den Spitznamen, den Teilnahme-Schlüssel und den <strong>Stand der Stunde</strong> (aktuelle Aufgabe, Phase, Fortschritt).</li>
   </ul>
+  <p>Nur bis zum Schließen des Browser-Tabs (Sitzungsspeicher, nicht Local Storage) speichert die Lehrkraftversion, dass dieses Fenster gerade die Live-Klasse leitet.</p>
   <p>Ein früherer Merker, ob Feedback schon gesendet wurde, wird nicht mehr gespeichert (ein alter Eintrag wird gelöscht). Das Tagesziel und Gewinnserien bleiben nur bis zum Schließen der Seite im Arbeitsspeicher, nicht im Local Storage.</p>
   <p>Diese Speicherung ist <strong>unbedingt erforderlich</strong>, damit die von dir ausdrücklich gewünschte App funktioniert (§ 165 Abs. 3 Telekommunikationsgesetz 2021). Deshalb brauche ich dafür keine Einwilligung und zeige kein Cookie-Banner. Es gibt keine Cookies für Werbung oder Statistik. Die Einstellungen zur Barrierefreiheit bleiben nur auf diesem Gerät und werden nicht übertragen. Diese Daten bleiben auf deinem Gerät, außer den in 2.4 und 2.6 beschriebenen Teilen, die an den Server gehen. Du löschst alles, indem du die Website-Daten in deinem Browser löschst; dann musst du einen Lizenzcode erneut einlösen.</p>
 

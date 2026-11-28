@@ -24,7 +24,8 @@ for name in ("impressum.html", "datenschutz.html"):
     check("Initiative des Bundesministeriums" not in t, f"{name}: BMB-Hinweis zu früh")
     check("empfohlen" not in t.lower(), f"{name}: Wort empfohlen")
     check("googleapis" not in t and "fonts.google" not in t and "cdn.js" not in t, f"{name}: Fremdressource")
-    check("<script" not in t.lower(), f"{name}: Rechtstext ohne Script")
+    skripte = re.findall(r"<script([^>]*)>", t.lower())
+    check(all(re.fullmatch(r' src="(?:konfig|bf)\.js\?v=\d+"', x) for x in skripte), f"{name}: nur konfig.js und bf.js, kein eigenes oder fremdes Skript")
     if A.get("entwurf"):
         check("Entwurf" in t and "angabe-offen" in t, f"{name}: Entwurfskennzeichnung")
 

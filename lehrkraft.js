@@ -62,6 +62,17 @@
   }
   // Abgelaufene Anmeldung, Gerät abgemeldet oder Lizenz weg: zurück zur Anmeldung
   function abmeldenLokal(f) { ls.del(K_TOK); daten = null; meldung = f ? { art: "err", text: f === "freigegeben" || f === "token_ungueltig" ? "Bitte melde dich neu an." : text(f) } : null; }
+  // Geteilte Schulrechner: Gerätekennung, Anmeldung und Klassencodes dieser Seite aus dem Browser entfernen. Der Server wird nicht angesprochen.
+  function lokalLoeschen() {
+    if (!confirm("Lokale Daten dieser Seite löschen?\n\nGelöscht werden Gerätekennung, Anmeldung und gespeicherte Klassencodes in diesem Browser. Danach musst du dich neu anmelden; einen Klassencode siehst du dann nur nach „Code neu erzeugen“. Am Server ändert sich nichts.")) return;
+    ls.del(K_GER); ls.del(K_TOK); ls.del(K_CODES);
+    daten = null; offenThemen = {};
+    meldung = { art: "ok", text: "Lokale Daten gelöscht: Gerätekennung, Anmeldung und Klassencodes sind aus diesem Browser entfernt." };
+    zeichnen();
+    const h = document.getElementById("anm"); if (h) { h.tabIndex = -1; h.focus(); }
+  }
+  function lokalBinden() { const b = document.getElementById("lokalweg"); if (b) b.onclick = lokalLoeschen; }
+  const LOKAL_HINWEIS = `<p class="small muted lokalhinweis" id="lokalhinweis">Geteilter Rechner? „Lokale Daten löschen“ entfernt Gerätekennung, Anmeldung und Klassencodes aus diesem Browser. Mit „Abmelden“ vorher wird auch der Platz am Server frei.</p>`;
   async function lehrer(aktion, x) {
     const j = await post("/api/lehrer.php", Object.assign({ token: ls.get(K_TOK), geraet: geraet(), aktion }, x || {}));
     if (j.ok) { daten = j; return j; }
@@ -116,9 +127,11 @@
       app.innerHTML = banner + `<section class="card" aria-labelledby="anm"><h2 id="anm">Anmelden</h2>
         <p>Melde dich mit deinem Lizenzschlüssel für Lehrkräfte an. Als Lehrkraft bist du kostenlos dabei: Du legst hier deine Klassen an und siehst im Buchungstrainer bei jeder Aufgabe die Lösung.</p>
         <form id="anmform" novalidate><div class="zeile"><label class="feld">Lizenzschlüssel<input id="schluessel" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="BT-XXXX-XXXX-XXXX-XXXX" value="${esc(eingabe || "")}"></label>
-        <button class="btn primary" id="anmok" type="submit">Anmelden</button></div>${m}</form></section>
+        <button class="btn primary" id="anmok" type="submit">Anmelden</button></div>${m}</form>
+        <div class="knoepfe"><button type="button" class="linkbtn" id="lokalweg" aria-describedby="lokalhinweis">Lokale Daten löschen</button></div>${LOKAL_HINWEIS}</section>
         <footer class="foot"><a href="index.html">Zum Buchungstrainer</a> · Keine Namen, kein Tracking.</footer>`;
       if (T) T.bannerBinden();
+      lokalBinden();
       document.getElementById("anmform").onsubmit = async ev => { ev.preventDefault(); if (laeuft) return; laeuft = true; const b = document.getElementById("anmok"); b.textContent = "Prüfe …"; b.setAttribute("aria-busy", "true"); try { await anmelden(document.getElementById("schluessel").value); } finally { laeuft = false; } };
       return;
     }
@@ -127,7 +140,7 @@
       <div class="plaetze"><span class="zahl" id="belegt">${L.belegt} von ${L.plaetze}</span><span>Plätzen belegt</span></div>
       <div class="balken${voll ? " voll" : ""}" role="img" aria-label="${L.belegt} von ${L.plaetze} Plätzen belegt"><i style="width:${pz}%"></i></div>
       <p class="small muted">${voll ? "Alle Plätze sind belegt. Gib Plätze einer Klasse frei, wenn Geräte gewechselt haben. " : ""}Gültig bis ${esc(datumAT(L.gueltig_bis))} · Schlüssel …-${esc(L.hinweis)}${L.schule ? " · " + esc(L.schule) : ""}</p>
-      <div class="knoepfe"><a class="linkbtn" href="index.html">Zum Buchungstrainer</a><button type="button" class="linkbtn" id="abmelden">Abmelden</button></div>${m}</section>
+      <div class="knoepfe"><a class="linkbtn" href="index.html">Zum Buchungstrainer</a><button type="button" class="linkbtn" id="abmelden">Abmelden</button><button type="button" class="linkbtn" id="lokalweg" aria-describedby="lokalhinweis">Lokale Daten löschen</button></div>${m}${LOKAL_HINWEIS}</section>
       ${daten.klassen.map(klasseHtml).join("")}
       <section class="card" aria-labelledby="nk"><h2 id="nk">Neue Klasse</h2>
         ${daten.klassen.length >= L.max_klassen ? `<p>Du hast ${L.max_klassen} Klassen. Lösche zuerst eine Klasse.</p>` : `<form id="neuform" novalidate><div class="zeile"><label class="feld">Name der Klasse<input id="kname" maxlength="40" placeholder="z. B. 2AK" autocomplete="off"></label>
@@ -142,6 +155,7 @@
     try { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch (e) { return false; }
   }
   function binden() {
+    lokalBinden();
     const ab = document.getElementById("abmelden");
     if (ab) ab.onclick = async () => {
       if (!confirm("Auf diesem Gerät abmelden?")) return;

@@ -149,3 +149,13 @@ html.bf-kontrast #bmchrome .btn:disabled,html.bf-kontrast #bmchrome .bm-nav:disa
 .app-menu a{color:var(--accent,#1d5f63);font-weight:600;text-decoration:underline;text-underline-offset:2px;min-height:44px;display:inline-flex;align-items:center}
 .app-menu .bf-im-menue{float:none;margin:0}
 html.bf-kontrast .vidbox .ki-stimme{color:#fff}
+
+/* Rechtsseiten (impressum.html, datenschutz.html, barrierefreiheit.html): hoher Kontrast und größere Schrift gelten auch dort */
+html.bf-kontrast main,html.bf-kontrast .kontakt,html.bf-kontrast article.doc{box-shadow:none!important}
+html.bf-kontrast main{border:2px solid #333}
+html.bf-kontrast .entwurf,html.bf-kontrast .entwurf-banner,html.bf-kontrast .angabe-offen{color:#000!important;border-color:#000!important}
+html.bf-kontrast .stand,html.bf-kontrast .sub,html.bf-kontrast .ort,html.bf-kontrast footer{color:#262626!important}
+html.bf-kontrast kbd{border-color:#000;background:#fff}
+html.bf-gross footer{font-size:1rem}
+html.bf-gross main.wrap h1,html.bf-gross main.wrap p,html.bf-gross main.wrap li,html.bf-gross main.wrap td{overflow-wrap:anywhere;hyphens:auto}
+html.bf-gross main.wrap h1{font-size:clamp(1.5rem,7vw,2.1rem)}
