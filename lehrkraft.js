@@ -159,8 +159,10 @@
     const ab = document.getElementById("abmelden");
     if (ab) ab.onclick = async () => {
       if (!confirm("Auf diesem Gerät abmelden?")) return;
-      await post("/api/release.php", { token: ls.get(K_TOK), geraet: geraet() });
-      abmeldenLokal(); meldung = { art: "ok", text: "Du bist abgemeldet." }; zeichnen();
+      const j = await post("/api/release.php", { token: ls.get(K_TOK), geraet: geraet() });
+      // Nur abmelden, wenn der Server den Platz freigegeben hat (oder das Token dort schon ungültig ist); sonst bliebe der Geräte-Hash am Server stehen.
+      if (!(j.ok || ["freigegeben", "token_ungueltig", "ungueltig"].includes(j.fehler))) { meldung = { art: "err", text: `Abmelden hat nicht geklappt, du bist weiter angemeldet. ${text(j.fehler)}` }; zeichnen(); const b = document.getElementById("abmelden"); if (b) b.focus(); return; }
+      abmeldenLokal(); meldung = { art: "ok", text: "Du bist abgemeldet. Der Platz ist frei." }; zeichnen();
     };
     const nf = document.getElementById("neuform");
     if (nf) nf.onsubmit = async ev => {
