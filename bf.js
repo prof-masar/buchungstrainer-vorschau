@@ -21,6 +21,7 @@
     LINKS.erklaerung = url(K.barrierefreiheit, "barrierefreiheit.html");
     LINKS.impressum = url(K.impressum, "impressum.html");
     LINKS.datenschutz = url(K.datenschutz, "datenschutz.html");
+    LINKS.produkt = url(K.produktbeschreibung, "produktbeschreibung.html");
     LINKS.kontakt = (typeof K.support === "string" && /^[^@\s]+@[^@\s]+$/.test(K.support)) ? K.support : "kontakt@profmasar.at";
   }
   linksLesen();
@@ -302,6 +303,7 @@
       '<a href="' + LINKS.erklaerung + '" target="_blank" rel="noopener">Barrierefreiheit (Erklärung)</a> · ' +
       '<a href="' + LINKS.impressum + '" target="_blank" rel="noopener">Impressum</a> · ' +
       '<a href="' + LINKS.datenschutz + '" target="_blank" rel="noopener">Datenschutz</a> · ' +
+      '<a href="' + LINKS.produkt + '" target="_blank" rel="noopener">Produktbeschreibung</a> · ' +
       '<a href="mailto:' + LINKS.kontakt + '">Support: ' + LINKS.kontakt + '</a>';
   }
   /* Menü oben (nav.app-menu / nav.menu): dieselben Ziele, jeder Link genau einmal */
@@ -310,6 +312,7 @@
       if (n.dataset.bfMenue) return; n.dataset.bfMenue = "1";
       n.innerHTML = '<a href="' + LINKS.impressum + '" target="_blank" rel="noopener">Impressum</a>' +
         '<a href="' + LINKS.datenschutz + '" target="_blank" rel="noopener">Datenschutz</a>' +
+        '<a href="' + LINKS.produkt + '" target="_blank" rel="noopener">Produktbeschreibung</a>' +
         '<a href="' + LINKS.erklaerung + '" target="_blank" rel="noopener">Barrierefreiheit</a>' +
         '<a href="mailto:' + LINKS.kontakt + '">Support</a>';
     });

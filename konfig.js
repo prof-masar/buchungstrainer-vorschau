@@ -14,6 +14,7 @@ window.BT_KONFIG = {
   // Relative Adressen = Seiten neben der App. Beim Umzug nur hier ändern.
   impressum: "impressum.html",
   datenschutz: "datenschutz.html",
+  produktbeschreibung: "produktbeschreibung.html",
   barrierefreiheit: "barrierefreiheit.html",
   support: "kontakt@profmasar.at",
   // Testmodus: true = KEIN Server. Lizenzen, Klassen und Plätze werden in diesem Browser nachgestellt (lizenz-test.js),
