@@ -77,13 +77,16 @@ body.bf-dlg-offen{overflow:hidden}
 .bf-dlg-fuss{display:flex;justify-content:flex-end;margin-top:10px}
 .bf-dlg-fuss .bf-fertig{min-height:48px;padding:10px 22px;border-radius:12px;border:1px solid #1d5f63;background:#1d5f63;color:#fff;font:700 1rem system-ui,sans-serif;cursor:pointer}
 
-/* Erklärvideos: Hinweis Computerstimme (immer), Transkript (nur mit Schalter) */
-.bf-ki{color:#d5dbe2;font-size:.85rem;margin:-4px 0 8px}
+/* Erklärvideos: Hinweis Computerstimme und Transkript-Knopf (immer) */
+.bf-ki{color:#d5dbe2;font-size:.95rem;margin:-4px 0 8px;line-height:1.4} /* #d5dbe2 auf dem dunklen Videohintergrund > 4,5:1 */
+html.bf-kontrast .bf-ki{color:#fff}
 .vidmodal.bf-mit-transkript{align-items:flex-start;overflow:auto}
 .vidmodal.bf-mit-transkript .vidbox{max-width:min(960px,calc((100vh - 300px) * 16 / 9));min-width:min(100%,560px);margin:0 auto}
-.bf-transkript{margin-top:10px;background:#fff;color:#1d2430;border-radius:10px;padding:4px 14px 10px}
-.bf-transkript summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
-.bf-transkript-text{max-height:32vh;overflow:auto;padding-right:6px}
+.bf-transkript{margin-top:8px;color:#d5dbe2;padding:0}
+.bf-transkript[open]{background:#fff;color:#1d2430;border-radius:10px;padding:4px 14px 10px}
+.bf-transkript summary{cursor:pointer;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:2px;padding:0 8px;border-radius:8px;background:rgba(20,24,30,.92);color:#d5dbe2}
+.bf-transkript[open] summary{display:flex;font-weight:700;text-decoration:none}
+.bf-transkript-text{max-height:32vh;overflow:auto;padding-right:6px;color:#1d2430}
 .bf-transkript-text h3{font-size:1rem;margin:10px 0 2px}
 .bf-transkript-text p{margin:0 0 6px}
 .bf-ki-klein{color:#4a5568;font-size:.88rem}

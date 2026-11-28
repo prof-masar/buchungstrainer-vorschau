@@ -4,8 +4,10 @@
      Fenstern, Rückmeldungen über aria-live, ARIA-Namen, Überschriften,
      Textalternativen für Belege, Links zu Barrierefreiheit/Impressum/Datenschutz
    - Schalter „Barrierefreiheit“ (standardmäßig aus, nur lokal gespeichert):
-     größere Schrift, hoher Kontrast, weniger Bewegung, Untertitel und
-     Transkript zu den Erklärvideos.
+     größere Schrift, hoher Kontrast, weniger Bewegung; das Transkript
+     der Erklärvideos wird dabei nur automatisch aufgeklappt.
+   - Immer: Untertitelspur (WebVTT, standardmäßig aus) und Knopf „Transkript“,
+     Hinweis „Sprecherstimme computergeneriert“ im Text der Seite.
    Keine Cookies, kein Tracking, keine Audioausgabe. Alle Pfade relativ,
    damit ein Umzug auf einen anderen Webspace nur ein Kopiervorgang ist.
    ===================================================================== */
@@ -22,7 +24,7 @@
     ["schrift", "Größere Schrift", "Texte und Knöpfe werden etwa ein Fünftel größer."],
     ["kontrast", "Hoher Kontrast", "Schwarze Schrift, kräftige Rahmen, unterstrichene Links."],
     ["bewegung", "Weniger Bewegung", "Keine Animationen, kein Konfetti, kein weiches Scrollen."],
-    ["untertitel", "Untertitel und Transkript", "Bei den Erklärvideos: Untertitelspur und der ganze Sprechtext unter dem Video."]
+    ["untertitel", "Transkript automatisch einblenden", "Beim Öffnen eines Erklärvideos steht der Sprechtext schon offen. Die Untertitelspur im Player und der Knopf „Transkript“ sind immer da."]
   ];
   var root = document.documentElement;
   var istBeamer = /\bbeamer\b/.test(document.body ? document.body.className : "") || /beamer\.html/i.test(location.pathname);
@@ -323,7 +325,7 @@
     }).join("");
     return '<div class="bf-dlg-box" role="dialog" aria-modal="true" aria-labelledby="bf-dlg-titel" aria-describedby="bf-dlg-text">' +
       '<div class="bf-dlg-kopf"><h2 id="bf-dlg-titel">Barrierefreiheit</h2><button type="button" class="bf-zu" id="bf-zu" aria-label="Fenster schließen">Schließen ✕</button></div>' +
-      '<p id="bf-dlg-text" class="bf-hilfe">Tastatur, Screenreader, starke Kontraste und Zoom bis 200 % funktionieren immer. Mit dem Schalter kommen dazu:</p>' +
+      '<p id="bf-dlg-text" class="bf-hilfe">Tastatur, Screenreader, starke Kontraste und Zoom bis 200 % funktionieren immer. Untertitel und Transkript der Erklärvideos sind immer erreichbar. Mit dem Schalter kommen dazu:</p>' +
       '<button type="button" class="bf-schalter" id="bf-schalter" role="switch" aria-checked="' + (E.an ? "true" : "false") + '"><span class="bf-schalter-txt">Barrierefreiheit</span><span class="bf-bahn" aria-hidden="true"><span class="bf-punkt"></span></span><span class="bf-zustand" aria-hidden="true">' + (E.an ? "an" : "aus") + '</span></button>' +
       '<fieldset class="bf-teile" id="bf-teile"' + (E.an ? "" : " hidden") + '><legend>Das ist eingeschaltet</legend>' + teile + '</fieldset>' +
       '<p class="bf-hilfe">Die Einstellung bleibt nur auf diesem Gerät gespeichert. Es wird nichts übertragen.</p>' +
@@ -390,30 +392,35 @@
       kopf.parentNode.insertBefore(hinweis, kopf.nextSibling);
     }
     var key = videoSchluessel(v); if (key) v.dataset.bfSrc = key;
-    var an = aktiv("untertitel");
-    var alt = box.querySelector(".bf-transkript"), tr = v.querySelector("track.bf-track");
-    if (!an) { if (alt) alt.remove(); if (tr) tr.remove(); m.classList.remove("bf-mit-transkript"); return; }
-    if (alt && alt.dataset.key === key && tr) return;
+    var autoOffen = aktiv("untertitel");
+    var alt = box.querySelector(".bf-transkript");
+    if (alt && alt.dataset.key === key) { alt.open = autoOffen; transkriptLayout(m, alt); return; }
     ladeTranskripte().then(function (t) {
-      if (!aktiv("untertitel") || !v.isConnected) return;
+      if (!v.isConnected) return;
       var info = t[key]; if (!info) return;
       if (!v.querySelector("track.bf-track")) {
         var track = document.createElement("track");
         track.className = "bf-track"; track.kind = "subtitles"; track.srclang = "de"; track.label = "Deutsch (Sprechtext)"; track.src = info.vtt;
+        // nicht default: Untertitel sind im Bild eingebrannt, sonst stünden sie doppelt
         v.appendChild(track);
+        if (v.textTracks && v.textTracks.length) { try { v.textTracks[v.textTracks.length - 1].mode = "disabled"; } catch (e) { } }
       }
-      if (!box.querySelector(".bf-transkript")) {
-        var d = document.createElement("details");
-        d.className = "bf-transkript"; d.dataset.key = key; d.open = true;
-        d.innerHTML = '<summary>Transkript: ' + esc(info.titel) + '</summary><div class="bf-transkript-text" tabindex="0" role="region" aria-label="Transkript ' + esc(info.titel) + '">' +
-          '<p class="bf-ki-klein">Sprecherstimme computergeneriert. Im Video sind Untertitel eingeblendet; hier steht der ganze Sprechtext.</p>' +
+      var d = box.querySelector(".bf-transkript");
+      if (!d) {
+        d = document.createElement("details");
+        d.className = "bf-transkript"; d.dataset.key = key;
+        d.innerHTML = '<summary>Transkript</summary><div class="bf-transkript-text" tabindex="0" role="region" aria-label="Transkript ' + esc(info.titel) + '">' +
+          '<p class="bf-ki-klein">Sprecherstimme computergeneriert. Im Video sind Untertitel eingeblendet; hier steht der ganze Sprechtext zu „' + esc(info.titel) + '“.</p>' +
           info.szenen.map(function (s) { return "<h3>" + esc(s.titel) + "</h3><p>" + esc(s.text) + "</p>"; }).join("") + "</div>";
         var buehne = box.querySelector(".vidbuehne") || v;
         buehne.parentNode.insertBefore(d, buehne.nextSibling);
-      }
-      m.classList.add("bf-mit-transkript");
+        d.addEventListener("toggle", function () { transkriptLayout(m, d); });
+      } else { d.dataset.key = key; }
+      d.open = autoOffen;
+      transkriptLayout(m, d);
     });
   }
+  function transkriptLayout(m, d) { if (m) m.classList.toggle("bf-mit-transkript", !!(d && d.open)); }
 
   /* ---------- Beobachter ---------- */
   var rafGeplant = false;
