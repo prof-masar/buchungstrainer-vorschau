@@ -510,13 +510,18 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 .qs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .qs-kachel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 8px;border:2px solid #dfe4ea;background:#fff;border-radius:12px;padding:8px 10px;color:inherit;min-width:0}
 .qs-kachel-wahl{appearance:none;border:0;background:transparent;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0;grid-column:1}
-.qs-kachel:hover,.qs-kachel:focus-within{border-color:var(--accent,#2f6f73)}
-.qs-kachel-wahl:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:1px}
+@media (hover: hover){
+  .qs-kachel:hover{border-color:var(--accent,#2f6f73)}
+  .qs-video:hover{background:#e8f6ee}
+}
+.qs-kachel-wahl:focus,.qs-video:focus{outline:none}
+.qs-kachel-wahl:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
+.qs-video:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
 .qs-kachel.an{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .qs-kachel h3{margin:0;font-size:16px;line-height:1.25;font-weight:800}
 .qs-kachel p{margin:4px 0 0;font-size:13px;color:#5d6778}
 .qs-video{appearance:none;border:1px solid var(--accent,#2f6f73);background:#fff;color:var(--accent,#2f6f73);border-radius:8px;padding:3px 8px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;align-self:end}
-.qs-video:hover,.qs-video:focus-visible{background:#e8f6ee;outline:3px solid var(--accent,#2f6f73);outline-offset:1px}
+
 .viddauer{color:#cfd6dc;font-weight:500;font-size:0.9rem;margin-right:auto}
 .qs-zahl{margin:0;padding:8px 12px;border:1px solid #e2e6eb;border-radius:12px;background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;flex:1 1 22rem}
 .qs-zahl-label{margin:0;font-weight:700}
@@ -561,7 +566,7 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="bema-gen.js?v=2026112806"></script>
+<script src="bema-gen.js?v=2026112807"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1229,11 +1234,18 @@ function qsStartLeisteWeg() {
   document.body.classList.remove("qs-start-sicht");
   if (typeof app === "function" && app()) app().classList.remove("qs-start");
 }
+function qsKeinKachelAutofokus() {
+  const el = document.activeElement;
+  if (!el || !el.closest || !el.closest(".qs-kachel, .ls-thema")) return;
+  const tastatur = typeof el.matches === "function" && el.matches(":focus-visible");
+  if (!tastatur) { try { el.blur(); } catch (e) { } }
+}
 function qsStartLeisteSetzen() {
   document.body.classList.add("qs-start-sicht");
   if (typeof app === "function" && app()) app().classList.add("qs-start");
   const st = app() && app().querySelector(".sticky");
   if (st) document.body.appendChild(st);
+  qsKeinKachelAutofokus();
 }
 
 function qsVideoKnoepfeBinden(wurzel) {
