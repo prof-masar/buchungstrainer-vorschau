@@ -13,12 +13,18 @@
    ===================================================================== */
 (function () {
   "use strict";
-  var LINKS = {
-    erklaerung: "barrierefreiheit.html",
-    impressum: "https://profmasar.at/impressum.html",
-    datenschutz: "https://profmasar.at/datenschutz.html",
-    kontakt: "kontakt@profmasar.at"
-  };
+  /* Linkziele kommen aus konfig.js (window.BT_KONFIG: impressum, datenschutz, barrierefreiheit, support). Fallback = Seiten neben der App. */
+  var LINKS = {};
+  function linksLesen() {
+    var K = window.BT_KONFIG || {};
+    var url = function (u, std) { return (typeof u === "string" && /^(https?:\/\/|[\w./-]+\.html$)/.test(u)) ? u : std; };
+    LINKS.erklaerung = url(K.barrierefreiheit, "barrierefreiheit.html");
+    LINKS.impressum = url(K.impressum, "impressum.html");
+    LINKS.datenschutz = url(K.datenschutz, "datenschutz.html");
+    LINKS.kontakt = (typeof K.support === "string" && /^[^@\s]+@[^@\s]+$/.test(K.support)) ? K.support : "kontakt@profmasar.at";
+  }
+  linksLesen();
+  var KI_SATZ = "Die Stimme in diesem Erklärvideo ist computergenerierte (KI-)Sprache, es spricht keine reale Person.";
   var KEY = "bt-barrierefreiheit";
   var TEILE = [
     ["schrift", "Größere Schrift", "Texte und Knöpfe werden etwa ein Fünftel größer."],
@@ -278,10 +284,11 @@
       var st = bl.querySelector(".stempel[aria-label]"); if (st) { st.removeAttribute("aria-label"); var sr = document.createElement("span"); sr.className = "bf-sr"; sr.textContent = "Belegsymbol "; st.insertBefore(sr, st.firstChild); }
     });
     document.querySelectorAll(".beleg-frame img:not([alt]), .vidthumb img:not([alt])").forEach(function (img) { img.setAttribute("alt", ""); });
-    // Kopfbereich: Knopf „Barrierefreiheit“
+    // Kopfbereich: Menü und Knopf „Barrierefreiheit“
+    menueFuellen();
     knoepfeEinbauen();
     // Fußzeile: Links zu Barrierefreiheit, Impressum, Datenschutz, Kontakt
-    document.querySelectorAll("footer.foot").forEach(function (f) {
+    document.querySelectorAll("footer.foot, footer.bf-fuss").forEach(function (f) {
       if (f.querySelector(".bf-rlinks")) return;
       var n = document.createElement("nav"); n.className = "bf-rlinks"; n.setAttribute("aria-label", "Barrierefreiheit und Rechtliches");
       n.innerHTML = linksHtml(); f.appendChild(n);
@@ -292,10 +299,20 @@
   }
   function linksHtml() {
     return '<button type="button" class="bf-linkknopf bf-oeffnen">Barrierefreiheit einstellen</button> · ' +
-      '<a href="' + LINKS.erklaerung + '" target="_blank" rel="noopener">Erklärung zur Barrierefreiheit</a> · ' +
+      '<a href="' + LINKS.erklaerung + '" target="_blank" rel="noopener">Barrierefreiheit (Erklärung)</a> · ' +
       '<a href="' + LINKS.impressum + '" target="_blank" rel="noopener">Impressum</a> · ' +
       '<a href="' + LINKS.datenschutz + '" target="_blank" rel="noopener">Datenschutz</a> · ' +
-      '<a href="mailto:' + LINKS.kontakt + '">Kontakt: ' + LINKS.kontakt + '</a>';
+      '<a href="mailto:' + LINKS.kontakt + '">Support: ' + LINKS.kontakt + '</a>';
+  }
+  /* Menü oben (nav.app-menu / nav.menu): dieselben Ziele, jeder Link genau einmal */
+  function menueFuellen() {
+    document.querySelectorAll("nav.app-menu").forEach(function (n) {
+      if (n.dataset.bfMenue) return; n.dataset.bfMenue = "1";
+      n.innerHTML = '<a href="' + LINKS.impressum + '" target="_blank" rel="noopener">Impressum</a>' +
+        '<a href="' + LINKS.datenschutz + '" target="_blank" rel="noopener">Datenschutz</a>' +
+        '<a href="' + LINKS.erklaerung + '" target="_blank" rel="noopener">Barrierefreiheit</a>' +
+        '<a href="mailto:' + LINKS.kontakt + '">Support</a>';
+    });
   }
   var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="6.6" r="1.6" fill="currentColor"/><path d="M6.8 9.4c1.7.5 3.4.8 5.2.8s3.5-.3 5.2-.8M12 10.2v3.6M12 13.8l-2.4 4.6M12 13.8l2.4 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function knopf(extraKlasse) {
@@ -308,8 +325,10 @@
     return b;
   }
   function knoepfeEinbauen() {
+    var menue = document.querySelector("header.top nav.app-menu, header.top nav.menu");
     var kopf = document.querySelector("header.top .wrap");
-    if (kopf && !istBeamer && !kopf.querySelector(".bf-knopf")) kopf.insertBefore(knopf("bf-im-kopf"), kopf.firstChild);
+    if (menue && !istBeamer) { if (!menue.querySelector(".bf-knopf")) menue.appendChild(knopf("bf-im-menue")); }
+    else if (kopf && !istBeamer && !kopf.querySelector(".bf-knopf")) kopf.insertBefore(knopf("bf-im-kopf"), kopf.firstChild);
     var lk = document.querySelector("#lehrerstart .ls-kopf");
     if (lk && !lk.querySelector(".bf-knopf")) lk.insertBefore(knopf("bf-im-kopf bf-ls"), lk.firstChild);
     // Beamer: in der Zoom-Leiste (über „Zoom“ in der dunklen Leiste), damit die Kopfleiste für die Lehrkraft unverändert bleibt
@@ -387,8 +406,9 @@
     var v = m.querySelector("video"); var box = m.querySelector(".vidbox");
     if (!v || !box) return;
     var kopf = box.querySelector(".vidkopf");
-    if (kopf && !box.querySelector(".bf-ki")) {
-      var hinweis = document.createElement("div"); hinweis.className = "bf-ki"; hinweis.textContent = "Sprecherstimme computergeneriert";
+    // KI-Hinweis genau einmal je Video: der Satz steht schon im Fenster der App (.ki-stimme). Fehlt er, kommt derselbe Satz hierher, nie ein zweiter.
+    if (kopf && !box.querySelector(".ki-stimme")) {
+      var hinweis = document.createElement("p"); hinweis.className = "ki-stimme"; hinweis.textContent = KI_SATZ;
       kopf.parentNode.insertBefore(hinweis, kopf.nextSibling);
     }
     var key = videoSchluessel(v); if (key) v.dataset.bfSrc = key;
@@ -410,7 +430,7 @@
         d = document.createElement("details");
         d.className = "bf-transkript"; d.dataset.key = key;
         d.innerHTML = '<summary>Transkript</summary><div class="bf-transkript-text" tabindex="0" role="region" aria-label="Transkript ' + esc(info.titel) + '">' +
-          '<p class="bf-ki-klein">Sprecherstimme computergeneriert. Im Video sind Untertitel eingeblendet; hier steht der ganze Sprechtext zu „' + esc(info.titel) + '“.</p>' +
+          '<p class="bf-ki-klein">Im Video sind Untertitel eingeblendet; hier steht der ganze Sprechtext zu „' + esc(info.titel) + '“.</p>' +
           info.szenen.map(function (s) { return "<h3>" + esc(s.titel) + "</h3><p>" + esc(s.text) + "</p>"; }).join("") + "</div>";
         var buehne = box.querySelector(".vidbuehne") || v;
         buehne.parentNode.insertBefore(d, buehne.nextSibling);

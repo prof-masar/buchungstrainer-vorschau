@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -110,7 +111,7 @@ footer a{color:inherit;font-weight:600}
 """.strip()
 
 
-def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf: bool) -> str:
+def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf: bool, bf_url: str = "") -> str:
     if variante == "app":
         home_href, home_text = "index.html", "Zurück zum Buchungstrainer"
         marke, ort = "Buchungstrainer", "Rechnungswesen"
@@ -130,8 +131,12 @@ def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf
     ):
         cur = ' aria-current="page"' if aktuelle == key else ""
         nav.append(f'<a href="{href}"{cur}>{label}</a>')
+    if bf_url:
+        cur = ' aria-current="page"' if aktuelle == "barrierefreiheit" else ""
+        nav.append(f'<a href="{e(bf_url)}"{cur}>Barrierefreiheit</a>')
     nav.append('<a href="mailto:kontakt@profmasar.at">Support</a>')
     nav_html = "\n      ".join(nav)
+    bf_fuss = f'<a href="{e(bf_url)}">Barrierefreiheit</a>' if bf_url else ""
     return f"""<!DOCTYPE html>
 <html lang="de-AT">
 <head>
@@ -167,6 +172,7 @@ def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf
     <nav aria-label="Rechtliches und Support">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
+      {bf_fuss}
       <a href="mailto:kontakt@profmasar.at">Support: kontakt@profmasar.at</a>
     </nav>
     <span>Kein Tracking, keine Werbung.</span>
@@ -206,11 +212,11 @@ def entwurf_banner(d: dict, extra: list[str] | None = None) -> str:
     weitere = extra or []
     items = "".join(f"<li>{e(x)}</li>" for x in pflicht + weitere)
     liste = f"<p>Noch offene Pflichtangaben:</p><ul>{items}</ul>" if items else "<p>Die Pflichtangaben sind eingetragen, die Seite bleibt ein Entwurf, bis Stefan sie freigibt.</p>"
-    return f"""<aside class="entwurf-banner" role="status">
+    return f"""<div class="entwurf-banner" role="status">
   <strong>Entwurf – noch nicht zur Veröffentlichung</strong>
   <p>Pflichtangaben dürfen nicht erfunden werden. Die gelb markierten Felder füllt Stefan. Erst danach darf diese Seite live gehen.</p>
   {liste}
-</aside>
+</div>
 """
 
 
@@ -352,14 +358,13 @@ def datenschutz_body(d: dict) -> str:
 
     login = ""
     if d.get("lehrer_login_aktiv"):
-        konto = ds_luecke(d, "loeschfristen.lehrer_konto_inaktivitaet", "Löschfrist bei Inaktivität des Lehrer-Kontos")
         login = f"""
   <h3>2.7 Lehrer-Anmeldung per E-Mail-Link</h3>
   <ul>
     <li><strong>Daten:</strong> E-Mail-Adresse der Lehrkraft, Einmal-Link (am Server nur als Hash, zeitlich begrenzt), Sitzungsschlüssel (nur als Hash), gespeicherte Klassen und „Letzte Stunden“ (ohne Namen von Schülerinnen und Schülern).</li>
     <li><strong>Zweck:</strong> Klassen und letzte Stunden auf mehreren Geräten gleich haben. Ohne Anmeldung bleibt alles auf dem Gerät. Der Link wird per E-Mail von kontakt@profmasar.at über den Mailserver meines Hosters gesendet.</li>
     <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Nutzung der Anmeldefunktion auf Wunsch der Lehrkraft).</li>
-    <li><strong>Dauer:</strong> bis die Lehrkraft das Konto löschen lässt, spätestens {konto}.</li>
+    <li><strong>Dauer:</strong> bis die Lehrkraft das Konto löschen lässt, sonst <strong>365 Tage nach der letzten Anmeldung oder dem letzten Abgleich</strong>. Die Anmeldesitzung selbst endet nach 90 Tagen.</li>
     <li><strong>Verantwortlich:</strong> ich.</li>
   </ul>
 """
@@ -373,22 +378,19 @@ def datenschutz_body(d: dict) -> str:
 """
 
     steuer = wert(d.get("steuerberatung"))
-    steuer_html = f"<li>{e(steuer)}</li>" if steuer else (
-        f"<li>{offen('Steuerberatung/Buchhaltung, falls vorhanden', entwurf, streichbar=True)}</li>" if entwurf else ""
-    )
+    # Optionale Angaben (Steuerberatung, Sprachdienst, Zahlungsweg): leer = Zeile entfällt, kein sichtbarer Platzhalter.
+    steuer_html = f"<li>{e(steuer)}</li>" if steuer else ""
     sprache = wert(d.get("sprachdienst"))
     sprache_satz = (
         f"Erklärvideos mit Computerstimme: Die Stimme wurde vorab erstellt; dabei gehen keine Daten von dir an den Sprachdienst. Dienst: {e(sprache)}."
         if sprache else
-        f"Erklärvideos mit Computerstimme: Die Stimme wurde vorab erstellt; dabei gehen keine Daten von dir an den Sprachdienst.{(' ' + offen('Name des Sprachdienstes', entwurf)) if entwurf else ''}"
+        "Erklärvideos mit Computerstimme: Die Stimme wurde vorab erstellt; dabei gehen keine Daten von dir an den Sprachdienst."
     )
     extra_offen = []
     if not wert((d.get("loeschfristen") or {}).get("serverprotokolle")):
         extra_offen.append("Löschfrist der Server-Protokolle beim Hoster")
     if not wert(ha.get("rechenzentrum")):
         extra_offen.append("Rechenzentrum-Standort des Hosters")
-    if not wert(d.get("sprachdienst")):
-        extra_offen.append("Name des Sprachdienstes der Computerstimme")
 
     rz = feld(ha.get("rechenzentrum"), "Standort laut Auskunft des Hosters, EU/EWR bestätigen", entwurf)
     uav = feld(ha.get("unterauftragsverarbeiter"), "Unterauftragsverarbeiter laut Liste des Hosters", entwurf)
@@ -436,35 +438,39 @@ def datenschutz_body(d: dict) -> str:
     <li><strong>Herkunft:</strong> von der Schule selbst oder über den Marktplatz Lernapps (OeAD im Auftrag des BMB). Dort bestellt die Schule; ich bekomme die für die Lieferung nötigen Daten übermittelt (Art. 14 DSGVO).</li>
     <li><strong>Zweck:</strong> Lizenz liefern, Rechnung stellen bzw. über den Marktplatz abrechnen, Support, Buchhaltung.</li>
     <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertrag mit der Schule), für Ansprechpersonen lit. f (berechtigtes Interesse an der Vertragsabwicklung), für Rechnungen und Buchhaltung lit. c (rechtliche Verpflichtung).</li>
-    <li><strong>Dauer:</strong> Rechnungen, Belege und Buchhaltungsunterlagen <strong>sieben Jahre</strong> ab Ende des Kalenderjahres, länger nur, solange sie für ein anhängiges Abgabenverfahren von Bedeutung sind (§ 132 Abs. 1 BAO). Übrige Bestelldaten bis {ds_luecke(d, "loeschfristen.uebrige_bestelldaten", "Frist für übrige Bestelldaten")}.</li>
+    <li><strong>Dauer:</strong> Rechnungen, Belege, Buchhaltungsunterlagen und die übrigen Bestelldaten <strong>sieben Jahre</strong> ab Ende des Kalenderjahres, länger nur, solange sie für ein anhängiges Abgabenverfahren von Bedeutung sind (§ 132 Abs. 1 BAO). Unbestätigte Bestellungen über den Direktkanal lösche ich nach <strong>7 Tagen</strong>.</li>
     <li><strong>Verantwortlich:</strong> ich. Die Namen und E-Mail-Adressen der Schülerinnen, Schüler und Lehrpersonen aus der Bestell-Liste des Marktplatzes verwende ich nur, um die Lizenzinformationen zuzustellen (dafür bin ich Auftragsverarbeiter, Abschnitt 1) und speichere sie nicht länger als dafür nötig.</li>
-    <li>Zahlungen: Bei Marktplatz-Bestellungen rechnet der Marktplatz ab.{(" " + offen("bei Direktverkauf: Rechnung per E-Mail, Zahlung per Überweisung; keine Zahlungsdienstleister", entwurf, streichbar=True)) if entwurf else ""}</li>
+    <li>Zahlungen: Bei Marktplatz-Bestellungen rechnet der Marktplatz ab.{(" " + e(wert(d.get("zahlungsweg")))) if wert(d.get("zahlungsweg")) else ""}</li>
   </ul>
 
-  <h3>2.4 Lizenzprüfung: Klassencode, Schulcode und Geräte-Hash</h3>
+  <h3>2.4 Lizenzprüfung: Schlüssel, Klassencode und Geräte-Hash</h3>
   <ul>
-    <li><strong>Daten:</strong> Der Code selbst wird auf dem Server nur als nicht umkehrbarer Hash gespeichert (zusätzlich die letzten vier Zeichen zum Wiedererkennen). Dazu eine Notiz zur Lizenz (z. B. Schule und Klasse, keine Schülernamen), Gültigkeit und Platzzahl. Dein Gerät erzeugt beim ersten Einlösen eine <strong>zufällige Kennung</strong> (keine Hardware-ID). Der Server speichert davon nur einen Hash, das Datum der Freischaltung und das Datum der letzten Online-Prüfung (ohne Uhrzeit). Die App erhält ein signiertes Token, das höchstens 28 Tage gilt und im Browser liegt.</li>
+    <li><strong>Daten:</strong> Der Lizenzschlüssel und der Klassencode werden auf dem Server nur als nicht umkehrbarer Hash gespeichert (zusätzlich die letzten vier Zeichen zum Wiedererkennen). Dazu eine Notiz zur Lizenz (z. B. Schule und Klasse, keine Schülernamen), Gültigkeit, Rolle (Lehrkraft oder Schüler) und die Platzzahl. Eine Lehrkraft-Lizenz kann mehrere Klassen haben. Jede Klasse hat einen Namen (z. B. „2AK“, keine Schülernamen), eine Platzzahl (Standard: 30 Schülergeräte je Lehrkraft-Lizenz) und einen Klassencode. Die Lehrkraft gibt den Klassencode an die Schülerinnen und Schüler weiter. Dein Gerät erzeugt beim ersten Einlösen eine <strong>zufällige Kennung</strong> (keine Hardware-ID). Der Server speichert davon nur einen Hash, das Datum der Freischaltung und das Datum der letzten Online-Prüfung (ohne Uhrzeit) sowie – wenn du über einen Klassencode kommst – die Zuordnung zur Klasse. Die App erhält ein signiertes Token, das höchstens 28 Tage gilt und im Browser liegt.</li>
     <li><strong>Zweck:</strong> prüfen, ob eine Lizenz gültig ist und ob freie Plätze da sind; Missbrauch verhindern. Die Lizenz funktioniert dadurch auch offline.</li>
     <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Lizenzvertrag), ergänzend lit. f (Schutz vor Missbrauch).</li>
-    <li><strong>Dauer:</strong> bis zum Ende der Lizenz (31. August) und danach höchstens {ds_luecke(d, "loeschfristen.geraete_hashes_nach_lizenzende", "Löschfrist, Vorschlag: 30 Tage")}. Dann lösche ich Gerät-Hashes und Zähler. Die Lizenz-Notiz bleibt als Bestellunterlage nach 2.3.</li>
-    <li><strong>Kurzzeitiger Zähler gegen Missbrauch:</strong> Zu viele Anfragen in kurzer Zeit werden begrenzt. Dafür nutze ich deine IP-Adresse nur kurz (höchstens 15 Minuten) und nur in verschlüsselter Form (Hash); sie wird nicht im Klartext gespeichert.</li>
-    <li><strong>Hinweis:</strong> Die zufällige Kennung und der Hash sind Online-Kennungen und können sich auf eine Person beziehen. Ich behandle sie deshalb wie personenbezogene Daten.</li>
+    <li><strong>Dauer:</strong> Geräte-Hashes und Klassencode-Hashes lösche ich <strong>30 Tage nach dem Lizenzende</strong> (in der Regel 31. August). Testschlüssel (BT-TEST-…) gelten höchstens 30 Tage und werden <strong>30 Tage nach ihrem Ende vollständig gelöscht</strong>. Der Lizenz-Datensatz selbst (ohne Geräte-Hashes) bleibt als Bestellunterlage nach 2.3. Die Zählsummen stehen in Abschnitt 2.5 und werden später gelöscht, nicht zusammen mit den Geräte-Hashes.</li>
+    <li><strong>Kurzzeitiger Zähler gegen Missbrauch:</strong> Zu viele Anfragen in kurzer Zeit werden begrenzt. Dafür nutze ich deine IP-Adresse nur kurz (höchstens <strong>15 Minuten</strong>) und nur als Hash (HMAC über Bereich, IP und 15-Minuten-Fenster); sie wird nicht im Klartext gespeichert. Die Zeile wird nach 15 Minuten gelöscht.</li>
+    <li><strong>Hinweis:</strong> Die zufällige Kennung, der Geräte-Hash und der Klassencode sind Online-Kennungen und können sich auf eine Person beziehen. Ich behandle sie deshalb wie personenbezogene Daten.</li>
     <li><strong>Verantwortlich:</strong> ich.</li>
   </ul>
 
-  <h3>2.5 Anonyme Zählung für Berichte an den Marktplatz Lernapps</h3>
+  <h3>2.5 Zählung für Berichte an den Marktplatz Lernapps</h3>
   <ul>
-    <li><strong>Was gezählt wird:</strong> wie viele Geräte je Code aktiviert wurden und wie oft die App pro Tag aufgerufen wird; nur als Summen.</li>
-    <li><strong>Was nicht passiert:</strong> keine Speicherung von IP-Adressen, keine Cookies, keine Gerätekennung, keine Zuordnung zu Personen.</li>
-    <li><strong>Zweck:</strong> Nutzungszahlen an den Marktplatz Lernapps melden (vertragliche Berichtspflicht).</li>
-    <li><strong>Rechtsgrundlage:</strong> Die Summen sind anonym und keine personenbezogenen Daten. Für das Zählen selbst gilt Art. 6 Abs. 1 lit. f DSGVO.</li>
-    <li><strong>Dauer:</strong> Summen bis zum Ende der Lizenzperiode plus {ds_luecke(d, "loeschfristen.zaehlung_nach_lizenzperiode", "Frist nach Ende der Lizenzperiode")}.</li>
-    <li><strong>Empfänger:</strong> Marktplatz Lernapps (OeAD/BMB), nur die Summen.</li>
+    <li><strong>Was gezählt wird:</strong>
+      <ul>
+        <li>wie viele Geräte je Lizenz bzw. je Klasse aktiviert wurden (nur die Summe je Code, keine Gerätekennung);</li>
+        <li>wie oft die App pro Tag aufgerufen wird (eine Tagessumme, getrennt nur nach Testbetrieb ja/nein). Beim Zählen eines Aufrufs werden kein Token, keine Gerätekennung, kein Code und keine IP-Adresse gespeichert, auch nicht als Hash.</li>
+      </ul></li>
+    <li><strong>Was nicht in den Zähldaten steht:</strong> keine IP-Adresse, keine Cookies, keine Gerätekennung, keine Namen. Allgemeine Server-Protokolle des Hosters beim Aufruf des Zähl-Endpunkts: Abschnitt 2.1.</li>
+    <li><strong>Zweck:</strong> Nutzungszahlen an den Marktplatz Lernapps melden (vertragliche Berichtspflicht: Anzahl der Lizenzen, der Konten bzw. aktivierten Geräte und der Zugriffe).</li>
+    <li><strong>Rechtsgrundlage und Einordnung:</strong> Die Tagessummen ohne Kennung sind anonym und keine personenbezogenen Daten. Die Summen je Code enthalten Schulnamen, Klassennamen und die letzten vier Zeichen des Codes; das sind typischerweise keine Daten natürlicher Personen. Ich behandle die Verwaltungsdatei vertraulich. Soweit ausnahmsweise personenbezogene Daten betroffen wären, ist die Rechtsgrundlage Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Erfüllung der Berichtspflicht) bzw. lit. b.</li>
+    <li><strong>Dauer:</strong> Summen je Code <strong>365 Tage nach dem Lizenzende</strong>. Tagessummen ohne Kennung: <strong>laufendes und voriges Schuljahr</strong> (jeweils 1. September bis 31. August); ältere Tagessummen werden gelöscht. Diese Fristen bleiben im Rahmen der Speicherbegrenzung (Art. 5 Abs. 1 lit. e DSGVO), weil sie an die Vertragslaufzeit und die Berichtspflicht gebunden sind.</li>
+    <li><strong>CSV und Empfänger:</strong> In der Verwaltung kann ich zwei CSV-Dateien herunterladen (aktivierte Geräte je Code; Aufrufe pro Tag). Eine automatische Übermittlung gibt es nicht. Dem Marktplatz Lernapps (OeAD im Auftrag des BMB) übermittle ich nur die vertraglich geforderten Summen, nicht die Verwaltungs-CSV mit Schulnamen und Code-Kurzzeichen.</li>
   </ul>
 
   <h3>2.6 Live-Klasse (Auftragsverarbeitung für die Schule)</h3>
   <ul>
-    <li><strong>Daten Schülerinnen/Schüler:</strong> Klassencode, frei gewählter <strong>Spitzname</strong> (1–20 Zeichen, bitte kein Echtname), zufälliger Teilnahme-Schlüssel (am Server nur als Hash), Aufgaben-ID, Lösungsschritt, Fehlerart und kurzer Hinweis zum Fehler (z. B. „5000 statt 5010“), geschafft ja/nein, Zeitpunkt. <strong>Keine</strong> E-Mail-Adresse, kein Konto, keine IP-Speicherung, keine Geräte-ID, kein Browser-Kennzeichen.</li>
+    <li><strong>Daten Schülerinnen/Schüler:</strong> Klassencode, frei gewählter <strong>Spitzname</strong> (1–20 Zeichen, bitte kein Echtname), zufälliger Teilnahme-Schlüssel (am Server nur als Hash), Aufgaben-ID, Lösungsschritt, Fehlerart und kurzer Hinweis zum Fehler (z. B. „5000 statt 5010“), geschafft ja/nein, Zeitpunkt. <strong>Keine</strong> E-Mail-Adresse, kein Konto, keine IP-Speicherung, keine Geräte-ID, kein Browser-Kennzeichen. Im Browser der Schülerin oder des Schülers liegen für die laufende Live-Klasse der 6-stellige Sitzungscode, der Spitzname und der Teilnahme-Schlüssel (Abschnitt 2.9).</li>
     <li><strong>Daten Lehrkraft:</strong> Klassencode und Lehrkraft-Schlüssel (am Server nur als Hash).</li>
     <li><strong>Zweck:</strong> Die Lehrkraft gibt Aufgaben vor und sieht, wer sie geschafft hat und wo Fehler passieren, um sie im Unterricht zu besprechen.</li>
     <li><strong>Verantwortlich:</strong> die Schule bzw. das BMB; ich bin Auftragsverarbeiter (Abschnitt 1). Rechtsgrundlage und Information der Betroffenen liegen bei der Schule; ich verarbeite die Daten nur nach Weisung.</li>
@@ -476,12 +482,22 @@ def datenschutz_body(d: dict) -> str:
     <li><strong>Daten:</strong> Stunde (auf die volle Stunde gekürzt), Auswahlfelder und zwei kurze Freitexte. Keine IP, kein Gerät, kein Browser-Kennzeichen.</li>
     <li><strong>Zweck:</strong> Unterricht und App verbessern.</li>
     <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. <strong>Bitte schreib in die Freitexte keine Namen.</strong></li>
-    <li><strong>Dauer:</strong> {ds_luecke(d, "loeschfristen.feedback", "Löschfrist für Feedback")}.</li>
+    <li><strong>Dauer:</strong> <strong>365 Tage</strong>. Die Einträge enthalten typischerweise keine Kennung; steht trotzdem ein Name im Freitext, behandle ich den Eintrag als personenbezogen und lösche ihn auf Anfrage früher.</li>
     <li><strong>Verantwortlich:</strong> ich.</li>
   </ul>
 
   <h3>2.9 Speicherung im Browser (Local Storage)</h3>
-  <p>Die App speichert auf deinem Gerät, in deinem Browser (Local Storage), zum Beispiel deinen Lernstand und deine Auswahl, den Stand der Klasse bzw. der Stunde, den Teilnahme-Schlüssel der Live-Klasse und, wenn du einen Lizenzcode eingelöst hast, die zufällige Gerätekennung und das Lizenz-Token. Diese Speicherung ist <strong>unbedingt erforderlich</strong>, damit die von dir ausdrücklich gewünschte App funktioniert (§ 165 Abs. 3 Telekommunikationsgesetz 2021). Deshalb brauche ich dafür keine Einwilligung und zeige kein Cookie-Banner. Es gibt keine Cookies für Werbung oder Statistik. Diese Daten bleiben auf deinem Gerät, außer den in 2.4 und 2.6 beschriebenen Teilen. Du löschst alles, indem du die Website-Daten in deinem Browser löschst; dann musst du einen Lizenzcode erneut einlösen.</p>
+  <p>Die App speichert auf deinem Gerät, in deinem Browser (Local Storage), nur was für die Nutzung nötig ist:</p>
+  <ul>
+    <li>deinen <strong>Lernstand</strong> und die <strong>Themenauswahl</strong>;</li>
+    <li>das <strong>Lizenz-Token</strong> und die zufällige <strong>Gerätekennung</strong>, dazu die technischen Werte für die Offline-Prüfung (letzter Check, Uhrzeit, Abweichung der Geräteuhr) und bei einer Demo die lokal gezählten Belege;</li>
+    <li>die <strong>Klasse ohne Klassencode</strong> (Name und freigegebene Themen; der Klassencode selbst wird im Browser der Schülerinnen und Schüler nicht gespeichert);</li>
+    <li>die Einstellungen zur <strong>Barrierefreiheit</strong> (Schalter und einzelne Teile, Schlüssel <code>bt-barrierefreiheit</code>) und in der Lehrkraftversion <strong>Zoom</strong> sowie die Satzlage am Beamer;</li>
+    <li>in der Lehrkraftversion außerdem die lokal geführten Klassen, die letzten Stunden und – wenn genutzt – die Anmeldeinformationen des Lehrer-Kontos;</li>
+    <li>in der <strong>Live-Klasse</strong> auf dem Schülergerät den 6-stelligen Sitzungscode, den Spitznamen und den Teilnahme-Schlüssel.</li>
+  </ul>
+  <p>Ein früherer Merker, ob Feedback schon gesendet wurde, wird nicht mehr gespeichert (ein alter Eintrag wird gelöscht). Das Tagesziel und Gewinnserien bleiben nur bis zum Schließen der Seite im Arbeitsspeicher, nicht im Local Storage.</p>
+  <p>Diese Speicherung ist <strong>unbedingt erforderlich</strong>, damit die von dir ausdrücklich gewünschte App funktioniert (§ 165 Abs. 3 Telekommunikationsgesetz 2021). Deshalb brauche ich dafür keine Einwilligung und zeige kein Cookie-Banner. Es gibt keine Cookies für Werbung oder Statistik. Die Einstellungen zur Barrierefreiheit bleiben nur auf diesem Gerät und werden nicht übertragen. Diese Daten bleiben auf deinem Gerät, außer den in 2.4 und 2.6 beschriebenen Teilen, die an den Server gehen. Du löschst alles, indem du die Website-Daten in deinem Browser löschst; dann musst du einen Lizenzcode erneut einlösen.</p>
 
   <h2>3. Hosting, Empfänger und Unterauftragsverarbeiter</h2>
   <p><strong>Ich gebe Daten nur weiter, wenn es für den Betrieb nötig ist.</strong> Mit meinen Dienstleistern bestehen Auftragsverarbeitungsverträge nach Art. 28 DSGVO.</p>
@@ -524,8 +540,13 @@ def datenschutz_body(d: dict) -> str:
 
 def schreibe_seiten(ziel: Path, d: dict, variante: str) -> None:
     ziel.mkdir(parents=True, exist_ok=True)
-    imp = seitenrahmen("Impressum und Offenlegung", impressum_body(d), aktuelle="impressum", variante=variante, entwurf=bool(d.get("entwurf")))
-    ds = seitenrahmen("Datenschutzerklärung", datenschutz_body(d), aktuelle="datenschutz", variante=variante, entwurf=bool(d.get("entwurf")))
+    d = dict(d)
+    bf = wert(d.get("barrierefreiheit_url")) or ""
+    if variante != "app" and not re.match(r"^https?://", bf):
+        bf = ""   # relative Links gelten nur neben der App; für andere Hoster muss in angaben.json eine volle Adresse stehen
+        d["barrierefreiheit_url"] = None
+    imp = seitenrahmen("Impressum und Offenlegung", impressum_body(d), aktuelle="impressum", variante=variante, entwurf=bool(d.get("entwurf")), bf_url=bf)
+    ds = seitenrahmen("Datenschutzerklärung", datenschutz_body(d), aktuelle="datenschutz", variante=variante, entwurf=bool(d.get("entwurf")), bf_url=bf)
     (ziel / "impressum.html").write_text(imp, encoding="utf-8")
     (ziel / "datenschutz.html").write_text(ds, encoding="utf-8")
 

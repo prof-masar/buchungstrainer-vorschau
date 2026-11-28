@@ -78,9 +78,7 @@ body.bf-dlg-offen{overflow:hidden}
 .bf-dlg-fuss .bf-fertig{min-height:48px;padding:10px 22px;border-radius:12px;border:1px solid #1d5f63;background:#1d5f63;color:#fff;font:700 1rem system-ui,sans-serif;cursor:pointer}
 
 /* Erklärvideos: Hinweis Computerstimme und Transkript-Knopf (immer) */
-.bf-ki{color:#d5dbe2;font-size:.95rem;margin:-4px 0 8px;line-height:1.4} /* #d5dbe2 auf dem dunklen Videohintergrund > 4,5:1 */
-html.bf-kontrast .bf-ki{color:#fff}
-.vidmodal.bf-mit-transkript{align-items:flex-start;overflow:auto}
+.vidmodal.bf-mit-transkript{align-items:flex-start;overflow:auto}   /* Transkript offen: oben beginnen und scrollen, damit „Schließen“ nie aus dem Bild rutscht */
 .vidmodal.bf-mit-transkript .vidbox{max-width:min(960px,calc((100vh - 300px) * 16 / 9));min-width:min(100%,560px);margin:0 auto}
 .bf-transkript{margin-top:8px;color:#d5dbe2;padding:0}
 .bf-transkript[open]{background:#fff;color:#1d2430;border-radius:10px;padding:4px 14px 10px}
@@ -143,3 +141,11 @@ html.bf-gross .qs-kachel p{font-size:15.5px}
 html.bf-gross body.beamer{font-size:21px}
 html.bf-kontrast #bmchrome .btn,html.bf-kontrast #bmchrome .linkbtn,html.bf-kontrast #bmchrome .bm-nav{border:2px solid #fff!important}
 html.bf-kontrast #bmchrome .btn:disabled,html.bf-kontrast #bmchrome .bm-nav:disabled{background:#3a4760!important;color:#fff!important;opacity:.75!important}
+
+/* Menü oben (Impressum, Datenschutz, Barrierefreiheit, Support) – von bf.js aus konfig.js gefüllt; auch auf lehrkraft.html und den Rechtsseiten */
+.top-zeile{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px}
+.top-titel{min-width:0;flex:1 1 200px}
+.app-menu{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:.88rem}
+.app-menu a{color:var(--accent,#1d5f63);font-weight:600;text-decoration:underline;text-underline-offset:2px;min-height:44px;display:inline-flex;align-items:center}
+.app-menu .bf-im-menue{float:none;margin:0}
+html.bf-kontrast .vidbox .ki-stimme{color:#fff}

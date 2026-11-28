@@ -24,7 +24,7 @@ for name in ("impressum.html", "datenschutz.html"):
     check("Initiative des Bundesministeriums" not in t, f"{name}: BMB-Hinweis zu früh")
     check("empfohlen" not in t.lower(), f"{name}: Wort empfohlen")
     check("googleapis" not in t and "fonts.google" not in t and "cdn.js" not in t, f"{name}: Fremdressource")
-    check("<script" not in t.lower(), f"{name}: kein Script nötig")
+    check("<script" not in t.lower(), f"{name}: Rechtstext ohne Script")
     if A.get("entwurf"):
         check("Entwurf" in t and "angabe-offen" in t, f"{name}: Entwurfskennzeichnung")
 
@@ -35,10 +35,11 @@ check("DRITTLAND-ABSATZ" in ds and "HOSTER-BLOCK A" in ds and "HOSTER-BLOCK B" i
 
 for name in ("index.html", "beamer.html"):
     t = (ROOT / name).read_text(encoding="utf-8")
-    check('class="app-menu"' in t and "impressum.html" in t and "datenschutz.html" in t, f"{name}: App-Menü")
-    check("rechtFooterHtml()" in t and "kiStimmeHtml()" in t, f"{name}: Footer- und KI-Helfer")
+    check('class="app-menu"' in t, f"{name}: App-Menü (von bf.js aus konfig.js gefüllt)")
+    check("impressum.html" not in t and "datenschutz.html" not in t, f"{name}: Linkziele nur in konfig.js")
+    check("kiStimmeHtml()" in t and "rechtFooterHtml" not in t, f"{name}: KI-Helfer, kein zweiter Fußzeilen-Helfer")
     check(KI in t, f"{name}: KI-Satz")
-    check("videosVor(e.nr).length ? kiStimmeHtml()" in t, f"{name}: KI-Hinweis an der Video-Karte")
+    check("videosVor(e.nr).length ? kiStimmeHtml()" not in t, f"{name}: KI-Hinweis nur im Videofenster, nicht zusätzlich an der Karte")
     check(t.count("${kiStimmeHtml()}") >= 2, f"{name}: KI-Hinweis vor dem Player")
     check("Initiative des Bundesministeriums" not in t, f"{name}: kein BMB-Hinweis")
     check("Alle Materialien sind kostenlos" not in t, f"{name}: keine Kostenlos-Zeile")

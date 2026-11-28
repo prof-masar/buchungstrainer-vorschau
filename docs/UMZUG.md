@@ -9,7 +9,7 @@ Die App braucht **kein GitHub**: alles sind statische Dateien mit relativen Pfad
    - `lizenzServer`: Adresse des Lizenzservers (Ordner mit `api/activate.php`).
    - `lizenzSchluessel`: öffentlicher Schlüssel aus der Verwaltung (bleibt gleich, wenn der Server mitzieht).
    - `liveServer`: Ordner der Live-Klasse und des Feedbacks.
-   - `impressum`, `datenschutz`: Links für den Fuß der Lizenzseite.
+   - `impressum`, `datenschutz`, `barrierefreiheit`, `support`: Ziele von Menü oben und Fuß (von `bf.js` gelesen). Standard: die Seiten neben der App (`impressum.html`, `datenschutz.html`, `barrierefreiheit.html`).
    - `testmodus: false` für den echten Betrieb (true = alles nur im Browser nachgestellt, nur BT-TEST-Schlüssel).
 3. Cache-Buster (`?v=…`) in index.html, beamer.html und lehrkraft.html gemeinsam hochzählen.
 
@@ -18,7 +18,7 @@ Die App braucht **kein GitHub**: alles sind statische Dateien mit relativen Pfad
 2. Datenbank exportieren und beim neuen Hoster importieren (alle Tabellen `lz_*`). Zugangsdaten in `config.php` → `db` anpassen.
 3. In `config.php`:
    - `cors_origins`: die neue Adresse der App (nur Schema + Host, z. B. `https://neuer-hoster.at`).
-   - `impressum_url`, `datenschutz_url`: neue Rechtstexte.
+   - `impressum_url`, `datenschutz_url`: Adresse der neuen Rechtstexte (z. B. die Seiten der App am neuen Ort). `/lizenz/impressum.php` leitet dorthin.
 4. Stündliche Löschroutine läuft von selbst bei Anfragen; zusätzlich kann ein Cronjob `php tools/aufraeumen.php` aufrufen.
 
 ## 3. Prüfen
@@ -29,3 +29,6 @@ Die App braucht **kein GitHub**: alles sind statische Dateien mit relativen Pfad
 ## 4. Danach
 - Datenschutzerklärung: GitHub-Pages-Absatz (Drittland) entfernen, neuen Hoster eintragen.
 - Alte Adresse ggf. auf die neue weiterleiten.
+
+## 5. Rechtstexte
+`recht/angaben.json` ist die einzige Quelle für Impressum, Datenschutzerklärung und die Anschrift in der Barrierefreiheitserklärung. Nach Änderungen `python3 recht/bauen.py` laufen lassen. Beim Umzug `hoster_b` tauschen und `drittland_absatz_zeigen` auf `false` setzen.

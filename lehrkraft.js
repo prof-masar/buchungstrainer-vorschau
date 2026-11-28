@@ -9,8 +9,6 @@
   const THEMEN = Array.isArray(window.BT_THEMEN) ? window.BT_THEMEN : [];
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } }, del: k => { try { localStorage.removeItem(k); } catch (e) { } } };
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const url = u => (typeof u === "string" && /^(https?:\/\/|[\w.-]+\.html$)/.test(u)) ? u : "";
-  const recht = () => [["Impressum", url(K.impressum)], ["Datenschutz", url(K.datenschutz)]].filter(x => x[1]).map(x => ` · <a href="${esc(x[1])}">${x[0]}</a>`).join("");
   const datumAT = ymd => { const [y, m, d] = String(ymd).split("-"); return `${d}.${m}.${y}`; };
   const ZEICHEN = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
   let daten = null, meldung = null, offenThemen = {}, laeuft = false;
@@ -119,7 +117,7 @@
         <p>Melde dich mit deinem Lizenzschlüssel für Lehrkräfte an. Als Lehrkraft bist du kostenlos dabei: Du legst hier deine Klassen an und siehst im Buchungstrainer bei jeder Aufgabe die Lösung.</p>
         <form id="anmform" novalidate><div class="zeile"><label class="feld">Lizenzschlüssel<input id="schluessel" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="BT-XXXX-XXXX-XXXX-XXXX" value="${esc(eingabe || "")}"></label>
         <button class="btn primary" id="anmok" type="submit">Anmelden</button></div>${m}</form></section>
-        <footer><a href="index.html">Zum Buchungstrainer</a> · Keine Namen, kein Tracking.${recht()}</footer>`;
+        <footer class="foot"><a href="index.html">Zum Buchungstrainer</a> · Keine Namen, kein Tracking.</footer>`;
       if (T) T.bannerBinden();
       document.getElementById("anmform").onsubmit = async ev => { ev.preventDefault(); if (laeuft) return; laeuft = true; const b = document.getElementById("anmok"); b.textContent = "Prüfe …"; b.setAttribute("aria-busy", "true"); try { await anmelden(document.getElementById("schluessel").value); } finally { laeuft = false; } };
       return;
@@ -135,7 +133,7 @@
         ${daten.klassen.length >= L.max_klassen ? `<p>Du hast ${L.max_klassen} Klassen. Lösche zuerst eine Klasse.</p>` : `<form id="neuform" novalidate><div class="zeile"><label class="feld">Name der Klasse<input id="kname" maxlength="40" placeholder="z. B. 2AK" autocomplete="off"></label>
         <button class="btn primary" type="submit" id="neuok">Klasse anlegen</button></div></form>
         <p class="small muted">Nur den Klassennamen, keine Namen von Schülerinnen und Schülern.</p>`}</section>
-      <footer>Ein Gerät belegt einen Platz, sobald es den Klassencode eingibt. Lizenzen gelten bis 31. August. Keine Namen, kein Tracking.${recht()}</footer>`;
+      <footer class="foot">Ein Gerät belegt einen Platz, sobald es den Klassencode eingibt. Lizenzen gelten bis 31. August. Keine Namen, kein Tracking.</footer>`;
     if (T) T.bannerBinden();
     binden();
   }

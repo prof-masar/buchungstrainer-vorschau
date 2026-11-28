@@ -33,16 +33,11 @@
   },
   "alleininhaber_bestaetigt": null,
   "richtung_bestaetigt": null,
-  "barrierefreiheit_url": null,
+  "barrierefreiheit_url": "barrierefreiheit.html",
   "lizenzbedingungen_url": null,
   "loeschfristen": {
     "serverprotokolle": null,
-    "support_lizenz": null,
-    "uebrige_bestelldaten": null,
-    "geraete_hashes_nach_lizenzende": null,
-    "zaehlung_nach_lizenzperiode": null,
-    "lehrer_konto_inaktivitaet": null,
-    "feedback": null
+    "support_lizenz": null
   },
   "hoster_a": {
     "name": "World4You Internet Services GmbH",
@@ -58,5 +53,6 @@
   },
   "steuerberatung": null,
   "sprachdienst": null,
-  "drittland_absatz_zeigen": true
+  "drittland_absatz_zeigen": true,
+  "zahlungsweg": null
 }

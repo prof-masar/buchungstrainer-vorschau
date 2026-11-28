@@ -10,9 +10,12 @@ window.BT_KONFIG = {
   lizenzSchluessel: "hPIe9Y7wg5qx37fb3G+RdsA+BcdGa4Sx/+KOrFzhvjU=",
   // Live-Klasse und anonymes Feedback (Ordner mit sitzung.php, fall.php, versuch.php, feedback.php, konto.php)
   liveServer: "https://profmasar.at/live",
-  // Rechtstexte (Link im Fuß der Lizenzseite). Beim Umzug hier ändern.
-  impressum: "https://profmasar.at/impressum.html",
-  datenschutz: "https://profmasar.at/datenschutz.html",
+  // Seiten und Kontakt (Menü oben und Fuß in index.html, beamer.html, lehrkraft.html; gelesen von bf.js).
+  // Relative Adressen = Seiten neben der App. Beim Umzug nur hier ändern.
+  impressum: "impressum.html",
+  datenschutz: "datenschutz.html",
+  barrierefreiheit: "barrierefreiheit.html",
+  support: "kontakt@profmasar.at",
   // Testmodus: true = KEIN Server. Lizenzen, Klassen und Plätze werden in diesem Browser nachgestellt (lizenz-test.js),
   // gut sichtbar beschriftet, nur mit Testschlüsseln BT-TEST-…. Für den echten Betrieb: false.
   testmodus: true

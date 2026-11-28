@@ -19,4 +19,6 @@ Danach liegt `impressum.html` und `datenschutz.html` im Wurzelverzeichnis der Ap
 4. Erst wenn alle Pflichtfelder stehen und Stefan freigibt: `"entwurf": false`, neu bauen.
 5. Den BMB-Hinweis nicht einbauen, bevor die App gelistet ist.
 
-`app_einbauen.py` ist nur für den einmaligen Einbau der Links, des Menüs und des KI-Hinweises in `index.html` und `beamer.html` gedacht.
+`app_einbauen.py` war nur für den einmaligen Einbau gedacht und wird nicht mehr gebraucht: Menü und Fuß baut `bf.js` aus `konfig.js`, der KI-Hinweis kommt aus `kiStimmeHtml()` in `index.html`/`beamer.html`. `angaben.json` gibt es nur hier (`recht/angaben.json`); die Barrierefreiheitserklärung liest sie ebenfalls.
+
+Stand der Datenschutzerklärung: Fassung v3 (an den Code angeglichen). Abschnitt 2.7 erscheint nur bei `lehrer_login_aktiv`. Optionale Angaben (Steuerberatung, Sprachdienst, Zahlungsweg) entfallen, wenn sie leer sind.
