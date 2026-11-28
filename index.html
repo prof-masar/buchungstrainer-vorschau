@@ -59,6 +59,16 @@ details.theorie li{margin:6px 0}
 .linkbtn{background:none;border:0;color:var(--accent);font-weight:600;padding:10px 4px;min-height:44px}
 footer.foot{color:var(--muted);font-size:.82rem;text-align:center;margin-top:28px}
 footer.foot a{color:inherit;text-decoration:underline}
+
+/* Rechtstexte: Menü, Fuß, Hinweis zur Computerstimme */
+.top-zeile{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px 16px}
+.top-titel{min-width:0;flex:1 1 200px}
+.app-menu{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;font-size:.88rem}
+.app-menu a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;min-height:44px;display:inline-flex;align-items:center}
+.unit-foot{flex-wrap:wrap}
+.ki-stimme{margin:0;padding:0 16px 8px 16px;font-size:.82rem;line-height:1.4;color:var(--muted);font-weight:500}
+.vidbox .ki-stimme{padding:0}
+.vidbox .ki-stimme{color:#d7dde3;font-size:.9rem;margin:0 0 8px;flex:none}
 /* Übung */
 .bar{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
@@ -598,7 +608,7 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><h1 id="titel">Buchungstrainer Rechnungswesen</h1><div class="sub" id="untertitel"></div></div></header>
+<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><h1 id="titel">Buchungstrainer Rechnungswesen</h1><div class="sub" id="untertitel"></div></div><nav class="app-menu" aria-label="Menü"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="mailto:kontakt@profmasar.at">Support</a></nav></div></div></header>
 <main class="wrap" id="app"><noscript>Bitte JavaScript aktivieren.</noscript></main>
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
@@ -668,6 +678,14 @@ const QR = {"W12-2026-08812":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQA
 /* ---------- Hilfsfunktionen ---------- */
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const KI_STIMME_SATZ = 'Die Stimme in diesem Erklärvideo ist computergenerierte (KI-)Sprache, es spricht keine reale Person.';
+function kiStimmeHtml() {
+  return `<p class="ki-stimme">${KI_STIMME_SATZ}</p>`;
+}
+function rechtFooterHtml() {
+  return ` · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a><br>Support: <a href="mailto:kontakt@profmasar.at">kontakt@profmasar.at</a>`;
+}
 /* ===== Lizenz-Modul Buchungstrainer v2 (Schlüssel + Demo-Zähler) =====
    Schalter in CONFIG.lizenz: { aktiv, pflicht, server, schluessel }
    - aktiv:false  -> Modul tut nichts: kein Feld, kein Netzwerk, kein localStorage, nichts gesperrt.
@@ -1292,6 +1310,7 @@ function oeffneKachelVideo(btn) {
   const dauer = v.dauer ? `<span class="viddauer">${esc(v.dauer)}</span>` : "";
   m.innerHTML = `<div class="vidbox" role="dialog" aria-modal="true" aria-label="${esc(titel)}">
     <div class="vidkopf"><b>${esc(titel)}</b>${dauer}<button type="button" class="vidzu" id="vidzu" aria-label="Video schließen">Schließen ✕</button></div>
+    ${kiStimmeHtml()}
     <div class="vidbuehne"><video id="vid" controls preload="none" playsinline${v.vorschaubild ? ` poster="${esc(v.vorschaubild)}"` : ""} src="${esc(v.src)}">Dein Browser kann dieses Video nicht abspielen.</video>
       <div class="vidende" id="vidende" hidden>
         <div class="vetitel">Fertig angeschaut!</div>
@@ -1617,7 +1636,7 @@ function renderStart() {
     let h = KL.htmlOben() + `<div class="card" id="kltempo-start"><h2>Im eigenen Tempo</h2>
       <p>${st.fertig ? "Du hast alle Belege dieser Einheit geschafft. Du kannst die Klasse verlassen oder auf die Lehrkraft warten." : (!st.fall ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest." : "Alle starten mit demselben ersten Beleg. Danach kommt die Reihe innerhalb des Themas automatisch – du wählst nicht selbst.")}</p>
       ${!st.fertig && st.fall && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Beleg</button></div>` : ""}</div>
-      <footer class="foot">${esc(CONFIG.titel)} · Keine Anmeldung, keine Namen, kein Tracking.<br>Alle Firmen auf den Belegen sind erfunden: Fiktive Firma, Stammdaten sind Musterwerte.</footer>`;
+      <footer class="foot">${esc(CONFIG.titel)} · Keine Anmeldung, keine Namen, kein Tracking.<br>Alle Firmen auf den Belegen sind erfunden: Fiktive Firma, Stammdaten sind Musterwerte.${rechtFooterHtml()}</footer>`;
     app().innerHTML = h;
     if (typeof KL === "object") KL.bind();
     return;
@@ -1656,7 +1675,7 @@ function renderStart() {
     </div>
       ${qsStufenHtml()}`;
     if (typeof LZ === "object") h += LZ.html();
-    h += `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
+    h += `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${typeof FB === "object" ? FB.footerHtml() : ""}${rechtFooterHtml()}</footer>`;
     const { text } = startKnopfZustand();
     h += `<div class="sticky"><div class="inner"><button class="btn primary" id="start" type="button">${text}</button></div></div>`;
     qsStartLeisteWeg();
@@ -1715,6 +1734,7 @@ function renderStart() {
       <button class="unit-head" data-toggle="${e.nr}" aria-pressed="${S.auswahl.has(e.nr)}"><span class="check"></span>
         <span class="unit-title">Einheit ${e.nr}: ${esc(e.titel)}</span></button>
       <div class="unit-meta-hit"><div class="unit-meta">${auf.length} Aufgaben · davon ${bel} mit Beleg</div></div>
+      ${videosVor(e.nr).length ? kiStimmeHtml() : ""}
       <div class="unit-foot">
       <div class="unit-foot-left">
         <div class="unit-meta-hit unit-stars-hit">${MOT.sterneHtml(e.nr)}
@@ -1727,7 +1747,7 @@ function renderStart() {
   h += `<div class="row-btns" style="margin-top:6px"><button type="button" class="linkbtn js-alle" id="alle">Alle auswählen</button><button type="button" class="linkbtn js-keine" id="keine">Keine</button>
         ${Object.keys(progress).length ? `<button class="linkbtn" id="reset" style="margin-left:auto;color:var(--muted)">Fortschritt löschen</button>` : ""}</div>
     <div class="card small muted">So geht's: Lies den Geschäftsfall oder Beleg. Tippe dann im <b style="color:var(--soll)">Soll</b> und im <b style="color:var(--haben)">Haben</b> auf die Felder und wähle Konto und Betrag. Mit <b>+ Zeile</b> fügst du weitere Zeilen hinzu.</div>
-    ${typeof LZ === "object" ? LZ.html() : ""}<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
+    ${typeof LZ === "object" ? LZ.html() : ""}<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${typeof FB === "object" ? FB.footerHtml() : ""}${rechtFooterHtml()}</footer>`;
   const { text } = startKnopfZustand();
   h += `<div class="sticky"><div class="inner"><button class="btn primary" id="start" type="button">${text}</button></div></div>`;
   app().innerHTML = h;
@@ -1975,6 +1995,7 @@ function oeffneVideo(btn) {
   const knoepfe = cls => nrs.map(n => `<button type="button" class="btn ${cls}" data-ueben="${n}">Einheit ${n} üben</button>`).join("");
   m.innerHTML = `<div class="vidbox" role="dialog" aria-modal="true" aria-label="${esc(V.titel)}">
     <div class="vidkopf"><b>${esc(V.titel)}</b><button type="button" class="vidzu" id="vidzu" aria-label="Video schließen">Schließen ✕</button></div>
+    ${kiStimmeHtml()}
     <div class="vidbuehne"><video id="vid" controls preload="none" playsinline${V.vorschaubild ? ` poster="${esc(V.vorschaubild)}"` : ""} src="${esc(V.datei)}">Dein Browser kann dieses Video nicht abspielen.</video>
       <div class="vidende" id="vidende" hidden><div class="vetitel">Fertig angeschaut! Was möchtest du üben?</div><div class="vebtns">${knoepfe("primary big")}</div>
         <button type="button" class="linkbtn venochmal" id="vidnochmal">Video noch einmal ansehen</button></div></div>

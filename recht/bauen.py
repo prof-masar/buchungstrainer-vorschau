@@ -1,0 +1,607 @@
+#!/usr/bin/env python3
+"""Baut Impressum und Datenschutzerklärung aus recht/angaben.json.
+
+Pflichtfelder werden nicht erfunden. In der Entwurfsfassung (entwurf: true)
+stehen klar gekennzeichnete „Noch offen“-Felder. Nach Stefans Angaben
+die Datei ausfüllen, entwurf auf false setzen und neu bauen.
+
+Aufruf: python3 recht/bauen.py
+        python3 recht/bauen.py --paket /workspace/startup_profmasar/rechtstexte_paket_2026-11-28
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ANGABEN_PFAD = Path(__file__).resolve().parent / "angaben.json"
+
+RICHTUNG = (
+    "Praxisnahe Übungen, Apps und Unterrichtsmaterialien für Rechnungswesen, "
+    "Betriebswirtschaft und Recht, entwickelt für den Unterricht. Einzelne "
+    "Angebote sind kostenfrei, für Schulen werden Lizenzen gegen Entgelt angeboten."
+)
+KI_STIMME = (
+    "Die Stimme in diesem Erklärvideo ist computergenerierte (KI-)Sprache, "
+    "es spricht keine reale Person."
+)
+
+
+def e(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def wert(v):
+    if v is None:
+        return None
+    if isinstance(v, str) and not v.strip():
+        return None
+    return v
+
+
+def offen(label: str, entwurf: bool, streichbar: bool = False) -> str:
+    if not entwurf:
+        return ""
+    zusatz = " (entfällt, falls nicht zutreffend)" if streichbar else ""
+    return f'<span class="angabe-offen">Noch offen{zusatz}: {e(label)}</span>'
+
+
+def feld(v, label: str, entwurf: bool, streichbar: bool = False) -> str:
+    v = wert(v)
+    if v is not None:
+        return e(str(v))
+    return offen(label, entwurf, streichbar=streichbar)
+
+
+def zeile(label: str, inhalt: str, *, leer_weg: bool = False) -> str:
+    if not inhalt and leer_weg:
+        return ""
+    if not inhalt:
+        return ""
+    if label:
+        return f"<p>{e(label)}: {inhalt}</p>\n"
+    return f"<p>{inhalt}</p>\n"
+
+
+def css() -> str:
+    return """
+:root{
+  --bg:#f5f6f8; --card:#fff; --text:#1d2430; --muted:#5d6778; --line:#e3e6eb;
+  --accent:#2f6f73; --accent-soft:#e6f1f1; --warn-bg:#fff6d9; --warn-text:#4a3a10; --warn-border:#c9a227;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px}
+.skip:focus{left:12px;background:#fff;padding:8px 12px;z-index:9;border-radius:8px}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap,footer .wrap,main.wrap{max-width:760px;margin:0 auto;padding:16px 14px}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px}
+header.top h1{font-size:1.15rem;margin:0;font-weight:700}
+header.top .ort{color:var(--muted);font-size:.92rem}
+nav.menu{display:flex;flex-wrap:wrap;gap:8px 14px}
+nav.menu a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+main.wrap{padding:24px 14px 48px}
+article.doc{background:var(--card);border-radius:14px;box-shadow:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.06);padding:22px 18px 28px}
+h1.titel{font-size:1.7rem;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 18px}
+h2{font-size:1.12rem;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:1rem;margin:18px 0 6px}
+p,address,ul{margin:0 0 10px}
+address{font-style:normal}
+ul{padding-left:1.2em}
+.entwurf-banner{background:var(--warn-bg);color:var(--warn-text);border:2px solid var(--warn-border);
+  border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.entwurf-banner strong{display:block;margin-bottom:4px}
+.entwurf-banner ul{margin:8px 0 0}
+.angabe-offen{display:inline;background:#ffe9a8;border-radius:4px;padding:.05em .35em;font-weight:650;color:#4a3a10}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding-bottom:32px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 14px}
+footer a{color:inherit;font-weight:600}
+.small{font-size:.92rem;color:var(--muted)}
+@media (min-width:700px){article.doc{padding:32px 36px 36px}}
+""".strip()
+
+
+def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf: bool) -> str:
+    if variante == "app":
+        home_href, home_text = "index.html", "Zurück zum Buchungstrainer"
+        marke, ort = "Buchungstrainer", "Rechnungswesen"
+    elif variante == "lizenz":
+        home_href, home_text = "./", "Zurück zur Lizenzseite"
+        marke, ort = "Buchungstrainer", "Lizenz"
+    else:
+        home_href, home_text = "./", "Zurück zur Startseite"
+        marke, ort = "Prof. Masar", "profmasar.at"
+
+    robots = "noindex, nofollow" if entwurf else "noindex"
+    banner_note = " – Entwurf" if entwurf else ""
+    nav = []
+    for href, label, key in (
+        ("impressum.html", "Impressum", "impressum"),
+        ("datenschutz.html", "Datenschutz", "datenschutz"),
+    ):
+        cur = ' aria-current="page"' if aktuelle == key else ""
+        nav.append(f'<a href="{href}"{cur}>{label}</a>')
+    nav.append('<a href="mailto:kontakt@profmasar.at">Support</a>')
+    nav_html = "\n      ".join(nav)
+    return f"""<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="{robots}">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<title>{e(title)}{e(banner_note)}</title>
+<style>
+{css()}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>{e(marke)}</h1>
+      <div class="ort">{e(ort)}</div>
+    </div>
+    <nav class="menu" aria-label="Menü">
+      {nav_html}
+      <a href="{e(home_href)}">{e(home_text)}</a>
+    </nav>
+  </div>
+</header>
+<main id="inhalt" class="wrap">
+{body}
+</main>
+<footer>
+  <div class="wrap">
+    <nav aria-label="Rechtliches und Support">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="mailto:kontakt@profmasar.at">Support: kontakt@profmasar.at</a>
+    </nav>
+    <span>Kein Tracking, keine Werbung.</span>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def fehlende_pflicht(d: dict) -> list[str]:
+    fehl = []
+    if not wert(d.get("strasse")):
+        fehl.append("Anschrift (Straße und Hausnummer)")
+    if not wert(d.get("rechtsform")) and not (d.get("firmenbuch") or {}).get("eingetragen"):
+        fehl.append("Rechtsform bzw. Firmenwortlaut, oder ob kein Firmenbuch besteht")
+    g = d.get("gewerbe") or {}
+    if g.get("kein_gewerbe_neue_selbststaendigkeit") is True:
+        pass
+    elif g.get("kein_gewerbe_neue_selbststaendigkeit") is False and wert(g.get("wortlaut")) and wert(g.get("standort")) and wert(g.get("behoerde")):
+        pass
+    else:
+        fehl.append("Gewerbe (Wortlaut, Standort, Behörde) oder Bestätigung: Neue Selbständigkeit")
+    if not wert(d.get("unternehmensgegenstand")):
+        fehl.append("Unternehmensgegenstand")
+    if not wert(d.get("uid")) and d.get("kleinunternehmer") is None and not wert(d.get("preise_hinweis")):
+        fehl.append("UID oder Kleinunternehmer-Status für den Preis-Satz")
+    if not wert(d.get("telefon")):
+        fehl.append("Telefonnummer")
+    return fehl
+
+
+def entwurf_banner(d: dict, extra: list[str] | None = None) -> str:
+    if not d.get("entwurf"):
+        return ""
+    pflicht = fehlende_pflicht(d)
+    weitere = extra or []
+    items = "".join(f"<li>{e(x)}</li>" for x in pflicht + weitere)
+    liste = f"<p>Noch offene Pflichtangaben:</p><ul>{items}</ul>" if items else "<p>Die Pflichtangaben sind eingetragen, die Seite bleibt ein Entwurf, bis Stefan sie freigibt.</p>"
+    return f"""<aside class="entwurf-banner" role="status">
+  <strong>Entwurf – noch nicht zur Veröffentlichung</strong>
+  <p>Pflichtangaben dürfen nicht erfunden werden. Die gelb markierten Felder füllt Stefan. Erst danach darf diese Seite live gehen.</p>
+  {liste}
+</aside>
+"""
+
+
+def impressum_body(d: dict) -> str:
+    entwurf = bool(d.get("entwurf"))
+    g = d.get("gewerbe") or {}
+    fb = d.get("firmenbuch") or {}
+    name = feld(d.get("name"), "Name", entwurf) or e("Stefan Masar")
+    rechtsform = feld(d.get("rechtsform"), "Rechtsform bzw. Firmenwortlaut", entwurf, streichbar=True)
+    strasse = feld(d.get("strasse"), "Straße und Hausnummer", entwurf)
+    ort = ", ".join(x for x in [wert(d.get("plz_ort")) or "1130 Wien", wert(d.get("land")) or "Österreich"] if x)
+    tel = feld(d.get("telefon"), "Telefonnummer", entwurf)
+    support_tel = feld(d.get("support_telefon") or d.get("telefon"), "Support-Telefonnummer", entwurf)
+
+    gegenstand = feld(d.get("unternehmensgegenstand"), "Wortlaut aus der Gewerbeberechtigung bzw. dem GISA-Auszug", entwurf)
+
+    gewerbe_html = ""
+    if g.get("kein_gewerbe_neue_selbststaendigkeit") is True:
+        gewerbe_html = "<p>Es handelt sich um eine Neue Selbständigkeit, nicht um ein Gewerbe.</p>\n"
+    else:
+        gewerbe_html += zeile("Unternehmensgegenstand", gegenstand)
+        gewerbe_html += zeile("Gewerbewortlaut", feld(g.get("wortlaut"), "Gewerbe, zum Beispiel laut GISA", entwurf, streichbar=True))
+        gewerbe_html += zeile("Standort der Gewerbeberechtigung", feld(g.get("standort"), "Gemeinde", entwurf, streichbar=True))
+        gewerbe_html += zeile("Zuständige Gewerbebehörde", feld(g.get("behoerde"), "Magistratisches Bezirksamt / Bezirkshauptmannschaft", entwurf, streichbar=True))
+        kammer = wert(g.get("kammer"))
+        if kammer:
+            gewerbe_html += zeile("Kammer", e(kammer))
+        else:
+            gewerbe_html += zeile("Kammer", offen("zum Beispiel Wirtschaftskammer Wien", entwurf, streichbar=True), leer_weg=not entwurf)
+        beruf = wert(g.get("berufsbezeichnung"))
+        if beruf:
+            gewerbe_html += f"<p>Berufsbezeichnung und Verleihungsstaat: {e(beruf)}, Österreich</p>\n"
+        else:
+            inhalt = offen("Berufsbezeichnung laut Gewerbe", entwurf, streichbar=True)
+            if inhalt:
+                gewerbe_html += f"<p>Berufsbezeichnung und Verleihungsstaat: {inhalt}, Österreich</p>\n"
+        if g.get("kein_gewerbe_neue_selbststaendigkeit") is not True:
+            # Vorschriften nur, wenn ein Gewerbe (oder der Entwurf das noch offen lässt)
+            if wert(g.get("wortlaut")) or entwurf:
+                gewerbe_html += "<p>Anwendbare Vorschriften: Gewerbeordnung 1994 (GewO), abrufbar unter www.ris.bka.gv.at</p>\n"
+
+    uid = wert(d.get("uid"))
+    if uid:
+        gewerbe_html += zeile("Umsatzsteuer-Identifikationsnummer", e(uid))
+    else:
+        gewerbe_html += zeile("Umsatzsteuer-Identifikationsnummer", offen("ATU…", entwurf, streichbar=True), leer_weg=not entwurf)
+
+    if fb.get("eingetragen") is True:
+        teile = [wert(fb.get("firma")), wert(fb.get("rechtsform")), wert(fb.get("sitz")),
+                 ("FN " + fb["nummer"]) if wert(fb.get("nummer")) else None,
+                 wert(fb.get("gericht"))]
+        gewerbe_html += "<p>" + ", ".join(e(x) for x in teile if x) + "</p>\n"
+    elif fb.get("eingetragen") is False:
+        pass
+    else:
+        inhalt = offen("nur bei Eintragung im Firmenbuch: Firma, Rechtsform, Sitz, Firmenbuchnummer, Firmenbuchgericht", entwurf, streichbar=True)
+        if inhalt:
+            gewerbe_html += f"<p>{inhalt}</p>\n"
+
+    preise = wert(d.get("preise_hinweis"))
+    if preise:
+        preis_satz = f"Alle Preise sind Preise in Euro {e(preise)}. Es fallen keine Versandkosten an, weil Lizenzen digital geliefert werden."
+    else:
+        luecke = offen("inklusive Umsatzsteuer (Bruttopreise) oder ohne Umsatzsteuer, weil umsatzsteuerbefreit (Kleinunternehmer)", entwurf)
+        preis_satz = f"Alle Preise sind Preise in Euro{(' ' + luecke) if luecke else ''}. Es fallen keine Versandkosten an, weil Lizenzen digital geliefert werden."
+
+    bf = wert(d.get("barrierefreiheit_url"))
+    liz = wert(d.get("lizenzbedingungen_url"))
+    bf_zeile = f'<p>Barrierefreiheit: <a href="{e(bf)}">Barrierefreiheitserklärung</a></p>\n' if bf else (
+        f"<p>Barrierefreiheit: {offen('Link zur Barrierefreiheitserklärung, sobald sie veröffentlicht ist', entwurf, streichbar=True)}</p>\n" if entwurf else ""
+    )
+    liz_zeile = f'<p>Lizenz- und Nutzungsbedingungen: <a href="{e(liz)}">Lizenzbedingungen</a></p>\n' if liz else (
+        f"<p>Lizenz- und Nutzungsbedingungen: {offen('Link, sobald vorhanden', entwurf, streichbar=True)}</p>\n" if entwurf else ""
+    )
+
+    return f"""<article class="doc">
+{entwurf_banner(d)}
+  <h1 class="titel">Impressum und Offenlegung</h1>
+  <p class="sub">Angaben nach § 5 E-Commerce-Gesetz (ECG), §§ 24 und 25 Mediengesetz (MedienG) und § 63 Gewerbeordnung (GewO)</p>
+
+  <h2>Medieninhaber, Herausgeber und Diensteanbieter</h2>
+  <address>
+    {name}{(" " + rechtsform) if rechtsform else ""}<br>
+    {strasse}<br>
+    {e(ort)}
+  </address>
+  <p>E-Mail: <a href="mailto:kontakt@profmasar.at">kontakt@profmasar.at</a></p>
+  <p>Telefon: {tel}</p>
+
+  <h2>Unternehmensgegenstand und Gewerbe</h2>
+  {gewerbe_html}
+  <h2>Preise</h2>
+  <p>{preis_satz}</p>
+
+  <h2>Offenlegung nach § 25 Mediengesetz</h2>
+  <p>Medieninhaber und Betreiber: Stefan Masar, Wohnort Wien (Anschrift siehe oben).</p>
+  <p>Unternehmensgegenstand: siehe oben.</p>
+  <p>Beteiligungen: Stefan Masar ist Alleininhaber. Es gibt keine weiteren Eigentümer, stillen Beteiligten oder Treugeber.</p>
+  <p><strong>Grundlegende Richtung:</strong> {e(RICHTUNG)}</p>
+
+  <h2>Zur App „Buchungstrainer“</h2>
+  <p>Die Lernapp „Buchungstrainer“ samt Lizenzprüfung und Live-Klasse betreibe ich selbst (Angaben oben).</p>
+  <p>Support: <a href="mailto:kontakt@profmasar.at">kontakt@profmasar.at</a>, Telefon {support_tel}.</p>
+  <p>Datenschutz: <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  {bf_zeile}{liz_zeile}
+  <h2>Inhalte und Fehler</h2>
+  <p>Ich erstelle alle Inhalte mit Sorgfalt. Fällt dir trotzdem ein Fehler auf, schreib mir bitte eine E-Mail.</p>
+  <p>Die Materialien sind Lernhilfen für den Unterricht, keine Rechts-, Steuer- oder Anlageberatung. Der Gesetzesstand steht im jeweiligen Dokument.</p>
+
+  <h2>Unabhängigkeit</h2>
+  <p>Es handelt sich um ein eigenes, unabhängiges Projekt. Es hat keinen offiziellen Bezug zur Schule oder zum Schulverein.</p>
+
+  <h2>Marken- und Haftungshinweis</h2>
+  <p>In einigen Übungsbeispielen kommen Namen und Logos realer Unternehmen vor. Sie dienen nur der Anschauung im Unterricht und gehören ihren Inhabern. Es besteht keine Verbindung zu diesen Unternehmen. Sie haben die Materialien weder gefördert noch geprüft. Es ist keine Werbung. Zahlen, Belege und Geschäftsfälle sind Übungsbeispiele und keine Aussagen über die tatsächlichen Verhältnisse der Unternehmen. Möchtest du als Rechteinhaber ein Beispiel entfernt haben, schreib mir. Ich entferne es.</p>
+
+  <h2>Urheberrecht</h2>
+  <p>Alle Texte, Übungen, Apps und Bilder auf dieser Seite sind urheberrechtlich geschützt. Kostenpflichtige Apps und Materialien dürfen nur im Rahmen der erworbenen Lizenz genutzt werden.</p>
+  <p class="small">Mehr zum Umgang mit Daten: <a href="datenschutz.html">Datenschutz</a></p>
+</article>
+"""
+
+
+def ds_luecke(d: dict, pfad: str, label: str, streichbar: bool = False) -> str:
+    teile = pfad.split(".")
+    cur = d
+    for t in teile:
+        cur = (cur or {}).get(t) if isinstance(cur, dict) else None
+    return feld(cur, label, bool(d.get("entwurf")), streichbar=streichbar)
+
+
+def datenschutz_body(d: dict) -> str:
+    entwurf = bool(d.get("entwurf"))
+    stand = wert(d.get("stand"))
+    stand_html = e(stand) if stand else offen("Datum der Veröffentlichung", entwurf)
+    anschrift = feld(d.get("strasse"), "Anschrift (Straße und Hausnummer)", entwurf)
+    ort = ", ".join(x for x in [wert(d.get("plz_ort")) or "1130 Wien", wert(d.get("land")) or "Österreich"] if x)
+    ha = d.get("hoster_a") or {}
+    hb = d.get("hoster_b") or {}
+
+    login = ""
+    if d.get("lehrer_login_aktiv"):
+        konto = ds_luecke(d, "loeschfristen.lehrer_konto_inaktivitaet", "Löschfrist bei Inaktivität des Lehrer-Kontos")
+        login = f"""
+  <h3>2.7 Lehrer-Anmeldung per E-Mail-Link</h3>
+  <ul>
+    <li><strong>Daten:</strong> E-Mail-Adresse der Lehrkraft, Einmal-Link (am Server nur als Hash, zeitlich begrenzt), Sitzungsschlüssel (nur als Hash), gespeicherte Klassen und „Letzte Stunden“ (ohne Namen von Schülerinnen und Schülern).</li>
+    <li><strong>Zweck:</strong> Klassen und letzte Stunden auf mehreren Geräten gleich haben. Ohne Anmeldung bleibt alles auf dem Gerät. Der Link wird per E-Mail von kontakt@profmasar.at über den Mailserver meines Hosters gesendet.</li>
+    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Nutzung der Anmeldefunktion auf Wunsch der Lehrkraft).</li>
+    <li><strong>Dauer:</strong> bis die Lehrkraft das Konto löschen lässt, spätestens {konto}.</li>
+    <li><strong>Verantwortlich:</strong> ich.</li>
+  </ul>
+"""
+
+    drittland = ""
+    if d.get("drittland_absatz_zeigen", True):
+        drittland = """
+<!-- ============ DRITTLAND-ABSATZ (GitHub): nach dem Umzug auf einen EU-Hoster komplett löschen ============ -->
+  <p><strong>Übermittlung in ein Drittland (USA):</strong> Beim Aufruf der App über GitHub Pages speichert GitHub nach eigenen Angaben deine IP-Adresse zur Sicherheit, auch wenn du nicht bei GitHub angemeldet bist (https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages). Dabei können Daten in die USA gelangen. GitHub erklärt, am EU-U.S. Data Privacy Framework teilzunehmen (https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement); dafür gibt es den Angemessenheitsbeschluss der EU-Kommission vom 10. Juli 2023 (Durchführungsbeschluss (EU) 2023/1795). Rechtsgrundlage für den Aufruf der App: Art. 6 Abs. 1 lit. f DSGVO. Wenn du das nicht möchtest, schreib mir; ich nenne dir eine Alternative.</p>
+<!-- ============ ENDE DRITTLAND-ABSATZ ============ -->
+"""
+
+    steuer = wert(d.get("steuerberatung"))
+    steuer_html = f"<li>{e(steuer)}</li>" if steuer else (
+        f"<li>{offen('Steuerberatung/Buchhaltung, falls vorhanden', entwurf, streichbar=True)}</li>" if entwurf else ""
+    )
+    sprache = wert(d.get("sprachdienst"))
+    sprache_satz = (
+        f"Erklärvideos mit Computerstimme: Die Stimme wurde vorab erstellt; dabei gehen keine Daten von dir an den Sprachdienst. Dienst: {e(sprache)}."
+        if sprache else
+        f"Erklärvideos mit Computerstimme: Die Stimme wurde vorab erstellt; dabei gehen keine Daten von dir an den Sprachdienst.{(' ' + offen('Name des Sprachdienstes', entwurf)) if entwurf else ''}"
+    )
+    extra_offen = []
+    if not wert((d.get("loeschfristen") or {}).get("serverprotokolle")):
+        extra_offen.append("Löschfrist der Server-Protokolle beim Hoster")
+    if not wert(ha.get("rechenzentrum")):
+        extra_offen.append("Rechenzentrum-Standort des Hosters")
+    if not wert(d.get("sprachdienst")):
+        extra_offen.append("Name des Sprachdienstes der Computerstimme")
+
+    rz = feld(ha.get("rechenzentrum"), "Standort laut Auskunft des Hosters, EU/EWR bestätigen", entwurf)
+    uav = feld(ha.get("unterauftragsverarbeiter"), "Unterauftragsverarbeiter laut Liste des Hosters", entwurf)
+
+    return f"""<article class="doc">
+{entwurf_banner(d, extra_offen)}
+  <h1 class="titel">Datenschutzerklärung</h1>
+  <p class="sub">Stand: {stand_html}</p>
+
+  <p><strong>Kurz gesagt:</strong> Ich setze kein Tracking, keine Werbung, keine Statistik-Dienste und keine Cookies ein. Schülerinnen und Schüler brauchen kein Konto, keine E-Mail-Adresse und keinen Echtnamen. Was ich wirklich verarbeite, steht unten.</p>
+  <p><strong>Für Schülerinnen und Schüler, in drei Sätzen:</strong> Du brauchst keinen echten Namen, nimm am besten einen Spitznamen. Dein Lernstand bleibt in deinem Browser auf deinem Gerät. In der Live-Klasse sieht deine Lehrkraft, welche Aufgaben du geschafft hast, und nach 30 Tagen wird alles gelöscht.</p>
+
+  <h2>1. Wer ist verantwortlich? Wer ist wofür zuständig?</h2>
+  <p><strong>Ich bin Verantwortlicher</strong> (Art. 4 Z 7 DSGVO) für die Website, E-Mail-Anfragen, die Abwicklung von Bestellungen, die Lizenzprüfung und die Lehrer-Anmeldung:</p>
+  <address>
+    Stefan Masar, {anschrift}, {e(ort)}<br>
+    E-Mail: <a href="mailto:kontakt@profmasar.at">kontakt@profmasar.at</a>
+  </address>
+  <p>Einen Datenschutzbeauftragten habe ich nicht bestellt, weil dafür keine Pflicht nach Art. 37 DSGVO besteht.</p>
+  <p><strong>Schule bzw. BMB sind verantwortlich, ich bin Auftragsverarbeiter,</strong> soweit Schülerinnen, Schüler oder Lehrkräfte die App im Unterricht nutzen und dabei Daten verarbeitet werden (Live-Klasse, Abschnitt 2.6). Verantwortlich ist dafür die Schule (Schulleitung) bzw. das Bundesministerium für Bildung (BMB), Minoritenplatz 5, 1010 Wien, als Auftraggeber laut Auftragsverarbeitungsvereinbarung (AVV) zum Marktplatz Lernapps. Ich verarbeite diese Daten nur nach deren Weisung, nur zu diesem Zweck und nur im Rahmen der AVV (Art. 28 DSGVO). Wenn du dazu Rechte ausüben willst, wende dich bitte an deine Schule. Schreibst du mir, leite ich deine Anfrage an die Verantwortlichen weiter.</p>
+
+  <h2>2. Welche Daten verarbeite ich, wofür, auf welcher Grundlage und wie lange?</h2>
+
+  <h3>2.1 Aufruf der Website und der App (Server-Protokolle)</h3>
+  <ul>
+    <li><strong>Daten:</strong> IP-Adresse, Datum und Uhrzeit, aufgerufene und zuvor besuchte Seite, Browser und Betriebssystem.</li>
+    <li><strong>Zweck:</strong> sicherer und stabiler Betrieb.</li>
+    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb).</li>
+    <li><strong>Dauer:</strong> {ds_luecke(d, "loeschfristen.serverprotokolle", "Löschfrist der Server-Protokolle beim Hoster")}. Ich werte die Protokolle nicht aus.</li>
+    <li><strong>Verantwortlich:</strong> ich. Die Protokolle führt mein Hoster (Abschnitt 3).</li>
+  </ul>
+
+  <h3>2.2 Wenn du mir schreibst</h3>
+  <ul>
+    <li><strong>Daten:</strong> Name, E-Mail-Adresse, Schule, deine Nachricht.</li>
+    <li><strong>Zweck:</strong> deine Anfrage beantworten (auch Support).</li>
+    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertrag oder vorvertragliche Maßnahme), sonst lit. f.</li>
+    <li><strong>Dauer:</strong> bis die Anfrage erledigt ist; Support-Korrespondenz zu einer Lizenz bis {ds_luecke(d, "loeschfristen.support_lizenz", "Frist, Vorschlag: Ablauf der Lizenz plus 3 Jahre")}; danach nur, soweit eine gesetzliche Pflicht besteht.</li>
+    <li><strong>Verantwortlich:</strong> ich.</li>
+  </ul>
+
+  <h3>2.3 Bestellung und Lizenz: Bestelldaten</h3>
+  <ul>
+    <li><strong>Daten:</strong> Schule (Name, Anschrift), Ansprechperson (Name, E-Mail-Adresse), Bestellnummer, Lizenzart und Anzahl, Rechnungsdaten und Zahlungsstatus.</li>
+    <li><strong>Herkunft:</strong> von der Schule selbst oder über den Marktplatz Lernapps (OeAD im Auftrag des BMB). Dort bestellt die Schule; ich bekomme die für die Lieferung nötigen Daten übermittelt (Art. 14 DSGVO).</li>
+    <li><strong>Zweck:</strong> Lizenz liefern, Rechnung stellen bzw. über den Marktplatz abrechnen, Support, Buchhaltung.</li>
+    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Vertrag mit der Schule), für Ansprechpersonen lit. f (berechtigtes Interesse an der Vertragsabwicklung), für Rechnungen und Buchhaltung lit. c (rechtliche Verpflichtung).</li>
+    <li><strong>Dauer:</strong> Rechnungen, Belege und Buchhaltungsunterlagen <strong>sieben Jahre</strong> ab Ende des Kalenderjahres, länger nur, solange sie für ein anhängiges Abgabenverfahren von Bedeutung sind (§ 132 Abs. 1 BAO). Übrige Bestelldaten bis {ds_luecke(d, "loeschfristen.uebrige_bestelldaten", "Frist für übrige Bestelldaten")}.</li>
+    <li><strong>Verantwortlich:</strong> ich. Die Namen und E-Mail-Adressen der Schülerinnen, Schüler und Lehrpersonen aus der Bestell-Liste des Marktplatzes verwende ich nur, um die Lizenzinformationen zuzustellen (dafür bin ich Auftragsverarbeiter, Abschnitt 1) und speichere sie nicht länger als dafür nötig.</li>
+    <li>Zahlungen: Bei Marktplatz-Bestellungen rechnet der Marktplatz ab.{(" " + offen("bei Direktverkauf: Rechnung per E-Mail, Zahlung per Überweisung; keine Zahlungsdienstleister", entwurf, streichbar=True)) if entwurf else ""}</li>
+  </ul>
+
+  <h3>2.4 Lizenzprüfung: Klassencode, Schulcode und Geräte-Hash</h3>
+  <ul>
+    <li><strong>Daten:</strong> Der Code selbst wird auf dem Server nur als nicht umkehrbarer Hash gespeichert (zusätzlich die letzten vier Zeichen zum Wiedererkennen). Dazu eine Notiz zur Lizenz (z. B. Schule und Klasse, keine Schülernamen), Gültigkeit und Platzzahl. Dein Gerät erzeugt beim ersten Einlösen eine <strong>zufällige Kennung</strong> (keine Hardware-ID). Der Server speichert davon nur einen Hash, das Datum der Freischaltung und das Datum der letzten Online-Prüfung (ohne Uhrzeit). Die App erhält ein signiertes Token, das höchstens 28 Tage gilt und im Browser liegt.</li>
+    <li><strong>Zweck:</strong> prüfen, ob eine Lizenz gültig ist und ob freie Plätze da sind; Missbrauch verhindern. Die Lizenz funktioniert dadurch auch offline.</li>
+    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Lizenzvertrag), ergänzend lit. f (Schutz vor Missbrauch).</li>
+    <li><strong>Dauer:</strong> bis zum Ende der Lizenz (31. August) und danach höchstens {ds_luecke(d, "loeschfristen.geraete_hashes_nach_lizenzende", "Löschfrist, Vorschlag: 30 Tage")}. Dann lösche ich Gerät-Hashes und Zähler. Die Lizenz-Notiz bleibt als Bestellunterlage nach 2.3.</li>
+    <li><strong>Kurzzeitiger Zähler gegen Missbrauch:</strong> Zu viele Anfragen in kurzer Zeit werden begrenzt. Dafür nutze ich deine IP-Adresse nur kurz (höchstens 15 Minuten) und nur in verschlüsselter Form (Hash); sie wird nicht im Klartext gespeichert.</li>
+    <li><strong>Hinweis:</strong> Die zufällige Kennung und der Hash sind Online-Kennungen und können sich auf eine Person beziehen. Ich behandle sie deshalb wie personenbezogene Daten.</li>
+    <li><strong>Verantwortlich:</strong> ich.</li>
+  </ul>
+
+  <h3>2.5 Anonyme Zählung für Berichte an den Marktplatz Lernapps</h3>
+  <ul>
+    <li><strong>Was gezählt wird:</strong> wie viele Geräte je Code aktiviert wurden und wie oft die App pro Tag aufgerufen wird; nur als Summen.</li>
+    <li><strong>Was nicht passiert:</strong> keine Speicherung von IP-Adressen, keine Cookies, keine Gerätekennung, keine Zuordnung zu Personen.</li>
+    <li><strong>Zweck:</strong> Nutzungszahlen an den Marktplatz Lernapps melden (vertragliche Berichtspflicht).</li>
+    <li><strong>Rechtsgrundlage:</strong> Die Summen sind anonym und keine personenbezogenen Daten. Für das Zählen selbst gilt Art. 6 Abs. 1 lit. f DSGVO.</li>
+    <li><strong>Dauer:</strong> Summen bis zum Ende der Lizenzperiode plus {ds_luecke(d, "loeschfristen.zaehlung_nach_lizenzperiode", "Frist nach Ende der Lizenzperiode")}.</li>
+    <li><strong>Empfänger:</strong> Marktplatz Lernapps (OeAD/BMB), nur die Summen.</li>
+  </ul>
+
+  <h3>2.6 Live-Klasse (Auftragsverarbeitung für die Schule)</h3>
+  <ul>
+    <li><strong>Daten Schülerinnen/Schüler:</strong> Klassencode, frei gewählter <strong>Spitzname</strong> (1–20 Zeichen, bitte kein Echtname), zufälliger Teilnahme-Schlüssel (am Server nur als Hash), Aufgaben-ID, Lösungsschritt, Fehlerart und kurzer Hinweis zum Fehler (z. B. „5000 statt 5010“), geschafft ja/nein, Zeitpunkt. <strong>Keine</strong> E-Mail-Adresse, kein Konto, keine IP-Speicherung, keine Geräte-ID, kein Browser-Kennzeichen.</li>
+    <li><strong>Daten Lehrkraft:</strong> Klassencode und Lehrkraft-Schlüssel (am Server nur als Hash).</li>
+    <li><strong>Zweck:</strong> Die Lehrkraft gibt Aufgaben vor und sieht, wer sie geschafft hat und wo Fehler passieren, um sie im Unterricht zu besprechen.</li>
+    <li><strong>Verantwortlich:</strong> die Schule bzw. das BMB; ich bin Auftragsverarbeiter (Abschnitt 1). Rechtsgrundlage und Information der Betroffenen liegen bei der Schule; ich verarbeite die Daten nur nach Weisung.</li>
+    <li><strong>Dauer:</strong> Die Sitzung wird <strong>30 Tage nach dem Anlegen</strong> automatisch gelöscht, die Lehrkraft kann sie früher beenden oder sofort löschen.</li>
+  </ul>
+{login}
+  <h3>2.8 Anonymes Feedback zu Einheiten</h3>
+  <ul>
+    <li><strong>Daten:</strong> Stunde (auf die volle Stunde gekürzt), Auswahlfelder und zwei kurze Freitexte. Keine IP, kein Gerät, kein Browser-Kennzeichen.</li>
+    <li><strong>Zweck:</strong> Unterricht und App verbessern.</li>
+    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. <strong>Bitte schreib in die Freitexte keine Namen.</strong></li>
+    <li><strong>Dauer:</strong> {ds_luecke(d, "loeschfristen.feedback", "Löschfrist für Feedback")}.</li>
+    <li><strong>Verantwortlich:</strong> ich.</li>
+  </ul>
+
+  <h3>2.9 Speicherung im Browser (Local Storage)</h3>
+  <p>Die App speichert auf deinem Gerät, in deinem Browser (Local Storage), zum Beispiel deinen Lernstand und deine Auswahl, den Stand der Klasse bzw. der Stunde, den Teilnahme-Schlüssel der Live-Klasse und, wenn du einen Lizenzcode eingelöst hast, die zufällige Gerätekennung und das Lizenz-Token. Diese Speicherung ist <strong>unbedingt erforderlich</strong>, damit die von dir ausdrücklich gewünschte App funktioniert (§ 165 Abs. 3 Telekommunikationsgesetz 2021). Deshalb brauche ich dafür keine Einwilligung und zeige kein Cookie-Banner. Es gibt keine Cookies für Werbung oder Statistik. Diese Daten bleiben auf deinem Gerät, außer den in 2.4 und 2.6 beschriebenen Teilen. Du löschst alles, indem du die Website-Daten in deinem Browser löschst; dann musst du einen Lizenzcode erneut einlösen.</p>
+
+  <h2>3. Hosting, Empfänger und Unterauftragsverarbeiter</h2>
+  <p><strong>Ich gebe Daten nur weiter, wenn es für den Betrieb nötig ist.</strong> Mit meinen Dienstleistern bestehen Auftragsverarbeitungsverträge nach Art. 28 DSGVO.</p>
+
+<!-- HOSTER-BLOCK A: Website, Lizenzserver, Live-Klasse, Postfach. Zum Tauschen nur die drei Felder in recht/angaben.json (hoster_a) ändern. -->
+  <p><strong>Server, Website und Postfach:</strong> {e(ha.get("name") or "")}, {e(ha.get("sitz") or "")}, {e(ha.get("land") or "")}.</p>
+  <p>Dort liegen die Website profmasar.at, der Lizenzserver, die Live-Klasse und mein E-Mail-Postfach. Rechenzentrum: {rz}.</p>
+  <p>Unterauftragsverarbeiter des Hosters: {uav}.</p>
+<!-- Ende HOSTER-BLOCK A -->
+
+<!-- HOSTER-BLOCK B: Auslieferung der App-Dateien. Zum Tauschen nur die drei Felder in recht/angaben.json (hoster_b) ändern. -->
+  <p><strong>Auslieferung der App-Dateien:</strong> {e(hb.get("name") or "")}.</p>
+  <p>Dort liegen nur der statische Programmcode und die Seiten der App, keine Schüler-, Lehrer- oder Lizenzdaten. Die Daten aus 2.4 bis 2.8 gehen an den Server aus Block A.</p>
+<!-- Ende HOSTER-BLOCK B -->
+{drittland}
+  <p><strong>Weitere Empfänger:</strong></p>
+  <ul>
+    <li>Marktplatz Lernapps (OeAD im Auftrag des BMB): Bestell- und Lieferstatus sowie die anonymen Summen aus 2.5.</li>
+    {steuer_html}
+    <li>Meine Bank: bei Überweisungen.</li>
+    <li>{sprache_satz}</li>
+  </ul>
+  <p><strong>Unterauftragsverarbeiter (Liste):</strong> {e(ha.get("name") or "")} (Server, Postfach). Für Marktplatz-Daten bedarf jeder Unterauftragsverarbeiter der schriftlichen Zustimmung des BMB.</p>
+  <p>Übermittlung in Drittländer erfolgt für Marktplatz-Daten nicht.</p>
+
+  <h2>4. Deine Rechte</h2>
+  <p>Du hast nach der DSGVO das Recht auf <strong>Auskunft</strong> (Art. 15), <strong>Berichtigung</strong> (Art. 16), <strong>Löschung</strong> (Art. 17), <strong>Einschränkung der Verarbeitung</strong> (Art. 18), <strong>Datenübertragbarkeit</strong> (Art. 20) und <strong>Widerspruch</strong> (Art. 21). Wo du eine Einwilligung erteilt hast, kannst du sie jederzeit widerrufen. Schreib mir dazu eine E-Mail an <a href="mailto:kontakt@profmasar.at">kontakt@profmasar.at</a>. Betrifft deine Anfrage Daten, für die die Schule bzw. das BMB verantwortlich ist (Abschnitt 1), leite ich sie dorthin weiter. Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22) findet nicht statt. Daten musst du nur angeben, soweit sie für eine Bestellung oder den Vertrag nötig sind; sonst kann ich die Lizenz nicht liefern.</p>
+
+  <h2>5. Beschwerde</h2>
+  <p>Meinst du, dass deine Daten nicht rechtmäßig verarbeitet werden, kannst du dich bei der Datenschutzbehörde beschweren (Art. 77 DSGVO, § 24 DSG): Österreichische Datenschutzbehörde, Barichgasse 40-42, 1030 Wien, Telefon +43 1 52 152-0, <a href="mailto:dsb@dsb.gv.at">dsb@dsb.gv.at</a>, www.dsb.gv.at</p>
+
+  <h2>6. Sicherheit</h2>
+  <p>Die Verbindung zu Website und Servern ist verschlüsselt (HTTPS). Die App lädt keine Schriften, Skripte oder Inhalte von fremden Anbietern. Codes, Schlüssel und Kennungen liegen auf dem Server nur als Hash vor.</p>
+
+  <h2>7. Änderungen</h2>
+  <p>Ändert sich etwas an der Verarbeitung, passe ich diese Erklärung an. Es gilt die Fassung mit dem oben genannten Stand.</p>
+</article>
+"""
+
+
+def schreibe_seiten(ziel: Path, d: dict, variante: str) -> None:
+    ziel.mkdir(parents=True, exist_ok=True)
+    imp = seitenrahmen("Impressum und Offenlegung", impressum_body(d), aktuelle="impressum", variante=variante, entwurf=bool(d.get("entwurf")))
+    ds = seitenrahmen("Datenschutzerklärung", datenschutz_body(d), aktuelle="datenschutz", variante=variante, entwurf=bool(d.get("entwurf")))
+    (ziel / "impressum.html").write_text(imp, encoding="utf-8")
+    (ziel / "datenschutz.html").write_text(ds, encoding="utf-8")
+
+
+PHP_IMP = """<?php
+header('Content-Type: text/html; charset=UTF-8');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+readfile(__DIR__ . '/impressum.html');
+"""
+PHP_DS = """<?php
+header('Content-Type: text/html; charset=UTF-8');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+readfile(__DIR__ . '/datenschutz.html');
+"""
+
+
+def schreibe_paket(paket: Path, d: dict) -> None:
+    paket.mkdir(parents=True, exist_ok=True)
+    # gemeinsame Angaben-Datei, damit der Umzug nur ein Kopieren ist
+    (paket / "angaben.json").write_text(ANGABEN_PFAD.read_text(encoding="utf-8"), encoding="utf-8")
+    for name, variante in (("profmasar.at", "website"), ("lizenz.profmasar.at", "lizenz")):
+        ordner = paket / name
+        schreibe_seiten(ordner, d, variante)
+        (ordner / "impressum.php").write_text(PHP_IMP, encoding="utf-8")
+        (ordner / "datenschutz.php").write_text(PHP_DS, encoding="utf-8")
+    fehl = fehlende_pflicht(d)
+    fehl_txt = "\n".join(f"- {x}" for x in fehl) or "- (Pflichtangaben sind eingetragen)"
+    readme = f"""# Rechtstexte-Paket (28.11.2026, Europe/Vienna)
+
+**Nicht hochladen**, solange dies ein Entwurf ist und Pflichtangaben fehlen.
+
+Dieses Paket enthält dasselbe Impressum und dieselbe Datenschutzerklärung für:
+
+- `profmasar.at/impressum.html` und `datenschutz.html`
+- `lizenz.profmasar.at/impressum.html` und `datenschutz.html`
+- zusätzlich `impressum.php` und `datenschutz.php` (geben dieselben Seiten aus, weil der alte Pfad `/impressum.php` derzeit 404 liefert)
+
+Die Zeile „Alle Materialien sind kostenlos.“ ist entfernt. Der BMB-/OeAD-Hinweis ist **nicht** enthalten (erst nach der Listung, Wortlaut vorher dem OeAD vorlegen). Abschnitt 2.7 (Lehrer-Login) ist ausgeblendet, solange `lehrer_login_aktiv` in `angaben.json` falsch ist.
+
+## Vor dem Hochladen
+
+1. Stefan füllt die Pflichtfelder in `angaben.json` (oder in `buchungstrainer-vorschau/recht/angaben.json`).
+2. `python3 recht/bauen.py --paket <dieser-Ordner>` neu ausführen.
+3. `entwurf` auf `false` setzen und noch einmal bauen, damit die gelben Markierungen und der Entwurfsbanner verschwinden.
+4. Erst dann die HTML-/PHP-Dateien auf den jeweiligen Host legen. Nichts in diesem Ordner ist schon veröffentlicht.
+
+## Noch offene Pflichtangaben
+
+{fehl_txt}
+
+Weitere offene Felder der Datenschutzerklärung (Löschfristen, Rechenzentrum, Sprachdienst) stehen in der Entwurfsseite gelb markiert.
+
+## Hosting-Blöcke
+
+Block A (World4You) und Block B (GitHub Pages) sind in der Datenschutzerklärung als austauschbare HTML-Kommentare gekennzeichnet. Der Drittland-Absatz zu GitHub steht zwischen HTML-Kommentaren und wird nach dem Umzug auf einen EU-Hoster gelöscht.
+"""
+    (paket / "LIESMICH.md").write_text(readme, encoding="utf-8")
+
+
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--paket", type=Path, default=None)
+    p.add_argument("--angaben", type=Path, default=ANGABEN_PFAD)
+    args = p.parse_args()
+    d = json.loads(args.angaben.read_text(encoding="utf-8"))
+    schreibe_seiten(ROOT, d, "app")
+    if args.paket:
+        schreibe_paket(args.paket, d)
+    print("geschrieben:", ROOT / "impressum.html", ROOT / "datenschutz.html")
+    if args.paket:
+        print("paket:", args.paket)
+    print("pflicht fehlt:", ", ".join(fehlende_pflicht(d)) or "keine")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
