@@ -148,7 +148,7 @@ def seitenrahmen(title: str, body: str, *, aktuelle: str, variante: str, entwurf
         nav.append(f'<a href="{e(bf_url)}"{cur}>Barrierefreiheit</a>')
     nav.append('<a href="mailto:kontakt@profmasar.at">Support</a>')
     nav_html = "\n      ".join(nav)
-    bf_fuss = (f'<a href="produktbeschreibung.html">Produktbeschreibung</a>\n      ' if variante == "app" else "") + (f'<a href="{e(bf_url)}">Barrierefreiheit</a>' if bf_url else "")
+    bf_fuss = (f'<a href="produktbeschreibung.html">Bedingungen</a>\n      ' if variante == "app" else "") + (f'<a href="{e(bf_url)}">Barrierefreiheit</a>' if bf_url else "")
     return f"""<!DOCTYPE html>
 <html lang="de-AT">
 <head>

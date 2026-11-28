@@ -266,7 +266,8 @@
     });
     // Beamer: Beträge mit Erklärung – sichtbarer Betrag gehört in den Namen
     document.querySelectorAll(".bm-hit[aria-label]").forEach(function (b) {
-      var t = b.textContent.replace(/\s+/g, " ").trim(), l = b.getAttribute("aria-label");
+      var kl = b.cloneNode(true); kl.querySelectorAll('[aria-hidden="true"]').forEach(function (x) { x.remove(); });
+      var t = kl.textContent.replace(/\s+/g, " ").trim(), l = b.getAttribute("aria-label");
       if (t && /[0-9A-Za-zÄÖÜäöü]/.test(t) && l.indexOf(t) !== 0) { var basis = b.dataset.bfLabel || l; b.dataset.bfLabel = basis; setze(b, "aria-label", t + ", " + basis); }
     });
     document.querySelectorAll(".side-h").forEach(function (h) { setze(h, "role", "heading"); setze(h, "aria-level", "3"); });
@@ -303,7 +304,7 @@
       '<a href="' + LINKS.erklaerung + '" target="_blank" rel="noopener">Barrierefreiheit (Erklärung)</a> · ' +
       '<a href="' + LINKS.impressum + '" target="_blank" rel="noopener">Impressum</a> · ' +
       '<a href="' + LINKS.datenschutz + '" target="_blank" rel="noopener">Datenschutz</a> · ' +
-      '<a href="' + LINKS.produkt + '" target="_blank" rel="noopener">Produktbeschreibung</a> · ' +
+      '<a href="' + LINKS.produkt + '" target="_blank" rel="noopener">Bedingungen</a> · ' +
       '<a href="mailto:' + LINKS.kontakt + '">Support: ' + LINKS.kontakt + '</a>';
   }
   /* Menü oben (nav.app-menu / nav.menu): dieselben Ziele, jeder Link genau einmal */
@@ -444,6 +445,27 @@
     });
   }
   function transkriptLayout(m, d) { if (m) m.classList.toggle("bf-mit-transkript", !!(d && d.open)); }
+
+  /* ---------- Obere Leiste (beamer.html): Höhe nachführen, Browserleiste in Leistenfarbe ---------- */
+  (function leiste() {
+    var chrome = document.getElementById("bmchrome");
+    if (!chrome) return;
+    // Leiste als eigener Bereich mit Namen (Bildschirmleser: „Lehrgerät-Leiste“)
+    if (!chrome.getAttribute("role")) { chrome.setAttribute("role", "banner"); chrome.setAttribute("aria-label", "Lehrgerät-Leiste"); }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var hell = meta ? meta.getAttribute("content") : "#ffffff";
+    function farbe() {
+      if (!meta) return;
+      var sichtbar = getComputedStyle(chrome).display !== "none";
+      var soll = sichtbar ? "#1f2a3a" : hell;
+      if (meta.getAttribute("content") !== soll) meta.setAttribute("content", soll);
+    }
+    if (typeof ResizeObserver === "function") {
+      try { new ResizeObserver(function () { if (typeof window.bmChromeHoehe === "function") window.bmChromeHoehe(); if (typeof window.applyZoom === "function") window.applyZoom(); }).observe(chrome); } catch (e) {}
+    }
+    new MutationObserver(farbe).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    farbe();
+  })();
 
   /* ---------- Beobachter ---------- */
   var rafGeplant = false;

@@ -159,3 +159,40 @@ html.bf-kontrast kbd{border-color:#000;background:#fff}
 html.bf-gross footer{font-size:1rem}
 html.bf-gross main.wrap h1,html.bf-gross main.wrap p,html.bf-gross main.wrap li,html.bf-gross main.wrap td{overflow-wrap:anywhere;hyphens:auto}
 html.bf-gross main.wrap h1{font-size:clamp(1.5rem,7vw,2.1rem)}
+
+/* ---------- Teil 3 (immer an): Leisten deckend und scharf, auf schmalen Schirmen umbrechen ---------- */
+/* Keine Transparenz, kein Weichzeichner hinter Leisten (unscharfe Kanten auf iPhone/iPad) */
+.sticky{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#bmchrome,#bmzoombar{background:#1f2a3a!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;opacity:1!important}
+/* Unter Statusleiste/Notch (viewport-fit=cover) nichts durchscheinen lassen: Leiste füllt den sicheren Bereich selbst */
+#bmchrome{padding-top:max(4px,env(safe-area-inset-top))!important;padding-left:max(6px,env(safe-area-inset-left))!important;padding-right:max(8px,env(safe-area-inset-right))!important}
+#bmchrome .bm-chrome-lab,#bmzoombar .bmz-lab{opacity:1!important;color:#d5dbe6}
+/* Titel nie mit „…“ abschneiden, sondern umbrechen */
+#bmchrome-mitte .bm-titel,.bm-bar .bm-titel{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word;hyphens:auto;line-height:1.2}
+@media (max-width:760px){
+  #bmchrome{flex-wrap:wrap!important;row-gap:6px!important;align-items:center}
+  /* Inhalt der Mitte wird Teil der Leiste: Zeile 1 Start · Titel, darunter alle übrigen Knöpfe und Zoom */
+  #bmchrome-mitte,#bmchrome-mitte .bm-wahl-aktionen{display:contents!important}
+  #bmhome{order:1}
+  #bmchrome-mitte .bm-titel{order:2;flex:1 1 0!important;min-width:0!important;font-size:16px}
+  /* Zoom bleibt wie im Quelltext am Ende: sichtbare Reihenfolge = Tab-Reihenfolge */
+  #bmzklapp,#bmchrome .bm-chrome-lab{order:6;margin-left:auto}
+  #bmchrome::after{content:"";order:4;flex:0 0 100%;height:0}
+  #bmchrome > :not(#bmhome):not(#bmzklapp):not(#bmchrome-mitte):not(.bm-chrome-lab),
+  #bmchrome-mitte > :not(.bm-titel):not(.bm-wahl-aktionen),
+  #bmchrome-mitte .bm-wahl-aktionen > :not(.bm-titel){order:5}
+  #bmchrome-mitte .bm-navbox,#bmchrome-mitte .bm-satzlage,#bmchrome-mitte .bema-tools,#lkbar{flex-wrap:wrap;margin-left:0!important}
+  #bmchrome-mitte #ende{margin-left:auto}
+  #bmzoombar{flex-wrap:wrap;row-gap:6px}
+  #bmchrome-mitte button,#bmchrome-mitte .pill,#bmchrome-mitte .serie{font-size:15px!important}
+  html.bf-gross #bmchrome-mitte button,html.bf-gross #bmchrome-mitte .pill,html.bf-gross #bmchrome-mitte .serie,html.bf-gross #bmchrome-mitte .bm-titel{font-size:18px!important}
+}
+/* Berührungsziele mindestens 44 × 44 px auf Handy/Tablet */
+@media (max-width:760px),(pointer:coarse){
+  #bmhome,#bmzklapp,#bmchrome-mitte .btn,#bmchrome-mitte .linkbtn,#bmchrome-mitte .bm-nav,#bmchrome-mitte #ende,#bmchrome-mitte #start,
+  #bmchrome-mitte .btn-video,#bmchrome-mitte .bm-satzlage button,#bmchrome-mitte .bema-tools button,#lkbar button.lk-b,#bmzoombar button{min-height:44px!important;min-width:44px!important}
+  #lkbar .lk-qr-klein{min-width:44px;min-height:44px}
+}
+
+/* Gewählte Themen nicht nur über Farbe: Haken vor dem Titel (für Bildschirmleser stumm, Zustand kommt aus aria-pressed) */
+.qs-kachel.an .qs-kachel-wahl h3::before,#lehrerstart .ls-thema.an .ls-thema-wahl h3::before{content:"✓" / "";display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-right:.35em;border-radius:50%;background:#1d5f63;color:#fff;font-size:.8em;font-weight:800;vertical-align:.1em}
