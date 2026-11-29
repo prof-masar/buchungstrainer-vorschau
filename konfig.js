@@ -19,5 +19,5 @@ window.BT_KONFIG = {
   support: "kontakt@profmasar.at",
   // Testmodus: true = KEIN Server. Lizenzen, Klassen und Plätze werden in diesem Browser nachgestellt (lizenz-test.js),
   // gut sichtbar beschriftet, nur mit Testschlüsseln BT-TEST-…. Für den echten Betrieb: false.
-  testmodus: true
+  testmodus: false
 };

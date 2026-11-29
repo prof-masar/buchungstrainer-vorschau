@@ -532,6 +532,7 @@
     S.besteSerie = Math.max(S.besteSerie || 0, S.serie);
     S.ergebnisse = S.ergebnisse.filter(r => r.id !== a.id);
     S.ergebnisse.push({ id: a.id, einheit: 0, ok: c.ok, tipp: c.tipps > 0, tipps: c.tipps, punkte });
+    if (typeof MOT === "object" && typeof MOT.buchung === "function") MOT.buchung(a.id, c.ok, c.tipps || 0, S.serie);
     zeige(host);
     const fb = host.app().querySelector("#fb"); if (fb && fb.scrollIntoView) fb.scrollIntoView({ behavior: "smooth", block: "start" });
   }
