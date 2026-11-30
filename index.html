@@ -621,48 +621,6 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .qs-zahl-max,.qs-hinweis{margin:0;font-size:0.88rem;color:#5d6778;flex:1 1 14rem}
 .qs-hinweis:not([hidden]){color:#8a3b12;flex-basis:100%}
 
-/* Lernpfad: eine Liste in Unterrichtsreihenfolge, kein Umschalter Einheiten/Themen */
-.lw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}
-.lw-knopf{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:8px 12px;border:2px solid #c9d1db;border-radius:12px;background:#fff;color:inherit;font:inherit;cursor:pointer}
-.lw-knopf b{font-size:0.98rem;font-weight:700;font-synthesis:none;line-height:1.25}
-.lw-knopf small{font-size:0.82rem;color:#5d6778}
-.lw-knopf:hover{border-color:var(--accent,#2f6f73)}
-.lw-knopf:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
-.lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
-.lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
-.lp-leit{margin:0 0 8px;font-size:0.95rem;color:#5d6778;line-height:1.35;max-width:52rem}
-.lp-liste{display:flex;flex-direction:column;gap:8px;margin:4px 0 12px}
-.lp-karte{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 8px;border:2px solid #dfe4ea;background:#fff;border-radius:12px;padding:10px 12px;color:inherit;width:100%;min-width:0;flex:none;align-self:stretch;font-style:normal}
-.lp-wahl{appearance:none;border:0;background:transparent;padding:0;margin:0;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0;grid-column:1;width:100%}
-.lp-wahl:focus{outline:none}
-.lp-wahl:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
-.lp-karte:hover{border-color:var(--accent,#2f6f73)}
-.lp-karte.an,.lp-karte.lp-weiter{flex:none;align-self:stretch;width:100%;font-size:inherit;font-style:normal;font-weight:inherit;color:inherit;padding:10px 12px;border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
-.lp-karte.lp-weiter{box-shadow:0 0 0 2px #2f6f73}
-.lp-karte.zu{border-style:dashed;border-color:#b9c0c9;background:#f4f5f7}
-.lp-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.lp-kicker{font-size:0.78rem;font-weight:700;color:#5d6778;letter-spacing:0.01em}
-.lp-mark{flex:0 0 auto;font-size:0.78rem;font-weight:700;color:#fff;background:var(--accent,#2f6f73);border-radius:999px;padding:2px 8px;line-height:1.4}
-.lp-karte h3{margin:2px 0 0;font-size:1.05rem;line-height:1.25;font-weight:700;font-synthesis:none;letter-spacing:0}
-.lp-themen{margin:2px 0 0;font-size:0.88rem;color:#5d6778;line-height:1.35}
-.lp-karte.zu h3{color:#3d4552}
-.lp-fort{margin:8px 0 0}
-.lp-balken{height:6px;border-radius:99px;background:#e3e6eb;overflow:hidden}
-.lp-balken i{display:block;height:100%;background:var(--accent,#2f6f73);border-radius:99px;width:0}
-.lp-fort-txt{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:4px 0 0;font-size:0.82rem;color:#4a5465}
-.lp-fort-txt .sterne{margin:0;gap:1px;color:#8a5a00}
-.lp-fort-txt .sterne .stern{width:16px;height:16px}
-.lp-fort-txt .sterne .stern:not(.an){color:#566070}
-.lp-karte .qs-video{align-self:center}
-.lp-karte.zu .qs-zu{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:#6b3a00;font-weight:700;font-size:0.82rem;line-height:1.3}
-.lp-karte.zu .qs-zu svg{flex:none;width:14px;height:14px}
-@media (max-width:600px){
-  #app.qs-start .lp-leit{font-size:0.82rem;margin:0 0 6px;line-height:1.25}
-  #app.qs-start .lp-karte{padding:8px 10px}
-  #app.qs-start .lp-karte h3{font-size:1rem}
-  #app.qs-start .lp-liste{gap:6px}
-}
-
 @media (max-width:600px){
   body.qs-start-sicht header.top .wrap{padding:4px 12px}
   body.qs-start-sicht h1{font-size:1.15rem}
@@ -690,8 +648,23 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 @media (max-width:900px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.qs-grid{grid-template-columns:1fr}.qs-stufe-titel{font-size:1.2rem}}
 .qs-stufe-titel{font-size:1.2rem}}
+/* Themen-Durchlauf (30.11.2026): 3 Belege, je 3 Versuche, Sterne je Thema */
+.qs-regel{margin:2px 0 10px;color:var(--muted);font-size:.92rem;line-height:1.35}
+.qs-fort.leer{color:var(--muted)}
+.lauf-ende{position:relative;text-align:center;padding-top:18px}
+.lauf-ende .big{font-size:1.5rem}
+.lauf-sterne .sterne{justify-content:center;color:#d59a12;gap:6px;margin:6px 0 2px}
+.lauf-sterne .sterne .stern:not(.an){color:#9aa3af}
+.lauf-ende .neu{text-align:left;margin-top:10px}
+.pill.laufpill{display:inline-flex;align-items:center;gap:1px;background:#fff4e0;color:#8a5a00}
+.pill.laufpill .sterne{margin:0;gap:1px;color:#8a5a00}
+.pill.laufpill .stern:not(.an){color:#8a6a3a}
+.pill.versuchpill.letzter{background:#fdecea;color:#a3261b}
+.bar:has(#versuchpill){flex-wrap:wrap;row-gap:6px}
+.lauf-video{margin:10px 0;border:2px solid var(--accent);background:var(--accent-soft)}
+.lauf-video .btn{margin-top:8px}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026112904">
+<link rel="stylesheet" href="bf.css?v=2026113001">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -702,11 +675,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026112904"></script>
-<script src="bf.js?v=2026112904"></script>
-<script src="bema-gen.js?v=2026112904"></script>
-<script src="startlektion.js?v=2026112904"></script>
-<script src="lizenz-test.js?v=2026112904"></script>
+<script src="konfig.js?v=2026113001"></script>
+<script src="bf.js?v=2026113001"></script>
+<script src="bema-gen.js?v=2026113001"></script>
+<script src="startlektion.js?v=2026113001"></script>
+<script src="lizenz-test.js?v=2026113001"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1368,17 +1341,8 @@ function fitBelege() {
 }
 window.addEventListener("resize", fitBelege);
 /* ---------- Zustand ---------- */
-/* Auswahl der Einheiten: Standard nur Einheit 1; eine gespeicherte Auswahl gilt weiter */
-const AKEY = SKEY + ":auswahl";
-function ladeAuswahl() {
-  try {
-    const v = CONFIG.fortschrittSpeichern ? JSON.parse(localStorage.getItem(AKEY)) : null;
-    if (Array.isArray(v)) { const ok = v.filter(n => EINHEITEN.some(e => e.nr === n)); return new Set(ok); }
-  } catch (e) { }
-  return new Set([EINHEITEN[0].nr]);
-}
-function speichereAuswahl() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(AKEY, JSON.stringify([...S.auswahl])); } catch (e) { } }
-const S = { auswahl: ladeAuswahl(), queue: [], idx: 0, ergebnisse: [], cur: null, serie: 0, besteSerie: 0, startAnsicht: "themen", lpWahl: "", qsThemen: [], qsZahl: 5, qsHinweis: "" };
+/* lauf: laufender Themen-Durchlauf (3 Belege, je höchstens 3 Versuche); laufEnde: Ergebnis des letzten Durchlaufs für die Übersicht */
+const S = { queue: [], idx: 0, ergebnisse: [], cur: null, serie: 0, besteSerie: 0, lauf: null, laufEnde: null };
 const app = () => $("#app");
 
 /* ---------- Startseite ---------- */
@@ -1463,7 +1427,7 @@ function qsStartLeisteWeg() {
 }
 function qsKeinKachelAutofokus() {
   const el = document.activeElement;
-  if (!el || !el.closest || !el.closest(".qs-kachel, .ls-thema, .lp-karte, .lp-wahl")) return;
+  if (!el || !el.closest || !el.closest(".qs-kachel, .ls-thema")) return;
   const tastatur = typeof el.matches === "function" && el.matches(":focus-visible");
   if (!tastatur) { try { el.blur(); } catch (e) { } }
 }
@@ -1510,37 +1474,17 @@ function qsShuffle(arr) {
   }
   return a;
 }
-const QS_ZAHL_MIN = 1, QS_ZAHL_MAX = 40;
-function qsStandardZahl() { return 5; }
+const QS_ZAHL_MIN = 1, QS_ZAHL_MAX = 40, LAUF_BELEGE = 3, LAUF_VERSUCHE = 3;
 function qsClampZahl(n) {
   n = parseInt(n, 10);
-  if (!isFinite(n)) return qsStandardZahl();
+  if (!isFinite(n)) return LAUF_BELEGE;
   if (n < QS_ZAHL_MIN) n = QS_ZAHL_MIN;
   if (n > QS_ZAHL_MAX) n = QS_ZAHL_MAX;
   return n;
 }
-function qsGewaehlt() {
-  if (!Array.isArray(S.qsThemen)) S.qsThemen = [];
-  if (typeof FG === "object" && FG.demo()) S.qsThemen = S.qsThemen.filter(id => !FG.gesperrt(id));   // Demo ohne Klassencode: gesperrte Themen nie in der Auswahl
-  return S.qsThemen;
-}
-function qsThemaAn(id) { return qsGewaehlt().indexOf(id) >= 0; }
-function qsThemaKlick(id) {
-  const a = qsGewaehlt().slice();
-  const i = a.indexOf(id);
-  if (i >= 0) a.splice(i, 1); else a.push(id);
-  S.qsThemen = a;
-}
-function qsGewuenschteZahl() {
-  return (S.qsZahl == null || S.qsZahl === "") ? qsStandardZahl() : qsClampZahl(S.qsZahl);
-}
-function qsSetzeZahl(n, neuZeichnen) {
-  S.qsZahl = qsClampZahl(n);
-  if (neuZeichnen !== false) renderStart();
-}
 function qsVorrat(ids) {
   const used = new Set(), list = [];
-  (ids || qsGewaehlt()).forEach(id => {
+  (ids || []).forEach(id => {
     const k = qsKachel(id);
     if (!k) return;
     (k.faelle || []).forEach(fid => {
@@ -1615,7 +1559,7 @@ function qsVariantePasstZumTyp(aufg, typListe, artListe) {
 }
 /* Startlektion qs-00 (startlektion.js): zuerst die Übungen 1 bis 5 der Reihe nach, danach die übrigen gewählten Kacheln */
 function qsMischPlan(ids, n) {
-  n = qsClampZahl(n || qsGewuenschteZahl());
+  n = qsClampZahl(n);
   if ((ids || []).indexOf("qs-00") >= 0 && typeof QS0 === "object") {
     const rest = ids.filter(x => x !== "qs-00");
     const n0 = rest.length ? Math.min(5, Math.ceil(n / 2)) : n;
@@ -1624,15 +1568,10 @@ function qsMischPlan(ids, n) {
   }
   return qsMischPlanKarten(ids, n);
 }
-function qsMischPlanKarten(ids, n) {
-  return qsMischPlanQuellen(qsVorrat(ids), n);
-}
-function qsMischPlanAusFaellen(faelle, n) {
-  return qsMischPlanQuellen(faelle || [], n);
-}
-function qsMischPlanQuellen(quellen, n) {
-  n = qsClampZahl(n || qsGewuenschteZahl());
-  quellen = (quellen || []).slice();
+function qsMischPlanKarten(ids, n, zufall) {
+  n = qsClampZahl(n);
+  const seedBasis = zufall ? 10007 + Math.floor(Math.random() * 1000003) : 10007;   // zufall: bei jedem Start neu gewürfelte ähnliche Fälle
+  const quellen = qsVorrat(ids);
   const idsOut = [], used = new Set();
   const typenreinQ = [], beideQ = [];
   quellen.forEach(a => { (qsMahnungArtDerAufgabe(a) === "beide" ? beideQ : typenreinQ).push(a); });
@@ -1652,7 +1591,7 @@ function qsMischPlanQuellen(quellen, n) {
     let k = 0, attempts = 0;
     while (idsOut.length < ziel && attempts < n * 30) {
       const typId = typListe[k % typListe.length];
-      const seed = 10007 + attempts * 9973 + k * 17;
+      const seed = seedBasis + attempts * 9973 + k * 17;
       k++; attempts++;
       const opts = { seed: seed, twist: false };
       if (/^E10_mahnung_/.test(typId) && arten && arten.length) opts.art = arten;
@@ -1689,21 +1628,14 @@ function qsMischPlanQuellen(quellen, n) {
   return hatBeide ? qsIdsBeideAnsEnde(idsOut) : qsShuffle(idsOut);
 }
 function qsStufenHtml() {
-  const zahlInfo = (k) => {
-    if (k.typ === "auswahl") return (k.uebungen || 5) + " Übungen";
-    const n = (k.faelle || []).length;
-    return n + " Aufgabe" + (n === 1 ? "" : "n");
-  };
-  const kachelHtml = k => {
-      const an = qsThemaAn(k.id);
-      return `<div class="qs-kachel${an ? " an" : ""}">
-        <button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}" title="${esc(k.gedanke || k.titel)}">
+  const zahlInfo = k => (k.uebungen || 5) + " Übungen";
+  const kachelHtml = k => `<div class="qs-kachel" data-thema="${esc(k.id)}">
+        <button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" title="${esc(k.gedanke || k.titel)}" aria-label="${esc(k.titel)}: ${k.typ === "auswahl" ? esc(zahlInfo(k)) : MOT.themaText(k)}. Starten">
           <h3>${esc(k.titel)}</h3>
-          <p>${zahlInfo(k)}</p>${MOT.themaHtml(k)}
+          ${k.typ === "auswahl" ? `<p>${zahlInfo(k)}</p>` : MOT.themaHtml(k)}
         </button>
         ${qsVideoBtnHtml(k, "qs-video")}
       </div>`;
-  };
   if (typeof FG === "object" && FG.begrenzt()) {   // Freigabe der Lehrkraft: nur diese Themen, ohne Stufen und ohne ausgegraute Reste
     return `<section class="qs-stufe" id="fg-themen"><div class="qs-grid">${FG.kacheln().map(kachelHtml).join("")}</div></section>`;
   }
@@ -1719,14 +1651,7 @@ function qsStufenHtml() {
     const kats = QS_KACHELN.filter(k => k.stufe === s.id);
     const kacheln = kats.map(k => {
       if (typeof FG === "object" && FG.gesperrt(k.id)) return zuHtml(k);
-      const an = qsThemaAn(k.id);
-      return `<div class="qs-kachel${an ? " an" : ""}">
-        <button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}" title="${esc(k.gedanke || k.titel)}">
-          <h3>${esc(k.titel)}</h3>
-          <p>${zahlInfo(k)}</p>${MOT.themaHtml(k)}
-        </button>
-        ${qsVideoBtnHtml(k, "qs-video")}
-      </div>`;
+      return kachelHtml(k);
     }).join("");
     return `<section class="qs-stufe" data-stufe="${esc(s.id)}">
       <h2 class="qs-stufe-titel">${esc(s.titel)}</h2>
@@ -1736,159 +1661,15 @@ function qsStufenHtml() {
   }).join("");
 }
 
-function lpThemenVonEinheit(nr) {
-  const alle = QS_KACHELN.filter(k => (k.kapitel || []).indexOf(nr) >= 0);
-  const exklusiv = alle.filter(k => (k.kapitel || []).length === 1);
-  return exklusiv.length ? exklusiv : alle;
-}
-function lpFallFrei(fid) {
-  if (typeof FG !== "object") return true;
-  const kats = QS_KACHELN.filter(k => (k.faelle || []).indexOf(fid) >= 0);
-  if (kats.length) return kats.some(k => FG.erlaubt(k.id));
-  const a = DATA.aufgaben.find(x => x.id === fid);
-  if (!a) return false;
-  return lpFrei({ id: "E" + a.einheit, art: "einheit", nr: a.einheit });
-}
-function lpFrei(ein) {
-  if (typeof FG !== "object") return true;
-  if (!ein || ein.id === "qs-00" || ein.art === "startlektion") return FG.erlaubt("qs-00");
-  const themen = lpThemenVonEinheit(ein.nr);
-  if (themen.length) return themen.some(k => FG.erlaubt(k.id));
-  return !FG.demo() && !FG.begrenzt();
-}
-/* Lektion von der Lehrkraft freigegeben (unabhängig von der Wahl „Frei lernen“) */
-function lpFreiVonLehrkraft(ein) {
-  const st = typeof FG === "object" ? FG.stand : null;
-  if (!st || !Array.isArray(st.themen)) return true;
-  if (!ein || ein.art === "startlektion") return st.themen.indexOf("qs-00") >= 0;
-  return lpThemenVonEinheit(ein.nr).some(k => st.themen.indexOf(k.id) >= 0);
-}
-function lpEintraege(alle) {
-  const einstieg = { id: "qs-00", art: "startlektion", nr: 0, titel: (typeof QS0 === "object" && QS0.TITEL) || "So funktioniert Buchen", kicker: "Einstieg" };
-  const liste = [einstieg].concat(EINHEITEN.map(e => ({ id: "E" + e.nr, art: "einheit", nr: e.nr, titel: e.titel, kicker: "Einheit " + e.nr })));
-  if (!alle && typeof FG === "object" && FG.begrenzt()) return liste.filter(x => lpFrei(x));
-  return liste;
-}
-function lpFortschritt(ein) {
-  if (ein && (ein.id === "qs-00" || ein.art === "startlektion") && typeof MOT === "object" && typeof MOT.startlektion === "function") return MOT.startlektion();
-  if (ein && ein.art === "einheit" && typeof MOT === "object") return MOT.einheit(ein.nr);
-  return { n: 0, richtig: 0, sterne: 0 };
-}
-function lpIstFertig(ein) {
-  const x = lpFortschritt(ein);
-  return x.n > 0 && x.richtig >= x.n;
-}
-function lpNaechsteOffene() {
-  const frei = lpEintraege().filter(lpFrei);
-  const offen = frei.find(e => !lpIstFertig(e));
-  return (offen || frei[frei.length - 1] || { id: "qs-00" }).id;
-}
-function lpKlick(id) {
-  S.lpWahl = (S.lpWahl === id) ? "" : id;
-  S.qsHinweis = "";
-}
-function lpFaelle(wahl) {
-  if (!wahl || wahl === "qs-00") return [];
-  const nr = +String(wahl).replace(/^E/, "");
-  if (!nr) return [];
-  return DATA.aufgaben.filter(a => a.einheit === nr && lpFallFrei(a.id));
-}
-function lpFortHtml(ein) {
-  const x = lpFortschritt(ein);
-  const n = x.n || 0, richtig = x.richtig || 0, sterne = x.sterne || 0;
-  const pct = n ? Math.round(richtig / n * 100) : 0;
-  const text = (n && richtig) ? (richtig + " von " + n + " richtig") : "Noch nicht begonnen";
-  const sterneHtml = (richtig > 0 && sterne > 0)
-    ? `<span class="sterne" data-sterne="${sterne}" aria-hidden="true">${typeof MOT === "object" && MOT.sterneBilder ? MOT.sterneBilder(sterne) : ""}</span><span class="nur-sr">${sterne} von 3 Sternen</span>`
-    : "";
-  return `<div class="lp-fort" data-fort="${esc(ein.id)}" data-sterne="${sterne}">
-      <div class="lp-balken" aria-hidden="true"><i style="width:${pct}%"></i></div>
-      <div class="lp-fort-txt">${sterneHtml}<span>${esc(text)}</span></div>
-    </div>`;
-}
-function lpVideoBtn(ein) {
-  if (!ein || ein.art === "startlektion") return "";
-  const k = lpThemenVonEinheit(ein.nr).find(x => qsVideo(x));
-  return k ? qsVideoBtnHtml(k, "qs-video") : "";
-}
-function lpHtml() {
-  const naechste = lpNaechsteOffene();
-  const schloss = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z"/></svg>`;
-  const karten = lpEintraege().map(ein => {
-    const zu = !lpFrei(ein);
-    const an = !zu && S.lpWahl === ein.id;
-    const weiter = !zu && ein.id === naechste;
-    const themen = ein.art === "startlektion" ? "Beleg, Konto, Soll und Haben" : lpThemenVonEinheit(ein.nr).map(k => k.titel).join(", ");
-    const cls = "lp-karte" + (an ? " an" : "") + (weiter ? " lp-weiter" : "") + (zu ? " zu" : "");
-    const wahlAttr = zu ? `data-lp-zu="${esc(ein.id)}"` : `data-lp="${esc(ein.id)}" aria-pressed="${an ? "true" : "false"}"`;
-    const mark = weiter ? `<span class="lp-mark">Weiter</span>` : "";
-    const unten = zu
-      ? `<p class="qs-zu">${schloss}<span>Gesperrt · Klassencode deiner Lehrkraft eingeben</span></p>`
-      : lpFortHtml(ein);
-    return `<div class="${cls}">
-      <button type="button" class="lp-wahl" ${wahlAttr}>
-        <div class="lp-kopf"><span class="lp-kicker">${esc(ein.kicker)}</span>${mark}</div>
-        <h3>${esc(ein.titel)}</h3>
-        ${themen ? `<p class="lp-themen">${esc(themen)}</p>` : ""}
-        ${unten}
-      </button>
-      ${zu ? "" : lpVideoBtn(ein)}
-    </div>`;
-  }).join("");
-  const leit = (typeof FG === "object" && FG.begrenzt())
-    ? "Diese Lektionen hat deine Lehrkraft für dich freigegeben. Die nächste ist mit „Weiter“ gekennzeichnet."
-    : "Übe der Reihe nach. Die nächste Einheit ist mit „Weiter“ gekennzeichnet.";
-  return `<p class="lp-leit">${leit}</p>
-    <div class="lp-liste">${karten}</div>`;
-}
-function lpHatFortschritt() {
-  if (typeof MOT === "object" && MOT.gesamtPunkte && MOT.gesamtPunkte() > 0) return true;
-  return !!(typeof progress === "object" && Object.keys(progress).length);
-}
-function lpPlan() {
-  if (S.lpWahl === "qs-00") return qsMischPlan(["qs-00"], qsGewuenschteZahl());
-  return qsMischPlanAusFaellen(lpFaelle(S.lpWahl), qsGewuenschteZahl());
-}
-
-function startKnopfZustand() {
-  const wahl = S.lpWahl;
-  const istStart = wahl === "qs-00";
-  const faelle = istStart ? [] : lpFaelle(wahl);
-  const vorrat = istStart ? ((typeof QS0 === "object" && QS0.ANZAHL_UEBUNGEN) || 5) : faelle.length;
-  const n = wahl ? qsGewuenschteZahl() : 0;
-  const typen = (!istStart && typeof qsTypenDerQuellen === "function") ? qsTypenDerQuellen(faelle) : [];
-  const kannAehnliche = typen.length > 0;
-  const text = wahl
-    ? ("Starten (" + n + (istStart ? (n === 1 ? " Aufgabe" : " Aufgaben") : (n === 1 ? " Geschäftsfall" : " Geschäftsfälle")) + (n > vorrat && kannAehnliche ? ", inkl. ähnlicher Fälle" : "") + ")")
-    : "Starten";
-  return { n, text, vorrat };
-}
-
-function aktualisiereStartAuswahl() {
-  speichereAuswahl();
-  document.querySelectorAll(".unit[data-unit]").forEach(card => {
-    const an = S.auswahl.has(+card.dataset.unit);
-    card.classList.toggle("sel", an);
-    const btn = card.querySelector("[data-toggle]");
-    if (btn) btn.setAttribute("aria-pressed", an ? "true" : "false");
-  });
-  const start = $("#start");
-  if (start) {
-    const { text } = startKnopfZustand();
-    start.removeAttribute("disabled");
-    start.textContent = text;
-  }
-}
 /* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
 const testHinweis = () => (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) ? window.BT_TESTSERVER.bannerHtml(true) : "";
 const testHinweisBinden = () => { if (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) window.BT_TESTSERVER.bannerBinden(); };
 function renderStart(opt) {
-  // Scrollposition bleibt, wenn die Startseite nur neu gezeichnet wird (Einheit wählen, Fallzahl, Code-Antwort).
-  // Nach oben nur, wenn man von einer anderen Seite kommt.
-  const warStart = !!(app() && app().classList.contains("qs-start") && document.getElementById("start")) && !(opt && opt.oben);
+  // Scrollposition bleibt, wenn die Startseite nur neu gezeichnet wird (Thema wählen, Fallzahl, Code-Antwort).
+  // Nach oben nur, wenn man von einer anderen Seite kommt oder zwischen Themen- und Einheitenansicht wechselt.
+  const warStart = !!(app() && app().classList.contains("qs-start") && document.getElementById("qs-regel")) && !(opt && opt.oben);
   if (!warStart) { window.scrollTo(0, 0); }
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
-  speichereAuswahl();
   if (typeof KL === "object" && KL.imTempo && KL.imTempo()) {
     const st = KL.stand || {};
     let h = KL.htmlOben() + `<div class="card" id="kltempo-start"><h2>Im eigenen Tempo</h2>
@@ -1899,82 +1680,75 @@ function renderStart(opt) {
     if (typeof KL === "object") KL.bind();
     return;
   }
-  if (!warStart) S.lpWahl = lpNaechsteOffene();
-  const zahl = qsGewuenschteZahl();
-  const maxTxt = S.lpWahl
-    ? `<p class="qs-zahl-max">1 bis ${QS_ZAHL_MAX} Fälle. Mehr als in der Einheit: ähnliche Fälle werden gemischt.</p>`
-    : `<p class="qs-zahl-max">Zuerst eine Einheit wählen. Mehr als in der Einheit: ähnliche Fälle werden gemischt.</p>`;
-  let h = testHinweis() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + (typeof FG === "object" ? FG.wahlHtml() : "") + `<div class="qs-kopf">
+  if (typeof FG === "object" && FG.nurBox()) {   // ohne Freigabe: nur Code-Eingabe bzw. Hinweis
+    qsStartLeisteWeg();
+    app().innerHTML = testHinweis() + FG.htmlOben() + (typeof KL === "object" ? KL.htmlOben() : "")
+      + `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, kein Tracking.</footer>`;
+    FG.bind();
+    if (typeof KL === "object") KL.bind();
+    testHinweisBinden();
+    return;
+  }
+  const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
+  let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + `<div class="qs-kopf">
       <div class="qs-kopf-titel">
-        <h2>Dein Lernpfad</h2>
+        <h2>Was möchtest du üben?</h2>
       </div>
-      <div class="qs-zahl" role="group" aria-labelledby="qs-zahl-label">
-        <p class="qs-zahl-label" id="qs-zahl-label">Wie viele Geschäftsfälle?</p>
-        <div class="qs-zahl-steuer">
-          <button type="button" class="qs-zahl-step" id="qs-zahl-minus" aria-label="Einen Fall weniger">−</button>
-          <input type="number" class="qs-zahl-wert" id="qs-zahl-wert" min="${QS_ZAHL_MIN}" max="${QS_ZAHL_MAX}" step="1" value="${zahl}" inputmode="numeric" aria-valuemin="${QS_ZAHL_MIN}" aria-valuemax="${QS_ZAHL_MAX}" aria-label="Anzahl der Geschäftsfälle">
-          <button type="button" class="qs-zahl-step" id="qs-zahl-plus" aria-label="Einen Fall mehr">+</button>
-        </div>
-        ${maxTxt}
-        <p class="qs-hinweis" id="qs-hinweis"${S.qsHinweis ? "" : " hidden"}>${S.qsHinweis ? esc(S.qsHinweis) : ""}</p>
-      </div>
+      <p class="qs-regel" id="qs-regel">Tippe auf ein Thema. Du bekommst ${LAUF_BELEGE} Belege und hast bei jedem Beleg ${LAUF_VERSUCHE} Versuche. Für jeden richtigen Beleg gibt es einen Stern.</p>
     </div>
-      ${lpHtml()}`;
+      ${qsStufenHtml()}`;
   if (typeof LZ === "object") h += LZ.html();
-  if (lpHatFortschritt()) h += `<div class="row-btns" style="margin-top:6px"><button class="linkbtn" id="reset" type="button" style="margin-left:auto;color:var(--muted)">Fortschritt löschen</button></div>`;
-  h += `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
-  const { text } = startKnopfZustand();
-  h += `<div class="sticky"><div class="inner"><button class="btn primary" id="start" type="button">${text}</button></div></div>`;
+  h += fuss;
   qsStartLeisteWeg();
   app().innerHTML = h;
-  app().querySelectorAll("[data-lp]").forEach(b => {
-    b.onclick = ev => {
-      const id = b.dataset.lp, tastatur = ev && ev.detail === 0;
-      lpKlick(id); renderStart();
-      if (tastatur) { const n = app().querySelector(`[data-lp="${id}"]`); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } } }
-    };
-  });
-  app().querySelectorAll("[data-lp-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
+  app().querySelectorAll("[data-qs]").forEach(b => { b.onclick = () => starteThema(b.dataset.qs); });
+  app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
   qsVideoKnoepfeBinden(app());
-  const zahlFeld = document.getElementById("qs-zahl-wert");
-  if (zahlFeld) {
-    zahlFeld.addEventListener("input", () => {
-      if (zahlFeld.value === "") return;
-      const n = parseInt(zahlFeld.value, 10);
-      if (isFinite(n)) S.qsZahl = qsClampZahl(n);
-    });
-    const fest = () => { qsSetzeZahl(zahlFeld.value === "" ? qsStandardZahl() : zahlFeld.value, false); zahlFeld.value = String(qsGewuenschteZahl()); const st = document.getElementById("start"); if (st) st.textContent = startKnopfZustand().text; };
-    zahlFeld.addEventListener("change", fest);
-    zahlFeld.addEventListener("blur", fest);
-    zahlFeld.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); fest(); } });
-  }
-  const minus = document.getElementById("qs-zahl-minus");
-  const plus = document.getElementById("qs-zahl-plus");
-  if (minus) minus.onclick = () => qsSetzeZahl(qsGewuenschteZahl() - 1);
-  if (plus) plus.onclick = () => qsSetzeZahl(qsGewuenschteZahl() + 1);
-  const start = document.getElementById("start");
-  if (start) start.onclick = () => {
-    const plan = lpPlan();
-    if (!plan.length) {
-      S.qsHinweis = S.lpWahl
-        ? "In dieser Einheit gibt es gerade keine passenden Aufgaben."
-        : "Wähle zuerst eine Einheit.";
-      const hgw = document.getElementById("qs-hinweis");
-      if (hgw) { hgw.hidden = false; hgw.textContent = S.qsHinweis; }
-      return;
-    }
-    S.qsHinweis = "";
-    starte(plan, true);
-  };
+  const nochmal = document.getElementById("lauf-nochmal");
+  if (nochmal) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
+  const lzu = document.getElementById("lauf-zu");
+  if (lzu) lzu.onclick = () => { S.laufEnde = null; const el = document.getElementById("lauf-ende"); if (el) el.remove(); };
   const rs = document.getElementById("reset");
-  if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; renderStart(); } };
+  if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
   if (typeof FB === "object") FB.bindFooter();
   MOT.bind();
-  if (typeof LZ === "object") LZ.bind();
   if (typeof FG === "object") FG.bind();
   if (typeof KL === "object") KL.bind();
+  if (typeof LZ === "object") LZ.bind();
   testHinweisBinden();
   qsStartLeisteSetzen();
+}
+/* Ergebnis des letzten Durchlaufs oben in der Themen-Übersicht */
+function laufEndeHtml() {
+  const e = S.laufEnde; if (!e) return "";
+  const k = qsKachel(e.thema); if (!k) return "";
+  const satz = e.richtig === e.n ? "Alle Belege richtig. Ausgezeichnet!" : e.richtig === 0 ? "Diesmal kein Beleg richtig. Probier es gleich noch einmal mit neuen Belegen." : "Gut gemacht! Mit neuen Belegen kannst du dir noch mehr Sterne holen.";
+  return `<div class="card lauf-ende" id="lauf-ende" role="status" data-thema="${esc(k.id)}" data-sterne="${e.sterne}" data-beste="${e.beste}">
+    <button type="button" class="fbx" id="lauf-zu" aria-label="Ergebnis schließen">✕</button>
+    <div class="muted">Thema fertig: ${esc(k.titel)}</div>
+    <div class="lauf-sterne">${MOT.sterneGross(e.sterne)}</div>
+    <div class="big">${e.richtig} von ${e.n} Belegen richtig</div>
+    <p class="small muted">${esc(satz)}${e.beste > e.sterne ? ` Dein bester Durchlauf: ${e.beste} ${e.beste === 1 ? "Stern" : "Sterne"}.` : ""}</p>
+    ${e.neu || ""}
+    <div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-thema="${esc(k.id)}">Nochmal mit neuen Belegen</button></div>
+  </div>`;
+}
+/* Ein Thema starten: genau 3 Belege, zufällig aus der Sammlung des Themas (bei jedem Start neu gezogen).
+   Hat ein Thema weniger als 6 eigene Fälle, kommen ähnliche Fälle aus dem Generator dazu, damit sich die Belege beim nächsten Start ändern. */
+function laufPlan(id) {
+  const k = qsKachel(id); if (!k) return [];
+  const eigene = qsVorrat([id]).length;
+  const plan = qsMischPlanKarten([id], eigene >= 6 ? LAUF_BELEGE : 6, true);
+  return qsShuffle(plan).slice(0, LAUF_BELEGE);
+}
+function starteThema(id) {
+  const k = qsKachel(id); if (!k) return;
+  if (typeof FG === "object" && FG.gesperrt(id)) { FG.zuKlick(); return; }
+  S.laufEnde = null;
+  if (k.typ === "auswahl") { const plan = qsMischPlan([id], k.uebungen || 5); if (plan.length) starte(plan, true); return; }   // Startlektion: eigene Übungen, keine Sterne
+  const plan = laufPlan(id);
+  if (!plan.length) return;
+  starte(plan, true, { thema: id, n: plan.length, richtig: 0, ohneTipp: true });
 }
 let lastY = 0;
 function restoreScroll() { window.scrollTo(0, lastY); }
@@ -1985,7 +1759,8 @@ function hatFall(id) {
   if (AUFG[id]) return true;
   return !!(typeof lsVarianteAusId === "function" && lsVarianteAusId(id));
 }
-function starte(ids, geordnet) {
+function starte(ids, geordnet, lauf) {
+  S.lauf = lauf || null;
   (ids || []).forEach(function (id) { if (typeof QS0 === "object") QS0.sichern(id, AUFG); if (typeof lsVarianteAusId === "function") lsVarianteAusId(id); });
   S.queue = geordnet ? ids.slice() : shuffle(ids); S.idx = 0; S.ergebnisse = []; S.serie = 0; S.besteSerie = 0; S.vorher = MOT.schnappschuss();
   renderAufgabe();
@@ -2009,7 +1784,7 @@ function renderAufgabe() {
     drawAufgabe();
     return;
   }
-  S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: kontenFuer(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, lzkFehl: 0,
+  S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: kontenFuer(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, lzkFehl: 0, versuch: 1,
     rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null };
   window.scrollTo(0, 0);
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
@@ -2021,14 +1796,15 @@ function zielPillHtml() {   // Tagesziel während des Übens (lokal, MOT)
 }
 function drawAufgabe() {
   if (S.cur && S.cur.qs0 && typeof QS0 === "object") { QS0.zeige(qs0Host()); return; }
-  const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit);
+  const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(L.thema) : null;
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
-      <span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${punkteTxt(punkte)} P.</span>${zielPillHtml()}</div>
+      ${L ? `<span class="pill" id="belegpill">Beleg ${S.idx + 1} von ${L.n}</span><span class="pill versuchpill${c.versuch >= LAUF_VERSUCHE ? " letzter" : ""}" id="versuchpill" data-versuch="${c.versuch}">Versuch ${c.versuch} von ${LAUF_VERSUCHE}</span><span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>`
+        : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${punkteTxt(punkte)} P.</span>`}${zielPillHtml()}</div>
     <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     <div class="card" id="aufgabe" data-id="${esc(a.id)}">
-      <div class="einheit-tag">Einheit ${a.einheit} · ${esc(e ? e.titel : "")}</div>
+      <div class="einheit-tag">${LK ? esc(LK.titel) : `Einheit ${a.einheit} · ${esc(e ? e.titel : "")}`}</div>
       <div class="wir" style="margin-top:8px">Wir sind: <b>${esc(a.wir)}</b></div>
       <div class="fall">${nbsp(esc(a.text)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
       ${a.zusatzbeleg ? `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>` : ""}
@@ -2043,8 +1819,10 @@ function drawAufgabe() {
     </div>`}`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
       ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
+      : c.geprueft && L && !c.ok && c.versuch < LAUF_VERSUCHE
+      ? `<button class="btn primary" id="nochmalversuch">Nochmal versuchen (Versuch ${c.versuch + 1} von ${LAUF_VERSUCHE})</button>`
       : c.geprueft
-      ? `<button class="btn primary" id="weiter">${S.idx + 1 < S.queue.length ? "Weiter" : "Zur Auswertung"}</button>`
+      ? `<button class="btn primary" id="weiter">${S.idx + 1 < S.queue.length ? (L ? "Nächster Beleg" : "Weiter") : (L ? "Zur Übersicht" : "Zur Auswertung")}</button>`
       : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`}</div></div>`;
   app().innerHTML = h;
   if (c.geprueft) {
@@ -2073,7 +1851,11 @@ function seiteHtml(seite) {
     ${c.geprueft ? (c.res && c.res.fehlt[seite] ? `<div class="rowhint bad">Im ${seite} fehlt noch ${c.res.fehlt[seite] === 1 ? "eine Zeile" : c.res.fehlt[seite] + " Zeilen"}.</div>` : "") : `<button class="add" data-add="${seite}">+ Zeile im ${seite}</button>`}</div>`;
 }
 function bindAufgabe() {
-  $("#ende").onclick = () => { if (typeof KL === "object" && KL.imFall(S.cur.a.id)) return renderStart(); if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) renderAuswertung(); };
+  $("#ende").onclick = () => {
+    if (typeof KL === "object" && KL.imFall(S.cur.a.id)) return renderStart();
+    if (S.lauf) { if (confirm("Thema abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
+    if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) renderAuswertung();
+  };
   app().querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); openSheet(row.dataset.seite, +row.dataset.i, b.dataset.pick); });
   app().querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); S.cur.rows[row.dataset.seite].splice(+row.dataset.i, 1); drawKeepScroll(); });
   app().querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const s = b.dataset.add; S.cur.rows[s].push(neueZeile()); drawKeepScroll(); openSheet(s, S.cur.rows[s].length - 1, "konto"); });
@@ -2081,7 +1863,9 @@ function bindAufgabe() {
   if (S.cur.rz) bindRechenzeile();
   app().querySelectorAll("[data-tipp]").forEach(b => b.onclick = naechsterTipp);
   app().querySelectorAll("#tipps details").forEach(d => d.addEventListener("toggle", () => { S.cur.tippZu[d.dataset.stufe] = !d.open; }));
-  const w = $("#weiter"); if (w) w.onclick = () => { S.idx++; S.idx < S.queue.length ? renderAufgabe() : renderAuswertung(); };
+  const w = $("#weiter"); if (w) w.onclick = () => { S.idx++; S.idx < S.queue.length ? renderAufgabe() : (S.lauf ? laufAbschluss() : renderAuswertung()); };
+  const nv = $("#nochmalversuch"); if (nv) nv.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; c.teilVorrat = false; c.versuch++; drawAufgabe(); window.scrollTo(0, 0); const b = $("#buchung"); if (b) b.scrollIntoView({ block: "start" }); };
+  app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   if (typeof KL === "object") KL.bindAufgabe();
 }
 function drawKeepScroll() { const y = window.scrollY; drawAufgabe(); window.scrollTo(0, y); }
@@ -2154,59 +1938,8 @@ function rzPruefen() {
   if (ziel) ziel.scrollIntoView({ behavior: "smooth", block: z.fertig ? "start" : "center" });
 }
 
-/* ---------- v10: Erklärvideo als kleines Vorschaubild in der Einheitenkarte; Video-Fenster (HTML5, preload none, kein Autoplay;
-   beim Schließen wird das Video gestoppt und entfernt). Nach dem Ende (ended) große Knöpfe „Einheit n üben“. ---------- */
-const PLAY = `<svg class="playico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>`;
-const videoListe = () => (CONFIG.erklaervideos || (CONFIG.erklaervideo ? [CONFIG.erklaervideo] : [])).filter(v => v && v.datei);
-const videoDa = () => videoListe().length > 0;
-const videosVor = nr => videoListe().filter(v => v.vorEinheit === nr);
-const videoVor = nr => videosVor(nr)[0];
-const videoEinheitenVon = V => (V.einheiten || []).filter(nr => EINHEITEN.some(e => e.nr === nr));
-function videoThumbId(V, i) { return i ? `vidkarte-${V.vorEinheit}-${i + 1}` : `vidkarte-${V.vorEinheit}`; }
-function videoThumbHtml(V, i) {
-  return `<button type="button" class="vidthumb" id="${videoThumbId(V, i)}" data-vor="${V.vorEinheit}" data-datei="${esc(V.datei)}" aria-label="${esc(V.titel)} abspielen">
-    <span class="vkbild">${V.vorschaubild ? `<img src="${esc(V.vorschaubild)}" alt="" width="640" height="360" loading="lazy" decoding="async">` : ""}<span class="vkplay" aria-hidden="true">${PLAY}</span></span>
-  </button>`;
-}
-function videoThumbsHtml(nr) {
-  const vs = videosVor(nr);
-  if (!vs.length) return "";
-  const inner = vs.map((V, i) => videoThumbHtml(V, i)).join("");
-  return vs.length > 1 ? `<div class="vidthumbs">${inner}</div>` : inner;
-}
+/* Video-Fenster schließen (Video stoppen und entfernen) */
 let videoVon = null;
-function uebeEinheit(nr) {
-  schliesseVideo();
-  let ids = DATA.aufgaben.filter(a => a.einheit === nr).map(a => a.id);
-  if (typeof FG === "object" && FG.demo()) {   // Demo ohne Klassencode: nur Fälle der freien Themen
-    const frei = new Set(QS_KACHELN.filter(k => !FG.gesperrt(k.id)).flatMap(k => k.faelle || []));
-    ids = ids.filter(id => frei.has(id));
-    if (!ids.length) { FG.zuKlick(); return; }
-  } else { S.auswahl = new Set([nr]); speichereAuswahl(); }
-  starte(ids);
-}
-function oeffneVideo(btn) {
-  const liste = videoListe();
-  const V = (btn && liste.find(v => v.datei === btn.dataset.datei && v.vorEinheit === +btn.dataset.vor)) || (btn && videoVor(+btn.dataset.vor)) || liste[0];
-  const m = $("#vidmodal"), nrs = videoEinheitenVon(V); videoVon = btn || null;
-  const knoepfe = cls => nrs.map(n => `<button type="button" class="btn ${cls}" data-ueben="${n}">Einheit ${n} üben</button>`).join("");
-  m.innerHTML = `<div class="vidbox" role="dialog" aria-modal="true" aria-label="${esc(V.titel)}">
-    <div class="vidkopf"><b>${esc(V.titel)}</b><button type="button" class="vidzu" id="vidzu" aria-label="Video schließen">Schließen ✕</button></div>
-    ${kiStimmeHtml()}
-    <div class="vidbuehne"><video id="vid" controls preload="none" playsinline${V.vorschaubild ? ` poster="${esc(V.vorschaubild)}"` : ""} src="${esc(V.datei)}">Dein Browser kann dieses Video nicht abspielen.</video>
-      <div class="vidende" id="vidende" hidden><div class="vetitel">Fertig angeschaut! Was möchtest du üben?</div><div class="vebtns">${knoepfe("primary big")}</div>
-        <button type="button" class="linkbtn venochmal" id="vidnochmal">Video noch einmal ansehen</button></div></div>
-    ${nrs.length ? `<div class="vidweiter" id="vidweiter"><span>Gleich üben:</span>${knoepfe("ghost klein")}</div>` : ""}</div>`;
-  m.classList.add("open"); document.body.classList.add("vidoffen");
-  const v = $("#vid"), ende = $("#vidende");
-  v.addEventListener("ended", () => {
-    try { if (document.fullscreenElement) document.exitFullscreen(); else if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen(); } catch (e) { }
-    ende.hidden = false; m.classList.add("fertig"); const b1 = ende.querySelector("[data-ueben]"); if (b1) b1.focus();
-  });
-  $("#vidnochmal").onclick = () => { ende.hidden = true; m.classList.remove("fertig"); try { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { } };
-  m.querySelectorAll("[data-ueben]").forEach(b => b.onclick = () => uebeEinheit(+b.dataset.ueben));
-  $("#vidzu").onclick = schliesseVideo; $("#vidzu").focus();
-}
 function schliesseVideo() {
   const m = $("#vidmodal"); if (!m || !m.classList.contains("open")) return;
   const v = $("#vid"); if (v) { try { v.pause(); } catch (e) { } v.removeAttribute("src"); try { v.load(); } catch (e) { } }
@@ -2248,7 +1981,7 @@ function tippHtml() {
   ];
   let h = n && typeof KL === "object" ? KL.zahlHtml(c) : "";
   for (let i = 0; i < n; i++) h += `<details class="tipp" data-stufe="${i + 1}" ${c.tippZu[i + 1] ? "" : "open"}><summary>${BULB}${st[i][0]}</summary><div class="tbody">${st[i][1]}</div></details>`;
-  if (!c.geprueft && n < 3) h += `<button class="tippmore" data-tipp>${BULB}<span>${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}</span><span class="small muted">${lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 ? "Richtig mit Tipp = ½ Punkt" : "")}</span></button>`;
+  if (!c.geprueft && n < 3) h += `<button class="tippmore" data-tipp>${BULB}<span>${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}</span><span class="small muted">${lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 ? (S.lauf ? "Ein Tipp kostet keinen Stern." : "Richtig mit Tipp = ½ Punkt") : "")}</span></button>`;
   return h;
 }
 
@@ -2389,7 +2122,14 @@ function pruefen() {
   } else S.serie = 0;
   S.besteSerie = Math.max(S.besteSerie, S.serie);
   const punkte = alles ? (tp > 0 ? 0.5 : 1) : (teilerfolg ? 0.5 : 0);
-  S.ergebnisse.push({ id: a.id, einheit: a.einheit, ok: alles, tipp: tp > 0, tipps: tp, punkte, teil: teilerfolg });
+  const L = S.lauf, belegFertig = !L || alles || c.versuch >= LAUF_VERSUCHE;   // im Themen-Durchlauf: Beleg erst nach „richtig“ oder dem 3. Versuch erledigt
+  c.belegFertig = belegFertig;
+  if (belegFertig) S.ergebnisse.push({ id: a.id, einheit: a.einheit, ok: alles, tipp: tp > 0, tipps: tp, punkte, teil: teilerfolg, versuch: c.versuch });
+  if (L && belegFertig) {
+    if (alles) L.richtig++;
+    if (!alles || tp > 0) L.ohneTipp = false;
+    if (S.idx + 1 >= S.queue.length) L.ergebnis = MOT.themaFertig(L.thema, laufSterne(L), L.ohneTipp && L.richtig === L.n);   // sofort speichern
+  }
   if (typeof LZ === "object") LZ.gebucht(a.id);   // Lizenz: ein gebuchter Beleg (Demo-Zähler)
   merke(a.id, alles);
   c.zielNeu = MOT.buchung(a.id, alles, tp, S.serie, teilerfolg);   // Sterne, Tagesziel, beste Serie (lokal)
@@ -2477,6 +2217,7 @@ function konkreterHinweis(c, mitLoesung) {
 }
 function feedbackHtml() {
   const c = S.cur;
+  if (S.lauf) return feedbackLaufHtml(c);
   const ohneLoesung = typeof KL === "object" && KL.versteckeLoesung && KL.versteckeLoesung(c);
   if (c.ok) {
     const punkt = c.wiederholt ? "Im zweiten Versuch: ½ Punkt." : c.tippsWertung ? "Mit Tipp gelöst: ½ Punkt. Beim nächsten Mal schaffst du es allein." : "1 Punkt.";
@@ -2504,6 +2245,38 @@ function feedbackHtml() {
     ${loesungTeil}`;
 }
 
+/* Rückmeldung im Themen-Durchlauf: falsch und noch Versuche übrig -> Hinweise ohne Lösung; erledigt -> Lösung (und nach 3 falschen Versuchen das Erklärvideo, wenn es eines gibt) */
+function feedbackLaufHtml(c) {
+  const k = qsKachel(S.lauf.thema), v = qsVideo(k);
+  const loesung = `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
+  const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
+  if (c.ok) {
+    const wann = c.versuch > 1 ? ` im ${c.versuch}. Versuch` : "";
+    return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> Richtig${wann}: Dafür bekommst du einen Stern.</span></span></div>
+    ${c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}
+    ${loesung}`;
+  }
+  const hinweise = konkreterHinweis(c, false).map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("");
+  if (!c.belegFertig) {
+    const rest = LAUF_VERSUCHE - c.versuch;
+    return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}"><b>Noch nicht ganz richtig.</b>${hinweise}${vorrat}<p class="mut">Du hast noch ${rest === 1 ? "einen Versuch" : rest + " Versuche"}. Ändere deinen Buchungssatz und prüfe noch einmal.</p></div>`;
+  }
+  const video = v ? `<div class="card lauf-video" id="lauf-video"><b>Schau dir das Erklärvideo an, bevor es weitergeht.</b><p class="small muted">Es erklärt das Thema ${esc(k.titel)} von Anfang an.</p>
+      <button type="button" class="btn" data-qs-video="${esc(k.id)}" id="lauf-video-btn">Erklärvideo ansehen${v.dauer ? ` (${esc(v.dauer)})` : ""}</button></div>` : "";
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Drei Versuche sind vorbei.</b>${hinweise}${vorrat}<p class="mut">Dieser Beleg zählt nicht. Schau dir die Lösung genau an.</p></div>
+    ${video}${loesung}`;
+}
+/* Sterne eines Durchlaufs = richtige Belege. Hat ein Thema nur 2 Belege (zu wenig Fälle in der Sammlung), gibt „alle richtig“ trotzdem 3 Sterne. */
+function laufSterne(L) { return L.n > 0 && L.richtig >= L.n ? 3 : L.richtig; }
+/* Nach dem letzten Beleg: zurück in die Themen-Übersicht, oben das Ergebnis des Durchlaufs */
+function laufAbschluss() {
+  const L = S.lauf; if (!L) return renderStart();
+  const r = L.ergebnis || MOT.themaFertig(L.thema, laufSterne(L), false);
+  S.laufEnde = { thema: L.thema, n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, neu: MOT.neuHtml(S.vorher) };
+  S.lauf = null; S.cur = null;
+  renderStart({ oben: true });
+}
+
 /* ---------- Auswertung ---------- */
 function renderAuswertung() {
   window.scrollTo(0, 0);
@@ -2513,20 +2286,14 @@ function renderAuswertung() {
     <div class="big">${punkteTxt(pk)} von ${E.length} Punkten</div><div class="small muted" style="margin:2px 0 6px">${ok} richtig${mitT ? `, davon ${mitT} mit Tipp (je ½ Punkt)` : ""}${mitTeil ? (ok || mitT ? ", " : "") + mitTeil + " mit ½ Punkt (Vorratskonto statt Aufwand)" : ""}</div>${S.besteSerie >= 2 ? `<div class="beste" id="beste" data-beste="${S.besteSerie}">${FLAMME}<span>Beste Serie: ${S.besteSerie} richtig in Folge</span></div>` : `<div id="beste" data-beste="${S.besteSerie}" hidden></div>`}<div class="muted">${E.length ? (pk === E.length ? "Alles richtig, ganz ohne Tipp. Ausgezeichnet!" : ok === E.length ? "Alles richtig! Nächstes Mal vielleicht ohne Tipp?" : ok / E.length >= .7 ? "Sehr gut, fast alles richtig!" : "Weiter üben. Du schaffst das!") : "Noch keine Aufgabe bearbeitet."}</div></div>`;
   h += MOT.neuHtml(S.vorher);
   if (E.length) {
-    h += `<div class="card"><div style="font-weight:700">Nach Einheiten</div>`;
     const x0 = E.filter(r => r.einheit === 0);
     if (x0.length) {
+      h += `<div class="card">`;
       const o0 = x0.filter(r => r.ok).length, t0 = x0.filter(r => r.ok && r.tipp).length, p0 = x0.reduce((s, r) => s + r.punkte, 0);
       h += `<div class="ubar" data-einheit="0"><div class="t">Startlektion: So funktioniert Buchen<div class="meter"><i style="width:${p0 / x0.length * 100}%"></i></div>
         <div class="small muted">${o0} von ${x0.length} richtig${t0 ? ` · davon <b class="mittipp">${t0}</b> mit Tipp` : " · ohne Tipp"}</div></div><div class="v">${punkteTxt(p0)}/${x0.length}</div></div>`;
+      h += `</div>`;
     }
-    EINHEITEN.forEach(e => {
-      const x = E.filter(r => r.einheit === e.nr); if (!x.length) return;
-      const o = x.filter(r => r.ok).length, t = x.filter(r => r.ok && r.tipp).length, p = x.reduce((s, r) => s + r.punkte, 0);
-      h += `<div class="ubar" data-einheit="${e.nr}"><div class="t">Einheit ${e.nr}: ${esc(e.titel)}<div class="meter"><i style="width:${p / x.length * 100}%"></i></div>
-        <div class="small muted">${o} von ${x.length} richtig${t ? ` · davon <b class="mittipp">${t}</b> mit Tipp` : " · ohne Tipp"}</div></div><div class="v">${punkteTxt(p)}/${x.length}</div></div>`;
-    });
-    h += `</div>`;
   }
   h += `<div class="sticky"><div class="inner">${falsche.length ? `<button class="btn primary" id="nochmal">Falsche nochmal üben (${falsche.length})</button>` : ""}<button class="btn ${falsche.length ? "" : "primary"}" id="home">Zur Übersicht</button></div></div>`;
   app().innerHTML = h;
@@ -2573,13 +2340,7 @@ const FG = (() => {
     else if (urlCode) { status = "laden"; eingabe = urlCode; }
   }
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
-  /* Lernwahl (Entwurf 29.11.2026): Hat die Lehrkraft Lektionen freigegeben, wählen Schüler „Von deiner Lehrkraft freigegeben“ oder „Frei lernen“.
-     Gemerkt wird nur die Wahl und der Stand der Freigabe (gibt die Lehrkraft neu frei, steht die Wahl wieder auf „freigegeben“). */
-  const KEY_WAHL = "buchungstrainer:lernwahl";
-  const hatFreigabe = () => !!(C && st && Array.isArray(st.themen) && st.themen.length > 0);
-  const wahl = () => { if (!hatFreigabe()) return "frei"; try { const w = JSON.parse(localStorage.getItem(KEY_WAHL)); if (w && w.w === "frei" && w.stand === st.stand) return "frei"; } catch (e) { } return "lehrkraft"; };
-  const wahlSetzen = w => { try { localStorage.setItem(KEY_WAHL, JSON.stringify({ w: w === "frei" ? "frei" : "lehrkraft", stand: st ? st.stand : 0 })); } catch (e) { } };
-  const begrenzt = () => hatFreigabe() && wahl() === "lehrkraft";
+  const begrenzt = () => !!(C && st && Array.isArray(st.themen));
   const blockiert = () => !!(C && C.pflicht && !st);
   /* Demo ohne Zugang: Ohne Klassencode und ohne gültige Freischaltung (kein Token) gibt es nur die Startlektion qs-00 und die ersten 4 Themen im Kern.
      Jede gültige Freischaltung schaltet wie bisher alles frei: Klassencode, Lehrkraft-Gerät, direkt eingelöster Schüler-/Einzel-Schlüssel, Demo-Schlüssel
@@ -2590,16 +2351,12 @@ const FG = (() => {
   const demo = () => !!(C && !C.pflicht && !st && !LZ.status());
   const gesperrt = id => demo() && DEMO.indexOf(id) < 0;
   let demoGezeichnet = null;
-  const nurBox = () => !!(C && (blockiert() || (!st && status === "laden")));
+  const nurBox = () => !!(C && (blockiert() || (st && Array.isArray(st.themen) && st.themen.length === 0) || (!st && status === "laden")));
   const erlaubt = id => !gesperrt(id) && (!begrenzt() || st.themen.indexOf(id) >= 0);
   const kacheln = () => QS_KACHELN.filter(k => erlaubt(k.id));
   const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : ""]);
   const lehrkraftOhneKlasse = () => !st && LZ.lehrkraft();
 
-  function themenAbgleichen() {
-    if (!begrenzt()) return;
-    S.qsThemen = (Array.isArray(S.qsThemen) ? S.qsThemen : []).filter(id => st.themen.indexOf(id) >= 0);
-  }
   function neuZeichnen(vorher) {
     if (!document.getElementById("fg") && !document.getElementById("kl") && !document.getElementById("lz")) return;   // nur auf der Startseite, nie mitten in einer Übung
     if (vorher !== undefined && vorher === zustand()) return;
@@ -2633,7 +2390,7 @@ const FG = (() => {
           st = null; speichern(); status = ""; msg = "Dieses Gerät ist mit deinem Lehrkraft-Schlüssel angemeldet und belegt keinen Platz in der Klasse."; msgBad = false; offen = false; eingabe = "";
         } else if (r.ok && LZ.status()) {
           st = Object.assign({ cid: LZ.status().cid }, klasseAus(r.klasse)); speichern();
-          status = "ok"; msg = ""; offen = false; eingabe = ""; themenAbgleichen(); liveMelden(r.klasse);
+          status = "ok"; msg = ""; offen = false; eingabe = ""; liveMelden(r.klasse);
         } else { if (!st) status = ""; msg = fehlerText(r); msgBad = true; offen = true; }
       }
     } catch (e) { msg = "Keine Verbindung. Bitte versuche es gleich noch einmal."; msgBad = true; offen = true; }
@@ -2655,7 +2412,7 @@ const FG = (() => {
     } else if (st) {
       const z = LZ.status();
       if (!z || z.cid !== st.cid || !z.kl) { st = null; speichern(); status = ""; }
-      else if (d.klasse) { Object.assign(st, klasseAus(d.klasse)); speichern(); status = "ok"; themenAbgleichen(); liveMelden(d.klasse); }
+      else if (d.klasse) { Object.assign(st, klasseAus(d.klasse)); speichern(); status = "ok"; liveMelden(d.klasse); }
     }
     neuZeichnen(vorher);
   }
@@ -2687,24 +2444,16 @@ const FG = (() => {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
       const z = LZ.status(), bis = z && z.bis ? ` · freigeschaltet bis ${esc(LZ.datumAT(z.bis))}` : "";
       const knoepfe = `<div class="row-btns fgknoepfe"><button type="button" class="linkbtn" id="fgneu">Anderen Klassencode eingeben</button><button type="button" class="linkbtn" id="fgweg">Klasse verlassen</button></div>`;
-      const was = !Array.isArray(st.themen) ? "Alle Lektionen freigegeben" : st.themen.length ? `Freigabe vom ${esc(zeit(st.stand))}` : "Noch keine Lektion freigegeben, du lernst frei";
-      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}<small>${was}${bis}</small>
-        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Freigabe vom letzten Mal.</span>` : ""}</div>${knoepfe}</div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
+      if (Array.isArray(st.themen) && st.themen.length === 0) {
+        return `<div class="card thf" id="fg"><h2>${klasse}</h2><p>Für deine Klasse sind noch keine Themen freigegeben. Bitte frage deine Lehrkraft.</p>${knoepfe}${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
+      }
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}<small>${Array.isArray(st.themen) ? `Themen vom ${esc(zeit(st.stand))}` : "Alle Themen"}${bis}</small>
+        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Themen vom letzten Mal.</span>` : ""}</div>${knoepfe}</div>${offen ? formHtml() : ""}</div>`;
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
     if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p class="fgdemo">Ohne Klassencode übst du die Demo: die Startlektion und die ersten 4 Themen im Kern. Alle anderen Themen schaltest du mit dem Klassencode deiner Lehrkraft frei.</p><p>Gib den Klassencode ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
     return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
-  }
-  /** Wahl „Von deiner Lehrkraft freigegeben“ / „Frei lernen“ (nur wenn die Lehrkraft etwas freigegeben hat) */
-  function wahlHtml() {
-    if (!hatFreigabe()) return "";
-    const w = wahl();
-    const n = lpEintraege(true).filter(e => lpFreiVonLehrkraft(e)).length;
-    const knopf = (wert, titel, unter) => `<button type="button" class="lw-knopf" data-lernwahl="${wert}" aria-pressed="${w === wert ? "true" : "false"}"><b>${titel}</b><small>${unter}</small></button>`;
-    return `<div class="lw" id="lernwahl" role="group" aria-label="Was möchtest du lernen?">
-      ${knopf("lehrkraft", "Von deiner Lehrkraft freigegeben", n === 1 ? "1 Lektion" : n + " Lektionen")}
-      ${knopf("frei", "Frei lernen", "Alle Lektionen")}</div>`;
   }
   /** Klick auf ein gesperrtes Thema: direkt zur Code-Eingabe */
   function zuKlick() {
@@ -2713,14 +2462,6 @@ const FG = (() => {
     const f = document.getElementById("fgcode"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); }
   }
   function bind() {
-    document.querySelectorAll("[data-lernwahl]").forEach(b => {
-      b.onclick = () => {
-        wahlSetzen(b.dataset.lernwahl);
-        S.lpWahl = lpNaechsteOffene(); S.qsHinweis = "";
-        renderStart();
-        const n = document.querySelector(`[data-lernwahl="${b.dataset.lernwahl}"]`); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } }
-      };
-    });
     const neu = document.getElementById("fgneu");
     if (neu) neu.onclick = () => { offen = true; msg = ""; msgBad = false; eingabe = ""; renderStart(); const f = document.getElementById("fgcode"); if (f) f.focus(); };
     const weg = document.getElementById("fgweg");
@@ -2743,7 +2484,7 @@ const FG = (() => {
       };
     }
   }
-  return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
+  return { aktiv: () => !!C, begrenzt, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------
@@ -3009,67 +2750,61 @@ const MOT = (() => {
       m = leer();
       // Übernahme aus dem bisherigen Fortschritt: richtig gelöst zählt als ½ Punkt (ob mit Tipp, wurde früher nicht gespeichert)
       Object.keys(progress).forEach(id => { if (AUFG[id] && progress[id] && progress[id].ok) m.punkte[id] = 0.5; });
-      M = m; aktualisiereEinheiten(); speichern();
+      M = m; speichern();
     }
     const d = leer(); Object.keys(d).forEach(k => { if (m[k] == null || typeof m[k] !== typeof d[k]) m[k] = d[k]; });
     return m;
   }
-  // Gespeichert wird nur der Lernstand (Punkte je Aufgabe, Sterne je Einheit). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
+  // Gespeichert wird nur der Lernstand (Punkte je Aufgabe; Sterne je Thema unter eigenem Schlüssel, siehe unten). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
   // (§ 165 Abs 3 TKG 2021: im Gerät nur, was für die gewünschte App unbedingt nötig ist).
   function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten, teil: M.teil || {} })); } catch (e) { } }
   let M = null; M = laden();
 
-  /* Sterne nach Anteil der verschiedenen Aufgaben, die mindestens einmal richtig waren (auch mit Tipp).
-     1 Stern ab der ersten richtigen Aufgabe, 2 ab zwei Drittel, 3 wenn alle richtig. So passen Sterne und „x von n richtig“ zusammen.
-     ½ Punkt nur wegen Vorratskonto 13xx statt Aufwand zählt nicht als richtig (M.teil). */
+  /* ½ Punkt nur wegen Vorratskonto 13xx statt Aufwand zählt nicht als richtig (M.teil). */
   function istTeil(id) { return !!(M.teil && M.teil[id]); }
   function istRichtig(id) { return (M.punkte[id] || 0) > 0 && !istTeil(id); }
-  function sterneVonRichtig(richtig, n) {
-    if (!n || richtig <= 0) return 0;
-    if (richtig >= n) return 3;
-    if (richtig * 3 >= 2 * n) return 2;
-    return 1;
+
+  /* Sterne je Thema (Themen-Durchlauf mit 3 Belegen): Sterne = richtige Belege im besten Durchlauf (0 bis 3).
+     Gespeichert nur auf diesem Gerät: je Thema die beste Sternezahl und ob es 3 Sterne ganz ohne Tipp gab. Nichts wird gesendet. */
+  const KEY_T = SKEY + ":themen";
+  function themenLaden() {
+    let t = null;
+    try { t = CONFIG.fortschrittSpeichern ? JSON.parse(localStorage.getItem(KEY_T)) : null; } catch (e) { t = null; }
+    const r = {};
+    if (t && typeof t === "object") Object.keys(t).forEach(id => { const x = t[id]; if (qsKachel(id) && x && Number.isInteger(x.s) && x.s >= 0 && x.s <= 3) r[id] = { s: x.s, o: x.o === true }; });
+    return r;
   }
-  function einheit(nr) {
-    const auf = DATA.aufgaben.filter(a => a.einheit === nr);
-    const p = auf.reduce((s, a) => s + (M.punkte[a.id] || 0), 0), n = auf.length;
-    const richtig = auf.filter(a => istRichtig(a.id)).length;
-    const st = sterneVonRichtig(richtig, n);
-    const best = M.einheiten[nr] || { sterne: 0, punkte: 0 };
-    const punkte = Math.max(p, best.punkte || 0);
-    return { n, richtig, punkte, prozent: n ? Math.floor(punkte / n * 100) : 0, sterne: Math.max(st, best.sterne || 0), voll: n > 0 && punkte >= n };
+  function themenSpeichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY_T, JSON.stringify(T)); } catch (e) { } }
+  let T = themenLaden();
+  const UEBUNG = QS_KACHELN.filter(k => k.typ !== "auswahl");
+  function thema(k) { const x = (k && T[k.id]) || null; return { sterne: x ? x.s : 0, geuebt: !!x, ohneTipp: !!(x && x.o) }; }
+  function themaFertig(id, sterne, ohneTipp) {
+    const b = T[id] || { s: 0, o: false };
+    T[id] = { s: Math.max(b.s, sterne), o: b.o || !!ohneTipp };
+    themenSpeichern();
+    return { beste: T[id].s };
   }
-  /* Fortschritt je Thema (Kachel): dieselbe Sterne-Regel wie bei den Einheiten, passend zu „x von n richtig“. */
-  function thema(k) {
-    const ids = (k && k.faelle || []).filter(id => AUFG[id]), n = ids.length;
-    const p = ids.reduce((s, id) => s + (M.punkte[id] || 0), 0), richtig = ids.filter(id => istRichtig(id)).length;
-    return { n, richtig, punkte: p, sterne: sterneVonRichtig(richtig, n) };
-  }
+  function hatFortschritt() { return Object.keys(T).length > 0 || Object.keys(M.punkte).length > 0; }
   const punkteTxtM = p => Number.isInteger(p) ? String(p) : String(p).replace(".", ",");
   function gesamtPunkte() { return Object.values(M.punkte).reduce((s, p) => s + (+p || 0), 0); }
-  function aktualisiereEinheiten() {
-    EINHEITEN.forEach(e => { const x = einheit(e.nr), b = M.einheiten[e.nr] || {};
-      if (x.sterne > (b.sterne || 0) || x.punkte > (b.punkte || 0)) M.einheiten[e.nr] = { sterne: Math.max(x.sterne, b.sterne || 0), punkte: Math.max(x.punkte, b.punkte || 0) }; });
-  }
-
   /* Rang (der Reihe nach) und Abzeichen */
-  const SKONTO = EINHEITEN.filter(e => /skonto/i.test(e.titel)).map(e => e.nr);
+  const SKONTO = UEBUNG.filter(k => /skonto/i.test(k.titel)).map(k => k.id);
   function stand() {
-    const E = EINHEITEN.map(e => einheit(e.nr));
+    const E = UEBUNG.map(k => thema(k));
     return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length,
-             voll: E.filter(x => x.voll).length, skonto: SKONTO.length > 0 && SKONTO.every(nr => einheit(nr).voll), serie: M.besteSerie };
+             voll: E.filter(x => x.ohneTipp).length, skonto: SKONTO.length > 0 && SKONTO.every(id => thema(qsKachel(id)).sterne >= 3), serie: M.besteSerie };
   }
   const mehr = (n, eins, viele) => n === 1 ? eins : viele;
   const RAENGE = [
     { id: "einsteiger", name: "Einsteiger", bed: "1 richtige Buchung", ok: s => s.richtig >= 1, fehlt: s => "Buche eine Aufgabe richtig." },
-    { id: "buchungsprofi", name: "Buchungsprofi", bed: "1 Einheit mit mindestens 1 Stern", ok: s => s.e1 >= 1, fehlt: s => "Hol dir in einer Einheit mindestens 1 Stern." },
-    { id: "belegprofi", name: "Belegprofi", bed: "3 Einheiten mit mindestens 1 Stern", ok: s => s.e1 >= 3, fehlt: s => `Noch ${3 - s.e1} ${mehr(3 - s.e1, "Einheit", "Einheiten")} mit mindestens 1 Stern.` },
-    { id: "kontenmeister", name: "Kontenmeister", bed: "7 Einheiten mit mindestens 2 Sternen", ok: s => s.e2 >= 7, fehlt: s => `Noch ${7 - s.e2} ${mehr(7 - s.e2, "Einheit", "Einheiten")} mit mindestens 2 Sternen.` },
-    { id: "buchungsmeister", name: "Buchungsmeister", bed: "alle Einheiten mit mindestens 1 Stern", ok: s => s.e1 >= s.alle, fehlt: s => `Noch ${s.alle - s.e1} ${mehr(s.alle - s.e1, "Einheit", "Einheiten")} mit mindestens 1 Stern.` }
+    { id: "buchungsprofi", name: "Buchungsprofi", bed: "1 Thema mit mindestens 1 Stern", ok: s => s.e1 >= 1, fehlt: s => "Hol dir in einem Thema mindestens 1 Stern." },
+    { id: "belegprofi", name: "Belegprofi", bed: "5 Themen mit mindestens 1 Stern", ok: s => s.e1 >= 5, fehlt: s => `Noch ${5 - s.e1} ${mehr(5 - s.e1, "Thema", "Themen")} mit mindestens 1 Stern.` },
+    { id: "kontenmeister", name: "Kontenmeister", bed: "12 Themen mit mindestens 2 Sternen", ok: s => s.e2 >= 12, fehlt: s => `Noch ${12 - s.e2} ${mehr(12 - s.e2, "Thema", "Themen")} mit mindestens 2 Sternen.` },
+    { id: "buchungsmeister", name: "Buchungsmeister", bed: "alle Themen mit mindestens 1 Stern", ok: s => s.e1 >= s.alle, fehlt: s => `Noch ${s.alle - s.e1} ${mehr(s.alle - s.e1, "Thema", "Themen")} mit mindestens 1 Stern.` }
   ];
   const ABZ = [
-    { id: "ohnetipp", name: "Ohne Tipp", bed: "eine Einheit zu 100 % (alles richtig, ohne Tipp)", kurz: "1 Einheit zu 100 %", ok: s => s.voll >= 1 },
-    { id: "skonto", name: "Skonto-König", bed: `Einheit ${SKONTO.join(" und ")} (Skonto) mit 3 Sternen`, kurz: `E${SKONTO.join(" + E")} mit 3 Sternen`, ok: s => s.skonto },
+    { id: "ohnetipp", name: "Ohne Tipp", bed: "ein Thema mit 3 Sternen, ganz ohne Tipp", kurz: "3 Sterne ohne Tipp", ok: s => s.voll >= 1 },
+    { id: "skonto", name: "Skonto-König", bed: "Lieferantenskonto und Kundenskonto mit 3 Sternen", kurz: "beide Skonto-Themen mit 3 Sternen", ok: s => s.skonto },
     { id: "serienheld", name: "Serienheld", bed: "10 richtig in Folge ohne Tipp", kurz: "10 in Folge ohne Tipp", ok: s => s.serie >= 10 }
   ];
   function rangIndex(s) { let i = 0; while (i < RAENGE.length && RAENGE[i].ok(s)) i++; return i - 1; }   // -1 = noch kein Rang
@@ -3098,32 +2833,22 @@ const MOT = (() => {
       M.teil[id] = true;
     }
     M.besteSerie = Math.max(M.besteSerie || 0, serie || 0);
-    aktualisiereEinheiten(); speichern();
+    speichern();
     return zielNeu;
   }
-  function schnappschuss() { const s = stand(); return { sterne: EINHEITEN.map(e => einheit(e.nr).sterne), rang: rangIndex(s), abz: abzeichen(s), ziel: tagHeute() >= ZIEL }; }
+  function schnappschuss() { const s = stand(); return { sterne: UEBUNG.map(k => thema(k).sterne), rang: rangIndex(s), abz: abzeichen(s), ziel: tagHeute() >= ZIEL }; }
 
   /* ---------- Anzeige ---------- */
   const STERN = on => `<svg class="stern ${on ? "an" : ""}" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-  function startlektion() {
-    const n = (typeof QS0 === "object" && QS0.ANZAHL_UEBUNGEN) || 5;
-    const typen = new Set();
-    Object.keys(M.punkte || {}).forEach(id => {
-      const m = /^Q0-([1-5])-/.exec(id);
-      if (m && istRichtig(id)) typen.add(m[1]);
-    });
-    const richtig = typen.size;
-    return { n, richtig, sterne: sterneVonRichtig(richtig, n) };
-  }
-  function sterneBilder(sterne) {
-    return [1, 2, 3].map(i => STERN(i <= sterne)).join("");
-  }
+  const STERNE = (n, max, gr) => [...Array(max).keys()].map(i => STERN(i < n).replace('width="18" height="18"', `width="${gr}" height="${gr}"`)).join("");
+  function themaText(k) { const x = thema(k); return x.geuebt ? `${x.sterne} von 3 Sternen` : "noch nicht geübt"; }
   function themaHtml(k) {
     if (!k || k.typ === "auswahl") return "";
-    const x = thema(k); if (!x.n || !x.richtig) return "";
-    return `<p class="qs-fort" data-fort="${esc(k.id)}" data-sterne="${x.sterne}"><span class="sterne" aria-hidden="true">${[1, 2, 3].map(i => STERN(i <= x.sterne)).join("")}</span><span>${x.richtig} von ${x.n} richtig<span class="nur-sr">, ${x.sterne} von 3 Sternen</span></span></p>`;
+    const x = thema(k);
+    return `<p class="qs-fort${x.geuebt ? "" : " leer"}" data-fort="${esc(k.id)}" data-sterne="${x.sterne}"><span class="sterne" aria-hidden="true">${STERNE(x.sterne, 3, 16)}</span><span>${x.geuebt ? `${x.sterne} von 3 Sternen` : "Noch nicht geübt"}</span></p>`;
   }
-  function sterneHtml(nr) { const x = einheit(nr); return `<span class="sterne" data-sterne="${x.sterne}" role="img" aria-label="${x.sterne} von 3 Sternen" title="${x.sterne} von 3 Sternen · 1 Stern ab der ersten richtigen Aufgabe, 2 ab zwei Drittel, 3 wenn alle richtig">${[1, 2, 3].map(i => STERN(i <= x.sterne)).join("")}</span>`; }
+  const sterneKlein = (n, max) => `<span class="sterne" aria-hidden="true">${STERNE(n, max || 3, 14)}</span><span class="nur-sr">${n} von ${max || 3} Sternen</span>`;
+  const sterneGross = n => `<span class="sterne gross" role="img" aria-label="${n} von 3 Sternen">${STERNE(n, 3, 40)}</span>`;
   const ICON = {
     ohnetipp: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg>`,
     skonto: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 18L18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`,
@@ -3140,7 +2865,7 @@ const MOT = (() => {
   function neuHtml(vorher) {
     if (!vorher) return "";
     const nach = schnappschuss(), z = [];
-    EINHEITEN.forEach((e, i) => { if (nach.sterne[i] > vorher.sterne[i]) z.push(`<li data-neu="sterne" data-einheit="${e.nr}">${sterneHtml(e.nr)} Einheit ${e.nr}: jetzt ${nach.sterne[i]} ${nach.sterne[i] === 1 ? "Stern" : "Sterne"}</li>`); });
+    UEBUNG.forEach((k, i) => { if (nach.sterne[i] > vorher.sterne[i]) z.push(`<li data-neu="sterne" data-thema="${esc(k.id)}"><span class="sterne">${STERNE(nach.sterne[i], 3, 18)}</span> ${esc(k.titel)}: jetzt ${nach.sterne[i]} ${nach.sterne[i] === 1 ? "Stern" : "Sterne"}</li>`); });
     if (nach.rang > vorher.rang) z.push(`<li data-neu="rang"><b>Neuer Rang: ${esc(RAENGE[nach.rang].name)}</b></li>`);
     nach.abz.filter(b => !vorher.abz.includes(b)).forEach(b => z.push(`<li data-neu="abz" data-abz="${b}">${ICON[b]} Neues Abzeichen: <b>${esc(ABZ.find(x => x.id === b).name)}</b></li>`));
     if (nach.ziel && !vorher.ziel) z.push(`<li data-neu="ziel">Tagesziel geschafft: ${ZIEL} richtige Buchungen heute</li>`);
@@ -3149,9 +2874,9 @@ const MOT = (() => {
 
   /* ---------- Ergebnis-Karte (kein Name, keine Geräte-ID, nichts wird gesendet) ---------- */
   function ergebnis() {
-    const h = heute(), voll = EINHEITEN.filter(e => einheit(e.nr).voll), ziel = tagHeute() >= ZIEL;
-    const code = "BT-" + h.slice(8, 10) + h.slice(5, 7) + (voll.length ? "-" + voll.map(e => "E" + e.nr).join("-") + "-100" : "") + (ziel ? "-T" + ZIEL : "");
-    const zeilen = voll.map(e => `Einheit ${e.nr} (${e.titel}): 100 % ohne Tipp`).concat(ziel ? [`Tagesziel: ${ZIEL} Buchungen`] : []);
+    const h = heute(), voll = UEBUNG.filter(k => thema(k).ohneTipp), drei = UEBUNG.filter(k => thema(k).sterne >= 3 && !thema(k).ohneTipp), ziel = tagHeute() >= ZIEL;
+    const code = "BT-" + h.slice(8, 10) + h.slice(5, 7) + (voll.length ? "-" + voll.map(k => "T" + k.nr).join("-") + "-OT" : "") + (drei.length ? "-" + drei.map(k => "T" + k.nr).join("-") + "-3S" : "") + (ziel ? "-Z" + ZIEL : "");
+    const zeilen = voll.map(k => `${k.titel}: 3 Sterne ohne Tipp`).concat(drei.map(k => `${k.titel}: 3 Sterne`), ziel ? [`Tagesziel: ${ZIEL} Buchungen`] : []);
     return { datum: datumAT(h), code, zeilen, text: `Buchungstrainer – ${datumAT(h)}\n${zeilen.join("\n")}\nCode: ${code}` };
   }
   async function kopieren(text) {
@@ -3206,8 +2931,8 @@ const MOT = (() => {
     zielTimer = setTimeout(zielZu, 5000);
   }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
-  function loeschen() { try { localStorage.removeItem(KEY); } catch (e) { } M = leer(); }
-  return { ZIEL, RAENGE, ABZ, SKONTO, heute, einheit, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, sterneHtml, themaHtml, thema, sterneVonRichtig, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, startlektion, sterneBilder, get M() { return M; } };
+  function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
+  return { ZIEL, RAENGE, ABZ, SKONTO, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
 })();
 
 
@@ -3243,7 +2968,6 @@ const FB = (() => {
   try { localStorage.removeItem(KEY); } catch (e) { }   // alter Merker aus früheren Versionen
   const lade = () => fbStand;   // "" | uebersprungen | gesendet | fehler
   const setze = st => { fbStand = st; };
-  const fertigeEinheiten = () => EINHEITEN.filter(e => { const auf = DATA.aufgaben.filter(a => a.einheit === e.nr); return auf.length && auf.every(a => progress[a.id]); }).length;
   let offen = null, vorher = null;
   function pruefen() { }   // früher: automatische Frage nach 3 Einheiten. Entfällt (kein Merker im Browser); Feedback über den Link in der Fußzeile.
   function footerHtml() {
@@ -3323,7 +3047,7 @@ const FB = (() => {
   return { aktiv, pruefen, lade, zeige, footerHtml, bindFooter, NACH };
 })();
 
-window.BT = { DATA, S, zusatzSymbol, oeffneVideo, schliesseVideo, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null };
+window.BT = { DATA, S, zusatzSymbol, oeffneKachelVideo, schliesseVideo, starteThema, laufPlan, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null };
 init();
 
 </script>
