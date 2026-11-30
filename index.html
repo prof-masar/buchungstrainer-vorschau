@@ -662,8 +662,44 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .bar:has(#belegpill){flex-wrap:wrap;row-gap:6px}
 .lauf-video{margin:10px 0;border:2px solid var(--accent);background:var(--accent-soft)}
 .lauf-video .btn{margin-top:8px}
+.ruhe{border:2px solid #cfe3e3;background:#fbfdfd}
+.ruhe h3{margin:0 0 4px;font-size:1.05rem}
+.ruhe-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ruhe-tab{appearance:none;border:2px solid #c9d1db;border-radius:999px;background:#fff;color:inherit;font:inherit;font-size:.9rem;padding:6px 12px;min-height:40px;cursor:pointer}
+.ruhe-tab[aria-pressed="true"]{border-color:#2f6f73;background:#e6f1f1;font-weight:700}
+.ruhe-satz{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.ruhe-zeile{appearance:none;display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:2px solid #dfe5ec;border-radius:10px;background:#fff;color:inherit;font:inherit;padding:8px 10px;min-height:44px;cursor:pointer}
+.ruhe-zeile.h{padding-left:22px}
+.ruhe-zeile .kt{flex:1}
+.ruhe-zeile .an{color:#5d6778;font-size:.85rem}
+.ruhe-zeile.stimmt{border-color:#b9d8c2;background:#f3faf5}
+.ruhe-zeile.gefunden{border-color:#2f6f73;background:#e6f1f1}
+.ruhe-konten{display:grid;gap:6px;margin:6px 0}
+.ruhe-konto{appearance:none;display:flex;align-items:center;gap:8px;text-align:left;border:2px solid #dfe5ec;border-radius:10px;background:#fff;color:inherit;font:inherit;padding:8px 10px;min-height:44px;cursor:pointer}
+.ruhe-konto.gewaehlt{border-color:#2f6f73;background:#e6f1f1}
+.ruhe-nr{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2f6f73;color:#fff;font-size:.85rem;font-weight:700}
+.ruhe-raster{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;max-width:360px;margin:6px 0}
+.ruhe-feld{appearance:none;border:1px solid #e3e8ee;border-radius:8px;background:#fff;font-size:1.35rem;line-height:1;aspect-ratio:1;min-height:40px;cursor:pointer;padding:0}
+.ruhe-feld.gefunden{border:2px solid #2f6f73;background:#e6f1f1}
+.ruhe-msg{margin:6px 0;font-weight:600;color:#2f4f53}
+.kl-lzk-sterne{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.hue{border:2px solid #2f6f73}
+.hue h2{margin:0 0 2px;font-size:1.15rem}
+.hue-auftrag{border-top:1px solid #dfe5ec;padding:10px 0 4px}
+.hue-auftrag.neu{background:#f2f8f8;border-radius:10px;padding:10px 10px 4px}
+.hue-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hue-auftrag p{margin:4px 0}
+.hue-stand{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}
+.lw-knopf{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:8px 12px;border:2px solid #c9d1db;border-radius:12px;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.lw-knopf b{font-size:0.98rem;font-weight:700;font-synthesis:none;line-height:1.25}
+.lw-knopf small{font-size:0.82rem;color:#5d6778}
+.lw-knopf:hover{border-color:var(--accent,#2f6f73)}
+.lw-knopf:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
+.lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
+.lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113002">
+<link rel="stylesheet" href="bf.css?v=2026113003">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -674,11 +710,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113002"></script>
-<script src="bf.js?v=2026113002"></script>
-<script src="bema-gen.js?v=2026113002"></script>
-<script src="startlektion.js?v=2026113002"></script>
-<script src="lizenz-test.js?v=2026113002"></script>
+<script src="konfig.js?v=2026113003"></script>
+<script src="bf.js?v=2026113003"></script>
+<script src="bema-gen.js?v=2026113003"></script>
+<script src="startlektion.js?v=2026113003"></script>
+<script src="lizenz-test.js?v=2026113003"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1681,7 +1717,7 @@ function renderStart(opt) {
     return;
   }
   const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
-  let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + `<div class="qs-kopf">
+  let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + HUE.html() + (typeof FG === "object" ? FG.wahlHtml() : "") + `<div class="qs-kopf">
       <div class="qs-kopf-titel">
         <h2>Was möchtest du üben?</h2>
       </div>
@@ -1696,11 +1732,12 @@ function renderStart(opt) {
   app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
   qsVideoKnoepfeBinden(app());
   const nochmal = document.getElementById("lauf-nochmal");
-  if (nochmal) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
+  if (nochmal && nochmal.dataset.thema) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
+  HUE.bind();
   const lzu = document.getElementById("lauf-zu");
   if (lzu) lzu.onclick = () => { S.laufEnde = null; const el = document.getElementById("lauf-ende"); if (el) el.remove(); };
   const rs = document.getElementById("reset");
-  if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
+  if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); HUE.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
   if (typeof FB === "object") FB.bindFooter();
   MOT.bind();
   if (typeof FG === "object") FG.bind();
@@ -1712,6 +1749,7 @@ function renderStart(opt) {
 /* Ergebnis des letzten Durchlaufs oben in der Themen-Übersicht */
 function laufEndeHtml() {
   const e = S.laufEnde; if (!e) return "";
+  if (e.hue) return HUE.endeHtml(e);
   const k = qsKachel(e.thema); if (!k) return "";
   const satz = e.richtig === e.n ? "Alle Belege richtig. Ausgezeichnet!" : e.richtig === 0 ? "Diesmal kein Beleg richtig. Probier es gleich noch einmal mit neuen Belegen." : "Gut gemacht! Mit neuen Belegen kannst du dir noch mehr Sterne holen.";
   return `<div class="card lauf-ende" id="lauf-ende" role="status" data-thema="${esc(k.id)}" data-sterne="${e.sterne}" data-beste="${e.beste}">
@@ -1726,11 +1764,12 @@ function laufEndeHtml() {
 }
 /* Ein Thema starten: genau 3 Belege, zufällig aus der Sammlung des Themas (bei jedem Start neu gezogen).
    Hat ein Thema weniger als 6 eigene Fälle, kommen ähnliche Fälle aus dem Generator dazu, damit sich die Belege beim nächsten Start ändern. */
-function laufPlan(id) {
+function laufPlan(id, n) {
   const k = qsKachel(id); if (!k) return [];
+  const want = n || LAUF_BELEGE;
   const eigene = qsVorrat([id]).length;
-  const plan = qsMischPlanKarten([id], eigene >= 6 ? LAUF_BELEGE : 6, true);
-  return qsShuffle(plan).slice(0, LAUF_BELEGE);
+  const plan = qsMischPlanKarten([id], eigene >= 2 * want ? want : Math.max(6, 2 * want), true);
+  return qsShuffle(plan).slice(0, want);
 }
 function starteThema(id) {
   const k = qsKachel(id); if (!k) return;
@@ -1787,15 +1826,15 @@ function zielPillHtml() {   // Tagesziel während des Übens (lokal, MOT)
 }
 function drawAufgabe() {
   if (S.cur && S.cur.qs0 && typeof QS0 === "object") { QS0.zeige(qs0Host()); return; }
-  const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(L.thema) : null;
+  const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(laufThema(L, a.id)) : null;
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
-      ${L ? `<span class="pill" id="belegpill">Beleg ${S.idx + 1} von ${L.n}</span><span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>`
+      ${L ? `<span class="pill" id="belegpill">Beleg ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${punkteTxt(punkte)} P.</span>`}${zielPillHtml()}</div>
     <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     <div class="card" id="aufgabe" data-id="${esc(a.id)}">
-      <div class="einheit-tag">${LK ? esc(LK.titel) : `Einheit ${a.einheit} · ${esc(e ? e.titel : "")}`}</div>
+      <div class="einheit-tag">${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
       <div class="wir" style="margin-top:8px">Wir sind: <b>${esc(a.wir)}</b></div>
       <div class="fall">${nbsp(esc(a.text)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
       ${a.zusatzbeleg ? `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>` : ""}
@@ -1807,7 +1846,7 @@ function drawAufgabe() {
     ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div>
       ${seiteHtml("Soll")}${seiteHtml("Haben")}
       <div id="fb"></div>
-    </div>`}`;
+    </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
       ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
       : c.geprueft
@@ -1842,7 +1881,7 @@ function seiteHtml(seite) {
 function bindAufgabe() {
   $("#ende").onclick = () => {
     if (typeof KL === "object" && KL.imFall(S.cur.a.id)) return renderStart();
-    if (S.lauf) { if (confirm("Thema abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
+    if (S.lauf) { if (confirm(S.lauf.hue ? "Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne." : "Thema abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
     if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) renderAuswertung();
   };
   app().querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); openSheet(row.dataset.seite, +row.dataset.i, b.dataset.pick); });
@@ -1856,6 +1895,11 @@ function bindAufgabe() {
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   const lh = $("#lauf-hilfe-btn"); if (lh) lh.onclick = starteHilfeLektion;
   if (typeof KL === "object") KL.bindAufgabe();
+}
+/* Thema eines Belegs außerhalb eines Themen-Durchlaufs (Live-Klasse, „Falsche nochmal üben“): erstes Thema, das den Beleg enthält */
+function fallThemaTitel(a) {
+  const k = QS_KACHELN.find(x => x.typ !== "auswahl" && (x.faelle || []).indexOf(a.id) >= 0);
+  return k ? k.titel : "Geschäftsfall";
 }
 function drawKeepScroll() { const y = window.scrollY; drawAufgabe(); window.scrollTo(0, y); }
 
@@ -2117,7 +2161,7 @@ function pruefen() {
   if (L && belegFertig) {
     if (alles) L.richtig++;
     if (!alles || tp > 0) L.ohneTipp = false;
-    if (S.idx + 1 >= S.queue.length) L.ergebnis = MOT.themaFertig(L.thema, laufSterne(L), L.ohneTipp && L.richtig === L.n);   // sofort speichern
+    if (S.idx + 1 >= S.queue.length) L.ergebnis = L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n) : MOT.themaFertig(L.thema, laufSterne(L), L.ohneTipp && L.richtig === L.n);   // sofort speichern
   }
   if (typeof LZ === "object") LZ.gebucht(a.id);   // Lizenz: ein gebuchter Beleg (Demo-Zähler)
   merke(a.id, alles);
@@ -2236,7 +2280,7 @@ function feedbackHtml() {
 
 /* Rückmeldung im Themen-Durchlauf (1 Versuch): richtig -> Stern + Lösung; falsch -> Hinweise, Lösung und Erklärvideo zum Thema (wenn es eines gibt) */
 function feedbackLaufHtml(c) {
-  const k = qsKachel(S.lauf.thema), v = qsVideo(k);
+  const k = qsKachel(laufThema(S.lauf, c.a.id)), v = k ? qsVideo(k) : null;
   const loesung = `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
   const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
   if (c.ok) {
@@ -2252,7 +2296,6 @@ function feedbackLaufHtml(c) {
   return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">Dieser Beleg zählt nicht. Schau dir die Lösung genau an.</p></div>
     ${hilfe}${video}${loesung}`;
 }
-/* Sterne eines Durchlaufs = richtige Belege. Hat ein Thema nur 2 Belege (zu wenig Fälle in der Sammlung), gibt „alle richtig“ trotzdem 3 Sterne. */
 /* Erstes Thema der Liste (ohne die Startlektion qs-00): nur dort wird nach einem Fehler „So funktioniert Buchen“ angeboten */
 function qsErstesThema() {
   const st = QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge);
@@ -2273,12 +2316,18 @@ function zurueckAusHilfe() {
   S.lauf = P.lauf; S.queue = P.queue; S.idx = P.idx + 1; S.ergebnisse = P.ergebnisse; S.serie = P.serie; S.besteSerie = P.besteSerie; S.vorher = P.vorher;
   S.idx < S.queue.length ? renderAufgabe() : laufAbschluss();
 }
-function laufSterne(L) { return L.n > 0 && L.richtig >= L.n ? 3 : L.richtig; }
+/* Sterne eines Durchlaufs (Thema, Hausübung, Lernzielkontrolle): 3 Sterne nur, wenn alle Belege richtig sind.
+   Bei 3 Belegen = richtige Belege. Bei anderer Länge: Anteil richtig mal 3, abgerundet; mindestens 1 Stern, sobald ein Beleg richtig ist,
+   höchstens 2, solange einer fehlt (5 Belege: 1–3 richtig = 1 Stern, 4 = 2, 5 = 3). Hat ein Thema nur 2 Belege, gibt „alle richtig“ 3 Sterne. */
+/* Thema eines Belegs im Durchlauf: beim Themen-Durchlauf das Thema, bei der Hausübung das Thema, aus dem der Beleg gezogen wurde */
+function laufThema(L, id) { return L ? (L.thema || (L.themaVon && L.themaVon[id]) || "") : ""; }
+function sterneFuer(n, richtig) { if (!(n > 0) || !(richtig > 0)) return 0; if (richtig >= n) return 3; return Math.max(1, Math.min(2, Math.floor(3 * richtig / n))); }
+function laufSterne(L) { return sterneFuer(L.n, L.richtig); }
 /* Nach dem letzten Beleg: zurück in die Themen-Übersicht, oben das Ergebnis des Durchlaufs */
 function laufAbschluss() {
   const L = S.lauf; if (!L) return renderStart();
-  const r = L.ergebnis || MOT.themaFertig(L.thema, laufSterne(L), false);
-  S.laufEnde = { thema: L.thema, n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, neu: MOT.neuHtml(S.vorher) };
+  const r = L.ergebnis || (L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n) : MOT.themaFertig(L.thema, laufSterne(L), false));
+  S.laufEnde = { thema: L.thema, hue: L.hue || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, neu: MOT.neuHtml(S.vorher) };
   S.lauf = null; S.cur = null;
   renderStart({ oben: true });
 }
@@ -2308,6 +2357,109 @@ function renderAuswertung() {
   if (typeof FB === "object") FB.pruefen();
   $("#home").onclick = renderStart;
 }
+
+/* ---------- Hausübung: Auftrag der Lehrkraft per Link oder QR-Code ----------
+   Link der Lehrkraft (beamer.html, Einheit): index.html?hue=<Belege>.<Thema>.<Thema>…&hn=<Titel>, z. B. ?hue=5.qs-01.qs-03&hn=Einheit%202.
+   Die App merkt sich den Auftrag nur auf diesem Gerät (höchstens 5 Aufträge) und zeigt ihn getrennt vom freien Üben.
+   Gleiche Regeln wie beim Thema: je Beleg 1 Versuch, Sterne nach sterneFuer(). Gespeichert wird nur das beste Ergebnis. Nichts wird gesendet. */
+const HUE = (() => {
+  const KEY = SKEY + ":hausuebung", MAX = 5, NMAX = 10;
+  const ok = x => x && typeof x.id === "string" && Number.isInteger(x.n) && x.n >= 1 && x.n <= NMAX && Array.isArray(x.themen) && x.themen.length > 0 && x.themen.every(id => qsKachel(id));
+  function laden() { let l = null; try { l = JSON.parse(localStorage.getItem(KEY)); } catch (e) { l = null; } return Array.isArray(l) ? l.filter(ok).slice(0, MAX) : []; }
+  let L = laden(), neuId = "", msg = "";
+  function speichern() { try { L.length ? localStorage.setItem(KEY, JSON.stringify(L)) : localStorage.removeItem(KEY); } catch (e) { } }
+  function lesen(roh, titel) {
+    const t = String(roh || "").split(".");
+    const n = parseInt(t[0], 10);
+    const themen = [...new Set(t.slice(1))].filter(id => { const k = qsKachel(id); return k && k.typ !== "auswahl"; });
+    if (!(n >= 1 && n <= NMAX) || !themen.length) return null;
+    const ti = String(titel || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    return { id: n + "." + themen.join(".") + "|" + ti, n, themen, titel: ti, s: null, r: 0, am: new Date().toISOString().slice(0, 10) };
+  }
+  (function ausLink() {
+    let u; try { u = new URL(location.href); } catch (e) { return; }
+    if (!u.searchParams.has("hue")) return;
+    const a = lesen(u.searchParams.get("hue"), u.searchParams.get("hn"));
+    u.searchParams.delete("hue"); u.searchParams.delete("hn");
+    try { history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) { }
+    if (!a) { msg = "Dieser Hausübungs-Link ist unvollständig. Bitte frag deine Lehrkraft nach dem Link."; return; }
+    const alt = L.find(x => x.id === a.id);
+    if (!alt) { L.unshift(a); L = L.slice(0, MAX); speichern(); }
+    neuId = a.id;
+  })();
+  const finde = id => L.find(x => x.id === id) || null;
+  const titel = a => a.titel || "Hausübung";
+  const themenText = a => a.themen.map(id => qsKachel(id).titel).join(", ");
+  /* Plan: n Belege, abwechselnd aus den erlaubten Themen (Reihenfolge der Themen zufällig) */
+  function plan(a) {
+    const frei = a.themen.filter(id => !(typeof FG === "object" && FG.gesperrt(id)));
+    if (!frei.length) return null;
+    const reihe = qsShuffle(frei.slice());
+    const pools = reihe.map(id => laufPlan(id, Math.ceil(a.n / reihe.length) + 1));
+    const ids = [], von = {};
+    while (ids.length < a.n && pools.some(p => p.length)) {
+      pools.forEach((p, j) => {
+        while (ids.length < a.n && p.length) { const id = p.shift(); if (von[id]) continue; von[id] = reihe[j]; ids.push(id); break; }
+      });
+    }
+    return ids.length ? { ids, von, gesperrt: a.themen.length - frei.length } : null;
+  }
+  function starten(id) {
+    const a = finde(id); if (!a) return;
+    const p = plan(a);
+    if (!p) { if (typeof FG === "object") FG.zuKlick(); return; }
+    S.laufEnde = null; neuId = "";
+    starte(p.ids, true, { hue: a.id, thema: "", themaVon: p.von, n: p.ids.length, richtig: 0, ohneTipp: true });
+  }
+  function fertig(id, sterne, richtig, n) {
+    const a = finde(id); if (!a) return { beste: sterne };
+    if (a.s === null || sterne > a.s) { a.s = sterne; a.r = richtig; }
+    speichern();
+    return { beste: a.s };
+  }
+  function karte(a) {
+    const erledigt = a.s !== null;
+    return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="${erledigt}">
+      <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
+      <p class="small">Themen: ${esc(themenText(a))}</p>
+      ${erledigt ? `<p class="hue-stand" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} Erledigt: ${a.r} von ${a.n} richtig</p>` : `<p class="hue-stand small muted">Noch offen</p>`}
+      <div class="row-btns"><button type="button" class="btn${erledigt ? "" : " primary"}" data-hue-start="${esc(a.id)}">${erledigt ? "Nochmal mit neuen Belegen" : "Hausübung starten"}</button>
+        <button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button></div></div>`;
+  }
+  function html() {
+    if (!L.length && !msg) return "";
+    return `<section class="card hue" id="hue" aria-labelledby="hue-h"><h2 id="hue-h">Hausübung</h2>
+      <p class="small muted">Auftrag deiner Lehrkraft, getrennt vom freien Üben. Je Beleg hast du einen Versuch. Dein Ergebnis bleibt auf diesem Gerät.</p>
+      ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}${L.map(karte).join("")}</section>`;
+  }
+  function endeHtml(e) {
+    const a = finde(e.hue); if (!a) return "";
+    const satz = e.richtig === e.n ? "Alle Belege richtig. Ausgezeichnet!" : e.richtig === 0 ? "Diesmal kein Beleg richtig. Schau dir die Erklärvideos an und probier es noch einmal." : "Gut gemacht! Mit neuen Belegen kannst du dir noch mehr Sterne holen.";
+    return `<div class="card lauf-ende" id="lauf-ende" role="status" data-hue="${esc(a.id)}" data-sterne="${e.sterne}" data-beste="${e.beste}">
+      <button type="button" class="fbx" id="lauf-zu" aria-label="Ergebnis schließen">✕</button>
+      <div class="muted">Hausübung fertig: ${esc(titel(a))}</div>
+      <div class="lauf-sterne">${MOT.sterneGross(e.sterne)}</div>
+      <div class="big">${e.richtig} von ${e.n} Belegen richtig</div>
+      <p class="small muted">${esc(satz)}${e.beste > e.sterne ? ` Dein bestes Ergebnis: ${e.beste} ${e.beste === 1 ? "Stern" : "Sterne"}.` : ""}</p>
+      ${e.neu || ""}
+      <div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button></div>
+    </div>`;
+  }
+  function bind() {
+    document.querySelectorAll("[data-hue-start]").forEach(b => { b.onclick = () => starten(b.dataset.hueStart); });
+    document.querySelectorAll("[data-hue-weg]").forEach(b => {
+      b.onclick = () => {
+        if (!confirm("Diese Hausübung von diesem Gerät entfernen?")) return;
+        L = L.filter(x => x.id !== b.dataset.hueWeg); speichern();
+        if (S.laufEnde && S.laufEnde.hue === b.dataset.hueWeg) S.laufEnde = null;
+        renderStart();
+      };
+    });
+    msg = "";
+  }
+  function loeschen() { L = []; speichern(); }
+  return { html, bind, starten, fertig, endeHtml, plan, lesen, loeschen, get liste() { return L.slice(); } };
+})();
 
 /* ---------- Start ---------- */
 function init() {
@@ -2346,7 +2498,13 @@ const FG = (() => {
     else if (urlCode) { status = "laden"; eingabe = urlCode; }
   }
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
-  const begrenzt = () => !!(C && st && Array.isArray(st.themen));
+  /* Lernwahl (Entwurf 29.11.2026): Hat die Lehrkraft Lektionen freigegeben, wählen Schüler „Von deiner Lehrkraft freigegeben“ oder „Frei lernen“.
+     Gemerkt wird nur die Wahl und der Stand der Freigabe (gibt die Lehrkraft neu frei, steht die Wahl wieder auf „freigegeben“). */
+  const KEY_WAHL = "buchungstrainer:lernwahl";
+  const hatFreigabe = () => !!(C && st && Array.isArray(st.themen) && st.themen.length > 0);
+  const wahl = () => { if (!hatFreigabe()) return "frei"; try { const w = JSON.parse(localStorage.getItem(KEY_WAHL)); if (w && w.w === "frei" && w.stand === st.stand) return "frei"; } catch (e) { } return "lehrkraft"; };
+  const wahlSetzen = w => { try { localStorage.setItem(KEY_WAHL, JSON.stringify({ w: w === "frei" ? "frei" : "lehrkraft", stand: st ? st.stand : 0 })); } catch (e) { } };
+  const begrenzt = () => hatFreigabe() && wahl() === "lehrkraft";
   const blockiert = () => !!(C && C.pflicht && !st);
   /* Demo ohne Zugang: Ohne Klassencode und ohne gültige Freischaltung (kein Token) gibt es nur die Startlektion qs-00 und die ersten 4 Themen im Kern.
      Jede gültige Freischaltung schaltet wie bisher alles frei: Klassencode, Lehrkraft-Gerät, direkt eingelöster Schüler-/Einzel-Schlüssel, Demo-Schlüssel
@@ -2357,7 +2515,7 @@ const FG = (() => {
   const demo = () => !!(C && !C.pflicht && !st && !LZ.status());
   const gesperrt = id => demo() && DEMO.indexOf(id) < 0;
   let demoGezeichnet = null;
-  const nurBox = () => !!(C && (blockiert() || (st && Array.isArray(st.themen) && st.themen.length === 0) || (!st && status === "laden")));
+  const nurBox = () => !!(C && (blockiert() || (!st && status === "laden")));
   const erlaubt = id => !gesperrt(id) && (!begrenzt() || st.themen.indexOf(id) >= 0);
   const kacheln = () => QS_KACHELN.filter(k => erlaubt(k.id));
   const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : ""]);
@@ -2450,16 +2608,24 @@ const FG = (() => {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
       const z = LZ.status(), bis = z && z.bis ? ` · freigeschaltet bis ${esc(LZ.datumAT(z.bis))}` : "";
       const knoepfe = `<div class="row-btns fgknoepfe"><button type="button" class="linkbtn" id="fgneu">Anderen Klassencode eingeben</button><button type="button" class="linkbtn" id="fgweg">Klasse verlassen</button></div>`;
-      if (Array.isArray(st.themen) && st.themen.length === 0) {
-        return `<div class="card thf" id="fg"><h2>${klasse}</h2><p>Für deine Klasse sind noch keine Themen freigegeben. Bitte frage deine Lehrkraft.</p>${knoepfe}${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
-      }
-      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}<small>${Array.isArray(st.themen) ? `Themen vom ${esc(zeit(st.stand))}` : "Alle Themen"}${bis}</small>
-        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Themen vom letzten Mal.</span>` : ""}</div>${knoepfe}</div>${offen ? formHtml() : ""}</div>`;
+      const was = !Array.isArray(st.themen) ? "Alle Themen freigegeben" : st.themen.length ? `Freigabe vom ${esc(zeit(st.stand))}` : "Noch kein Thema freigegeben, du lernst frei";
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}<small>${was}${bis}</small>
+        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Freigabe vom letzten Mal.</span>` : ""}</div>${knoepfe}</div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
     if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p class="fgdemo">Ohne Klassencode übst du die Demo: die ersten 4 Themen. Alle anderen Themen schaltest du mit dem Klassencode deiner Lehrkraft frei.</p><p>Gib den Klassencode ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
     return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
+  }
+  /** Wahl „Von deiner Lehrkraft freigegeben“ / „Frei lernen“ (nur wenn die Lehrkraft etwas freigegeben hat) */
+  function wahlHtml() {
+    if (!hatFreigabe()) return "";
+    const w = wahl();
+    const n = st.themen.filter(id => qsKachel(id)).length;
+    const knopf = (wert, titel, unter) => `<button type="button" class="lw-knopf" data-lernwahl="${wert}" aria-pressed="${w === wert ? "true" : "false"}"><b>${titel}</b><small>${unter}</small></button>`;
+    return `<div class="lw" id="lernwahl" role="group" aria-label="Was möchtest du lernen?">
+      ${knopf("lehrkraft", "Von deiner Lehrkraft freigegeben", n === 1 ? "1 Thema" : n + " Themen")}
+      ${knopf("frei", "Frei lernen", "Alle Themen")}</div>`;
   }
   /** Klick auf ein gesperrtes Thema: direkt zur Code-Eingabe */
   function zuKlick() {
@@ -2468,6 +2634,14 @@ const FG = (() => {
     const f = document.getElementById("fgcode"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); }
   }
   function bind() {
+    document.querySelectorAll("[data-lernwahl]").forEach(b => {
+      b.onclick = () => {
+        wahlSetzen(b.dataset.lernwahl);
+        S.laufEnde = null;
+        renderStart();
+        const n = document.querySelector(`[data-lernwahl="${b.dataset.lernwahl}"]`); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } }
+      };
+    });
     const neu = document.getElementById("fgneu");
     if (neu) neu.onclick = () => { offen = true; msg = ""; msgBad = false; eingabe = ""; renderStart(); const f = document.getElementById("fgcode"); if (f) f.focus(); };
     const weg = document.getElementById("fgweg");
@@ -2490,7 +2664,7 @@ const FG = (() => {
       };
     }
   }
-  return { aktiv: () => !!C, begrenzt, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
+  return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------
@@ -2529,14 +2703,14 @@ const KL = (() => {
     if (st) {
       const t = st.status === "beendet" ? "Die Lehrkraft hat die Stunde beendet. Es wird nichts mehr gesendet." : st.status === "unbekannt" ? "Dieser Klassencode gilt nicht mehr. Es wird nichts gesendet."
         : (st.modus === "lzk" || st.modus === "tempo") && !st.fall && !st.fertig ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest."
-        : st.modus === "lzk" && st.fertig ? "Du hast die Lernzielkontrolle beendet. Die Lehrkraft sieht deine Punkte."
+        : st.modus === "lzk" && st.fertig ? "Du hast die Lernzielkontrolle beendet."
         : st.modus === "lzk" ? (`Lernzielkontrolle` + (st.von ? `: Fall ${st.pos || 1} von ${st.von}` : "") + ". Je Fall 3 Punkte; Tipp und falscher Versuch kosten 1 Punkt. Keine Musterlösung.")
         : st.modus === "tempo" && st.fertig ? "Du hast alle Belege dieser Einheit geschafft."
         : st.modus === "tempo" ? (`Im eigenen Tempo` + (st.von ? `: Beleg ${st.pos || 1} von ${st.von}` : "") + ".")
         : st.phase === "fall" ? "Die Lehrkraft hat einen Fall verteilt." : st.phase === "abschluss" ? "Fall beendet. Warte auf den nächsten Fall." : "Warte auf den ersten Fall der Lehrkraft …";
       return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span class="klemo" aria-hidden="true">${emoji(st.name)}</span><span>${esc(st.name)} · Live-Stunde</span>
         <button type="button" class="linkbtn" id="klweg" style="margin-left:auto">Verlassen</button></div>
-        <div class="klhinweis" id="klstatus">${t}</div>${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
+        <div class="klhinweis" id="klstatus">${t}</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
         ${aktiv() && st.phase === "fall" && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Fall</button></div>` : ""}</div>`;
     }
     if (!angebot) return "";
@@ -2552,7 +2726,7 @@ const KL = (() => {
     if (!C) return;
     if (quelle === "klasse" && angebotQuelle === "direkt" && !code) return;
     angebot = ALPH.test(code || "") ? code : ""; angebotQuelle = angebot ? quelle : "";
-    if (angebot && st && st.code !== angebot) { st = null; clearTimeout(timer); speichern(); }   // neue Stunde: neu mitmachen
+    if (angebot && st && st.code !== angebot) { if (st.name && !eingabe.name) eingabe = { name: st.name }; st = null; clearTimeout(timer); speichern(); }   // neue Stunde: neu mitmachen (Nickname wird vorgeschlagen)
     if (!angebot) msg = "";
   }
   async function pruefeLive(code) {
@@ -2613,10 +2787,14 @@ const KL = (() => {
         if (!j.offen) { st.status = "beendet"; speichern(); aktualisieren(); return; }
         const prev = st.fall, prevPhase = st.phase, prevFertig = st.fertig;
         st.modus = j.modus === "lzk" ? "lzk" : "tempo";
+        st.versuche = j.versuche === 1 ? 1 : 0;   // Lehrer-Modus (Server mit Spalte versuche): 1 = ein Versuch je Beleg, danach Lösung und weiter
         st.fall = j.fall || ""; st.phase = j.phase || "tempo"; st.stand = j.stand;
         st.pos = j.pos || 0; st.von = j.von || 0; st.erledigt = j.erledigt || 0; st.fertig = !!j.fertig; st.stat = null; speichern();
         const neuerFall = !st.fertig && j.fall && (j.fall !== prev || !($("#aufgabe") && S.cur && S.cur.a.id === j.fall));
-        if (neuerFall && hatFall(j.fall)) starte([j.fall]);
+        // 1 Versuch je Beleg: nach falscher Buchung bleibt der Beleg stehen (Lösung bzw. Ergebnis ansehen), „Weiter“ holt den nächsten
+        const loesungAnsehen = st.versuche === 1 && !st.fertig && j.fall && j.fall !== prev && S.cur && S.cur.a.id === prev && S.cur.geprueft && !S.cur.ok && $("#aufgabe") && hatFall(j.fall);
+        if (loesungAnsehen) { const neu = st.fall; st.fall = prev; if (st.naechster !== neu) { st.naechster = neu; speichern(); drawKeepScroll(); } }
+        else if (neuerFall && hatFall(j.fall)) { st.naechster = ""; starte([j.fall]); }
         else if (st.fertig && !prevFertig) aktualisieren();
         else if (j.fall !== prev || j.phase !== prevPhase) aktualisieren();
       }
@@ -2644,6 +2822,12 @@ const KL = (() => {
   /* Senden nach jedem Prüfen (nur im aktuellen Klassenfall): klein, ohne Preflight (text/plain), Fehler still */
   function versuch(fall, schritt, ok, fehler, detail) {
     if (!imFall(fall) || (st.phase !== "fall" && st.phase !== "tempo")) return;
+    if (st.modus === "lzk" && schritt === "buchung") {   // Sterne wie beim Thema: Beleg zählt nur, wenn der erste Versuch richtig ist (nur auf diesem Gerät)
+      st.lzk = st.lzk && typeof st.lzk === "object" ? st.lzk : {};
+      const x = st.lzk[fall] = st.lzk[fall] || { v: 0, ok: false };
+      x.v++; if (x.v === 1 && ok) x.ok = true;
+      speichern();
+    }
     const body = JSON.stringify({ c: st.code, n: st.name, t: st.t, f: fall, s: schritt, e: schritt === "tipp" ? "" : (ok ? "" : (fehler || "sonst")), g: schritt === "tipp" ? 0 : (ok ? 1 : 0), d: (!ok && schritt === "buchung" && detail) ? String(detail).slice(0, 80) : "" });
     try {
       fetch(srv("versuch.php"), { ...OPT, method: "POST", cache: "no-store", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body })
@@ -2688,12 +2872,115 @@ const KL = (() => {
     } catch (e) { }
   }
   const zahlHtml = c => c && c.klZahl && imFall(c.a.id) ? `<div class="klzahl" id="klzahl">${c.klZahl.g} von ${c.klZahl.v} ${c.klZahl.v === 1 ? "hat" : "haben"} diesen Fall schon geschafft.</div>` : "";
+  /* Ruhige Beschäftigung in „Gemeinsam üben“: Der eigene Beleg ist richtig, die Klasse arbeitet noch (Phase „fall“).
+     Drei stille Aufgaben zur Wahl: versteckten Fehler in einem Buchungssatz desselben Themas finden, drei Konten nach dem Kontenplan ordnen,
+     Suchbild ohne Buchhaltung (für ganz neue Schülerinnen und Schüler). Kein Ton, keine Punkte, nichts wird gesendet. */
+  const R = { art: "fehler", fall: "", aufg: null, msg: "" };
+  const PAARE = [["🍎", "🍏"], ["🌲", "🌳"], ["🐟", "🐠"], ["🌕", "🌖"], ["🌷", "🌹"], ["🐌", "🐚"], ["☁️", "⛅"]];
+  const zufall = l => l[Math.floor(Math.random() * l.length)];
+  const mitLoesung = x => x && Array.isArray(x.loesung) && x.loesung.length >= 2 && x.loesung.every(l => KONTO[l.konto]);
+  function ruheAktiv(c) { return !!(c && c.a && imFall(c.a.id) && st.modus !== "tempo" && st.modus !== "lzk" && st.phase === "fall" && c.geprueft && c.ok); }
+  function themaVon(id) { const k = QS_KACHELN.find(x => (x.faelle || []).indexOf(id) >= 0); return k ? k.id : ""; }
+  function poolZu(a) {
+    const th = themaVon(a.id);
+    let p = (th ? qsVorrat([th]) : []).filter(x => x.id !== a.id && mitLoesung(x));
+    if (p.length < 2) p = DATA.aufgaben.filter(x => x.einheit === a.einheit && x.id !== a.id && mitLoesung(x));
+    if (!p.length) p = DATA.aufgaben.filter(mitLoesung);
+    return p;
+  }
+  function neuFehler(a) {
+    const b = zufall(poolZu(a));
+    const zeilen = b.loesung.map(l => ({ konto: l.konto, betrag: l.betrag, seite: l.seite }));
+    const i = Math.floor(Math.random() * zeilen.length), z = zeilen[i];
+    const frei = k => k !== z.konto && !zeilen.some(x => x.konto === k);
+    let andere = Object.keys(KONTO).filter(k => frei(k) && k[0] === z.konto[0]);
+    if (!andere.length) andere = Object.keys(KONTO).filter(frei);
+    const richtig = z.konto; z.konto = zufall(andere);
+    return { typ: "fehler", b, zeilen, falsch: i, richtig, versucht: [], gefunden: false };
+  }
+  function neuOrdnen(a) {
+    const kandidaten = qsShuffle([...new Set(poolZu(a).concat([a]).flatMap(x => (x.loesung || []).map(l => l.konto)).concat(Object.keys(KONTO)))]).filter(k => KONTO[k]);
+    const konten = [];
+    kandidaten.forEach(k => { if (konten.length < 3 && !konten.some(x => x[0] === k[0])) konten.push(k); });
+    return { typ: "ordnen", konten: qsShuffle(konten), reihe: [] };
+  }
+  function neuRaetsel() {
+    const p = zufall(PAARE), n = 30;
+    return { typ: "raetsel", paar: p, n, anders: Math.floor(Math.random() * n), versucht: [], gefunden: false };
+  }
+  function neueAufgabe(a) { R.msg = ""; R.aufg = R.art === "ordnen" ? neuOrdnen(a) : R.art === "raetsel" ? neuRaetsel() : neuFehler(a); }
+  function fehlerHtml(x) {
+    const zeile = (z, i) => {
+      const cls = x.gefunden && i === x.falsch ? " gefunden" : x.versucht.indexOf(i) >= 0 ? " stimmt" : "";
+      return `<button type="button" class="ruhe-zeile ${z.seite === "Soll" ? "s" : "h"}${cls}" data-ruhe-zeile="${i}">${z.seite === "Haben" ? `<span class="an">an</span>` : ""}<span class="kt"><b>${esc(z.konto)}</b> ${esc(KONTO[z.konto] || "")}</span><span class="bt">${eur(z.betrag)}</span></button>`;
+    };
+    const idx = x.zeilen.map((z, i) => i);
+    const reihe = idx.filter(i => x.zeilen[i].seite === "Soll").concat(idx.filter(i => x.zeilen[i].seite === "Haben"));
+    return `<p class="small"><b>Geschäftsfall:</b> ${esc(x.b.text)}</p>
+      <p class="small muted">In diesem Buchungssatz steckt genau ein falsches Konto. Tippe die Zeile an.</p>
+      <div class="ruhe-satz">${reihe.map(i => zeile(x.zeilen[i], i)).join("")}</div>
+      ${R.msg ? `<p class="ruhe-msg" id="kl-ruhe-msg" role="status">${esc(R.msg)}</p>` : ""}
+      ${x.gefunden ? `<button type="button" class="btn" data-ruhe-neu>Neuer Buchungssatz</button>` : ""}`;
+  }
+  function ordnenHtml(x) {
+    const fertig = x.reihe.length === 3, sortiert = x.konten.slice().sort();
+    const richtig = fertig && x.reihe.every((k, i) => k === sortiert[i]);
+    return `<p class="small muted">Tippe die drei Konten in der Reihenfolge des Kontenplans an (Kontenklasse 0 zuerst, 9 zuletzt).</p>
+      <div class="ruhe-konten">${x.konten.map(k => { const pos = x.reihe.indexOf(k); return `<button type="button" class="ruhe-konto${pos >= 0 ? " gewaehlt" : ""}" data-ruhe-konto="${esc(k)}">${pos >= 0 ? `<span class="ruhe-nr">${pos + 1}</span>` : ""}${esc(KONTO[k])}</button>`; }).join("")}</div>
+      ${fertig ? `<p class="ruhe-msg" id="kl-ruhe-msg" role="status" data-ok="${richtig}">${richtig ? "Richtig geordnet: " : "Noch nicht ganz. So stehen sie im Kontenplan: "}${sortiert.map(k => esc(k + " " + KONTO[k])).join(" · ")}</p>
+        <button type="button" class="btn" data-ruhe-neu>Neue Konten</button>` : (x.reihe.length ? `<button type="button" class="linkbtn" data-ruhe-zurueck>Auswahl zurücksetzen</button>` : "")}`;
+  }
+  function raetselHtml(x) {
+    const felder = Array.from({ length: x.n }, (_, i) => `<button type="button" class="ruhe-feld${x.gefunden && i === x.anders ? " gefunden" : ""}" data-ruhe-feld="${i}" aria-label="Feld ${i + 1}">${i === x.anders ? x.paar[1] : x.paar[0]}</button>`).join("");
+    return `<p class="small muted">Suchbild ohne Buchhaltung: Ein Bild ist anders als die anderen. Finde es.</p>
+      <div class="ruhe-raster">${felder}</div>
+      ${R.msg ? `<p class="ruhe-msg" id="kl-ruhe-msg" role="status">${esc(R.msg)}</p>` : ""}
+      ${x.gefunden ? `<button type="button" class="btn" data-ruhe-neu>Neues Suchbild</button>` : ""}`;
+  }
+  function ruheHtml(c) {
+    if (!ruheAktiv(c)) return "";
+    if (R.fall !== c.a.id) { R.fall = c.a.id; R.aufg = null; }
+    if (!R.aufg || R.aufg.typ !== R.art) neueAufgabe(c.a);
+    const x = R.aufg;
+    const tab = (art, t) => `<button type="button" class="ruhe-tab" data-ruhe-art="${art}" aria-pressed="${R.art === art}">${t}</button>`;
+    return `<section class="card ruhe" id="kl-ruhe" data-art="${R.art}" aria-labelledby="kl-ruhe-h"><h3 id="kl-ruhe-h">Geschafft! Bis alle so weit sind …</h3>
+      <p class="small muted">Die Klasse macht gleich gemeinsam weiter. Bis dahin: eine ruhige Aufgabe. Du darfst auch deinem Sitznachbarn helfen – zeig, wo es hakt, aber sag die Lösung nicht vor.</p>
+      <div class="ruhe-tabs" role="group" aria-label="Aufgabe wählen">${tab("fehler", "Fehler finden")}${tab("ordnen", "Konten ordnen")}${tab("raetsel", "Suchbild")}</div>
+      <div class="ruhe-inhalt" id="kl-ruhe-inhalt">${x.typ === "ordnen" ? ordnenHtml(x) : x.typ === "raetsel" ? raetselHtml(x) : fehlerHtml(x)}</div></section>`;
+  }
+  function bindRuhe() {
+    const box = $("#kl-ruhe"); if (!box || !S.cur) return;
+    const neu = () => drawKeepScroll();
+    box.querySelectorAll("[data-ruhe-art]").forEach(b => { b.onclick = () => { if (R.art !== b.dataset.ruheArt) { R.art = b.dataset.ruheArt; R.aufg = null; R.msg = ""; } neu(); }; });
+    box.querySelectorAll("[data-ruhe-neu]").forEach(b => { b.onclick = () => { neueAufgabe(S.cur.a); neu(); }; });
+    const x = R.aufg; if (!x) return;
+    box.querySelectorAll("[data-ruhe-zeile]").forEach(b => {
+      b.onclick = () => {
+        if (x.gefunden) return;
+        const i = +b.dataset.ruheZeile;
+        if (i === x.falsch) { x.gefunden = true; R.msg = `Gefunden! Hier gehört nicht ${x.zeilen[i].konto} ${KONTO[x.zeilen[i].konto]} hin, sondern ${x.richtig} ${KONTO[x.richtig]}.`; }
+        else { if (x.versucht.indexOf(i) < 0) x.versucht.push(i); R.msg = "Diese Zeile stimmt. Schau dir die anderen an."; }
+        neu();
+      };
+    });
+    box.querySelectorAll("[data-ruhe-konto]").forEach(b => { b.onclick = () => { const k = b.dataset.ruheKonto; if (x.reihe.length < 3 && x.reihe.indexOf(k) < 0) x.reihe.push(k); neu(); }; });
+    const z = box.querySelector("[data-ruhe-zurueck]"); if (z) z.onclick = () => { x.reihe = []; neu(); };
+    box.querySelectorAll("[data-ruhe-feld]").forEach(b => {
+      b.onclick = () => {
+        if (x.gefunden) return;
+        const i = +b.dataset.ruheFeld;
+        if (i === x.anders) { x.gefunden = true; R.msg = "Gefunden!"; } else R.msg = "Hier nicht. Schau noch einmal genau.";
+        neu();
+      };
+    });
+  }
   /* Knopfleiste im Klassenfall: falsch -> nochmal versuchen (Lösung kommt beim Abschluss), richtig/abgeschlossen -> warten */
   function sticky(c) {
     if (!imFall(c.a.id)) return "";
     if (st.modus === "lzk") {
       if (st.fertig) return `<button class="btn" id="klwarte" disabled>Lernzielkontrolle beendet</button>`;
       if (c.geprueft && c.ok) return `<button class="btn" id="klwarte" disabled>Richtig — nächster Fall folgt …</button>`;
+      if (c.geprueft && st.versuche === 1) return einVersuchWeiter(c);
       if (c.geprueft) return `<button class="btn primary" id="klnochmal">Nochmal versuchen</button>`;
       const tippBtn = `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${typeof BULB === "string" ? BULB : ""}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button>`;
       return `${tippBtn}<button class="btn primary" id="pruefen" ${typeof bereit === "function" && bereit() ? "" : "disabled"}>Prüfen</button>`;
@@ -2701,6 +2988,7 @@ const KL = (() => {
     if (st.modus === "tempo") {
       if (st.fertig) return `<button class="btn" id="klwarte" disabled>Alle Belege dieser Einheit geschafft</button>`;
       if (c.geprueft && c.ok) return `<button class="btn" id="klwarte" disabled>Geschafft! Nächster Beleg folgt …</button>`;
+      if (c.geprueft && st.versuche === 1) return einVersuchWeiter(c);
       if (c.geprueft) return `<button class="btn primary" id="klnochmal">Nochmal versuchen</button>`;
       return "";
     }
@@ -2709,8 +2997,14 @@ const KL = (() => {
     if (c.geprueft) return `<button class="btn primary" id="klnochmal">Nochmal versuchen</button>`;
     return "";
   }
-  function bindAufgabe() { const n = $("#klnochmal"); if (n) n.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; drawKeepScroll(); }; }
-  const versteckeLoesung = c => imFall(c.a.id) && (st.phase === "fall" || st.phase === "tempo") && c.geprueft && !c.ok && !imLzk();
+  /* Ein Versuch je Beleg (Tempo/LZK im Lehrer-Modus): nach falscher Buchung Lösung zeigen, „Weiter“ holt den nächsten Beleg */
+  function einVersuchWeiter(c) {
+    const naechster = !st.fertig && st.naechster && st.naechster !== c.a.id && hatFall(st.naechster);
+    return naechster ? `<button class="btn primary" id="klweiter">Weiter zum nächsten Beleg</button>`
+      : `<p class="msg" id="klwarte" role="status">${st.fertig ? "Alle Belege erledigt." : imLzk() ? "Nicht richtig. Der nächste Beleg kommt gleich." : "Nicht richtig. Schau dir die Lösung an, der nächste Beleg kommt gleich."}</p>`;
+  }
+  function bindAufgabe() { const w = $("#klweiter"); if (w) w.onclick = () => { const n = st.naechster; if (n && hatFall(n)) { st.fall = n; st.naechster = ""; speichern(); starte([n]); } }; const n = $("#klnochmal"); if (n) n.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; drawKeepScroll(); }; bindRuhe(); }
+  const versteckeLoesung = c => imFall(c.a.id) && (st.phase === "fall" || st.phase === "tempo") && c.geprueft && !c.ok && !imLzk() && !(st.modus !== "live" && st.versuche === 1);
   function lzkPunkteFall(c) {
     if (!c || !c.ok) return 0;
     return Math.max(0, 3 - (c.tipps || 0) - (c.lzkFehl || 0));
@@ -2725,20 +3019,28 @@ const KL = (() => {
       const texte = (c.res && c.res.hinweisVorrat) || [];
       return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz. Abzug: nur ½ Punkt statt 1.</b>${texte.map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("")}<div class="mut">Das kostet ½ Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
     }
-    return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}">${esc((c.res && c.res.gesamt) || "Leider nicht richtig.")}<div class="mut">Das kostet 1 Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
+    return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}">${esc((c.res && c.res.gesamt) || "Leider nicht richtig.")}<div class="mut">${st.versuche === 1 ? "Das kostet 1 Punkt. Die Musterlösung bleibt verborgen." : "Das kostet 1 Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen."}</div></div>`;
   }
   function endeHtml(c) {
     if (!imFall(c.a.id) || st.phase !== "abschluss") return "";
     return `<div class="card klende" id="klende" role="status"><h3>Fall beendet</h3>${statHtml(st.stat)}
-      ${c.ok ? "" : `<div class="loesung" style="margin-top:8px"><div style="font-weight:700;margin-bottom:6px">Musterlösung</div>${loesungHtml(c.a)}</div>`}</div>`;
+      <div class="loesung" id="klende-loesung" style="margin-top:8px"><div style="font-weight:700;margin-bottom:6px">Lösung der Lehrkraft (wie am Beamer)</div>${loesungHtml(c.a)}</div></div>`;
+  }
+  function lzkErgebnis() {
+    const n = st.von || Object.keys(st.lzk || {}).length, r = Object.values(st.lzk || {}).filter(x => x && x.ok).length;
+    return { n, r, sterne: sterneFuer(n, r) };
+  }
+  function lzkSterneHtml() {
+    const e = lzkErgebnis();
+    return `<div class="kl-lzk-sterne" id="kl-lzk-sterne" data-sterne="${e.sterne}">${MOT.sterneGross(e.sterne)}<div><b>${e.r} von ${e.n} Belegen richtig</b> (zählt nur der erste Versuch). Die Lehrkraft sieht deine Punkte.</div></div>`;
   }
   function lzkBanner() {
     if (!imLzk()) return "";
-    if (st.fertig) return `<div class="klhinweis" id="kl-lzk-hinweis">Du hast die Lernzielkontrolle beendet. Die Lehrkraft sieht deine Punkte.</div>`;
+    if (st.fertig) return `<div class="klhinweis" id="kl-lzk-hinweis">Du hast die Lernzielkontrolle beendet.${lzkSterneHtml()}</div>`;
     return `<div class="klhinweis" id="kl-lzk-hinweis">Lernzielkontrolle: je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt (mindestens 0). Keine Musterlösung.</div>`;
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
-  return { htmlOben, htmlUnten, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, angebot: () => angebot, setzeAngebot, pruefeLive, get stand() { return st; } };
+  return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, angebot: () => angebot, setzeAngebot, pruefeLive, get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */

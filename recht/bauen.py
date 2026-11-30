@@ -499,13 +499,14 @@ def datenschutz_body(d: dict) -> str:
   <p>Die App speichert auf deinem Gerät, in deinem Browser (Local Storage), nur was für die Nutzung nötig ist:</p>
   <ul>
     <li>deinen <strong>Lernstand</strong> und die <strong>Themenauswahl</strong>, dazu deine <strong>Punkte und Sterne je Einheit</strong> und deine <strong>Sterne je Thema</strong>;</li>
+    <li><strong>Hausübungen</strong>, die du über den Link oder QR-Code deiner Lehrkraft geöffnet hast (Anzahl der Belege, Themen, Titel, Datum), und dein bestes Ergebnis dazu; das Ergebnis wird nicht an die Lehrkraft gesendet;</li>
     <li>das <strong>Lizenz-Token</strong> und die zufällige <strong>Gerätekennung</strong>, dazu die technischen Werte für die Offline-Prüfung (letzter Check, Uhrzeit, Abweichung der Geräteuhr) und bei einer Demo die lokal gezählten Belege;</li>
     <li>die <strong>Klasse ohne Klassencode</strong> (Name und freigegebene Themen; der Klassencode selbst wird im Browser der Schülerinnen und Schüler nicht gespeichert);</li>
     <li>die Einstellungen zur <strong>Barrierefreiheit</strong> (Schalter und einzelne Teile, Schlüssel <code>bt-barrierefreiheit</code>);</li>
-    <li>in der Lehrkraftversion außerdem die lokal geführten Klassen, die letzten Stunden und – wenn genutzt – die Anmeldeinformationen des Lehrer-Kontos;</li>
+    <li>in der Lehrkraftversion außerdem die lokal geführten Klassen, die selbst gebauten <strong>Einheiten</strong> je Klasse (Themen, erledigte Schritte, ob eine Lernzielkontrolle vorgesehen ist), die zuletzt gewählte Klasse, die letzten Stunden und – wenn genutzt – die Anmeldeinformationen des Lehrer-Kontos;</li>
     <li>auf der <strong>Lizenzseite der Lehrkraft</strong> die Gerätekennung, das Lizenz-Token und die <strong>Klassencodes im Klartext</strong>, damit die Lehrkraft sie an die Klasse weitergeben kann (am Server liegt nur ein Hash des Klassencodes, siehe 2.4); den <strong>persönlichen Code</strong> speichert diese Seite nicht (er wird nur einmal angezeigt, oder erneut nach dem Erneuern, und bleibt bis zum Bestätigen höchstens im Arbeitsspeicher); bitte das Gerät daher nicht mit anderen teilen bzw. die Website-Daten nach der Nutzung an einem fremden Gerät löschen;</li>
     <li>am <strong>Beamer</strong> (Lehrkraftversion) die Fenster-Verbindung zwischen Steuer- und Beamerfenster, die Zoom-Leiste und die Satzlage;</li>
-    <li>in der <strong>Live-Klasse</strong> auf dem Schülergerät den 6-stelligen Sitzungscode, den Spitznamen, den Teilnahme-Schlüssel und den <strong>Stand der Stunde</strong> (aktuelle Aufgabe, Phase, Fortschritt);</li>
+    <li>in der <strong>Live-Klasse</strong> auf dem Schülergerät den 6-stelligen Sitzungscode, den Spitznamen, den Teilnahme-Schlüssel und den <strong>Stand der Stunde</strong> (aktuelle Aufgabe, Phase, Fortschritt), bei der Lernzielkontrolle außerdem, ob ein Beleg beim ersten Versuch richtig war (für die Sterne);</li>
     <li>in der <strong>Schul-Übersicht</strong> den Admin-Code nur im Sitzungsspeicher des Browser-Tabs, bis du den Tab schließt oder „Schließen“ wählst.</li>
   </ul>
   <p>Nur bis zum Schließen des Browser-Tabs (Sitzungsspeicher, nicht Local Storage) speichert die Lehrkraftversion, dass dieses Fenster gerade die Live-Klasse leitet, und – wenn gewählt – welche Klasse zur Stunde gehört (Nummer und Name). Der Beamer liest für die Klassenwahl nur Token und Gerätekennung der Lizenzseite desselben Browsers. Die Demo ohne Klassencode speichert nichts zusätzlich: Gesperrt ist, solange kein gültiges Lizenz-Token im Browser liegt. Der Lernstand bleibt erhalten.</p>
@@ -555,7 +556,7 @@ def produktbeschreibung_body(d: dict) -> str:
     """Produktbeschreibung (Demo und Schullizenz): Rechtstexte v6, Abschnitt 5a, Wortlaut unverändert."""
     return f"""{entwurf_banner(d)}<article class="doc">
   <h1>Produktbeschreibung: Demo und Schullizenz</h1>
-  <p>Ohne Klassencode können Schülerinnen und Schüler die Demo nutzen: die Startlektion und die ersten vier Themen im Kern. Alle Themen gibt es mit dem Klassencode der Lehrkraft oder mit einem gültigen Lizenzschlüssel.</p>
+  <p>Ohne Klassencode können Schülerinnen und Schüler die Demo nutzen: die ersten vier Themen im Kern. Nach einem Fehler im ersten Thema bietet die App die kurze Startlektion „So funktioniert Buchen“ als freiwillige Hilfe an. Alle Themen gibt es mit dem Klassencode der Lehrkraft oder mit einem gültigen Lizenzschlüssel.</p>
   <p>Schullizenz: Jede Lehrkraft hat einen eigenen Zugang (ohne Namen und ohne E-Mail-Adresse am Server). Die Klassen einer Lehrkraft sind von den Klassen der anderen getrennt. Die Plätze der Schule sind ein gemeinsamer Topf. Die Administration öffnet mit einem Admin-Code die Schul-Übersicht (ohne Namen) und kann zum neuen Schuljahr Zugänge und Klassen übernehmen.</p>
 </article>
 """
