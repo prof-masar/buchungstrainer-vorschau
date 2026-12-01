@@ -720,7 +720,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120104">
+<link rel="stylesheet" href="bf.css?v=2026120118">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -731,11 +731,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120104"></script>
-<script src="bf.js?v=2026120104"></script>
-<script src="bema-gen.js?v=2026120104"></script>
-<script src="startlektion.js?v=2026120104"></script>
-<script src="lizenz-test.js?v=2026120104"></script>
+<script src="konfig.js?v=2026120118"></script>
+<script src="bf.js?v=2026120118"></script>
+<script src="bema-gen.js?v=2026120118"></script>
+<script src="startlektion.js?v=2026120118"></script>
+<script src="lizenz-test.js?v=2026120118"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -2712,13 +2712,8 @@ const FG = (() => {
     if (st) {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
       const nick = (typeof KL === "object" && typeof KL.name === "function" && KL.name()) ? `<p class="fg-name" id="fg-name">Willkommen, ${esc(KL.name())}.</p>` : "";
-      let sterne = "";
-      if (typeof HUE === "object") {
-        const a = (HUE.liste || []).find(x => x.klasse && x.s);
-        if (a && a.s && typeof MOT === "object" && MOT.sterneKlein) sterne = `<p class="fg-sterne" id="fg-sterne">${MOT.sterneKlein(a.s, 3)}</p>`;
-      }
       const platz = st.platz ? `<span class="fg-platz" id="fg-platz">Nr. ${esc(String(st.platz))}</span>` : "";
-      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${nick}${sterne}<p class="fg-klasse">${klasse}${platz}</p></div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${nick}<p class="fg-klasse">${klasse}${platz}</p></div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
