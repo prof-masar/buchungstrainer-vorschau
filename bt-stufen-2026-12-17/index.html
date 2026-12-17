@@ -1103,12 +1103,13 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 /* Impressum & Kontakt, Fehler melden */
 .ik-fusszeile{margin-top:6px}
 .ik-fuss{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 4px;min-height:32px}
-.ik-bg{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:9500}
-.ik-modal{position:fixed;z-index:9501;left:10px;right:10px;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:560px;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);display:flex;flex-direction:column;padding:12px 16px 14px;box-sizing:border-box}
+.ik-bg{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:9500;overflow:hidden;overscroll-behavior:none}
+.ik-modal{position:fixed;z-index:9501;left:10px;right:10px;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:560px;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);display:flex;flex-direction:column;padding:12px 16px 14px;box-sizing:border-box;max-height:90vh;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:hidden;overscroll-behavior:contain}
 .ik-bg[hidden],.ik-modal[hidden]{display:none!important}
-.ik-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ik-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:0 0 auto}
 .ik-kopf h2{margin:0;font-size:1.2rem;color:#0B5ED7}
-.ik-inhalt{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;padding:4px 2px}
+.ik-inhalt{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;padding:4px 2px;overscroll-behavior:contain;touch-action:pan-y}
+.ik-modal > .ik-zu{flex:0 0 auto;margin-top:10px}
 .ik-inhalt h3{margin:14px 0 4px;font-size:1.02rem}
 .ik-inhalt p{margin:6px 0;line-height:1.45}
 .ik-gruss{background:#FFF6D6;border-left:6px solid #0B5ED7;border-radius:10px;padding:10px 12px}
@@ -1117,7 +1118,7 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 .kf{margin:14px 0 4px}
 .kf label{display:block;font-weight:600;margin:10px 0 4px;font-size:.95rem}
 .kf .kf-opt{font-weight:400;color:var(--muted,#5d6778)}
-.kf input[type=text],.kf input[type=email],.kf textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #c9d0da;border-radius:10px;background:#fff;color:inherit}
+.kf input[type=text],.kf input[type=email],.kf textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #c9d0da;border-radius:10px;background:#fff;color:inherit}
 .kf textarea{min-height:110px;resize:vertical}
 .kf input:focus-visible,.kf textarea:focus-visible{outline:3px solid #2f6f73;outline-offset:1px}
 .kf .kf-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
@@ -2977,6 +2978,41 @@ function kfBinden() {
   });
 })();
 }
+/* iOS-sicherer Scroll-Lock für Overlays (17.12.2026): Solange ein Overlay offen ist, wird die Seite fixiert; beim Schließen kehrt sie an die alte Stelle zurück. Mehrere Overlays gleichzeitig: erst das letzte entsperrt. */
+const btScrollLock = (() => {
+  let an = false, y = 0, gemerkt = null;
+  function offen() {
+    const m = document.getElementById("ik-modal");
+    if (m && !m.hidden) return true;
+    const b = document.body.classList;
+    if (b.contains("fb-offen") || b.contains("vidoffen") || b.contains("kpoffen") || b.contains("bf-dlg-offen")) return true;
+    const sh = document.getElementById("sheet");
+    if (sh && sh.classList.contains("open") && !b.contains("ul-an")) return true;
+    return false;
+  }
+  function sperren() {
+    if (an) return;
+    y = window.scrollY || window.pageYOffset || 0;
+    const st = document.body.style;
+    gemerkt = { position: st.position, top: st.top, left: st.left, right: st.right, width: st.width, overflow: st.overflow };
+    st.position = "fixed"; st.top = (-y) + "px"; st.left = "0"; st.right = "0"; st.width = "100%"; st.overflow = "hidden";
+    an = true;
+  }
+  function entsperren() {
+    if (!an) return;
+    const st = document.body.style;
+    st.position = gemerkt.position; st.top = gemerkt.top; st.left = gemerkt.left; st.right = gemerkt.right; st.width = gemerkt.width; st.overflow = gemerkt.overflow;
+    an = false;
+    window.scrollTo(0, y);
+  }
+  function pruefen() { if (offen()) sperren(); else entsperren(); }
+  const start = () => {
+    new MutationObserver(pruefen).observe(document.body, { attributes: true, attributeFilter: ["class", "hidden"], childList: true, subtree: true });
+    pruefen();
+  };
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  return { pruefen, istGesperrt: () => an };
+})();
 function impressumKontaktOeffnen(von) {
   ikVorher = von || document.activeElement;
   let bg = document.getElementById("ik-bg");
@@ -2984,6 +3020,8 @@ function impressumKontaktOeffnen(von) {
   document.getElementById("ik-bg").hidden = false;
   kfBinden();
   const m = document.getElementById("ik-modal"); m.hidden = false; m.scrollTop = 0;
+  const ih = m.querySelector(".ik-inhalt"); if (ih) ih.scrollTop = 0;
+  btScrollLock.pruefen();
   document.getElementById("ik-bg").onclick = impressumKontaktSchliessen;
   document.getElementById("ik-zu").onclick = impressumKontaktSchliessen;
   document.getElementById("ik-zu-oben").onclick = impressumKontaktSchliessen;
@@ -2993,6 +3031,7 @@ function impressumKontaktSchliessen() {
   const bg = document.getElementById("ik-bg"), m = document.getElementById("ik-modal");
   if (!m || m.hidden) return;
   bg.hidden = true; m.hidden = true;
+  btScrollLock.pruefen();
   try { if (ikVorher && document.contains(ikVorher)) ikVorher.focus({ preventScroll: true }); } catch (e) { }
 }
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") impressumKontaktSchliessen(); });
