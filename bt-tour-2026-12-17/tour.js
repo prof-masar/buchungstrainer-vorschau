@@ -54,10 +54,50 @@
       beleg
         ? { ziel: () => erstes([".ul-belege .beleg-frame", "#aufgabe .beleg-frame"]), titel: "Beleg lesen", text: "Lies zuerst die Angabe und den Beleg. Tippe auf den Beleg, um ihn größer zu sehen." }
         : { ziel: () => erstes(["#aufgabe .fall"]), titel: "Angabe lesen", text: "Lies zuerst die Angabe genau durch." },
-      { ziel: () => erstes(["#hilfzeile .tippmore", ".sticky .tippbtn"]), titel: "Tipp anzeigen", text: "Wenn du nicht weiterweißt, tippe auf „Tipp anzeigen“. Ein Tipp kostet keinen Stern." },
+      { ziel: () => erstes(["#hilfzeile .tippmore", ".sticky .tippbtn"]), titel: "Tipp anzeigen", text: "Wenn du nicht weiterweißt, tippe auf „Tipp anzeigen“.", },
       { ziel: () => erstes(["#buchung"]), titel: "Soll und Haben", text: "Tippe bei Soll und bei Haben auf „Konto wählen“ und dann auf „Betrag“. Wähle jeweils das Konto und den Betrag." },
       { ziel: () => erstes(["#pruefen", "#rzpruefen", ".sticky"]), titel: "Prüfen", text: "Wenn beide Seiten fertig sind, tippe unten auf „Prüfen“. Du siehst sofort, ob es stimmt, und danach die Lösung." }
     ];
+  }
+
+
+  /* „Neu hier?“: solange 0 Sterne und die Aufgaben-Tour in dieser Sitzung noch nicht gestartet/geschlossen wurde (nur sessionStorage). */
+  const SKEY_SITZUNG = "btAufgabenTourSitzung";
+  function sitzungGesehen() { try { return sessionStorage.getItem(SKEY_SITZUNG) === "1"; } catch (e) { return false; } }
+  function sitzungMerken() { try { sessionStorage.setItem(SKEY_SITZUNG, "1"); } catch (e) { } }
+  function sterneNull() {
+    try {
+      const M = window.BT && window.BT.MOT;
+      if (!M || !M.stand) return false;
+      const st = M.stand();
+      return (st.summe || 0) === 0 && (st.richtig || 0) === 0;
+    } catch (e) { return false; }
+  }
+  function neuHierWeg() {
+    document.querySelectorAll(".neu-hier").forEach(b => b.remove());
+    document.querySelectorAll(".sogehts-knopf.leuchtet").forEach(k => k.classList.remove("leuchtet"));
+    document.querySelectorAll(".sg-neu-wrap").forEach(w => { const k = w.querySelector(".sogehts-knopf"); if (k) w.parentNode.insertBefore(k, w); w.remove(); });
+    document.querySelectorAll(".hilfzeile.mit-neu").forEach(z => z.classList.remove("mit-neu"));
+  }
+  function neuHierPruefen() {
+    const k = document.getElementById("sogehts-knopf");
+    const zeigen = !!k && sichtbar(k) && !(T && T.art === "aufgabe") && !sitzungGesehen() && sterneNull();
+    if (!zeigen) { neuHierWeg(); return; }
+    if (k.closest(".sg-neu-wrap")) { k.classList.add("leuchtet"); return; }
+    neuHierWeg();
+    const zeile = k.parentElement;
+    const wrap = document.createElement("div");
+    wrap.className = "sg-neu-wrap";
+    zeile.insertBefore(wrap, k);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "neu-hier";
+    b.textContent = "Neu hier?";
+    b.setAttribute("aria-label", "Neu hier? Kurze Tour zur Aufgabe starten");
+    wrap.appendChild(b);
+    wrap.appendChild(k);
+    k.classList.add("leuchtet");
+    zeile.classList.add("mit-neu");
   }
 
   function huelle() {
@@ -195,6 +235,8 @@
     if (T) ende(true);
     const schritte = (art === "start" ? startSchritte() : aufgabenSchritte()).filter(s => !s.ziel || s.ziel());
     if (!schritte.length) return;
+    if (art === "aufgabe") sitzungMerken();
+    if (art === "aufgabe") neuHierWeg();
     T = { art, schritte, i: 0, ziel: null, vorher: document.activeElement };
     document.body.classList.add("bt-tour-an");
     zeigen(0);
@@ -207,6 +249,8 @@
     const box = document.getElementById("bt-tour"); if (box) box.classList.remove("open");
     document.body.classList.remove("bt-tour-an");
     if (!ohneMerken) merken();
+    if (art === "aufgabe") sitzungMerken();
+    setTimeout(neuHierPruefen, 0);
     try { if (art === "aufgabe") { const k = document.getElementById("sogehts-knopf"); if (k) k.focus({ preventScroll: true }); } else if (vorher && vorher.focus) vorher.focus({ preventScroll: true }); } catch (e) { }
   }
 
@@ -224,7 +268,7 @@
 
   // „So geht’s“ in der Aufgabe startet die Aufgaben-Tour (Knopf wird bei jedem Zeichnen neu erzeugt).
   document.addEventListener("click", ev => {
-    const k = ev.target && ev.target.closest && ev.target.closest("#sogehts-knopf");
+    const k = ev.target && ev.target.closest && ev.target.closest("#sogehts-knopf, .neu-hier");
     if (!k) return;
     ev.preventDefault();
     start("aufgabe");
@@ -255,5 +299,8 @@
     }).observe(app, { childList: true, subtree: false });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", autoPlanen); else autoPlanen();
-  window.BT_TOUR = { start, ende, aktiv: () => !!T };
+  const appN = document.getElementById("app");
+  if (appN && window.MutationObserver) new MutationObserver(() => neuHierPruefen()).observe(appN, { childList: true, subtree: true });
+  neuHierPruefen();
+  window.BT_TOUR = { start, ende, aktiv: () => !!T, neuHierPruefen };
 })();
