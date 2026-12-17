@@ -8,7 +8,17 @@
   let T = null;          // { art, schritte, i, ziel }
   let autoGeplant = false;
 
-  const sichtbar = el => !!el && el.getClientRects().length > 0;
+  // Wirklich sichtbar: auch Inhalt eines zugeklappten <details> ausschließen (dort liefern getClientRects/offsetWidth sonst trotzdem Werte).
+  const sichtbar = el => {
+    if (!el || el.offsetWidth <= 0 || el.offsetHeight <= 0 || el.getClientRects().length === 0) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true, contentVisibilityAuto: true, visibilityProperty: true })) return false;
+    for (let d = el.parentElement; d; d = d.parentElement) {
+      if (d.tagName === "DETAILS" && !d.open && !(el.closest("summary") && el.closest("summary").parentElement === d)) return false;
+    }
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const eingeloggt = () => (function () { try { const k = JSON.parse(localStorage.getItem("buchungstrainer:klassencode")); return !!(k && typeof k === "object" && k.cid); } catch (e) { return false; } })() || sichtbar(document.querySelector("#kl-klasse"));
   const erstes = sels => { for (const s of sels) { const el = document.querySelector(s); if (sichtbar(el)) return el; } return null; };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -25,10 +35,16 @@
 
   function startSchritte() {
     const s = [];
-    if (erstes(["#fg", ".kl"])) s.push({ ziel: () => erstes(["#fg", ".kl"]), titel: "Klassencode", text: "Hier gibst du den Klassencode deiner Lehrkraft ein. Ohne Code kannst du die Demo mit den ersten Themen üben." });
-    s.push({ ziel: () => erstes(["#weiter-mit", "#qs-themen"]), titel: "Themen wählen", text: "Tippe auf „Starte mit …“ oder wähle unten im Lernweg ein Thema frei aus." });
+    if (eingeloggt()) {
+      s.push({ ziel: () => erstes(["#kl-klasse", ".kl-klassenzeile", "#sd-mehr > summary"]), titel: "Deine Klasse", text: "Du bist in deiner Klasse angemeldet. Unten unter „Klasse, Schlüssel und Kontenplan“ kannst du jederzeit wechseln." });
+    } else if (erstes(["#fg", "#fgcode"])) {
+      s.push({ ziel: () => erstes(["#fg", "#fgcode"]), titel: "Klassencode", text: "Hier gibst du den Klassencode deiner Lehrkraft ein. Ohne Code kannst du die Demo mit den ersten Themen üben." });
+    }
+    const hueAktiv = () => { const w = document.querySelector("#weiter-mit"); return !!w && (w.classList.contains("hb-hue") || /hausübung/i.test(w.innerText || "")); };
+    s.push({ ziel: () => erstes(["#weiter-mit", "#qs-themen"]), titel: "Themen wählen",
+      text: () => hueAktiv() ? "Hier startest du direkt deine aktuelle Hausübung – oder wähle unten im Lernweg ein Thema frei aus." : "Tippe auf „Starte mit …“ oder wähle unten im Lernweg ein Thema frei aus." });
     if (erstes(["#sd-rang", ".sd-spieler"])) s.push({ ziel: () => erstes(["#sd-rang", ".sd-spieler"]), titel: "Sterne und Rang", text: "Für jeden richtig gebuchten Beleg bekommst du Sterne. Mit mehr Sternen steigst du im Rang auf." });
-    s.push({ ziel: () => erstes(["#weiter-mit", "#qs-themen"]), titel: "Hilfe in jeder Aufgabe", text: "In jeder Aufgabe gibt es oben den Knopf „So geht’s“. Er zeigt dir jederzeit diese kurze Tour zur Aufgabe." });
+    s.push({ ziel: null, titel: "Hilfe in jeder Aufgabe", text: "In jeder Aufgabe gibt es oben den Knopf „So geht’s“. Er zeigt dir jederzeit diese kurze Tour zur Aufgabe." });
     return s;
   }
   function aufgabenSchritte() {
@@ -81,12 +97,14 @@
     const box = huelle();
     const ring = box.querySelector(".bt-tour-ring");
     const karte = box.querySelector(".tourin");
-    const ziel = T.ziel && document.contains(T.ziel) ? T.ziel : null;
+    let ziel = T.ziel && document.contains(T.ziel) ? T.ziel : null;
+    if (ziel && !sichtbar(ziel)) ziel = null;   // Ziel nicht (mehr) sichtbar: keinen Rahmen zeigen
     const unten = untenFrei();
     box.style.setProperty("--bt-unten", unten + "px");
     const setzen = oben => { karte.classList.toggle("oben", oben); karte.classList.toggle("unten", !oben); };
     karte.classList.remove("rechts", "links");
-    if (!ziel) { ring.hidden = true; setzen(false); return; }
+    if (!ziel) { ring.hidden = true; ring.style.display = "none"; hlWeg(); setzen(false); return; }
+    ring.style.display = "";
     const r = ziel.getBoundingClientRect();
     const p = 5;
     ring.hidden = false;
@@ -148,12 +166,13 @@
     hlWeg();
     const ziel = s.ziel ? s.ziel() : null;
     T.ziel = ziel;
+    T.ohneZiel = !s.ziel;
     const karte = box.querySelector(".tourin");
     if (ziel) { ziel.scrollIntoView({ block: "center", inline: "nearest" }); zielInsBild(ziel, karte); ziel.classList.add("bt-tour-hl"); }
     const n = T.schritte.length;
     box.querySelector(".bt-tour-nr").textContent = (T.art === "start" ? "Einführung" : "So geht’s") + " · Schritt " + (i + 1) + " von " + n;
     box.querySelector("#bt-tour-h").textContent = s.titel;
-    box.querySelector("#bt-tour-t").textContent = s.text;
+    box.querySelector("#bt-tour-t").textContent = typeof s.text === "function" ? s.text() : s.text;
     box.querySelector(".tdots").innerHTML = T.schritte.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("");
     box.querySelector("#bt-tour-zurueck").disabled = i === 0;
     box.querySelector("#bt-tour-weiter").textContent = i === n - 1 ? "Fertig" : "Weiter";
@@ -164,8 +183,11 @@
       const rr = ziel.getBoundingClientRect(), kr = karte.getBoundingClientRect();
       if (rr.top < kr.bottom + 10 && rr.bottom > kr.bottom) { window.scrollBy(0, rr.top - kr.bottom - 12); platzieren(); }
     }
-    requestAnimationFrame(platzieren);
+    if (!ziel) window.scrollTo(0, 0);
+    // Nach dem Scrollen zuverlässig nachmessen
+    requestAnimationFrame(() => { platzieren(); requestAnimationFrame(platzieren); });
     setTimeout(platzieren, 250);
+    setTimeout(platzieren, 600);
     const w = box.querySelector("#bt-tour-weiter"); if (w) w.focus({ preventScroll: true });
   }
 
@@ -225,7 +247,7 @@
       if (T) {
         if (T.art === "start" && !startseiteDa()) return ende();
         if (T.art === "aufgabe" && !aufgabeDa()) return ende();
-        if (T.ziel && !document.contains(T.ziel)) { const s = T.schritte[T.i]; T.ziel = s.ziel ? s.ziel() : null; }
+        { const s = T.schritte[T.i]; if (s && (!T.ziel || !document.contains(T.ziel))) T.ziel = s.ziel ? s.ziel() : null; }
         platzieren();
         return;
       }
