@@ -30,7 +30,8 @@ function wirSatzKurz(satz) {
   const m = /^Wir sind\s+(.*?)\.?\s*$/.exec(String(satz || ""));
   if (!m) return satz;
   const t = wirTeile(m[1]);
-  return "Wir sind " + t.name + (t.branche ? ", " + t.branche : "") + ".";
+  const x = t.name + (t.branche ? ", " + t.branche : "");
+  return "Wir sind " + x + (/\.$/.test(x) ? "" : ".");
 }
 
   /* ---------- Stammdaten (nur Kontenplan Buchungstrainer v3 und Firmen aus dem Partnerpool) ---------- */
