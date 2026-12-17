@@ -14152,5 +14152,372 @@ new MutationObserver(() => impressumKontaktFuss()).observe(document.body, { chil
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", impressumKontaktFuss); else impressumKontaktFuss();
 })();
 </script>
+
+<!-- „Neu hier?“ in der Lehrerversion (Vorschau 17.12.2026): kurzer Einstieg für Lehrkräfte, Stil wie die Tour der Schülerversion. Nur lokal gemerkt (btBeamerNeuHierGesehen), kein Server. -->
+<style id="bt-btour-stil">
+#bt-btour{display:none}
+#bt-btour.open{display:block}
+#bt-btour .bt-btour-fang{position:fixed;inset:0;z-index:9200;background:rgba(15,20,30,.28)}
+#bt-btour .bt-btour-ring{position:fixed;z-index:9201;border:3px solid #f2b134;border-radius:14px;box-shadow:0 0 0 3px rgba(242,177,52,.35),0 0 18px rgba(242,177,52,.55);pointer-events:none;box-sizing:border-box}
+#bt-btour .tourin{position:fixed;z-index:9202;left:10px;right:10px;margin:0 auto;max-width:440px;box-sizing:border-box;background:#fff;color:#1d2430;border:2px solid #f2b134;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:10px 14px 12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:left}
+#bt-btour .tourin.unten{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#bt-btour .tourin.oben{top:calc(10px + env(safe-area-inset-top,0px))}
+#bt-btour .tourin.mitte{top:50%;transform:translateY(-50%)}
+#bt-btour .tourk{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:#5d6778}
+#bt-btour .bt-btour-zu{border:0;background:transparent;color:#5d6778;font:inherit;font-weight:700;text-decoration:underline;min-height:44px;padding:4px 2px;cursor:pointer}
+#bt-btour .tourin h2{margin:2px 0 4px;font-size:1.1rem;color:#0B5ED7;line-height:1.25}
+#bt-btour .tourin p{margin:0 0 8px;font-size:.98rem;line-height:1.4}
+#bt-btour .tdots{display:flex;gap:6px;margin:0 0 8px}
+#bt-btour .tdots i{width:9px;height:9px;border-radius:50%;background:#d5dbe3}
+#bt-btour .tdots i.on{background:#f2b134}
+#bt-btour .btnrow{display:flex;gap:8px}
+#bt-btour .btnrow .bt-tb{flex:1;min-height:44px;border-radius:10px;border:1px solid #c9d2dc;background:#fff;color:#1d2430;font:inherit;font-weight:700;font-size:1rem;cursor:pointer}
+#bt-btour .btnrow .bt-tb.primary{background:#1f6f6b;border-color:#1f6f6b;color:#fff}
+#bt-btour .btnrow .bt-tb:disabled{opacity:.45;cursor:default}
+#bt-btour .btnrow .bt-tb:focus-visible,#bt-btour .bt-btour-zu:focus-visible{outline:3px solid #0B5ED7;outline-offset:2px}
+@media (min-width:1000px){#bt-btour .tourin.rechts{left:auto;right:24px;margin:0;width:420px}#bt-btour .tourin.links{right:auto;left:24px;margin:0;width:420px}}
+/* „Neu hier?“-Knopf */
+.bt-neu-hier{appearance:none;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap;box-sizing:border-box;border-radius:10px}
+.bt-neu-hier.im-kopf{float:right;min-height:44px;margin:0 0 6px 12px;padding:6px 14px;border:2px solid #2f6b3c;background:#fff;color:#2f6b3c;font-size:1rem;box-shadow:0 2px 8px rgba(47,107,60,.18)}
+.bt-neu-hier.im-dock{flex:0 0 auto;min-height:32px;margin:0 6px 0 0;padding:3px 12px;border:2px solid #2f6b3c;background:#fff;color:#2f6b3c;font-size:14px}
+.bt-neu-hier.in-leiste{flex:0 0 auto;min-height:36px;padding:3px 12px;border:2px solid #9fd3a8;background:transparent;color:#fff;font-size:15px}
+.bt-neu-hier.fest{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:8500;min-height:40px;padding:6px 14px;border:2px solid #2f6b3c;background:#fff;color:#2f6b3c;font-size:.95rem;box-shadow:0 2px 8px rgba(47,107,60,.25)}
+.bt-neu-hier:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+@media (max-width:700px){.bt-neu-hier.in-leiste{min-height:40px;padding:3px 10px;font-size:14px}}
+@keyframes btNeuLeuchten{0%,100%{box-shadow:0 0 0 0 rgba(76,160,90,0)}50%{box-shadow:0 0 0 5px rgba(76,160,90,.38),0 0 18px 4px rgba(76,160,90,.45)}}
+.bt-neu-hier.leuchtet{animation:btNeuLeuchten 1.8s ease-in-out infinite}
+.bt-neu-hier.in-leiste.leuchtet{border-color:#bfe8c6}
+@media (prefers-reduced-motion:reduce){.bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,160,90,.45)}}
+html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,160,90,.45)}
+/* kleine Sprechblase beim ersten Besuch (kein Overlay, blockiert nichts) */
+#bt-neu-blase{position:fixed;z-index:8600;display:flex;align-items:center;gap:4px;max-width:min(280px,calc(100vw - 20px));box-sizing:border-box;background:#fff;color:#2f6b3c;border:2px solid #2f6b3c;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.18);font:inherit}
+#bt-neu-blase[hidden]{display:none}
+#bt-neu-blase .bt-blase-txt{appearance:none;border:0;background:transparent;color:#2f6b3c;font:inherit;font-weight:700;font-size:.92rem;line-height:1.3;text-align:left;padding:8px 2px 8px 12px;min-height:40px;cursor:pointer}
+#bt-neu-blase .bt-blase-zu{appearance:none;border:0;background:transparent;color:#5d6778;font:inherit;font-size:1.2rem;line-height:1;min-width:36px;min-height:40px;cursor:pointer;border-radius:8px}
+#bt-neu-blase .bt-blase-pfeil{position:absolute;width:12px;height:12px;background:#fff;border-right:2px solid #2f6b3c;border-bottom:2px solid #2f6b3c}
+#bt-neu-blase.unten .bt-blase-pfeil{top:-8px;transform:rotate(225deg)}
+#bt-neu-blase.oben .bt-blase-pfeil{bottom:-8px;transform:rotate(45deg)}
+</style>
+<script id="bt-btour-skript">
+/* „Neu hier?“ – Lehrerversion (beamer.html), Vorschau 17.12.2026.
+   4 kurze Schritte für Lehrkräfte. Beim ersten Besuch nur ein dezenter Hinweis am „Neu hier?“-Knopf (keine Tour, die den Start blockiert).
+   Danach bleibt der Hinweis weg; der Knopf „Neu hier?“ startet die Tour jederzeit. Nur lokal gemerkt. */
+(function () {
+  "use strict";
+  const KEY = "btBeamerNeuHierGesehen";
+  let T = null;            // { schritte, i, ziel, vorher }
+  let hinweisZu = false;   // Sprechblase in diesem Seitenaufruf weggeklickt
+  let geplant = false;
+
+  const gesehen = () => { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } };
+  const merken = () => { try { localStorage.setItem(KEY, "1"); } catch (e) { } };
+
+  const sichtbar = el => {
+    if (!el || !el.isConnected) return false;
+    const st = getComputedStyle(el);
+    if (el.offsetParent === null && st.position !== "fixed") return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true, contentVisibilityAuto: true, visibilityProperty: true })) return false;
+    for (let d = el.parentElement; d; d = d.parentElement) {
+      if (d.tagName === "DETAILS" && !d.open && !(el.closest("summary") && el.closest("summary").parentElement === d)) return false;
+    }
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0)) return false;
+    // im sichtbaren Bereich (auch innerhalb scrollender Bereiche)
+    if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return false;
+    for (let d = el.parentElement; d && d !== document.body; d = d.parentElement) {
+      const cs = getComputedStyle(d);
+      if (/(auto|scroll|hidden|clip)/.test(cs.overflowY + " " + cs.overflowX)) {
+        const pr = d.getBoundingClientRect();
+        const sy = Math.min(r.bottom, pr.bottom) - Math.max(r.top, pr.top), sx = Math.min(r.right, pr.right) - Math.max(r.left, pr.left);
+        if (sy < Math.min(r.height, 20) || sx < Math.min(r.width, 20)) return false;
+      }
+    }
+    return true;
+  };
+  const erstes = sels => { for (const s of sels) { for (const el of document.querySelectorAll(s)) if (sichtbar(el)) return el; } return null; };
+
+  /* ---------- Knopf „Neu hier?“ an passender Stelle ---------- */
+  function knopfPlatz() {
+    const chrome = document.getElementById("bmchrome");
+    if (chrome && sichtbar(chrome)) return { wo: "leiste", el: chrome };
+    const kopf = document.querySelector("#lehrerstart .ls-kopf");
+    if (kopf && sichtbar(kopf)) return { wo: "kopf", el: kopf };
+    return { wo: "fest", el: document.body };
+  }
+  const rectsUeberlappen = (a, c) => !(a.right <= c.left + 1 || a.left >= c.right - 1 || a.bottom <= c.top + 1 || a.top >= c.bottom - 1);
+  // Passt der Knopf in die Leiste, ohne eine zusätzliche Zeile zu erzeugen oder andere Knöpfe zu verdecken?
+  function leistePasst(b, chrome) {
+    const br = b.getBoundingClientRect();
+    if (!(br.width > 0 && br.height > 0)) return false;
+    const andere = [...chrome.querySelectorAll("button, .bm-titel, .pill")].filter(e => e !== b && e.getBoundingClientRect().width > 0);
+    if (andere.some(e => rectsUeberlappen(br, e.getBoundingClientRect()))) return false;
+    const oben = andere.filter(e => e.getBoundingClientRect().top < br.top - 12);
+    if (andere.length && oben.length === andere.length) return false;   // Knopf liegt unter allen anderen: neue Zeile
+    return true;
+  }
+  function dock() { const d = document.querySelector("#bema-dock .bema-tabstrip"); return d && sichtbar(d) ? d : null; }
+
+  function knopf() {
+    let b = document.getElementById("bt-neu-hier");
+    if (!b) {
+      b = document.createElement("button");
+      b.type = "button"; b.id = "bt-neu-hier"; b.className = "bt-neu-hier";
+      b.textContent = "Neu hier?";
+      b.setAttribute("aria-label", "Neu hier? Kurze Einführung für Lehrkräfte starten");
+      b.addEventListener("click", ev => { ev.preventDefault(); start(); });
+    }
+    let p = knopfPlatz();
+    const d = dock();
+    if (p.wo === "leiste" && d && b.parentElement === d) p = { wo: "dock", el: d };
+    if (p.wo === "leiste") {
+      const z = p.el.querySelector("#bmzklapp");
+      b.classList.remove("im-kopf", "fest", "im-dock"); b.classList.add("in-leiste");
+      if (z ? b.nextElementSibling !== z || b.parentElement !== p.el : b.parentElement !== p.el) { if (z) p.el.insertBefore(b, z); else p.el.appendChild(b); }
+      if (d && !leistePasst(b, p.el)) p = { wo: "dock", el: d };
+    }
+    b.classList.toggle("in-leiste", p.wo === "leiste");
+    b.classList.toggle("im-dock", p.wo === "dock");
+    b.classList.toggle("im-kopf", p.wo === "kopf");
+    b.classList.toggle("fest", p.wo === "fest");
+    if (p.wo === "dock") {
+      if (b.parentElement !== p.el || p.el.firstElementChild !== b) p.el.insertBefore(b, p.el.firstElementChild);
+    } else if (p.wo === "leiste") {
+      /* schon oben eingesetzt */
+    } else if (p.wo === "kopf") {
+      const bf = p.el.querySelector(".bf-ls");
+      if (b.parentElement !== p.el || (bf && b.nextElementSibling !== bf)) { if (bf) p.el.insertBefore(b, bf); else p.el.appendChild(b); }
+    } else if (b.parentElement !== document.body) document.body.appendChild(b);
+    return b;
+  }
+
+  /* ---------- Hinweis beim ersten Besuch ---------- */
+  function blase() {
+    let s = document.getElementById("bt-neu-blase");
+    if (!s) {
+      s = document.createElement("div");
+      s.id = "bt-neu-blase"; s.hidden = true;
+      s.innerHTML = '<span class="bt-blase-pfeil" aria-hidden="true"></span><button type="button" class="bt-blase-txt">Neu hier? Kurze Einführung für Lehrkräfte</button><button type="button" class="bt-blase-zu" aria-label="Hinweis schließen">×</button>';
+      document.body.appendChild(s);
+      s.querySelector(".bt-blase-txt").addEventListener("click", () => start());
+      s.querySelector(".bt-blase-zu").addEventListener("click", () => { hinweisZu = true; merken(); hinweisPruefen(); });
+    }
+    return s;
+  }
+  function anderesFensterOffen() {
+    const m = document.getElementById("ik-modal");
+    if (m && !m.hidden) return true;
+    const b = document.body.classList;
+    if (b.contains("fb-offen") || b.contains("vidoffen") || b.contains("kpoffen") || b.contains("bf-dlg-offen")) return true;
+    if (document.querySelector(".sheet.open, .vidmodal.open, #lkov:not([hidden])")) return true;
+    const sp = document.getElementById("bt-splash");
+    if (sp && !sp.classList.contains("weg")) return true;
+    return false;
+  }
+  function hinweisPruefen() {
+    const b = knopf();
+    const zeigen = !T && !gesehen() && !hinweisZu && sichtbar(b) && !anderesFensterOffen();
+    b.classList.toggle("leuchtet", zeigen);
+    const s = blase();
+    if (!zeigen) { s.hidden = true; return; }
+    // Schmale Startseite: Der Knopf steht über dem Titel, die Sprechblase würde ihn verdecken. Dort nur das ruhige Leuchten.
+    if (b.classList.contains("im-kopf") && window.innerWidth < 700) { s.hidden = true; return; }
+    s.hidden = false;
+    const r = b.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    const w = s.offsetWidth, h = s.offsetHeight;
+    let left = Math.round(r.right - w);
+    left = Math.max(10, Math.min(left, vw - w - 10));
+    let top = Math.round(r.bottom + 10), unten = true;
+    if (top + h > vh - 8) { top = Math.round(r.top - h - 10); unten = false; }
+    s.style.left = left + "px"; s.style.top = top + "px";
+    s.classList.toggle("unten", unten); s.classList.toggle("oben", !unten);
+    const pfeil = s.querySelector(".bt-blase-pfeil");
+    pfeil.style.left = Math.round(Math.max(12, Math.min(r.left + r.width / 2 - left - 6, w - 24))) + "px";
+  }
+
+  /* ---------- Schritte ---------- */
+  const imHub = () => !!erstes(["#ls-hub-inhalt", "#ls-ka", "#lehrerstart .ls-klassen"]);
+  function schritte() {
+    return [
+      { ziel: null, titel: "Willkommen in der Lehrerversion",
+        text: "Schön, dass du da bist! Hier bereitest du den Buchungstrainer für deinen Unterricht vor. In vier kurzen Schritten siehst du, wo du was findest. Du kannst die Tour jederzeit mit „Schließen“ beenden." },
+      { ziel: () => erstes(["#ls-quick", "#ls-themen .ls-thema", "#bmchrome-mitte .bm-titel"]), titel: "Thema und Belege wählen",
+        text: () => {
+          if (erstes(["#aufgabe"])) return "Oben steht das Thema. Mit „Vor →“ und „← Zurück“ wechselst du zwischen den Geschäftsfällen.";
+          if (erstes(["#lehrerstart.ls-themen-schirm"])) return "Wähle ein oder mehrere Themen und mit − und + die Anzahl der Geschäftsfälle. Mit „Starten“ öffnest du den ersten Beleg.";
+          return "Tippe auf der Startseite auf „Lehrgerät solo“. Dann wählst du ein oder mehrere Themen und legst fest, wie viele Geschäftsfälle du zeigen möchtest.";
+        } },
+      { ziel: () => erstes(["#tipps", "#buchung", "#vor"]), titel: "Gemeinsam am Beamer lösen",
+        text: "Bucht den Beleg gemeinsam: Bei Soll und Haben „Konto wählen“ und den „Betrag“ eintragen. „Tipp anzeigen“ zeigt die Hinweise Schritt für Schritt, und mit „Prüfen“ seht ihr das Ergebnis und die Lösung." },
+      { ziel: () => erstes(["#ls-einstieg", "#ls-ka-code", "#ls-klassen", "#lkbar .lk-code-leiste"]), titel: "Mit der Klasse arbeiten",
+        text: () => imHub() || erstes(["#ls-einstieg", "#ls-ka-code"])
+          ? "Sobald du auf diesem Gerät mit deinem Lehrkraft-Zugang angemeldet bist, erscheinen hier deine Klassen. In einer Klasse siehst du den Klassencode und den QR-Code: Damit steigt die Klasse ein, ganz ohne Namen."
+          : "Zurück auf der Startseite findest du deine Klassen, sobald du mit deinem Lehrkraft-Zugang angemeldet bist. In einer Klasse stehen Klassencode und QR-Code: Damit steigt die Klasse ein, ganz ohne Namen." }
+    ];
+  }
+
+  /* ---------- Darstellung ---------- */
+  function huelle() {
+    let box = document.getElementById("bt-btour");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "bt-btour";
+      box.innerHTML = '<div class="bt-btour-fang"></div><div class="bt-btour-ring" aria-hidden="true" hidden></div>'
+        + '<div class="tourin" role="dialog" aria-modal="true" aria-labelledby="bt-btour-h" aria-describedby="bt-btour-t">'
+        + '<div class="tourk"><span class="bt-btour-nr"></span><button type="button" class="bt-btour-zu" id="bt-btour-zu">Schließen</button></div>'
+        + '<h2 id="bt-btour-h"></h2><p id="bt-btour-t"></p>'
+        + '<div class="tdots" aria-hidden="true"></div>'
+        + '<div class="btnrow"><button type="button" class="bt-tb" id="bt-btour-zurueck">Zurück</button><button type="button" class="bt-tb primary" id="bt-btour-weiter">Weiter</button></div>'
+        + '</div>';
+      document.body.appendChild(box);
+      box.querySelector("#bt-btour-zu").onclick = () => ende();
+      box.querySelector(".bt-btour-fang").onclick = () => ende();
+      box.querySelector("#bt-btour-zurueck").onclick = () => zeigen(T.i - 1);
+      box.querySelector("#bt-btour-weiter").onclick = () => { if (T.i >= T.schritte.length - 1) ende(); else zeigen(T.i + 1); };
+    }
+    return box;
+  }
+  const ueberlappt = (a, c) => a && c && !(a.right <= c.left || a.left >= c.right || a.bottom <= c.top || a.top >= c.bottom);
+
+  function platzieren() {
+    if (!T) return;
+    const box = huelle();
+    const ring = box.querySelector(".bt-btour-ring");
+    const karte = box.querySelector(".tourin");
+    let ziel = T.ziel && document.contains(T.ziel) ? T.ziel : null;
+    if (ziel && !sichtbar(ziel)) ziel = null;
+    karte.classList.remove("rechts", "links");
+    if (!ziel) {
+      ring.hidden = true;
+      karte.classList.remove("oben", "unten"); karte.classList.add("mitte");
+      return;
+    }
+    karte.classList.remove("mitte");
+    const r = ziel.getBoundingClientRect(), p = 5;
+    const L = Math.max(2, r.left - p), Tp = Math.max(2, r.top - p), R = Math.min(window.innerWidth - 2, r.right + p), B = Math.min(window.innerHeight - 2, r.bottom + p);
+    ring.hidden = false;
+    ring.style.left = L + "px"; ring.style.top = Tp + "px";
+    ring.style.width = Math.max(0, R - L) + "px"; ring.style.height = Math.max(0, B - Tp) + "px";
+    const rr = { left: r.left - p, right: r.right + p, top: r.top - p, bottom: r.bottom + p };
+    const setzen = oben => { karte.classList.toggle("oben", oben); karte.classList.toggle("unten", !oben); };
+    // Ziel in der linken/rechten Bildschirmhälfte: Karte auf die andere Seite (breiter Bildschirm)
+    if (window.innerWidth >= 1000) {
+      const m = (r.left + r.right) / 2;
+      if (m < window.innerWidth * 0.42 || m > window.innerWidth * 0.58) {
+        karte.classList.add(m < window.innerWidth / 2 ? "rechts" : "links");
+        setzen(false);
+        if (!ueberlappt(karte.getBoundingClientRect(), rr)) return;
+        setzen(true);
+        if (!ueberlappt(karte.getBoundingClientRect(), rr)) return;
+        karte.classList.remove("rechts", "links");
+      }
+    }
+    setzen(false);
+    if (ueberlappt(karte.getBoundingClientRect(), rr)) {
+      setzen(true);
+      if (ueberlappt(karte.getBoundingClientRect(), rr)) {
+        const ko = karte.getBoundingClientRect();
+        setzen(false);
+        const ku = karte.getBoundingClientRect();
+        const deck = k => Math.max(0, Math.min(k.bottom, rr.bottom) - Math.max(k.top, rr.top)) * Math.max(0, Math.min(k.right, rr.right) - Math.max(k.left, rr.left));
+        if (deck(ko) === 0 && deck(ku) === 0) { karte.classList.remove("oben", "unten"); karte.classList.add("mitte"); }
+        else setzen(deck(ko) < deck(ku));
+      }
+    }
+  }
+
+  function zeigen(i) {
+    if (!T) return;
+    if (i < 0) i = 0;
+    if (i >= T.schritte.length) return ende();
+    T.i = i;
+    const s = T.schritte[i];
+    const box = huelle();
+    T.ziel = s.ziel ? s.ziel() : null;
+    const n = T.schritte.length;
+    box.querySelector(".bt-btour-nr").textContent = "Neu hier? · Schritt " + (i + 1) + " von " + n;
+    box.querySelector("#bt-btour-h").textContent = s.titel;
+    box.querySelector("#bt-btour-t").textContent = typeof s.text === "function" ? s.text() : s.text;
+    box.querySelector(".tdots").innerHTML = T.schritte.map((_, k) => '<i class="' + (k === i ? "on" : "") + '"></i>').join("");
+    box.querySelector("#bt-btour-zurueck").disabled = i === 0;
+    box.querySelector("#bt-btour-weiter").textContent = i === n - 1 ? "Fertig" : "Weiter";
+    box.classList.add("open");
+    platzieren();
+    requestAnimationFrame(() => { platzieren(); requestAnimationFrame(platzieren); });
+    setTimeout(platzieren, 250);
+    const w = box.querySelector("#bt-btour-weiter"); if (w) w.focus({ preventScroll: true });
+  }
+
+  /* Hintergrund-Sperre wie beim Impressum-Fenster (iOS) */
+  let sperre = null;
+  function sperren() {
+    if (sperre) return;
+    const y = window.scrollY || window.pageYOffset || 0;
+    const st = document.body.style;
+    sperre = { y, position: st.position, top: st.top, left: st.left, right: st.right, width: st.width, overflow: st.overflow, htmlOverflow: document.documentElement.style.overflow };
+    st.position = "fixed"; st.top = (-y) + "px"; st.left = "0"; st.right = "0"; st.width = "100%"; st.overflow = "hidden";
+  }
+  function entsperren() {
+    if (!sperre) return;
+    const st = document.body.style, s = sperre; sperre = null;
+    st.position = s.position; st.top = s.top; st.left = s.left; st.right = s.right; st.width = s.width; st.overflow = s.overflow;
+    window.scrollTo(0, s.y);
+  }
+
+  function start() {
+    if (T) ende(true);
+    merken();
+    T = { schritte: schritte(), i: 0, ziel: null, vorher: document.activeElement };
+    sperren();
+    document.body.classList.add("bt-btour-an");
+    hinweisPruefen();
+    zeigen(0);
+  }
+  function ende() {
+    if (!T) return;
+    const vorher = T.vorher;
+    T = null;
+    merken();
+    const box = document.getElementById("bt-btour"); if (box) box.classList.remove("open");
+    document.body.classList.remove("bt-btour-an");
+    entsperren();
+    hinweisPruefen();
+    try { const b = document.getElementById("bt-neu-hier"); if (b && sichtbar(b)) b.focus({ preventScroll: true }); else if (vorher && vorher.focus) vorher.focus({ preventScroll: true }); } catch (e) { }
+  }
+
+  document.addEventListener("keydown", ev => {
+    if (!T) return;
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); ende(); }
+    else if (ev.key === "ArrowRight") { ev.preventDefault(); if (T.i >= T.schritte.length - 1) ende(); else zeigen(T.i + 1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); zeigen(T.i - 1); }
+    else if (ev.key === "Tab") {
+      const f = [...huelle().querySelectorAll(".tourin button:not(:disabled)")];
+      if (!f.length) return;
+      const a = f[0], z = f[f.length - 1];
+      if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); }
+      else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); }
+      else if (!huelle().contains(document.activeElement)) { ev.preventDefault(); a.focus(); }
+    }
+  }, true);
+  window.addEventListener("resize", () => { platzieren(); hinweisPruefen(); });
+  window.addEventListener("scroll", () => { platzieren(); hinweisPruefen(); }, { passive: true, capture: true });
+  if (window.visualViewport) { visualViewport.addEventListener("resize", () => { platzieren(); hinweisPruefen(); }); }
+
+  function pruefen() {
+    geplant = false;
+    knopf();
+    if (T) {
+      const s = T.schritte[T.i];
+      if (s && (!T.ziel || !document.contains(T.ziel) || !sichtbar(T.ziel))) T.ziel = s.ziel ? s.ziel() : null;
+      platzieren();
+    }
+    hinweisPruefen();
+  }
+  function planen() { if (geplant) return; geplant = true; setTimeout(pruefen, 60); }
+  new MutationObserver(planen).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", planen); else planen();
+  setTimeout(pruefen, 800); setTimeout(pruefen, 2500); setTimeout(pruefen, 4500);
+  window.BT_BTOUR = { start, ende, aktiv: () => !!T };
+})();
+</script>
 </body>
 </html>
