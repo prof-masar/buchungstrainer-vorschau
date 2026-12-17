@@ -5006,5 +5006,212 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
 
 </script>
 <script src="tour.js?v=2026121704"></script>
+<style id="bt-andock-stil">
+/* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
+.bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
+.bt-andock-zeiger .bt-andock-dreieck{position:fixed;width:22px;height:14px;display:block}
+.bt-andock-zeiger .bt-andock-dreieck[hidden],.bt-andock-zeiger .bt-andock-pfeil[hidden]{display:none!important}
+.bt-andock-zeiger .bt-andock-dreieck::before,.bt-andock-zeiger .bt-andock-dreieck::after{content:"";position:absolute;left:0;width:0;height:0;border-style:solid}
+.bt-andock-zeiger .bt-andock-dreieck.unten::before{top:0;border-width:0 11px 13px 11px;border-color:transparent transparent #f2b134 transparent}
+.bt-andock-zeiger .bt-andock-dreieck.unten::after{top:3px;left:2px;border-width:0 9px 11px 9px;border-color:transparent transparent #fff transparent}
+.bt-andock-zeiger .bt-andock-dreieck.oben::before{bottom:0;border-width:13px 11px 0 11px;border-color:#f2b134 transparent transparent transparent}
+.bt-andock-zeiger .bt-andock-dreieck.oben::after{bottom:3px;left:2px;border-width:11px 9px 0 9px;border-color:#fff transparent transparent transparent}
+.bt-andock-zeiger .bt-andock-dreieck.rechts,.bt-andock-zeiger .bt-andock-dreieck.links{width:14px;height:22px}
+.bt-andock-zeiger .bt-andock-dreieck.rechts::before{left:0;top:0;border-width:11px 13px 11px 0;border-color:transparent #f2b134 transparent transparent}
+.bt-andock-zeiger .bt-andock-dreieck.rechts::after{left:3px;top:2px;border-width:9px 11px 9px 0;border-color:transparent #fff transparent transparent}
+.bt-andock-zeiger .bt-andock-dreieck.links::before{right:0;left:auto;top:0;border-width:11px 0 11px 13px;border-color:transparent transparent transparent #f2b134}
+.bt-andock-zeiger .bt-andock-dreieck.links::after{right:3px;left:auto;top:2px;border-width:9px 0 9px 11px;border-color:transparent transparent transparent #fff}
+.bt-andock-zeiger .bt-andock-pfeil{position:fixed;left:0;top:0;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+</style>
+<script id="bt-andock-skript">
+/* „So geht’s“/Einführung: Tour-Karte als Sprechblase direkt am hervorgehobenen Element, mit Zeiger-Dreieck bzw. Pfeil (Vorschau 17.12.2026).
+   Ergänzt die Tour aus tour.js, ohne sie zu verändern. */
+(function () {
+  "use strict";
+/* Sprechblase/Pfeil: gemeinsame Andock-Logik (wird in index.html und beamer.html eingefügt) */
+  const AD_GAP = 15, AD_RAND = 10, AD_NAH = 24;
+  const adKlemme = (x, a, z) => Math.max(a, Math.min(x, z));
+  function adUeberlappt(a, c, tol) { tol = tol || 0; return !(a.right <= c.left + tol || a.left >= c.right - tol || a.bottom <= c.top + tol || a.top >= c.bottom - tol); }
+  function adZeiger(box, id) {
+    let z = box.querySelector("#" + id);
+    if (!z) {
+      z = document.createElement("div");
+      z.id = id; z.className = "bt-andock-zeiger"; z.setAttribute("aria-hidden", "true");
+      z.innerHTML = '<span class="bt-andock-dreieck" hidden></span><svg class="bt-andock-pfeil" hidden><defs><marker id="' + id + '-spitze" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.5 L9.5,5 L0,9.5 z" fill="#f2b134"/></marker></defs><path class="bt-andock-linie" d="" fill="none" stroke="#f2b134" stroke-width="3" stroke-linecap="round" marker-end="url(#' + id + '-spitze)"/></svg>';
+      box.appendChild(z);
+    }
+    return z;
+  }
+  function adZeigerWeg(box, id) {
+    const z = box.querySelector("#" + id); if (!z) return;
+    z.querySelector(".bt-andock-dreieck").hidden = true;
+    z.querySelector(".bt-andock-pfeil").hidden = true;
+  }
+  /* karte: Tour-Karte, ziel: hervorgehobenes Element (oder null), ring: Markierungsrahmen, unten: belegter Bereich unten (z. B. Tipp-Leiste) */
+  function adPlatzieren(box, karte, ring, ziel, unten, zeigerId) {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const setzen = (x, y) => {
+      const s = karte.style;
+      s.setProperty("left", Math.round(x) + "px", "important");
+      s.setProperty("right", "auto", "important");
+      s.setProperty("top", Math.round(y) + "px", "important");
+      s.setProperty("bottom", "auto", "important");
+      s.setProperty("margin", "0", "important");
+      s.setProperty("transform", "none", "important");
+    };
+    karte.style.removeProperty("max-height");
+    karte.style.setProperty("width", Math.min(440, window.innerWidth - 20) + "px", "important");
+    const cw = karte.offsetWidth; let ch = karte.offsetHeight;
+    const oben = AD_RAND, untenMax = vh - (unten || 0) - AD_RAND;
+    if (!ziel) {
+      if (ring) { ring.hidden = true; }
+      setzen((vw - cw) / 2, Math.max(oben, (vh - ch) / 2));
+      adZeigerWeg(box, zeigerId);
+      return "mitte";
+    }
+    const p = 5;
+    const zr = ziel.getBoundingClientRect();
+    const t = { left: Math.max(2, zr.left - p), top: Math.max(2, zr.top - p), right: Math.min(vw - 2, zr.right + p), bottom: Math.min(vh - 2, zr.bottom + p) };
+    if (ring) {
+      ring.hidden = false; ring.style.display = "";
+      ring.style.left = t.left + "px"; ring.style.top = t.top + "px";
+      ring.style.width = Math.max(0, t.right - t.left) + "px"; ring.style.height = Math.max(0, t.bottom - t.top) + "px";
+    }
+    const freiUnten = untenMax - (t.bottom + AD_GAP), freiOben = (t.top - AD_GAP) - oben;
+    const freiRechts = (vw - AD_RAND) - (t.right + AD_GAP), freiLinks = (t.left - AD_GAP) - AD_RAND;
+    const zmx = (Math.max(t.left, 0) + Math.min(t.right, vw)) / 2, zmy = (Math.max(t.top, 0) + Math.min(t.bottom, vh)) / 2;
+    let wahl = null;
+    const senkrecht = [];
+    if (freiUnten >= ch) senkrecht.push("unten");
+    if (freiOben >= ch) senkrecht.push("oben");
+    // Wenn beide passen: die Seite mit mehr Platz, bei Ziel in der unteren Bildschirmhälfte eher oberhalb
+    if (senkrecht.length === 2 && freiOben > freiUnten) senkrecht.reverse();
+    if (senkrecht.length) wahl = senkrecht[0];
+    else if (vw >= 700 && freiRechts >= cw) wahl = "rechts";
+    else if (vw >= 700 && freiLinks >= cw) wahl = "links";
+    let seite = wahl, x, y;
+    if (wahl === "unten" || wahl === "oben") {
+      x = adKlemme(zmx - cw / 2, AD_RAND, vw - cw - AD_RAND);
+      y = wahl === "unten" ? t.bottom + AD_GAP : t.top - AD_GAP - ch;
+    } else if (wahl === "rechts" || wahl === "links") {
+      y = adKlemme(zmy - ch / 2, oben, untenMax - ch);
+      x = wahl === "rechts" ? t.right + AD_GAP : t.left - AD_GAP - cw;
+    } else {
+      // Kein Platz direkt daneben: Karte in den größten freien Bereich, notfalls niedriger (scrollbar)
+      const kandidaten = [
+        { s: "unten", platz: freiUnten }, { s: "oben", platz: freiOben }
+      ];
+      if (vw >= 700) { kandidaten.push({ s: "rechts", platz: freiRechts >= cw ? untenMax - oben : 0 }); kandidaten.push({ s: "links", platz: freiLinks >= cw ? untenMax - oben : 0 }); }
+      kandidaten.sort((a, b) => b.platz - a.platz);
+      const k = kandidaten[0];
+      seite = k.s;
+      if (k.s === "unten" || k.s === "oben") {
+        if (k.platz >= 120 && k.platz < ch) { karte.style.setProperty("max-height", Math.floor(k.platz) + "px", "important"); ch = karte.offsetHeight; }
+        x = adKlemme(zmx - cw / 2, AD_RAND, vw - cw - AD_RAND);
+        y = k.s === "unten" ? Math.min(t.bottom + AD_GAP, untenMax - ch) : Math.max(oben, t.top - AD_GAP - ch);
+        if (k.platz < 120) {
+          // Ziel füllt fast den ganzen Bildschirm: Karte an den Rand mit mehr Platz, Überdeckung möglichst vermeiden
+          y = k.s === "unten" ? untenMax - ch : oben;
+        }
+      } else {
+        y = adKlemme(zmy - ch / 2, oben, untenMax - ch);
+        x = k.s === "rechts" ? t.right + AD_GAP : t.left - AD_GAP - cw;
+      }
+      y = adKlemme(y, oben, Math.max(oben, untenMax - ch));
+    }
+    setzen(x, y);
+    const kr = karte.getBoundingClientRect();
+    const k = { left: kr.left, top: kr.top, right: kr.right, bottom: kr.bottom };
+    // Abstand zwischen Karte und Markierungsrahmen
+    let abstand;
+    if (seite === "unten") abstand = k.top - t.bottom;
+    else if (seite === "oben") abstand = t.top - k.bottom;
+    else if (seite === "rechts") abstand = k.left - t.right;
+    else abstand = t.left - k.right;
+    const z = adZeiger(box, zeigerId);
+    const dreieck = z.querySelector(".bt-andock-dreieck"), pfeil = z.querySelector(".bt-andock-pfeil");
+    dreieck.hidden = true; pfeil.hidden = true;
+    if (adUeberlappt(k, t, 1)) return seite;   // überdeckt: kein Zeiger
+    const G = 15;
+    if (abstand <= AD_NAH && abstand >= 6) {
+      dreieck.hidden = false;
+      dreieck.className = "bt-andock-dreieck " + seite;
+      dreieck.style.cssText = "";
+      if (seite === "unten" || seite === "oben") {
+        const cx = adKlemme(zmx, k.left + 22, k.right - 22);
+        dreieck.style.left = Math.round(cx - 11) + "px";
+        if (seite === "unten") dreieck.style.top = Math.round(k.top - 12) + "px"; else dreieck.style.top = Math.round(k.bottom - 2) + "px";
+      } else {
+        const cy = adKlemme(zmy, k.top + 22, k.bottom - 22);
+        dreieck.style.top = Math.round(cy - 11) + "px";
+        if (seite === "rechts") dreieck.style.left = Math.round(k.left - 12) + "px"; else dreieck.style.left = Math.round(k.right - 2) + "px";
+      }
+    } else if (abstand > AD_NAH) {
+      // Pfeil von der nächstgelegenen Kartenkante zum Ziel
+      let x1, y1, x2, y2;
+      const kx = adKlemme(zmx, k.left + 18, k.right - 18), ky = adKlemme(zmy, k.top + 18, k.bottom - 18);
+      const zx = adKlemme(kx, t.left + 6, t.right - 6), zy = adKlemme(ky, t.top + 6, t.bottom - 6);
+      if (k.top >= t.bottom) { x1 = kx; y1 = k.top - 2; x2 = zx; y2 = t.bottom + 3; }
+      else if (k.bottom <= t.top) { x1 = kx; y1 = k.bottom + 2; x2 = zx; y2 = t.top - 3; }
+      else if (k.left >= t.right) { x1 = k.left - 2; y1 = ky; x2 = t.right + 3; y2 = zy; }
+      else if (k.right <= t.left) { x1 = k.right + 2; y1 = ky; x2 = t.left - 3; y2 = zy; }
+      else return seite;
+      pfeil.hidden = false;
+      pfeil.setAttribute("width", vw); pfeil.setAttribute("height", vh);
+      let d;
+      if (Math.abs(x1 - x2) < 3 || Math.abs(y1 - y2) < 3) d = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+      else {
+        // sanft geschwungene Linie
+        if (k.top >= t.bottom || k.bottom <= t.top) { const my = (y1 + y2) / 2; d = "M" + x1 + "," + y1 + " C" + x1 + "," + my + " " + x2 + "," + my + " " + x2 + "," + y2; }
+        else { const mx = (x1 + x2) / 2; d = "M" + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2; }
+      }
+      pfeil.querySelector(".bt-andock-linie").setAttribute("d", d);
+    }
+    return seite;
+  }
+
+  let laeuft = false, geplant = false;
+  const sichtbarZ = el => {
+    if (!el || !el.isConnected) return false;
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0)) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true })) return false;
+    return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+  };
+  function untenFrei() {
+    let u = 0;
+    const st = document.querySelector(".sticky");
+    if (st && st.getBoundingClientRect().height > 0 && getComputedStyle(st).display !== "none" && getComputedStyle(st).visibility !== "hidden") {
+      const r = st.getBoundingClientRect();
+      if (r.top < window.innerHeight) u = Math.max(0, window.innerHeight - r.top);
+    }
+    return u;
+  }
+  function lauf() {
+    geplant = false;
+    const box = document.getElementById("bt-tour");
+    if (!box) return;
+    if (!box.classList.contains("open")) { adZeigerWeg(box, "bt-tour-zeiger"); return; }
+    const karte = box.querySelector(".tourin");
+    const ring = box.querySelector(".bt-tour-ring");
+    if (!karte) return;
+    let ziel = document.querySelector(".bt-tour-hl");
+    if (ziel && !sichtbarZ(ziel)) ziel = null;
+    laeuft = true;
+    try { adPlatzieren(box, karte, ring, ziel, untenFrei(), "bt-tour-zeiger"); } finally { setTimeout(() => { laeuft = false; }, 0); }
+  }
+  function planen() { if (geplant || laeuft) return; geplant = true; requestAnimationFrame(() => { lauf(); }); }
+  function spaeter() { planen(); setTimeout(planen, 60); setTimeout(planen, 280); setTimeout(planen, 650); }
+  const start = () => {
+    new MutationObserver(spaeter).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
+    window.addEventListener("resize", spaeter);
+    window.addEventListener("scroll", spaeter, { passive: true, capture: true });
+    if (window.visualViewport) { visualViewport.addEventListener("resize", spaeter); visualViewport.addEventListener("scroll", spaeter); }
+    document.addEventListener("click", spaeter, true);
+    spaeter();
+  };
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
 </body>
 </html>
