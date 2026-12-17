@@ -14176,6 +14176,11 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 #bt-btour .btnrow .bt-tb:disabled{opacity:.45;cursor:default}
 #bt-btour .btnrow .bt-tb:focus-visible,#bt-btour .bt-btour-zu:focus-visible{outline:3px solid #0B5ED7;outline-offset:2px}
 @media (min-width:1000px){#bt-btour .tourin.rechts{left:auto;right:24px;margin:0;width:420px}#bt-btour .tourin.links{right:auto;left:24px;margin:0;width:420px}}
+/* Link zur Schülerversion in Schritt 1 */
+#bt-btour .bt-btour-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:0 0 10px;padding:8px 16px;border:2px solid #0B5ED7;border-radius:10px;background:#E8F1FF;color:#0B5ED7;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;box-sizing:border-box}
+#bt-btour .bt-btour-link[hidden]{display:none}
+#bt-btour .bt-btour-link:hover{background:#dbe8ff}
+#bt-btour .bt-btour-link:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
 /* „Neu hier?“-Knopf */
 .bt-neu-hier{appearance:none;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap;box-sizing:border-box;border-radius:10px}
 .bt-neu-hier.im-kopf{float:right;min-height:44px;margin:0 0 6px 12px;padding:6px 14px;border:2px solid #2f6b3c;background:#fff;color:#2f6b3c;font-size:1rem;box-shadow:0 2px 8px rgba(47,107,60,.18)}
@@ -14197,6 +14202,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
 #bt-neu-blase .bt-blase-pfeil{position:absolute;width:12px;height:12px;background:#fff;border-right:2px solid #2f6b3c;border-bottom:2px solid #2f6b3c}
 #bt-neu-blase.unten .bt-blase-pfeil{top:-8px;transform:rotate(225deg)}
 #bt-neu-blase.oben .bt-blase-pfeil{bottom:-8px;transform:rotate(45deg)}
+@media (max-width:767px){#bt-neu-blase{display:none!important}}
 </style>
 <script id="bt-btour-skript">
 /* „Neu hier?“ – Lehrerversion (beamer.html), Vorschau 17.12.2026.
@@ -14319,39 +14325,74 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
     b.classList.toggle("leuchtet", zeigen);
     const s = blase();
     if (!zeigen) { s.hidden = true; return; }
-    // Schmale Startseite: Der Knopf steht über dem Titel, die Sprechblase würde ihn verdecken. Dort nur das ruhige Leuchten.
-    if (b.classList.contains("im-kopf") && window.innerWidth < 700) { s.hidden = true; return; }
+    // Schmale Bildschirme (unter 768 px, z. B. iPhone): keine Sprechblase, sie könnte Inhalt verdecken. Dort reicht das ruhige Leuchten des Knopfs.
+    if (window.innerWidth < 768) { s.hidden = true; return; }
     s.hidden = false;
     const r = b.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
     const w = s.offsetWidth, h = s.offsetHeight;
-    let left = Math.round(r.right - w);
-    left = Math.max(10, Math.min(left, vw - w - 10));
-    let top = Math.round(r.bottom + 10), unten = true;
-    if (top + h > vh - 8) { top = Math.round(r.top - h - 10); unten = false; }
-    s.style.left = left + "px"; s.style.top = top + "px";
-    s.classList.toggle("unten", unten); s.classList.toggle("oben", !unten);
     const pfeil = s.querySelector(".bt-blase-pfeil");
-    pfeil.style.left = Math.round(Math.max(12, Math.min(r.left + r.width / 2 - left - 6, w - 24))) + "px";
+    // Belegte Stellen: sichtbarer Text (genaue Textbreite), Knöpfe, Links, Eingaben, Bilder
+    const belegt = [];
+    const imBild = q => q.width > 1 && q.height > 1 && q.bottom > 0 && q.top < vh && q.right > 0 && q.left < vw;
+    const lauf = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = lauf.nextNode(); n; n = lauf.nextNode()) {
+      if (!n.nodeValue.trim()) continue;
+      const el = n.parentElement;
+      if (!el || el.closest("#bt-neu-blase, #bt-btour, script, style, noscript")) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || cs.display === "none" || parseFloat(cs.opacity) === 0) continue;
+      const rg = document.createRange(); rg.selectNode(n);
+      for (const q of rg.getClientRects()) if (imBild(q)) belegt.push(q);
+    }
+    for (const el of document.querySelectorAll("button, a, input, select, textarea, img, svg, summary")) {
+      if (el === b || b.contains(el) || el.closest("#bt-neu-blase, #bt-btour")) continue;
+      const q = el.getBoundingClientRect();
+      if (imBild(q) && getComputedStyle(el).visibility !== "hidden") belegt.push(q);
+    }
+    const frei = (L, T, rand) => {
+      if (L < 8 || T < 4 || L + w > vw - 8 || T + h > vh - 8) return false;
+      const k = { left: L - rand, right: L + w + rand, top: T - rand, bottom: T + h + rand };
+      return !belegt.some(q => !(k.right <= q.left || k.left >= q.right || k.bottom <= q.top || k.top >= q.bottom));
+    };
+    const rein = (x, a, z) => Math.max(a, Math.min(x, z));
+    const kandidaten = [];
+    const rechts = Math.round(r.right - w), mitte = Math.round(r.left + r.width / 2 - w / 2), links = Math.round(r.left);
+    kandidaten.push({ L: rechts, T: Math.round(r.bottom + 10), seite: "unten" });
+    kandidaten.push({ L: mitte, T: Math.round(r.bottom + 10), seite: "unten" });
+    kandidaten.push({ L: links, T: Math.round(r.bottom + 10), seite: "unten" });
+    kandidaten.push({ L: Math.round(r.left - w - 12), T: Math.round(r.top + r.height / 2 - h / 2), seite: "rechts-vom-knopf" });
+    kandidaten.push({ L: Math.round(r.right + 12), T: Math.round(r.top + r.height / 2 - h / 2), seite: "links-vom-knopf" });
+    kandidaten.push({ L: rechts, T: Math.round(r.top - h - 10), seite: "oben" });
+    kandidaten.push({ L: mitte, T: Math.round(r.top - h - 10), seite: "oben" });
+    let gewaehlt = null;
+    for (const k of kandidaten) {
+      const L = rein(k.L, 10, vw - w - 10);
+      if (frei(L, k.T, 4)) { gewaehlt = { L, T: k.T, seite: k.seite }; break; }
+    }
+    // Kein freier Platz neben dem Knopf: Sprechblase weglassen, das ruhige Leuchten bleibt.
+    if (!gewaehlt) { s.hidden = true; return; }
+    const left = gewaehlt.L, top = gewaehlt.T;
+    s.style.left = left + "px"; s.style.top = top + "px";
+    const seitlich = gewaehlt.seite === "rechts-vom-knopf" || gewaehlt.seite === "links-vom-knopf";
+    s.classList.toggle("unten", gewaehlt.seite === "unten");
+    s.classList.toggle("oben", gewaehlt.seite === "oben");
+    s.classList.toggle("seitlich", seitlich);
+    pfeil.hidden = seitlich;
+    pfeil.style.left = Math.round(rein(r.left + r.width / 2 - left - 6, 12, w - 24)) + "px";
   }
 
-  /* ---------- Schritte ---------- */
-  const imHub = () => !!erstes(["#ls-hub-inhalt", "#ls-ka", "#lehrerstart .ls-klassen"]);
+  /* ---------- Schritte (neu 17.12.2026: zuerst die Schülerversion, dann die Lehrerversion) ---------- */
   function schritte() {
     return [
-      { ziel: null, titel: "Willkommen in der Lehrerversion",
-        text: "Schön, dass du da bist! Hier bereitest du den Buchungstrainer für deinen Unterricht vor. In vier kurzen Schritten siehst du, wo du was findest. Du kannst die Tour jederzeit mit „Schließen“ beenden." },
-      { ziel: () => erstes(["#ls-quick", "#ls-themen .ls-thema", "#bmchrome-mitte .bm-titel"]), titel: "Thema und Belege wählen",
-        text: () => {
-          if (erstes(["#aufgabe"])) return "Oben steht das Thema. Mit „Vor →“ und „← Zurück“ wechselst du zwischen den Geschäftsfällen.";
-          if (erstes(["#lehrerstart.ls-themen-schirm"])) return "Wähle ein oder mehrere Themen und mit − und + die Anzahl der Geschäftsfälle. Mit „Starten“ öffnest du den ersten Beleg.";
-          return "Tippe auf der Startseite auf „Lehrgerät solo“. Dann wählst du ein oder mehrere Themen und legst fest, wie viele Geschäftsfälle du zeigen möchtest.";
-        } },
-      { ziel: () => erstes(["#tipps", "#buchung", "#vor"]), titel: "Gemeinsam am Beamer lösen",
-        text: "Bucht den Beleg gemeinsam: Bei Soll und Haben „Konto wählen“ und den „Betrag“ eintragen. „Tipp anzeigen“ zeigt die Hinweise Schritt für Schritt, und mit „Prüfen“ seht ihr das Ergebnis und die Lösung." },
-      { ziel: () => erstes(["#ls-einstieg", "#ls-ka-code", "#ls-klassen", "#lkbar .lk-code-leiste"]), titel: "Mit der Klasse arbeiten",
-        text: () => imHub() || erstes(["#ls-einstieg", "#ls-ka-code"])
-          ? "Sobald du auf diesem Gerät mit deinem Lehrkraft-Zugang angemeldet bist, erscheinen hier deine Klassen. In einer Klasse siehst du den Klassencode und den QR-Code: Damit steigt die Klasse ein, ganz ohne Namen."
-          : "Zurück auf der Startseite findest du deine Klassen, sobald du mit deinem Lehrkraft-Zugang angemeldet bist. In einer Klasse stehen Klassencode und QR-Code: Damit steigt die Klasse ein, ganz ohne Namen." }
+      { ziel: null, titel: "Zuerst: die Schülerversion",
+        text: "Schön, dass du da bist! Kurz vorweg, worum es im Buchungstrainer geht: Deine Schülerinnen und Schüler buchen realistische Belege von fiktiven österreichischen Unternehmen – in drei Schwierigkeitsstufen, mit sofortiger Rückmeldung und ganz ohne Anmeldung.",
+        link: { href: "index.html", text: "Schülerversion ansehen ↗" } },
+      { ziel: () => erstes([".bm-belegflaeche", "#ls-quick", "#ls-themen .ls-thema-wahl", "#ls-themen"]), titel: "Die Lehrerversion: für den Beamer",
+        text: "Hier projizierst du die Belege groß an die Wand. Du führst die Klasse Schritt für Schritt durch Tipps, Denkfragen und Lösung und bestimmst, womit ihr gerade arbeitet." },
+      { ziel: () => erstes(["#ls-ka-code", "#ls-ka-leer", "#ls-einstieg", "#lkbar .lk-code-leiste"]), titel: "Mit der Klasse verbinden",
+        text: "Mit Klassencode oder QR-Code verbindest du die Geräte deiner Schülerinnen und Schüler mit deiner Stunde – ganz ohne Anmeldung. So nutzt ihr gemeinsam im Klassenverband verschiedene Übungsmodi, zum Beispiel „Im eigenen Tempo üben“ oder die „Lernzielkontrolle“." },
+      { ziel: () => erstes(["#bema-dock .bema-tabstrip", "#ls-sa", "#ls-modi"]), titel: "Werkzeuge für den Unterrichtsalltag",
+        text: "Ohne Klasse hast du „Lehrgerät solo“ und den „Schularbeiten-Generator“ (Angabe und Lösung als Word-Dokumente). In einer Klasse kommen „Hausübung“, „Lernzielkontrolle“, „Themen freigeben“ und „Fortschritt“ dazu. Unten in der Aufgabe findest du „Denkfragen“, „Mitschrift ansehen“, „Kontoblätter“, „Ähnlichen Beleg generieren“ und „Schriftliche Wiederholung“." }
     ];
   }
 
@@ -14365,6 +14406,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
         + '<div class="tourin" role="dialog" aria-modal="true" aria-labelledby="bt-btour-h" aria-describedby="bt-btour-t">'
         + '<div class="tourk"><span class="bt-btour-nr"></span><button type="button" class="bt-btour-zu" id="bt-btour-zu">Schließen</button></div>'
         + '<h2 id="bt-btour-h"></h2><p id="bt-btour-t"></p>'
+        + '<a class="bt-btour-link" id="bt-btour-link" href="index.html" target="_blank" rel="noopener noreferrer" hidden></a>'
         + '<div class="tdots" aria-hidden="true"></div>'
         + '<div class="btnrow"><button type="button" class="bt-tb" id="bt-btour-zurueck">Zurück</button><button type="button" class="bt-tb primary" id="bt-btour-weiter">Weiter</button></div>'
         + '</div>';
@@ -14423,6 +14465,11 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
         else setzen(deck(ko) < deck(ku));
       }
     }
+    // Deckt die Karte das hervorgehobene Element trotzdem (z. B. iPhone): Rahmen weglassen und Karte ruhig mittig zeigen.
+    if (!ring.hidden && ueberlappt(karte.getBoundingClientRect(), rr)) {
+      ring.hidden = true;
+      karte.classList.remove("oben", "unten", "rechts", "links"); karte.classList.add("mitte");
+    }
   }
 
   function zeigen(i) {
@@ -14437,6 +14484,8 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
     box.querySelector(".bt-btour-nr").textContent = "Neu hier? · Schritt " + (i + 1) + " von " + n;
     box.querySelector("#bt-btour-h").textContent = s.titel;
     box.querySelector("#bt-btour-t").textContent = typeof s.text === "function" ? s.text() : s.text;
+    const lk = box.querySelector("#bt-btour-link");
+    if (lk) { if (s.link) { lk.href = s.link.href; lk.textContent = s.link.text; lk.setAttribute("aria-label", s.link.text.replace(/\s*↗\s*$/, "") + " (öffnet in neuem Tab)"); lk.hidden = false; } else { lk.hidden = true; } }
     box.querySelector(".tdots").innerHTML = T.schritte.map((_, k) => '<i class="' + (k === i ? "on" : "") + '"></i>').join("");
     box.querySelector("#bt-btour-zurueck").disabled = i === 0;
     box.querySelector("#bt-btour-weiter").textContent = i === n - 1 ? "Fertig" : "Weiter";
@@ -14490,7 +14539,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
     else if (ev.key === "ArrowRight") { ev.preventDefault(); if (T.i >= T.schritte.length - 1) ende(); else zeigen(T.i + 1); }
     else if (ev.key === "ArrowLeft") { ev.preventDefault(); zeigen(T.i - 1); }
     else if (ev.key === "Tab") {
-      const f = [...huelle().querySelectorAll(".tourin button:not(:disabled)")];
+      const f = [...huelle().querySelectorAll(".tourin button:not(:disabled), .tourin a[href]:not([hidden])")];
       if (!f.length) return;
       const a = f[0], z = f[f.length - 1];
       if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); }
