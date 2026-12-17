@@ -25,7 +25,7 @@ function wirSchildHtml(wir) {
   const t = wirTeile(wir);
   return `<span class="wir-klein">Wir sind</span><span class="wir-name">${e(t.name).replace(/ (GmbH|e\.U\.|AG)$/, "\u00a0$1")}</span>` + (t.branche ? `<span class="wir-art">${e(t.branche)}</span>` : "");
 }
-g.wirSchildHtml = wirSchildHtml;
+g.wirSchildHtml = wirSchildHtml; g.wirTeile = wirTeile; g.wirSatzKurz = wirSatzKurz;
 function wirSatzKurz(satz) {
   const m = /^Wir sind\s+(.*?)\.?\s*$/.exec(String(satz || ""));
   if (!m) return satz;
