@@ -128,9 +128,8 @@ footer.foot a{color:inherit;text-decoration:underline}
 .kt-suchwrap .kt-filter:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(47,111,115,.14)}
 .kt-clear{position:absolute;right:6px;width:30px;height:30px;border:0;border-radius:99px;background:#e6ebf0;color:#475569;font-size:16px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .kt-clear.an{display:flex}
-.kt-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.kt-chips::-webkit-scrollbar{display:none}
-.kt-kchip{flex:0 0 auto;min-width:36px;min-height:36px;padding:6px 11px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums;cursor:pointer}
+.kt-chips{display:flex;flex-wrap:wrap;gap:4px;padding:7px 0 2px}
+.kt-kchip{flex:0 0 auto;min-width:31px;min-height:34px;padding:5px 8px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums;cursor:pointer}
 .kt-kchip.an{background:var(--accent);border-color:var(--accent);color:#fff}
 .kt-klkopf{font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--muted);padding:10px 4px 4px;margin-top:4px;border-top:1px solid #edf0f4}
 .kt-klkopf:first-child{margin-top:0;padding-top:4px;border-top:0}
@@ -3735,7 +3734,7 @@ function openSheet(seite, i, art) {
       const chips = klassen.length > 1
         ? `<div class="kt-chips" id="kt-chips" role="group" aria-label="Kontenklasse filtern"><button type="button" class="kt-kchip an" data-kl="">Alle</button>${klassen.map(kl => `<button type="button" class="kt-kchip" data-kl="${kl}" aria-label="Klasse ${kl}">${kl}</button>`).join("")}</div>`
         : "";
-      h += `<div class="kt-sticky"><label class="kt-lab sr-only" for="kt-filter">Konto suchen</label><div class="kt-suchwrap"><input type="search" id="kt-filter" class="kt-filter" autocomplete="off" spellcheck="false" placeholder="Konto suchen (Nr. oder Name, z. B. 200, Kassa)"><button type="button" class="kt-clear" id="kt-clear" aria-label="Suche leeren">×</button></div>${chips}</div><div class="kt-liste klist" id="kt-liste">${kontoTippListe(sortiert, "", r.konto, "")}</div>`;
+      h += `<div class="kt-sticky"><div class="kt-suchwrap"><input type="search" id="kt-filter" class="kt-filter" aria-label="Konto suchen" autocomplete="off" spellcheck="false" placeholder="Konto suchen: Nr. oder Name (z. B. 200, Kassa)"><button type="button" class="kt-clear" id="kt-clear" aria-label="Suche leeren">×</button></div>${chips}</div><div class="kt-liste klist" id="kt-liste">${kontoTippListe(sortiert, "", r.konto, "")}</div>`;
     } else {
       h += `<div class="klist">${kontoTippListe(sortiert, "", r.konto, "")}</div>`;
     }
