@@ -1142,6 +1142,17 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 
 /* Kopfzeile am Handy in der Aufgabe: Logo + „Buchungstrainer“ müssen neben Barrierefreiheit und „Beenden“ passen */
 @media (max-width:520px){body:not(.qs-start-sicht) header.top h1.kopf-marke{gap:6px}body:not(.qs-start-sicht) h1.kopf-marke .kopf-logo{height:17px;width:68px}body:not(.qs-start-sicht) header.top h1.kopf-marke .kopf-name, body:not(.qs-start-sicht) h1.kopf-marke .kopf-name{font-size:.92rem}}
+
+/* Aufgabenblock oben im Buchungssatz-Kasten (Vorschau 18.12.2026) */
+.bs-auftrag{margin:0 0 12px;padding:2px 0 12px;border-bottom:1px solid #E2E8F0}
+.bs-auftrag .einheit-tag{margin:0 0 4px}
+.bs-auftrag .fall{margin:0;line-height:1.5}
+.bs-auftrag .lklsg{margin-top:8px}
+#buchung > .bs-auftrag + .buchung-kopf{margin-top:0}
+.bs-auftrag-karte{padding:12px 14px}
+.bs-auftrag-karte .bs-auftrag{margin:0;padding:0;border-bottom:0}
+.ul-angabe:not(:has(.hilfzeile, #tipps:not(:empty), .bw-ersatz, .sogehts)){display:none}
+@media (min-width:1000px){body.ul-an .ul-layout.mit-beleg #buchung > .bs-auftrag{margin-bottom:10px;padding-bottom:10px}}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -3077,6 +3088,10 @@ function drawAufgabe() {
   if (S.cur && S.cur.qs0 && typeof QS0 === "object") { QS0.zeige(qs0Host()); return; }
   const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(laufThema(L, a.id)) : null;
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
+  /* Aufgabenblock (Thema + Arbeitsauftrag) steht oben im weißen Buchungssatz-Kasten (Vorschau 18.12.2026); bei „Schritt 1: Zuerst rechnen“ in einer eigenen Karte darüber. */
+  const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag"><div class="einheit-tag"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
+      <div class="fall">${nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
+      ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}</div>`;
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
       ${L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
@@ -3088,9 +3103,6 @@ function drawAufgabe() {
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
       ${hilfeObenHtml(c)}
       ${belegErsatzHinweis(L, a) ? `<p class="bw-ersatz" id="bw-ersatz">${esc(belegErsatzHinweis(L, a))}</p>` : ""}
-      <div class="einheit-tag" style="margin-top:10px"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
-      <div class="fall">${nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
-      ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
     </div>
       <div class="ul-belege">
       <div class="bz" id="belegzoom" role="group" aria-label="Beleg-Zoom"><button type="button" class="bz-btn" id="bz-minus" aria-label="Beleg verkleinern">−</button><button type="button" class="bz-btn bz-ganz" id="bz-ganz" aria-label="Ganzen Beleg zeigen">Ganz zeigen</button><button type="button" class="bz-btn" id="bz-plus" aria-label="Beleg vergrößern">+</button></div>
@@ -3098,8 +3110,9 @@ function drawAufgabe() {
       ${a.beleg ? `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>` : ""}
       </div>
     </div>
+    ${c.rz && !c.rz.fertig ? `<div class="card bs-auftrag-karte" id="bs-auftrag-karte">${auftragHtml}</div>` : ""}
     ${c.rz ? rechenzeileHtml() : ""}
-    ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung"><div class="buchung-kopf"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
+    ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung">${auftragHtml}<div class="buchung-kopf"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
       ${seiteHtml("Soll")}${seiteHtml("Haben")}
       <div id="fb"></div>
     </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}
