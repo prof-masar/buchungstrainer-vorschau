@@ -1523,6 +1523,9 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-code-neu-klein{display:inline;margin:2px 0 0;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:#5d6778;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 #lehrerstart .ls-code-neu-klein:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
 #lehrerstart .ls-ka-text .ls-ka-meta{margin-top:2px;font-size:14px;color:#5d6778}
+#lehrerstart .ls-ka-aendern{font:inherit;font-size:14px;font-weight:700;color:#1F4E79;background:transparent;border:0;border-radius:8px;padding:8px;margin:-8px 0 -8px 2px;min-height:36px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#lehrerstart .ls-ka-aendern:hover{background:#eef3f8}
+#lehrerstart .ls-ka-aendern:focus-visible{outline:3px solid #2f6f73;outline-offset:1px}
 #lehrerstart .ls-ka-text .btn{margin-top:8px;min-height:44px}
 #lehrerstart .ls-ka-qr{flex:0 0 auto;width:96px;height:96px;image-rendering:pixelated;border-radius:8px}
 #lehrerstart .ls-ka-modi{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
@@ -6536,6 +6539,13 @@ function lsFreigabeText(k) {
   const namen = frei.map(x => x.titel);
   return (frei.length === 1 ? "1 Thema" : frei.length + " Themen") + " freigegeben: " + (namen.length > 5 ? namen.slice(0, 5).join(", ") + " …" : namen.join(", "));
 }
+/* Kurzform für die Klassencode-Karte (19.12.2026): nur die Zahl, keine abgeschnittene Themenliste */
+function lsFreigabeKurz(k) {
+  if (!k) return "";
+  if (k.themen === null) return "Alle Themen freigegeben";
+  const n = QS_KACHELN.filter(x => k.themen.indexOf(x.id) >= 0).length;
+  return n === 0 ? "Noch kein Thema freigegeben" : n === 1 ? "1 Thema freigegeben" : n + " Themen freigegeben";
+}
 function lsHubLaden(neu) {
   if (!window.LS_KW) { LS_HUB.status = "offline"; return; }
   if (!neu && LS_HUB.status === "ok" && Date.now() - LS_HUB.t < 30000) return;
@@ -6693,6 +6703,17 @@ function lsCodeGrossOeffnen(ausloeser) {
   document.body.append(o);
   x.focus({ preventScroll: true });
 }
+/* „Ändern“ in der Klassencode-Karte: öffnet die Themen-Freigabe, nie das QR-Vollbild (Capture-Phase + stopPropagation) */
+function lsThemenAendern(ev) {
+  const b = ev.target && ev.target.closest ? ev.target.closest("[data-themen-aendern]") : null;
+  if (!b) return false;
+  ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+  const k = typeof lsHubKlasse === "function" ? lsHubKlasse() : null;
+  if (k) lsFreigabeOeffnen(k);
+  return true;
+}
+document.addEventListener("click", ev => { lsThemenAendern(ev); }, true);
+document.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && !document.getElementById("ls-code-gross")) lsThemenAendern(ev); }, true);
 document.addEventListener("click", ev => {
   const t = ev.target && ev.target.closest ? ev.target.closest("[data-code-gross]") : null;
   if (t && !document.getElementById("ls-code-gross")) lsCodeGrossOeffnen(t);
@@ -6717,7 +6738,7 @@ function lsLizenzBereichHtml() {
 function lsKaCodeHtml(k) {
   const code = lsKlassenCode(k);
   const n = +k.belegt || 0;
-  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · ${esc(lsFreigabeText(k))}</p>`;
+  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · <span id="ls-ka-frei">${esc(lsFreigabeKurz(k))}</span> <button type="button" class="ls-ka-aendern" id="ls-ka-aendern" data-themen-aendern aria-label="Freigegebene Themen ändern">Ändern</button></p>`;
   if (!code) {
     const txt = k.hinweis
       ? `<p class="ls-ka-hilfe" id="ls-ka-wert">Klassencode noch nicht auf diesem Gerät. Einen neuen gibt es unter „Lizenz und Abmelden“; Geräte in der Klasse bleiben drin.</p>`
