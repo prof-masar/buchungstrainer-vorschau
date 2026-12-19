@@ -13536,7 +13536,13 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   const srv = p => C.server.replace(/\/+$/, "") + "/" + p;
   let sitz = null, daten = null, timer = null, fehlerMsg = "", ansicht = "lobby", wahlFaelle = [], bekannt = null, statFall = "", lobbyStartPromise = null, lobbyStartFehler = "", fehlerNochmal = null, fehlerNochmalFuer = "";
   try { sitz = JSON.parse(sessionStorage.getItem(KEY)); } catch (x) { sitz = null; }
-  const merkenRoh = () => { try { sitz ? sessionStorage.setItem(KEY, JSON.stringify(sitz)) : sessionStorage.removeItem(KEY); } catch (x) { } };
+  /* 19.12.2026: Stunde auch nach Schließen des Tabs wiederfinden (localStorage), damit „Läuft gerade … Stunde beenden“ sichtbar bleibt. Server beendet spätestens nach 6 Stunden. */
+  if (!sitz) { try { sitz = JSON.parse(localStorage.getItem(KEY)); } catch (x) { sitz = null; } }
+  const sitzAlter = z => { const t = z && z.start ? new Date(z.start).getTime() : 0; return t ? Date.now() - t : 0; };
+  if (sitz && (!sitz.code || sitzAlter(sitz) > 6 * 3600e3)) sitz = null;
+  /* Geister-Stunde: geöffnet, aber nie Themen/Belege verteilt und älter als 2 Stunden -> beim Öffnen still beenden, damit kein Schülergerät mehr wartet. */
+  if (sitz && !sitz.begonnen && sitzAlter(sitz) > 2 * 3600e3) setTimeout(() => { try { beenden(); } catch (x) { } }, 0);
+  const merkenRoh = () => { try { if (sitz) { const j = JSON.stringify(sitz); sessionStorage.setItem(KEY, j); localStorage.setItem(KEY, j); } else { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } } catch (x) { } };
   const merken = () => { merkenRoh(); klasseBinden(); };
   /* Live-Stunde an die gewählte Klasse binden (klassenwahl.js, Lizenzserver Update 7). Nur Schülergeräte dieser Klasse bekommen die Stunde
      beim Check-in angeboten. Gezeigt werden nur Klasse, Klassencode (8 Zeichen) und QR-Code der Klasse, nie der interne Code der Live-Stunde. */

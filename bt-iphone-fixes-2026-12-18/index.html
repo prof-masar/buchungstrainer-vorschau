@@ -2922,7 +2922,7 @@ function renderStart(opt) {
   const warStart = !!(app() && app().classList.contains("qs-start") && document.getElementById("qs-regel")) && !(opt && opt.oben);
   if (!warStart) { window.scrollTo(0, 0); }
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
-  if (typeof KL === "object" && KL.imTempo && KL.imTempo()) {
+  if (typeof KL === "object" && KL.imTempo && KL.imTempo() && !(KL.wartet && KL.wartet())) {
     const st = KL.stand || {};
     let h = KL.htmlOben() + `<div class="card" id="kltempo-start"><h2>Im eigenen Tempo</h2>
       <p>${st.fertig ? "Du hast alle Belege dieser Einheit geschafft. Du kannst die Klasse verlassen oder auf die Lehrkraft warten." : (!st.fall ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest." : "Alle starten mit demselben ersten Beleg. Danach kommt die Reihe innerhalb des Themas automatisch – du wählst nicht selbst.")}</p>
@@ -4750,6 +4750,8 @@ const KL = (() => {
   const imTempo = () => !!(aktiv() && st.modus === "tempo");
   const imLzk = () => !!(aktiv() && st.modus === "lzk");
   const imTempoArt = () => !!(aktiv() && (st.modus === "tempo" || st.modus === "lzk"));
+  /* Keine Geister-Wartemeldung (19.12.2026): Stunde offen, aber noch keine Live-Aufgabe -> Box ausblenden. Das Gerät fragt weiter nach und zeigt die Box, sobald Aufgaben da sind. Klasse und „Verlassen“ bleiben im Bereich „Deine Klasse“. */
+  const wartet = () => !!(aktiv() && !st.fertig && !st.fall && ((st.modus === "tempo" || st.modus === "lzk") || st.phase !== "abschluss"));
   const imFall = id => !!(aktiv() && st.fall && st.fall === id && (st.phase === "fall" || st.phase === "abschluss" || st.phase === "tempo"));
   function statHtml(x) {
     if (!x || !x.von) return "";
@@ -4761,6 +4763,7 @@ const KL = (() => {
   function htmlOben() {
     if (!C) return "";
     if (st && st.status) { stundeWeg(); }
+    if (st && wartet()) return "";
     if (st) {
       const t = (st.modus === "lzk" || st.modus === "tempo") && !st.fall && !st.fertig ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest."
         : st.modus === "lzk" && st.fertig ? "Du hast die Lernzielkontrolle beendet."
@@ -5147,7 +5150,7 @@ const KL = (() => {
     return `<div class="klhinweis" id="kl-lzk-hinweis">Lernzielkontrolle: je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt (mindestens 0). Keine Musterlösung.</div>`;
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
-  return { pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
+  return { wartet, pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, keine Werbe- oder Analyse-Tracker) ---------- */
