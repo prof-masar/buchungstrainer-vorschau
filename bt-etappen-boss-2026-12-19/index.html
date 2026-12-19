@@ -993,6 +993,10 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .herz-minus{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:.78rem;font-weight:900;color:#e11d48;white-space:nowrap;opacity:0;animation:minus 1.3s ease-out .1s forwards;pointer-events:none}
 .boss-hp i.sinkt{animation:hpsinkt .7s ease .15s both}
 body.boss-kampf #sogehts-knopf,body.boss-kampf .neu-hier,body.boss-kampf .neu-hier-blase,body.boss-kampf [class*="neuhier"],body.boss-kampf [id*="neuhier"]{display:none!important}
+body.boss-kampf .stufen-aufgabe{display:none!important}
+.boss-stufe-lab{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:#eef2f6;color:#475569;font-size:.72rem;font-weight:800;vertical-align:middle}
+.boss-start-stufen{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 20px}
+.boss-sieg-stufe{margin:-4px 0 10px!important;color:#157347!important}
 .boss-fb{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1.5px solid #fed7aa}
 .boss-fb-ico{flex:none;animation:bosswackel .55s ease .1s}
 .boss-fb-tx{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:#1f2a37;min-width:0}
@@ -3159,11 +3163,14 @@ const BOSS = (() => {
     try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) { }
   }
   const besiegt = id => !!(laden()[id]);
-  function speichereSieg(id) {
-    const s = laden();
-    s[id] = { am: Date.now() };
+  const RANG = { leicht: 1, mittel: 2, schwer: 3 }, STUFE_TXT = { leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" };
+  function speichereSieg(id, stufe) {
+    const s = laden(), alt = s[id] && s[id].stufe;
+    const best = (alt && (RANG[alt] || 0) >= (RANG[stufe] || 0)) ? alt : (stufe || alt || "");
+    s[id] = { am: Date.now(), stufe: best };
     speichern(s);
   }
+  const siegStufe = id => { const x = laden()[id]; return x && STUFE_TXT[x.stufe] ? STUFE_TXT[x.stufe] : ""; };
   function loeschen() {
     demoStand = {};
     if (!istDemo()) { try { localStorage.removeItem(KEY); } catch (e) { } }
@@ -3185,7 +3192,7 @@ const BOSS = (() => {
     const svg = window.BT_BOSS.svg(e, 64, done);
     const badge = done ? '<span class="boss-karte-badge" aria-hidden="true">👑</span>'
       : (!offen ? '<span class="boss-karte-badge" aria-hidden="true">' + SD.SCHLOSS + '</span>' : '');
-    const kicker = done ? ("Besiegt · Etappe " + e.nr) : ("Boss-Challenge · Etappe " + e.nr);
+    const kicker = done ? ("Besiegt" + (siegStufe(e.id) ? " · " + siegStufe(e.id) : "") + " · Etappe " + e.nr) : ("Boss-Challenge · Etappe " + e.nr);
     const sub = done
       ? e.belege + " gemischte Belege gemeistert"
       : (offen
@@ -3216,7 +3223,29 @@ const BOSS = (() => {
     return { id: wahl, ersatz: (r && r.ersatz && r.ersatz.includes(wahl)) ? [wahl] : [] };
   }
 
-  function starteBoss(etappeId) {
+  function zeigeStart(etappeId) {
+    const e = window.BT_BOSS && window.BT_BOSS.nachId(etappeId);
+    if (!e) return;
+    if (!etappeOffen(e)) { if (etappeNurDemoZu(e) && typeof FG === "object") FG.zuKlick(); return; }
+    if (typeof VT === "object") VT.verlassen();
+    let wahl = stufeLesen();
+    app().classList.remove("qs-start");
+    document.body.classList.remove("boss-kampf");
+    const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '">' + t + '</button>').join("");
+    app().innerHTML = '<section class="boss-sieg boss-start" id="boss-start" aria-label="Boss-Kampf vorbereiten">'
+      + '<div class="boss-sieg-ico">' + window.BT_BOSS.svg(e, 104, false) + '</div>'
+      + '<div class="boss-sieg-kicker">Boss-Challenge · Etappe ' + e.nr + '</div>'
+      + '<h1>' + esc(e.monster.name) + '</h1>'
+      + '<p>' + e.belege + ' gemischte Belege · ' + esc(e.monster.spruchStart) + '</p>'
+      + '<div class="boss-start-stufen"><span class="stufen-lab">Schwierigkeit</span><span class="stufen-knoepfe" role="radiogroup" aria-label="Schwierigkeit" id="boss-stufen">' + knoepfe() + '</span></div>'
+      + '<div class="boss-sieg-btns"><button type="button" class="btn primary" id="boss-los">Kampf starten</button><button type="button" class="btn" id="boss-abbruch">Zurück zum Lernweg</button></div></section>';
+    window.scrollTo(0, 0);
+    const binde = () => document.querySelectorAll("[data-boss-stufe]").forEach(b => b.onclick = () => { wahl = b.dataset.bossStufe; document.getElementById("boss-stufen").innerHTML = knoepfe(); binde(); });
+    binde();
+    $("#boss-los").onclick = () => starteBoss(e.id, wahl);
+    $("#boss-abbruch").onclick = () => renderStart({ oben: true });
+  }
+  function starteBoss(etappeId, stufe) {
     if (!window.BT_BOSS) return;
     const e = window.BT_BOSS.nachId(etappeId);
     if (!e) return;
@@ -3245,6 +3274,7 @@ const BOSS = (() => {
     const reihenfolge = qsShuffle(plan);
     starte(reihenfolge, true, {
       boss: e.id,
+      bossStufe: hueStufeOk(stufe) || stufeLesen(),
       etappe: e,
       n: reihenfolge.length,
       herzenMax: reihenfolge.length,
@@ -3280,7 +3310,7 @@ const BOSS = (() => {
     return '<div class="boss-bar' + (L.letzterTreffer ? " treffer" : "") + (besiegtJetzt ? " besiegt" : "") + '" id="boss-bar" data-herzen="' + cur + '" data-herzen-max="' + max + '">'
       + '<div class="boss-bar-ico">' + window.BT_BOSS.svg(e, 52, besiegtJetzt) + '</div>'
       + '<div class="boss-bar-info">'
-      + '<div class="boss-bar-kopf"><span class="boss-bar-name">' + esc(e.monster.name) + '</span><span class="boss-herzen" aria-label="Noch ' + cur + ' von ' + max + ' Herzen">' + herzen + '</span></div>'
+      + '<div class="boss-bar-kopf"><span class="boss-bar-name">' + esc(e.monster.name) + ' <span class="boss-stufe-lab">' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</span></span><span class="boss-herzen" aria-label="Noch ' + cur + ' von ' + max + ' Herzen">' + herzen + '</span></div>'
       + '<div class="boss-hp" role="progressbar" aria-label="Lebenspunkte des Monsters" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + cur + '"><i style="width:' + pct + '%' + (L.letzterTreffer ? ';--von:' + Math.round(((cur + 1) / max) * 100) + '%' : '') + '"' + (L.letzterTreffer ? ' class="sinkt"' : '') + '></i></div>'
       + '<p class="boss-bar-spruch" id="boss-spruch">' + esc(L.trefferText || e.monster.spruchStart) + '</p>'
       + '</div></div>';
@@ -3300,8 +3330,7 @@ const BOSS = (() => {
         + '<div class="boss-fb" id="boss-fb" data-herzen="' + rest + '">'
         + '<span class="boss-fb-ico">' + window.BT_BOSS.svg(e, 40, rest <= 0) + '</span>'
         + '<span class="boss-fb-tx"><b>' + (rest <= 0 ? 'Letztes Herz weg! ' + esc(e.monster.name) + ' besiegt!' : 'Volltreffer! ' + esc(e.monster.name) + ' verliert 1 Herz · noch ' + rest + ' ♥') + '</b>'
-        + '<span class="boss-herzen">' + herzReihe(L, true) + '</span></span></div>'
-        + (c.a.erklaerung ? '<div class="erkl"><b>Erklärung:</b> ' + esc(c.a.erklaerung) + '</div>' : '');
+        + '<span class="boss-herzen">' + herzReihe(L, true) + '</span></span></div>';
     }
     const hinweise = konkreterHinweis(c, false).map(tx => '<p class="hinweis">' + esc(tx) + '</p>').join("");
     if (c.bossLoesungOffen) {
@@ -3338,16 +3367,16 @@ const BOSS = (() => {
   function renderSieg(L) {
     if (!L || !L.etappe || !window.BT_BOSS) { renderStart({ oben: true }); return; }
     const e = L.etappe;
-    speichereSieg(e.id);
+    speichereSieg(e.id, L.bossStufe);
     S.cur = null; S.lauf = null;
     document.body.classList.remove("boss-kampf");
     app().classList.remove("qs-start");
     app().innerHTML = '<section class="boss-sieg" id="boss-sieg" aria-label="Boss besiegt">'
       + '<div class="boss-sieg-ico">' + window.BT_BOSS.svg(e, 112, true) + '</div>'
       + '<div class="boss-sieg-kicker">👑 Boss-Challenge geschafft</div>'
-      + '<h1>' + esc(e.monster.name) + ' besiegt!</h1>'
+      + '<h1>' + esc(e.monster.name) + ' besiegt!</h1><p class="boss-sieg-stufe"><b>Besiegt · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</b></p>'
       + '<p>' + esc(e.monster.spruchSieg) + '</p>'
-      + '<div class="boss-sieg-pills"><span>Etappe ' + e.nr + ': ' + esc(e.titel) + '</span><span>' + L.herzenMax + ' von ' + L.herzenMax + ' Belegen richtig</span></div>'
+      + '<div class="boss-sieg-pills"><span>Etappe ' + e.nr + ': ' + esc(e.titel) + '</span><span>' + L.herzenMax + ' von ' + L.herzenMax + ' Belegen richtig</span><span>Stufe: ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</span></div>'
       + '<div class="boss-sieg-btns">'
       + '<button type="button" class="btn primary" id="boss-sieg-zurueck">Zurück zum Lernweg</button>'
       + '<button type="button" class="btn" id="boss-sieg-nochmal">Nochmal spielen</button>'
@@ -3355,10 +3384,10 @@ const BOSS = (() => {
     window.scrollTo(0, 0);
     konfetti();
     const z = $("#boss-sieg-zurueck"); if (z) z.onclick = () => renderStart({ oben: true });
-    const n = $("#boss-sieg-nochmal"); if (n) n.onclick = () => starteBoss(e.id);
+    const n = $("#boss-sieg-nochmal"); if (n) n.onclick = () => zeigeStart(e.id);
   }
 
-  return { istDemo, besiegt, speichereSieg, loeschen, etappeOffen, karteHtml, starte: starteBoss, barHtml, feedbackHtml, nochmalVersuchen, neuerBeleg, renderSieg };
+  return { istDemo, besiegt, speichereSieg, loeschen, etappeOffen, karteHtml, starte: zeigeStart, barHtml, feedbackHtml, nochmalVersuchen, neuerBeleg, renderSieg };
 })();
 
 /* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
@@ -3809,7 +3838,7 @@ const STUFEN_KEY = "btStufe";
 const STUFEN = [["leicht", "Leicht"], ["mittel", "Mittel"], ["schwer", "Schwer"]];
 function stufeVorgabe() {   // Hausübung mit vorgegebener Schwierigkeit: gilt nur während dieser Hausübung
   const L = S && S.lauf;
-  return (L && L.hue && hueStufeOk(L.hueStufe)) || "";
+  return (L && L.boss && hueStufeOk(L.bossStufe)) || (L && L.hue && hueStufeOk(L.hueStufe)) || "";
 }
 function stufeLesen() {
   const v = stufeVorgabe();
@@ -4530,7 +4559,7 @@ function pruefen() {
       const spr = (L.etappe && L.etappe.monster && L.etappe.monster.treffer) || [];
       const hitIdx = Math.min(spr.length - 1, Math.max(0, (L.herzenMax - L.herzen) - 1));
       L.trefferText = L.herzen <= 0 ? (spr[spr.length - 1] || "Alle Herzen weg! Besiegt!") : (spr[hitIdx] || "Volltreffer! Ein Herz weniger.");
-      if (L.herzen <= 0) BOSS.speichereSieg(L.boss);
+      if (L.herzen <= 0) BOSS.speichereSieg(L.boss, L.bossStufe);
     } else {
       L.letzterTreffer = false;
       L.trefferText = "Noch nicht ganz – schau dir die Hinweise an und besser gleich nach!";
@@ -4638,8 +4667,7 @@ function feedbackHtml() {
   if (c.ok) {
     const punkt = c.wiederholt ? "Im zweiten Versuch: ½ Punkt." : c.tippsWertung ? "Mit Tipp gelöst: ½ Punkt. Beim nächsten Mal schaffst du es allein." : "1 Punkt.";
     return `<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> ${esc(punkt)}</span></span></div>
-    ${c.ok && c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}
-    ${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
+    ${c.ok && c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}`;
   }
   const hinweise = konkreterHinweis(c, !ohneLoesung);
   const vorrat = (c.res && c.res.hinweisVorrat) || [];
@@ -4667,8 +4695,7 @@ function feedbackLaufHtml(c) {
   const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
   if (c.ok) {
     return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> Dafür bekommst du einen Stern.</span></span></div>
-    ${c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}
-    ${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
+    ${c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}`;
   }
   const hinweise = konkreterHinweis(c, false).map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("");
   const video = v ? `<div class="card lauf-video" id="lauf-video"><b>Unsicher? Schau dir das Erklärvideo an, bevor es weitergeht.</b><p class="small muted">Es erklärt das Thema ${esc(k.titel)} von Anfang an.</p>
