@@ -6753,7 +6753,7 @@ function lsKaCodeHtml(k) {
   return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>
       <p class="ls-ka-wert" id="ls-ka-wert" data-code-gross tabindex="0" role="button" aria-label="Klassencode ${esc(code)} groß zeigen">${esc(code)}</p>
-      <p class="ls-ka-hilfe">Mit Klassencode oder QR-Code einsteigen. <span class="ls-gross-hinweis">Zum Vergrößern antippen.</span></p>
+      <p class="ls-ka-hilfe"><span class="ls-gross-hinweis">Zum Vergrößern antippen.</span></p>
       ${meta}
       </div>
       ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" data-code-gross tabindex="0" role="button" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}. Groß zeigen" src="${qr}">` : ""}</section>`;
