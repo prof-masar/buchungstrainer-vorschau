@@ -1159,14 +1159,16 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 .av-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
 .av-kopf h2{margin:0;font-size:1.05rem;line-height:1.25;color:#1d2430}
 .av-sub{margin:3px 0 0;font-size:.86rem;line-height:1.35;color:var(--muted,#5d6778)}
-.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(174px,1fr));gap:8px}
-@media (max-width:480px){.av-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
-.av-opt{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:1.5px solid #d7e0ea;border-radius:12px;background:#fafcfe;color:#1d2430;font:inherit;font-size:.9rem;font-weight:600;text-align:left;cursor:pointer;transition:border-color .15s,background .15s;min-width:0}
-.av-opt:hover{border-color:var(--accent,#2f6f73);background:#f0f7f7}
+.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+@media (min-width:900px){.av-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:520px){.av-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.av-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:10px 6px 9px;border:1.5px solid #d7e0ea;border-radius:14px;background:#fafcfe;color:#1d2430;font:inherit;font-size:.82rem;font-weight:700;text-align:center;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;min-width:0}
+.av-opt:hover{border-color:var(--accent,#2f6f73);background:#f0f7f7;transform:translateY(-1px)}
 .av-opt:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
-.av-opt.an{border-color:var(--accent,#2f6f73);background:var(--accent-soft,#e7f3f3);color:#143d40}
-.av-opt .av-ico{font-size:1.2rem;line-height:1;flex:none}
-.av-opt .av-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.av-opt.an{border-color:var(--accent,#2f6f73);background:var(--accent-soft,#e7f3f3);color:#143d40;box-shadow:0 0 0 2px rgba(47,111,115,.16)}
+.av-opt .av-ico,.av-chip .av-ico{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.av-svg{display:block;border-radius:50%;flex:none}
+.av-opt .av-nm{width:100%;overflow-wrap:break-word}
 .av-chip-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f3f8f8;border:1px solid #d3e5e5;border-radius:14px;padding:8px 12px;margin:6px 0 12px}
 .av-chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.94rem;color:#1b3b3e}
 .av-chip .av-ico{font-size:1.15rem;line-height:1}
@@ -1189,7 +1191,7 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
-<script src="avatar-liste.js?v=2026121802"></script>
+<script src="avatar-liste.js?v=2026121803"></script>
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -1671,7 +1673,8 @@ const AV = (() => {
   let aktiv = false, geprueftKl = "", letztePruefung = 0, wahlOffen = false, prueft = false;
   const liste = () => (window.BT_AVATARE && Array.isArray(window.BT_AVATARE.LISTE)) ? window.BT_AVATARE.LISTE : [];
   const gueltig = id => !!(window.BT_AVATARE && window.BT_AVATARE.gueltig && window.BT_AVATARE.gueltig(id));
-  const nachId = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id, icon: "✨" };
+  const nachId = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id };
+  const svg = (id, sz) => (window.BT_AVATARE && window.BT_AVATARE.svg) ? window.BT_AVATARE.svg(id, sz) : "";
   const klId = () => (typeof LZ === "object" && LZ.hatKlasse && LZ.hatKlasse()) ? LZ.klasseId() : "";
   function gelesen(kl) {
     if (!kl) return "";
@@ -1772,11 +1775,11 @@ const AV = (() => {
     const items = liste();
     if (!items.length) return "";
     if (!cur || wahlOffen) {
-      const btns = items.map(a => '<button type="button" class="av-opt' + (cur === a.id ? ' an' : '') + '" data-av-id="' + esc(a.id) + '" aria-pressed="' + (cur === a.id) + '"><span class="av-ico" aria-hidden="true">' + a.icon + '</span><span class="av-nm">' + esc(a.name) + '</span></button>').join("");
+      const btns = items.map(a => '<button type="button" class="av-opt' + (cur === a.id ? ' an' : '') + '" data-av-id="' + esc(a.id) + '" aria-pressed="' + (cur === a.id) + '"><span class="av-ico" aria-hidden="true">' + svg(a.id, 52) + '</span><span class="av-nm">' + esc(a.name) + '</span></button>').join("");
       return '<section class="av-karte" id="av-karte" aria-label="Avatar auswählen"><div class="av-kopf"><div><h2>' + (cur ? 'Avatar wechseln' : 'Wähle deinen Avatar für diese Klasse') + '</h2><p class="av-sub">Deine Lehrkraft sieht deinen Übungsstand nur unter diesem Symbol – ohne deinen Namen.</p></div>' + (cur ? '<button type="button" class="av-wechsel-btn" id="av-zu">Schließen</button>' : '') + '</div><div class="av-grid" id="av-grid" role="group" aria-label="Vorgegebene Avatare">' + btns + '</div></section>';
     }
     const a = nachId(cur);
-    return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip" id="av-chip"><span class="av-ico" aria-hidden="true">' + a.icon + '</span><span>' + esc(a.name) + '</span><span class="av-chip-hinweis">· dein Avatar</span></span><button type="button" class="av-wechsel-btn" id="av-wechseln">Avatar wechseln</button></div>';
+    return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip" id="av-chip"><span class="av-ico" aria-hidden="true">' + svg(a.id, 28) + '</span><span>' + esc(a.name) + '</span><span class="av-chip-hinweis">· dein Avatar</span></span><button type="button" class="av-wechsel-btn" id="av-wechseln">Avatar wechseln</button></div>';
   }
   function bind() {
     const kl = klId();

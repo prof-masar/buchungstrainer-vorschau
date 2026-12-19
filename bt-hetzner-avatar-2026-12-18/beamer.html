@@ -2125,7 +2125,8 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 .lsf-av-tbl tr:last-child td{border-bottom:0}
 .lsf-av-tbl tr.hilfe{background:#fff9eb}
 .lsf-av-name{display:inline-flex;align-items:center;gap:8px;font-weight:700}
-.lsf-av-ico{font-size:1.2rem;line-height:1}
+.lsf-av-ico{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lsf-av-ico .av-svg{display:block;border-radius:50%}
 .lsf-av-stufe{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.8rem;font-weight:700;background:#eef3f6;color:#2e3a4a}
 .lsf-av-stufe.leicht{background:#e8f6ee;color:#1b6a3e}
 .lsf-av-stufe.mittel{background:#eaf2fb;color:#1f4f8a}
@@ -2178,7 +2179,7 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
-<script src="avatar-liste.js?v=2026121802"></script>
+<script src="avatar-liste.js?v=2026121803"></script>
 <script src="bf.js?v=2026121521"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -7920,7 +7921,8 @@ function lsAvSort(liste) {
 function lsAvZeichnen(se) {
   const host = document.getElementById("lsf-avatar-karte"); if (!host || !se.av) return;
   const av = se.av;
-  const info = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id, icon: "✨" };
+  const info = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id };
+  const avSvg = (id, sz) => (window.BT_AVATARE && window.BT_AVATARE.svg) ? window.BT_AVATARE.svg(id, sz) : "";
   const stufeTxt = s => (window.BT_AVATARE && window.BT_AVATARE.stufeText) ? window.BT_AVATARE.stufeText(s) : (s || "Mittel");
   const kopf = '<div class="lsf-av-kopf"><div class="lsf-av-titel"><h2>Fortschritt nach Avatar</h2><p class="lsf-av-ds">Feste Pseudonyme ohne Klarnamen · Speicherung nur im Arbeitsspeicher · automatische Löschung.</p></div><label class="lsf-sw" id="lsf-av-toggle-wrap"><input type="checkbox" role="switch" id="lsf-av-toggle"' + (av.aktiv ? ' checked' : '') + (av.laeuft ? ' disabled' : '') + '><span class="lsf-sw-spur" aria-hidden="true"></span><span>Fortschritt nach Avatar anzeigen</span></label></div>';
   let body = "";
@@ -7938,12 +7940,12 @@ function lsAvZeichnen(se) {
       const zeilen = liste.map(e => {
         const a = info(e.avatar), st = e.stufe === "leicht" || e.stufe === "schwer" ? e.stufe : "mittel", braucht = !!e.hilfebedarf, tipps = +e.hilfe || 0;
         const badge = braucht ? '<span class="lsf-av-badge warn">Braucht Hilfe</span>' + (tipps ? '<span class="lsf-av-tipp">' + tipps + (tipps === 1 ? ' Tipp' : ' Tipps') + '</span>' : '') : '<span class="lsf-av-badge ok">Läuft</span>' + (tipps ? '<span class="lsf-av-tipp">' + tipps + (tipps === 1 ? ' Tipp' : ' Tipps') + '</span>' : '');
-        return '<tr class="' + (braucht ? 'hilfe' : '') + '"><td><span class="lsf-av-name"><span class="lsf-av-ico" aria-hidden="true">' + a.icon + '</span><span>' + esc(a.name) + '</span></span></td><td><span class="lsf-av-stufe ' + st + '">' + esc(stufeTxt(st)) + '</span></td><td><b>' + (+e.geloest || 0) + '</b></td><td>' + (+e.fehler || 0) + '</td><td>' + badge + '</td></tr>';
+        return '<tr class="' + (braucht ? 'hilfe' : '') + '"><td><span class="lsf-av-name"><span class="lsf-av-ico" aria-hidden="true">' + avSvg(a.id, 38) + '</span><span>' + esc(a.name) + '</span></span></td><td><span class="lsf-av-stufe ' + st + '">' + esc(stufeTxt(st)) + '</span></td><td><b>' + (+e.geloest || 0) + '</b></td><td>' + (+e.fehler || 0) + '</td><td>' + badge + '</td></tr>';
       }).join("");
       const karten = liste.map(e => {
         const a = info(e.avatar), st = e.stufe === "leicht" || e.stufe === "schwer" ? e.stufe : "mittel", braucht = !!e.hilfebedarf, tipps = +e.hilfe || 0;
         const badge = braucht ? '<span class="lsf-av-badge warn">Braucht Hilfe</span>' : '<span class="lsf-av-badge ok">Läuft</span>';
-        return '<div class="lsf-av-card' + (braucht ? ' hilfe' : '') + '"><div class="lsf-av-card-top"><span class="lsf-av-name"><span class="lsf-av-ico" aria-hidden="true">' + a.icon + '</span><span>' + esc(a.name) + '</span></span>' + badge + '</div><div class="lsf-av-card-meta"><span>Stufe: <b>' + esc(stufeTxt(st)) + '</b></span><span>Gelöst: <b>' + (+e.geloest || 0) + '</b></span><span>Fehler: <b>' + (+e.fehler || 0) + '</b></span>' + (tipps ? '<span>Tipps: <b>' + tipps + '</b></span>' : '') + '</div></div>';
+        return '<div class="lsf-av-card' + (braucht ? ' hilfe' : '') + '"><div class="lsf-av-card-top"><span class="lsf-av-name"><span class="lsf-av-ico" aria-hidden="true">' + avSvg(a.id, 38) + '</span><span>' + esc(a.name) + '</span></span>' + badge + '</div><div class="lsf-av-card-meta"><span>Stufe: <b>' + esc(stufeTxt(st)) + '</b></span><span>Gelöst: <b>' + (+e.geloest || 0) + '</b></span><span>Fehler: <b>' + (+e.fehler || 0) + '</b></span>' + (tipps ? '<span>Tipps: <b>' + tipps + '</b></span>' : '') + '</div></div>';
       }).join("");
       body += '<div class="lsf-av-tabwrap"><table class="lsf-av-tbl" id="lsf-av-tbl"><thead><tr><th>Avatar</th><th>Stufe</th><th>Gelöst</th><th>Fehler</th><th>Hilfebedarf</th></tr></thead><tbody>' + zeilen + '</tbody></table><div class="lsf-av-mobil">' + karten + '</div></div>';
     }
