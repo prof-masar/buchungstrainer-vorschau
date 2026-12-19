@@ -128,11 +128,13 @@ window.BT_KLASSENBOSS = (function () {
 .kb-ds-hinweis{margin:10px 0 0;font-size:.8rem;color:#5f6d7d;line-height:1.35}
 
 /* Klassen-Sieg */
-.kb-sieg-karte{position:relative;background:linear-gradient(180deg,#fffdf5 0%,#ffffff 58%);border:2px solid #f0c954;border-radius:24px;padding:28px 24px;text-align:center;box-shadow:0 14px 40px rgba(217,155,30,.14);overflow:hidden}
+.kb-sieg-karte{position:relative;background:linear-gradient(180deg,#fffdf5 0%,#ffffff 58%);border:2px solid #f0c954;border-radius:24px;padding:20px 24px 22px;text-align:center;box-shadow:0 14px 40px rgba(217,155,30,.14);overflow:hidden}
+.kb-sieg-karte .kb-monster-zone{min-height:152px;margin:2px 0 6px}
+.kb-sieg-karte .kb-monster-halter svg.boss-svg{width:clamp(136px,16vw,172px);height:clamp(136px,16vw,172px)}
 .kb-sieg-kicker{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:.9rem;font-weight:800;margin-bottom:10px}
 .kb-sieg-titel{margin:8px 0 6px;font-size:clamp(1.5rem,3vw,2.35rem);font-weight:800;color:#1b2634;line-height:1.18}
-.kb-sieg-sub{margin:0 auto 20px;max-width:48ch;font-size:clamp(.98rem,1.5vw,1.16rem);color:#4c5c6d;line-height:1.4}
-.kb-sieg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:620px;margin:0 auto 22px}
+.kb-sieg-sub{margin:0 auto 14px;max-width:48ch;font-size:clamp(.95rem,1.4vw,1.1rem);color:#4c5c6d;line-height:1.38}
+.kb-sieg-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:600px;margin:0 auto 16px}
 .kb-sieg-stat{background:#fff;border:1.5px solid #f3dfa0;border-radius:15px;padding:14px 10px}
 .kb-sieg-stat strong{display:block;font-size:clamp(1.4rem,2.4vw,1.9rem);color:#1b4f53;line-height:1.15}
 .kb-sieg-stat span{display:block;margin-top:4px;font-size:.84rem;font-weight:600;color:#5a6878}
@@ -184,18 +186,29 @@ window.BT_KLASSENBOSS = (function () {
   .kb-wahl-mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width: 560px){
-  .kb-wrap{padding:10px 10px 16px}
-  .kb-demo-overlay .kb-wrap{justify-content:flex-start;padding-bottom:136px}
-  .kb-kopf{padding:10px 12px;border-radius:14px}
-  .kb-arena{padding:16px 14px 18px;border-radius:18px}
-  .kb-hp-box{padding:12px}
+  .kb-wrap{padding:8px 10px 14px}
+  .kb-demo-overlay .kb-wrap{justify-content:flex-start;padding-bottom:102px}
+  .kb-kopf{padding:8px 11px;border-radius:13px;margin-bottom:9px;gap:6px}
+  .kb-kopf-sub{font-size:.8rem}
+  .kb-kopf-rechts{display:none}
+  .kb-arena{padding:12px 12px 14px;border-radius:16px}
+  .kb-monster-zone{min-height:118px;margin:0 0 6px}
+  .kb-monster-halter svg.boss-svg{width:118px;height:118px}
+  .kb-monster-name{font-size:1.3rem}
+  .kb-monster-spruch{font-size:.88rem;margin:4px 0 10px}
+  .kb-hp-box{padding:10px 12px}
+  .kb-hp-oben{margin-bottom:7px}
+  .kb-hp-zahl{font-size:1.15rem}
+  .kb-hp-bahn{height:18px}
+  .kb-herzen-reihe{margin-top:7px}
   .kb-stats,.kb-sieg-stats{gap:7px}
   .kb-stat{padding:9px 6px}
   .kb-monster-grid,.kb-herz-grid,.kb-wahl-mgrid{grid-template-columns:1fr 1fr}
-  .kb-demo-bar{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+  .kb-demo-bar{padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))}
   .kb-demo-tag{display:none}
-  .kb-demo-btns{width:100%;justify-content:center}
-  .kb-dbtn{flex:1 1 auto;padding:7px 9px;font-size:.8rem;min-height:36px}
+  .kb-demo-btns{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .kb-dbtn{padding:6px 6px;font-size:.75rem;min-height:34px;border-radius:8px}
+  #kb-demo-hit1{grid-column:span 2}
 }
 @media (prefers-reduced-motion: reduce){
   .kb-monster-halter.kb-idle,.kb-monster-halter.kb-hit,.kb-monster-halter.kb-sieg-anim,.kb-treffer-pop,.kb-funke,.kb-feed-item,.kb-konfetti i{animation:none!important}
@@ -232,6 +245,17 @@ window.BT_KLASSENBOSS = (function () {
       { id: "bilanz-boss", name: "Bilanz-Boss", bg: "#efe8ff", ring: "#b79cf2", farbe: "#533b8f" }
     ];
   }
+
+  const MONSTER_GRAM = {
+    "beleg-kobold": { dat: "dem Beleg-Kobold", akk: "den Beleg-Kobold" },
+    "rabatt-rabe": { dat: "dem Rabatt-Raben", akk: "den Rabatt-Raben" },
+    "karten-krake": { dat: "der Karten-Krake", akk: "die Karten-Krake" },
+    "skonto-drache": { dat: "dem Skonto-Drachen", akk: "den Skonto-Drachen" },
+    "kassa-golem": { dat: "dem Kassa-Golem", akk: "den Kassa-Golem" },
+    "bilanz-boss": { dat: "dem Bilanz-Boss", akk: "den Bilanz-Boss" }
+  };
+  function monsterDativ(m) { return (MONSTER_GRAM[m.id] && MONSTER_GRAM[m.id].dat) || ("dem " + m.name); }
+  function monsterAkk(m) { return (MONSTER_GRAM[m.id] && MONSTER_GRAM[m.id].akk) || ("den " + m.name); }
 
   function monsterNachId(id) {
     const l = monsterListe();

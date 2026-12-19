@@ -2251,7 +2251,7 @@ body.bvt-offen #bt-neu-hier,body.bvt-offen #bt-neu-blase,body:has(#bvt) #bt-neu-
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
 <script src="boss-monster.js?v=2026121901"></script>
-<script src="klassen-boss.js?v=2026121901"></script>
+<script src="klassen-boss.js?v=2026121902"></script>
 <script src="bf.js?v=2026121521"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -15469,6 +15469,7 @@ const BVT = (() => {
   function esc_(e) { if (e.key === "Escape" && !document.querySelector("#vidmodal.open")) schliessen(); }
   function schliessen() { const o = document.getElementById("bvt"); if (o) o.remove(); document.body.classList.remove("bvt-offen"); document.removeEventListener("keydown", esc_); }
   function einbauen() {
+    if (new URLSearchParams(location.search || "").get("klassenboss_demo") === "1") return;
     const ls = document.querySelector("#lehrerstart:not(.ls-themen-schirm):not(.ls-fg-schirm)"); if (!ls || ls.querySelector("#bvt-leiste")) return;
     const html = leisteHtml(); if (!html) return;
     const fuss = ls.querySelector(":scope > footer.foot");
