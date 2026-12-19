@@ -5930,7 +5930,7 @@ function renderThemenwahl() {
     <div class="ls-kopf">
       <h1>${esc(lsModusTitel())}</h1>
       <p class="ls-lead">${hinweis}</p>
-      ${kbWahlHtml}
+      ${kbWahlHtml}${kbWahl ? '<p class="ls-kb-erkl">' + (S.lehrerModus === "lzk" ? (kbAn ? "Die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." : "Fixe Anzahl Belege – jede und jeder sieht den eigenen Stand (z. B. 3/9).") : (kbAn ? "Alle üben im eigenen Tempo – und treffen dabei gemeinsam das Monster am Beamer." : "Alle arbeiten in ihrem eigenen Tempo.")) + '</p>' : ""}
     </div>
     <div class="ls-themen-layout">
       <div class="ls-themen-stufen" id="ls-themen">${stufenHtml}</div>
@@ -7809,7 +7809,7 @@ function renderKlasseHue() {
   const tabLeiste = `<div class="kh-boss-tabs" role="tablist" aria-label="Art der Hausübung">
     <button type="button" class="kh-boss-tab${!istBossHue ? " an" : ""}" role="tab" aria-selected="${!istBossHue}" data-kh-typ="normal">Normale Hausübung</button>
     <button type="button" class="kh-boss-tab${istBossHue ? " an" : ""}" role="tab" aria-selected="${istBossHue}" data-kh-typ="boss">Solo-Boss als Hausübung</button>
-  </div>`;
+  </div><p class="ls-kb-erkl">${istBossHue ? "Gemischte Belege ohne Hilfen – zum Festigen." : "Zum Einstieg – mit Tipps und Erklärvideo."}</p>`;
   if (istBossHue && window.BT_KLASSENBOSS && BT_KLASSENBOSS.pickerHtml) {
     const bCfg = se.boss;
     const bObj = window.BT_BOSS ? window.BT_BOSS.nachId(bCfg.bossId) : null;
@@ -14957,6 +14957,9 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
 /* Hausübung-Umschalter: zwei gleich breite Knöpfe (Vorschau 19.12.2026) */
 .kh-boss-tabs{display:grid!important;grid-template-columns:1fr 1fr;width:100%;max-width:520px;box-sizing:border-box;flex-wrap:nowrap}
 .kh-boss-tab{width:100%;text-align:center;line-height:1.2;touch-action:manipulation;padding:8px 6px}
+
+.ls-kb-erkl{margin:0 0 10px;font-size:14px;color:#4f5d6b;line-height:1.35}
+#lehrerstart .ls-kopf .ls-kb-erkl{margin-top:2px}
 </style>
 <script id="bt-btour-skript">
 /* „Neu hier?“ – Lehrerversion (beamer.html), Vorschau 17.12.2026.
@@ -15237,11 +15240,13 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
       case "themen-solo": return [themen, anzahl,
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ geht es los. Die Belege erscheinen groß an der Wand, und du führst die Klasse Schritt für Schritt durch." }];
       case "themen-tempo": return [
+        { ziele: [".ls-kb-wahl"], titel: "Im eigenen Tempo üben", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
         { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die im eigenen Tempo geübt werden sollen." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Übung. Danach arbeitet jede Schülerin und jeder Schüler auf dem eigenen Gerät." },
         { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Geschäftsfälle kommen. Direkt darunter startest du die Übung für die Klasse." }];
       case "themen-lzk": return [
+        { ziele: [".ls-kb-wahl"], titel: "Zwei Arten Lernzielkontrolle", text: "Klassisch: eine fixe Anzahl Belege, jede und jeder sieht den eigenen Stand (z. B. 3/9). Klassen-Boss: die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." },
         { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen für die Lernzielkontrolle. Die Schülerinnen und Schüler buchen ohne Musterlösung und sammeln Sterne." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Lernzielkontrolle. Du siehst danach nur Summen der Klasse, keine Namen." },
@@ -15257,6 +15262,7 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
         { ziele: [".sa-opt", "#sa-summe"], titel: "Punkte festlegen", text: "Hier legst du fest, wie viele Punkte es je Beleg gibt." },
         { ziele: ["#sa-los"], titel: "Angabe und Lösung", text: "Mit diesem Knopf bekommst du Angabe und Lösung als zwei Word-Dokumente." }];
       case "hue": return [
+        { ziele: [".kh-boss-tabs"], titel: "Zwei Arten Hausübung", text: "Normal: zum Einstieg, mit Tipps und Erklärvideo. Solo-Boss: gemischte Belege ohne Hilfen – zum Festigen." },
         { ziele: ["#kh-themen-block"], titel: "Themen wählen", text: "Hier stehen die für deine Klasse freigegebenen Themen. Unter „Weitere Themen freischalten“ gibst du direkt ein weiteres Thema frei." },
         { ziele: ["#kh-anzahl", "#kh-stufe", "#kh-belege"], titel: "Anzahl, Schwierigkeit und Belege", text: "Wähle „Je Thema 1 Beleg“ oder eine Gesamtanzahl. Dazu legst du die Schwierigkeit fest und ob die Geschäftsfälle mit oder ohne Beleg kommen." },
         { ziele: ["#leb-hue-klasse", "#leb-hue-link"], titel: "Hausübung geben", text: "Mit diesem Knopf gibst du die Hausübung deiner Klasse. Sie erscheint bei den Schülerinnen und Schülern als eigener Auftrag." }];
