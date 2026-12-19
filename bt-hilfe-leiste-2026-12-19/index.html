@@ -1483,6 +1483,8 @@ header.top .top-zeile .vt-kopfknopf{position:static;margin-left:auto}
 .hk-video[hidden],body:not([data-stufe="leicht"]) .hk-video,body.boss-kampf .hk-video{display:none!important}
 body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.boss-kampf .hilfzeile,body.boss-kampf .hk-hinweis{display:none!important}
 .hk-hinweis{margin:4px 2px 0;font-size:.8rem}
+.hilfzeile .hilfknopf{flex:1 1 auto;min-width:max-content;gap:5px}
+@media (max-width:400px){.hilfzeile{gap:6px}.hilfzeile .hilfknopf{padding:8px 6px;font-size:.9rem}}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -2638,6 +2640,7 @@ function qsKachel(id) { return QS_KACHELN.find(k => k.id === id); }
 /* Medien (Videos, Vorschaubilder, Untertitel): Pfade relativ (./videos/...). */
 function btMedienPfad(pfad) {
   if (!pfad || /^(https?:|\/|data:|blob:)/.test(pfad)) return pfad;
+  if (/^videos\//.test(pfad)) return "/buchungstrainer/" + pfad;   // Vorschau: Videos aus dem Live-Ordner
   return pfad;
 }
 function qsVideo(k) {
