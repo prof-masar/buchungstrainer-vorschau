@@ -190,7 +190,7 @@ window.BT_KLASSENBOSS = (function () {
   .kb-demo-overlay .kb-wrap{justify-content:flex-start;padding-bottom:102px}
   .kb-kopf{padding:8px 11px;border-radius:13px;margin-bottom:9px;gap:6px}
   .kb-kopf-sub{font-size:.8rem}
-  .kb-kopf-rechts{display:none}
+  .kb-kopf-rechts{display:flex;width:100%;gap:6px;flex-wrap:wrap}.kb-kopf-rechts .kb-btn{min-height:36px;padding:6px 10px;font-size:.8rem}
   .kb-arena{padding:12px 12px 14px;border-radius:16px}
   .kb-monster-zone{min-height:118px;margin:0 0 6px}
   .kb-monster-halter svg.boss-svg{width:118px;height:118px}
