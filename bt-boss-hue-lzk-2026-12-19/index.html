@@ -994,6 +994,7 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .boss-hp i.sinkt{animation:hpsinkt .7s ease .15s both}
 body.boss-kampf #sogehts-knopf,body.boss-kampf .neu-hier,body.boss-kampf .neu-hier-blase,body.boss-kampf [class*="neuhier"],body.boss-kampf [id*="neuhier"]{display:none!important}
 body.boss-kampf .stufen-aufgabe,body.boss-kampf #serie,body.boss-kampf #meilenstein{display:none!important}
+body.boss-kampf [data-tipp],body.boss-kampf .tippbtn,body.boss-kampf .tippmore,body.boss-kampf #tipps,body.boss-kampf #hilfzeile{display:none!important}
 .boss-stufe-lab{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:#eef2f6;color:#475569;font-size:.72rem;font-weight:800;vertical-align:middle}
 .boss-start-stufen{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 20px}
 .boss-stufe-fix{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#e6f4f4;color:#15474a;border:1.5px solid #9fd0d3;font-size:.88rem;font-weight:700}
@@ -3282,7 +3283,8 @@ const BOSS = (() => {
     let wahl = stufeLesen();
     app().classList.remove("qs-start");
     document.body.classList.remove("boss-kampf");
-    const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '">' + t + '</button>').join("");
+    const HERZ_STUFE = { leicht: 4, mittel: 3, schwer: 2 };
+    const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '">' + t + ' · ' + (HERZ_STUFE[w] || 3) + ' ♥</button>').join("");
     app().innerHTML = '<section class="boss-sieg boss-start" id="boss-start" aria-label="Boss-Kampf vorbereiten">'
       + '<div class="boss-sieg-ico">' + window.BT_BOSS.svg(e, 104, false) + '</div>'
       + '<div class="boss-sieg-kicker">Boss-Challenge · Etappe ' + e.nr + '</div>'
@@ -3322,15 +3324,17 @@ const BOSS = (() => {
     });
     if (!plan.length) return;
     const reihenfolge = qsShuffle(plan);
+    const gewStufe = hueStufeOk(stufe) || stufeLesen();
+    const spHerzen = gewStufe === "leicht" ? 4 : (gewStufe === "schwer" ? 2 : 3);
     starte(reihenfolge, true, {
       boss: e.id,
-      bossStufe: hueStufeOk(stufe) || stufeLesen(),
+      bossStufe: gewStufe,
       hueCfg: hueCfg || null,
       etappe: e,
       n: reihenfolge.length,
       herzenMax: reihenfolge.length,
       herzen: reihenfolge.length,
-      spielerHerzen: 3, spielerMax: 3, letzterSchaden: false,
+      spielerHerzen: spHerzen, spielerMax: spHerzen, letzterSchaden: false,
       richtig: 0,
       ohneTipp: true,
       themaVon,
@@ -3377,9 +3381,10 @@ const BOSS = (() => {
     if (typeof VT === "object") VT.verlassen();
     app().classList.remove("qs-start");
     document.body.classList.remove("boss-kampf");
-    const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '">' + t + '</button>').join("");
+    const HERZ_STUFE = { leicht: 4, mittel: 3, schwer: 2 };
+    const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '">' + t + ' · ' + (HERZ_STUFE[w] || 3) + ' ♥</button>').join("");
     const stufenHtml = fix
-      ? '<div class="boss-start-stufen"><span class="boss-stufe-fix" id="boss-stufe-fix">Stufe: ' + esc(STUFE_TXT[cfg.stufe] || cfg.stufe) + ' (von deiner Lehrkraft gewählt)</span></div>'
+      ? '<div class="boss-start-stufen"><span class="boss-stufe-fix" id="boss-stufe-fix">Stufe: ' + esc(STUFE_TXT[cfg.stufe] || cfg.stufe) + ' · ' + (HERZ_STUFE[cfg.stufe] || 3) + ' ♥ (von deiner Lehrkraft gewählt)</span></div>'
       : '<div class="boss-start-stufen"><span class="stufen-lab">Schwierigkeit wählen</span><span class="stufen-knoepfe" role="radiogroup" aria-label="Schwierigkeit" id="boss-stufen">' + knoepfe() + '</span></div>';
     const kicker = e.eigen ? "Hausübung · Eigener Boss" : ("Hausübung · Solo-Boss · Etappe " + e.nr);
     const themenInfo = e.eigen && e.themenKurz ? '<p class="boss-hue-themen">Enthaltene Themen: ' + esc(e.themenKurz) + '</p>' : "";
