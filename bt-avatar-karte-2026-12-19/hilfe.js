@@ -15,6 +15,7 @@
   var MAIL = "kontakt@profmasar.at";
   var st = document.createElement("style");
   st.textContent = ".hf-knopf{font:inherit;font-size:.85rem;font-weight:700;background:#fff;color:#2f6f73;border:1px solid #2f6f73;border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;flex:none}#lehrerstart>.ls-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}"
+    + "@media (max-width:480px){header.top .hf-lang{display:none}header.top .hf-knopf{padding:5px 11px}}"
     + ".hf-ov{position:fixed;inset:0;background:rgba(20,30,40,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9999}"
     + ".hf-k{background:#fff;color:#1d2530;border-radius:16px;max-width:460px;width:100%;max-height:90vh;overflow:auto;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.25)}"
     + ".hf-k h2{margin:0 0 6px;font-size:1.2rem}.hf-k p{margin:0 0 12px;line-height:1.45}.hf-k details{border-top:1px solid #e3e7ec;padding:9px 0}.hf-k summary{font-weight:700;cursor:pointer}.hf-k details p{margin:6px 0 0;color:#3c4654}"
@@ -38,7 +39,7 @@
   function einbauen() {
     document.querySelectorAll("header.top .top-zeile, #lehrerstart > .ls-kopf").forEach(function (z) {
       if (z.querySelector(".hf-knopf")) return;
-      var b = document.createElement("button"); b.type = "button"; b.className = "hf-knopf"; b.textContent = "Hilfe & Feedback"; b.onclick = oeffnen; z.appendChild(b);
+      var b = document.createElement("button"); b.type = "button"; b.className = "hf-knopf"; b.innerHTML = "Hilfe<span class=\"hf-lang\"> &amp; Feedback</span>"; b.setAttribute("aria-label", "Hilfe & Feedback"); b.onclick = oeffnen; z.appendChild(b);
     });
   }
   var warte = 0;
