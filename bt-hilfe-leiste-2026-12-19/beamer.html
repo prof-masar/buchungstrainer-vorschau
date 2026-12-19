@@ -14952,8 +14952,9 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
 #lehrerstart.kb-boss-an .ls-themen-seite{max-width:760px;width:100%;margin:0 auto;position:static}
 @media (max-width:420px){.ls-kb-wahl{display:flex;width:100%}.ls-kb-opt{flex:1 1 0;padding:9px 6px;font-size:14px;white-space:normal;line-height:1.2}}
 /* „Neu hier?“ im Setup nicht schwebend über „Starten“ */
-body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.ls-themen-schirm) #bt-neu-blase{display:none!important}
-@media (max-width:760px){body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier:not(.in-leiste),body:has(#lehrerstart.ls-themen-schirm) #bt-neu-blase{display:none!important}}
+/* nur unsichtbar (nicht display:none), damit die Platzwahl des Knopfs nicht endlos neu rechnet */
+body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.ls-themen-schirm) #bt-neu-blase{visibility:hidden!important;pointer-events:none!important}
+@media (max-width:760px){body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier:not(.in-leiste),body:has(#lehrerstart.ls-themen-schirm) #bt-neu-blase{visibility:hidden!important;pointer-events:none!important}}
 
 /* Hausübung-Umschalter: zwei gleich breite Knöpfe (Vorschau 19.12.2026) */
 .kh-boss-tabs{display:grid!important;grid-template-columns:1fr 1fr;width:100%;max-width:520px;box-sizing:border-box;flex-wrap:nowrap}
