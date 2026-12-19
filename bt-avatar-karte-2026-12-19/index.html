@@ -3545,7 +3545,7 @@ function btBeenden() {
   try { schliesseVideo(); } catch (e) { }
   if (S.cur && ($("#aufgabe") || S.cur.qs0)) {
     if (typeof KL === "object" && S.cur.a && KL.imFall(S.cur.a.id)) { KL.pausieren(); S.cur = null; renderStart({ oben: true }); return; }
-    if (S.lauf) { if (confirm(S.lauf.hue ? "Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne." : "Thema abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
+    if (S.lauf) { if (!S.lauf.hue || confirm("Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
     if (S.ergebnisse.length && !confirm("Übung beenden? Du kommst zum Start.")) return;
     S.cur = null; renderStart({ oben: true }); return;
   }
@@ -3563,7 +3563,7 @@ window.btBeenden = btBeenden; window.btEscZurueck = btEscZurueck;
 function bindAufgabe() {
   $("#ende").onclick = () => {
     if (typeof KL === "object" && KL.imFall(S.cur.a.id)) return renderStart();
-    if (S.lauf) { if (confirm(S.lauf.hue ? "Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne." : "Thema abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
+    if (S.lauf) { if (!S.lauf.hue || confirm("Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
     if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) renderAuswertung();
   };
   app().querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); openSheet(row.dataset.seite, +row.dataset.i, b.dataset.pick); });
