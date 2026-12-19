@@ -151,15 +151,12 @@ window.BT_BOSS = (function () {
     '<ellipse cx="' + lx + '" cy="' + y + '" rx="3.4" ry="2.0" fill="#f48c84" opacity="0.52"/>'
     + '<ellipse cx="' + rx + '" cy="' + y + '" rx="3.4" ry="2.0" fill="#f48c84" opacity="0.52"/>';
 
-  const KRONE =
-    '<g class="boss-krone">'
-    + '<path d="M21 15 L23 6 L28.5 11.5 L32 4.5 L35.5 11.5 L41 6 L43 15 Z" fill="#f6c33e" stroke="#b97d10" stroke-width="1.3" stroke-linejoin="round"/>'
-    + '<rect x="21" y="14.2" width="22" height="3.2" rx="1.5" fill="#eab308" stroke="#b97d10" stroke-width="1.1"/>'
-    + '<circle cx="32" cy="11.8" r="1.4" fill="#ef4444"/>'
-    + '<circle cx="25.8" cy="12.5" r="1.1" fill="#3b82f6"/>'
-    + '<circle cx="38.2" cy="12.5" r="1.1" fill="#10b981"/>'
-    + '</g>';
-
+  const KRONE_FARBE = { bronze: ["#d08a4e", "#8a4b16", "#b8692c"], silber: ["#e3e8ee", "#6b7785", "#c3ccd6"], gold: ["#f6c33e", "#b97d10", "#eab308"] };
+  const krone = rang => { const c = KRONE_FARBE[rang] || KRONE_FARBE.gold;
+    return '<g class="boss-krone krone-' + (rang || "gold") + '">'
+    + '<path d="M21 15 L23 6 L28.5 11.5 L32 4.5 L35.5 11.5 L41 6 L43 15 Z" fill="' + c[0] + '" stroke="' + c[1] + '" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<rect x="21" y="14.2" width="22" height="3.2" rx="1.5" fill="' + c[2] + '" stroke="' + c[1] + '" stroke-width="1.1"/>'
+    + '<circle cx="32" cy="11.8" r="1.4" fill="#ef4444"/><circle cx="25.8" cy="12.5" r="1.1" fill="#3b82f6"/><circle cx="38.2" cy="12.5" r="1.1" fill="#10b981"/></g>'; };
   const STERNE_GLANZ =
     '<g class="boss-sterne" fill="#f5b82e">'
     + '<path d="M11 15l1.3 2.7 2.7 1.3-2.7 1.3L11 23l-1.3-2.7L7 19l2.7-1.3z"/>'
@@ -306,7 +303,7 @@ window.BT_BOSS = (function () {
       + '<circle cx="32" cy="45.5" r="1.8" fill="#fb7185"/>';
   }
 
-  function svg(etappeOderId, groesse, besiegt) {
+  function svg(etappeOderId, groesse, besiegt, rang) {
     const e = typeof etappeOderId === "string"
       ? (ETAPPEN.find(x => x.id === etappeOderId || x.monster.id === etappeOderId) || ETAPPEN[0])
       : (etappeOderId || ETAPPEN[0]);
@@ -314,9 +311,9 @@ window.BT_BOSS = (function () {
     const sz = groesse || 64;
     const done = !!besiegt;
     return '<svg class="boss-svg' + (done ? ' besiegt' : '') + '" viewBox="0 0 64 64" width="' + sz + '" height="' + sz + '" aria-hidden="true" focusable="false">'
-      + '<circle cx="32" cy="32" r="30.5" fill="' + m.bg + '" stroke="' + (done ? '#eab308' : m.ring) + '" stroke-width="' + (done ? '2.4' : '1.8') + '"/>'
+      + '<circle cx="32" cy="32" r="30.5" fill="' + m.bg + '" stroke="' + (done ? ((KRONE_FARBE[rang] || KRONE_FARBE.gold)[1]) : m.ring) + '" stroke-width="' + (done ? '2.4' : '1.8') + '"/>'
       + art(m.id, done)
-      + (done ? KRONE + STERNE_GLANZ : '')
+      + (done ? krone(rang) + STERNE_GLANZ : '')
       + '</svg>';
   }
 

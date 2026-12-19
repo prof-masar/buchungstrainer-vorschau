@@ -1036,6 +1036,17 @@ body.boss-kampf .stufen-aufgabe,body.boss-kampf #serie,body.boss-kampf #meilenst
 @keyframes kipp{0%{transform:rotate(0)}30%{transform:rotate(-8deg)}55%{transform:rotate(24deg)}70%{transform:rotate(18deg) translateX(2px)}80%{transform:rotate(22deg) translateX(-2px)}100%{transform:rotate(20deg)}}
 @keyframes schwindel{0%{transform:scaleX(1) rotate(0)}100%{transform:scaleX(1) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.sieg-boss{animation:siegweg .6s ease .3s forwards}.sieg-puff i,.sieg-puff em{display:none}.puff-txt{animation:pufftxt 1s ease .3s forwards}.sieg-pokal{animation:pokal .5s ease .8s forwards}.nl-kipp{animation:none;transform:rotate(12deg)}.nl-kreis{animation:none}}
+.boss-karte.besiegt{border-width:2px}
+.boss-karte.rang-bronze{border-color:#b8692c;background:linear-gradient(135deg,#fff 0%,#fbeee2 100%)}
+.boss-karte.rang-silber{border-color:#8a96a3;background:linear-gradient(135deg,#fff 0%,#eef1f5 100%)}
+.boss-karte.rang-gold{border-color:#d4a017;background:linear-gradient(135deg,#fffdf3 0%,#fdf0c4 100%);box-shadow:0 6px 18px rgba(212,160,23,.22)}
+.boss-rang-abz{align-self:flex-start;display:inline-block;padding:2px 10px;border-radius:99px;font-size:.74rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.boss-rang-abz[data-rang="bronze"]{background:#8a4b16;color:#fff}
+.boss-rang-abz[data-rang="silber"]{background:#4b5563;color:#fff}
+.boss-rang-abz[data-rang="gold"]{background:#a16207;color:#fff}
+.boss-haken{background:#16a34a!important;border-color:#fff!important;color:#fff;font-weight:900}
+.rang-bronze .boss-haken{background:#8a4b16!important}.rang-silber .boss-haken{background:#4b5563!important}.rang-gold .boss-haken{background:#a16207!important}
+.boss-start-rang{font-size:.9rem!important;margin:-6px 0 14px!important}
 .boss-fb{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1.5px solid #fed7aa}
 .boss-fb-ico{flex:none;animation:bosswackel .55s ease .1s}
 .boss-fb-tx{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:#1f2a37;min-width:0}
@@ -1445,7 +1456,7 @@ header.top .top-zeile .vt-kopfknopf{position:static;margin-left:auto}
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
-<script src="boss-monster.js?v=2026121902"></script>
+<script src="boss-monster.js?v=2026121903"></script>
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -1935,7 +1946,7 @@ const AV = (() => {
     try { return new URLSearchParams(location.search).get("avatar_demo") === "1"; } catch (e) { return false; }
   })();
   const istKarte = (() => {
-    try { const p = new URLSearchParams(location.search); return p.get("avatar_karte") === "1" || !!p.get("klasse_demo") || p.get("boss_demo") === "1"; } catch (e) { return false; }
+    try { const p = new URLSearchParams(location.search); return p.get("avatar_karte") === "1" || !!p.get("klasse_demo") || !!p.get("boss_demo"); } catch (e) { return false; }
   })();
   const liste = () => (window.BT_AVATARE && Array.isArray(window.BT_AVATARE.LISTE)) ? window.BT_AVATARE.LISTE : [];
   const gueltig = id => !!(window.BT_AVATARE && window.BT_AVATARE.gueltig && window.BT_AVATARE.gueltig(id));
@@ -3190,9 +3201,10 @@ const SDV = (() => {
 const BOSS = (() => {
   const KEY = "bt_boss_besiegt_v1";
   const istDemo = () => {
-    try { const p = new URLSearchParams(location.search); return p.get("boss_demo") === "1" || !!p.get("klasse_demo"); } catch (e) { return false; }
+    try { const p = new URLSearchParams(location.search); return !!p.get("boss_demo") || !!p.get("klasse_demo"); } catch (e) { return false; }
   };
-  let demoStand = {};
+  const RAENGE_DEMO = (() => { try { const q = new URLSearchParams(location.search); return q.get("boss_demo") === "raenge" || (q.get("boss_demo") === "1" && q.get("raenge") === "1"); } catch (e) { return false; } })();
+  let demoStand = RAENGE_DEMO ? { "etappe-1": { stufe: "leicht" }, "etappe-2": { stufe: "mittel" }, "etappe-3": { stufe: "schwer" } } : {};
   function laden() {
     if (istDemo()) return demoStand;
     try { const j = JSON.parse(localStorage.getItem(KEY) || "{}"); return (j && typeof j === "object") ? j : {}; } catch (e) { return {}; }
@@ -3209,6 +3221,8 @@ const BOSS = (() => {
     s[id] = { am: Date.now(), stufe: best };
     speichern(s);
   }
+  const RANG_FARBE = { leicht: "bronze", mittel: "silber", schwer: "gold" }, FARB_TXT = { bronze: "Bronze", silber: "Silber", gold: "Gold" };
+  const siegKey = id => { const x = laden()[id]; return x && RANG[x.stufe] ? x.stufe : ""; };
   const siegStufe = id => { const x = laden()[id]; return x && STUFE_TXT[x.stufe] ? STUFE_TXT[x.stufe] : ""; };
   function loeschen() {
     demoStand = {};
@@ -3227,33 +3241,29 @@ const BOSS = (() => {
   function karteHtml(e) {
     if (!window.BT_BOSS || !e) return "";
     const offen = etappeOffen(e), done = besiegt(e.id), demoZu = !offen && etappeNurDemoZu(e);
-    const cls = done ? "besiegt" : (offen ? "offen" : "gesperrt");
-    const svg = window.BT_BOSS.svg(e, 64, done);
-    const badge = done ? '<span class="boss-karte-badge" aria-hidden="true">👑</span>'
+    const st = done ? (siegKey(e.id) || "mittel") : "", rang = RANG_FARBE[st] || "";
+    const cls = done ? ("besiegt rang-" + rang) : (offen ? "offen" : "gesperrt");
+    const svg = window.BT_BOSS.svg(e, 64, done, rang);
+    const badge = done ? '<span class="boss-karte-badge boss-haken" aria-hidden="true">✓</span>'
       : (!offen ? '<span class="boss-karte-badge" aria-hidden="true">' + SD.SCHLOSS + '</span>' : '');
-    const kicker = done ? ("Besiegt" + (siegStufe(e.id) ? " · " + siegStufe(e.id) : "") + " · Etappe " + e.nr) : ("Boss-Challenge · Etappe " + e.nr);
+    const kicker = done ? '<span class="boss-rang-abz" data-rang="' + rang + '">Besiegt · ' + STUFE_TXT[st] + '</span>'
+      : '<span class="boss-karte-kicker">Boss-Challenge · Etappe ' + e.nr + '</span>';
     const sub = done
-      ? e.belege + " gemischte Belege gemeistert"
-      : (offen
-        ? e.belege + " gemischte Belege ohne Themen-Hinweis"
-        : (demoZu
-          ? "Mit Klassencode freischalten – dann kannst du den Boss herausfordern."
-          : "Geht auf, sobald alle Themen dieser Etappe frei sind."));
+      ? (rang === "gold" ? "Gold geschafft – alle Stufen gemeistert!" : FARB_TXT[rang] + " geschafft · " + (rang === "bronze" ? "Mittel bringt Silber" : "Schwer bringt Gold"))
+      : (offen ? e.belege + " gemischte Belege ohne Themen-Hinweis"
+        : (demoZu ? "Mit Klassencode freischalten – dann kannst du den Boss herausfordern." : "Geht auf, sobald alle Themen dieser Etappe frei sind."));
     const act = done
-      ? '<button type="button" class="boss-btn sek" data-boss-start="' + esc(e.id) + '">Nochmal spielen</button>'
-      : (offen
-        ? '<button type="button" class="boss-btn" data-boss-start="' + esc(e.id) + '">Boss herausfordern</button>'
+      ? '<button type="button" class="boss-btn' + (rang === "gold" ? " sek" : "") + '" data-boss-start="' + esc(e.id) + '">' + (rang === "gold" ? "Nochmal spielen" : "Aufsteigen") + '</button>'
+      : (offen ? '<button type="button" class="boss-btn" data-boss-start="' + esc(e.id) + '">Boss herausfordern</button>'
         : (demoZu ? '<button type="button" class="boss-btn zu-btn" data-boss-zu="1">Klassencode eingeben</button>' : ''));
-    return '<div class="boss-karte ' + cls + '" data-boss-karte="' + esc(e.id) + '">'
+    return '<div class="boss-karte ' + cls + '" data-boss-karte="' + esc(e.id) + '"' + (rang ? ' data-rang="' + rang + '"' : '') + '>'
       + '<div class="boss-karte-ico">' + svg + badge + '</div>'
-      + '<div class="boss-karte-tx">'
-      + '<span class="boss-karte-kicker">' + esc(kicker) + '</span>'
+      + '<div class="boss-karte-tx">' + kicker
       + '<h4 class="boss-karte-name">' + esc(e.monster.name) + '</h4>'
       + '<p class="boss-karte-sub">' + esc(sub) + '</p>'
       + (act ? '<div class="boss-karte-act">' + act + '</div>' : '')
       + '</div></div>';
   }
-
   function zieheBeleg(tid, art, ausschluss) {
     const r = laufPlanArt(tid, 3, art);
     const ids = (r && r.ids) ? r.ids : [];
@@ -3276,6 +3286,7 @@ const BOSS = (() => {
       + '<div class="boss-sieg-kicker">Boss-Challenge · Etappe ' + e.nr + '</div>'
       + '<h1>' + esc(e.monster.name) + '</h1>'
       + '<p>' + e.belege + ' gemischte Belege · ' + esc(e.monster.spruchStart) + '</p>'
+      + (siegKey(e.id) ? '<p class="boss-start-rang"><span class="boss-rang-abz" data-rang="' + RANG_FARBE[siegKey(e.id)] + '">Schon geschafft: ' + FARB_TXT[RANG_FARBE[siegKey(e.id)]] + ' · ' + STUFE_TXT[siegKey(e.id)] + '</span><br>' + (siegKey(e.id) === "schwer" ? "Alle Stufen gemeistert – spiel zum Spaß nochmal!" : (siegKey(e.id) === "leicht" ? "Mittel = Silber · Schwer = Gold wartet!" : "Schwer = Gold wartet!")) + '</p>' : '')
       + '<div class="boss-start-stufen"><span class="stufen-lab">Schwierigkeit</span><span class="stufen-knoepfe" role="radiogroup" aria-label="Schwierigkeit" id="boss-stufen">' + knoepfe() + '</span></div>'
       + '<div class="boss-sieg-btns"><button type="button" class="btn primary" id="boss-los">Kampf starten</button><button type="button" class="btn" id="boss-abbruch">Zurück zum Lernweg</button></div></section>';
     window.scrollTo(0, 0);
@@ -5151,7 +5162,7 @@ const FG = (() => {
   let status = "";          // "" | laden | ok | offline
   let msg = "", msgBad = false, offen = false, busy = false, eingabe = "", holt = false, wechselOffen = false;
   const urlCode = (() => { try { const c = norm(new URLSearchParams(location.search).get("klasse")); return istKlasse(c) ? c : ""; } catch (e) { return ""; } })();
-  const bossDemo = (() => { try { return new URLSearchParams(location.search).get("boss_demo") === "1"; } catch (e) { return false; } })();
+  const bossDemo = (() => { try { const v = new URLSearchParams(location.search).get("boss_demo"); return v === "1" || v === "raenge"; } catch (e) { return false; } })();
   const klasseDemo = (() => { try { if (bossDemo) return 999; const n = parseInt(new URLSearchParams(location.search).get("klasse_demo"), 10); return n > 0 ? n : 0; } catch (e) { return 0; } })();   // Vorschau: ?klasse_demo=N oder ?boss_demo=1 simuliert Klasse 2fwa (nichts wird gespeichert oder gesendet)
   if (C && klasseDemo) {
     const r = QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).reduce((x, s) => x.concat(QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl")), []);
