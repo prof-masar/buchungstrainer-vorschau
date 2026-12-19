@@ -3381,8 +3381,8 @@ const BOSS = (() => {
     const stufenHtml = fix
       ? '<div class="boss-start-stufen"><span class="boss-stufe-fix" id="boss-stufe-fix">Stufe: ' + esc(STUFE_TXT[cfg.stufe] || cfg.stufe) + ' (von deiner Lehrkraft gewählt)</span></div>'
       : '<div class="boss-start-stufen"><span class="stufen-lab">Schwierigkeit wählen</span><span class="stufen-knoepfe" role="radiogroup" aria-label="Schwierigkeit" id="boss-stufen">' + knoepfe() + '</span></div>';
-    const kicker = e.eigen ? 'Hausübung · Eigener Boss' : ('Hausübung · Solo-Boss · Etappe ' + e.nr);
-    const themenInfo = e.eigen && e.themenKurz ? '<p class="boss-hue-themen">Enthaltene Themen: ' + esc(e.themenKurz) + '</p>' : '';
+    const kicker = e.eigen ? "Hausübung · Eigener Boss" : ("Hausübung · Solo-Boss · Etappe " + e.nr);
+    const themenInfo = e.eigen && e.themenKurz ? '<p class="boss-hue-themen">Enthaltene Themen: ' + esc(e.themenKurz) + '</p>' : "";
     app().innerHTML = '<section class="boss-sieg boss-start" id="boss-start" data-hue-boss="true" aria-label="Hausübung Boss-Kampf starten">'
       + '<div class="boss-sieg-ico">' + window.BT_BOSS.svg(e, 104, false) + '</div>'
       + '<div class="boss-sieg-kicker">' + esc(kicker) + '</div>'
@@ -5998,3 +5998,473 @@ const MOT = (() => {
       const h = heute();
       if (M.tag.datum !== h) M.tag = { datum: h, richtig: 0 };
       M.tag.richtig++;
+      if (M.tag.richtig === ZIEL && M.ziel.letzter !== h) {
+        const f = M.ziel.letzter && tageZwischen(M.ziel.letzter, h) === 1 ? M.ziel.folge + 1 : 1;
+        M.ziel = { letzter: h, folge: f, beste: Math.max(M.ziel.beste || 0, f) }; zielNeu = true;
+      }
+    } else if (teil && !schonRichtig) {
+      if (0.5 > (M.punkte[id] || 0)) M.punkte[id] = 0.5;
+      M.teil = M.teil || {};
+      M.teil[id] = true;
+    }
+    M.besteSerie = Math.max(M.besteSerie || 0, serie || 0);
+    speichern();
+    if (typeof LZ === "object" && LZ.fortschrittMelden) LZ.fortschrittMelden();   // Klassengerät: Stand geht bald an die Lehrkraft
+    return zielNeu;
+  }
+  /* Kennzahlen für die Lehrkraft der Klasse (nur Klassengeräte, nur Zahlen): s = Sterne (Summe der besten Sterne je Thema), b = richtig gelöste Belege,
+     n = geprüfte Belege, r = davon richtig. Ohne gespeicherten Fortschritt (Einstellung aus): null. */
+  function kennzahlen() {
+    if (!CONFIG.fortschrittSpeichern) return null;
+    return { s: UEBUNG.reduce((a, k) => a + thema(k).sterne, 0), b: stand().richtig, n: M.pruef.n, r: M.pruef.r };
+  }
+  function schnappschuss() { const s = stand(); return { sterne: UEBUNG.map(k => thema(k).sterne), rang: rangIndex(s), abz: abzeichen(s), ziel: tagHeute() >= ZIEL }; }
+
+  /* ---------- Anzeige ---------- */
+  const STERN = on => `<svg class="stern ${on ? "an" : ""}" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const STERNE = (n, max, gr) => [...Array(max).keys()].map(i => STERN(i < n).replace('width="18" height="18"', `width="${gr}" height="${gr}"`)).join("");
+  function themaText(k) { const x = thema(k); return x.geuebt ? `${x.sterne} von 3 Sternen` : "noch nicht geübt"; }
+  function themaHtml(k) {
+    if (!k || k.typ === "auswahl") return "";
+    const x = thema(k);
+    return `<p class="qs-fort${x.geuebt ? "" : " leer"}" data-fort="${esc(k.id)}" data-sterne="${x.sterne}"><span class="sterne" aria-hidden="true">${STERNE(x.sterne, 3, 16)}</span><span>${x.geuebt ? `${x.sterne} von 3 Sternen` : "Noch nicht geübt"}</span></p>`;
+  }
+  const sterneKlein = (n, max) => `<span class="sterne" aria-hidden="true">${STERNE(n, max || 3, 14)}</span><span class="nur-sr">${n} von ${max || 3} Sternen</span>`;
+  const sterneGross = n => `<span class="sterne gross" role="img" aria-label="${n} von 3 Sternen">${STERNE(n, 3, 40)}</span>`;
+  const ICON = {
+    ohnetipp: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg>`,
+    skonto: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 18L18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`,
+    serienheld: FLAMME.replace('width="16" height="16"', 'width="18" height="18"')
+  };
+  function ringHtml(n) {
+    const r = 21, u = 2 * Math.PI * r, anteil = Math.min(n, ZIEL) / ZIEL;
+    return `<div class="ring ${n >= ZIEL ? "voll" : ""}" id="ring" data-heute="${n}" role="img" aria-label="Tagesziel: ${Math.min(n, ZIEL)} von ${ZIEL} richtigen Buchungen heute">
+      <svg viewBox="0 0 52 52" width="56" height="56" aria-hidden="true"><circle cx="26" cy="26" r="${r}" class="rbg"/>${anteil > 0 ? "" : "<!--"}<circle cx="26" cy="26" r="${r}" class="rfg" stroke-dasharray="${(u * anteil).toFixed(2)} ${u.toFixed(2)}" transform="rotate(-90 26 26)"/>${anteil > 0 ? "" : "-->"}</svg>
+      <span class="rzahl">${n >= ZIEL ? "✓" : `${n}<small>/${ZIEL}</small>`}</span></div>`;
+  }
+  function teilbar() { const s = stand(); return s.e3 >= 1 || tagHeute() >= ZIEL; }
+  function startHtml() { return ""; }   // Karte auf der Startseite entfernt: Tagesziel steht nach dem Neuladen wieder bei 0.
+  function neuHtml(vorher) {
+    if (!vorher) return "";
+    const nach = schnappschuss(), z = [];
+    UEBUNG.forEach((k, i) => { if (nach.sterne[i] > vorher.sterne[i]) z.push(`<li data-neu="sterne" data-thema="${esc(k.id)}"><span class="sterne">${STERNE(nach.sterne[i], 3, 18)}</span> ${esc(k.titel)}: jetzt ${nach.sterne[i]} ${nach.sterne[i] === 1 ? "Stern" : "Sterne"}</li>`); });
+    if (nach.rang > vorher.rang) z.push(`<li data-neu="rang"><b>Neuer Rang: ${esc(RAENGE[nach.rang].name)}</b></li>`);
+    nach.abz.filter(b => !vorher.abz.includes(b)).forEach(b => z.push(`<li data-neu="abz" data-abz="${b}">${ICON[b]} Neues Abzeichen: <b>${esc(ABZ.find(x => x.id === b).name)}</b></li>`));
+    if (nach.ziel && !vorher.ziel) z.push(`<li data-neu="ziel">Tagesziel geschafft: ${ZIEL} richtige Buchungen heute</li>`);
+    return z.length || teilbar() ? `<div class="card neu" id="neu">${z.length ? `<div style="font-weight:700">Neu erreicht</div><ul>${z.join("")}</ul>` : ""}${teilbar() ? `<button class="btn teilbtn" id="teilen" type="button">Ergebnis-Karte zeigen</button>` : ""}</div>` : "";
+  }
+  /** Eine Zeile für die Hausübungs-Fertig-Karte: neuer Rang und neue Abzeichen, ohne eigene Box. */
+  function neuZeile(vorher) {
+    if (!vorher) return "";
+    const nach = schnappschuss(), teile = [];
+    if (nach.rang > vorher.rang) teile.push("Neuer Rang: " + RAENGE[nach.rang].name);
+    nach.abz.filter(b => !vorher.abz.includes(b)).forEach(b => teile.push("Neues Abzeichen: " + ABZ.find(x => x.id === b).name));
+    return teile.length ? `<p class="lauf-neu-zeile" id="lauf-neu">${esc(teile.join(" · "))}</p>` : "";
+  }
+
+  /* ---------- Ergebnis-Karte (kein Name, keine Geräte-ID, nichts wird gesendet) ---------- */
+  function ergebnis() {
+    const h = heute(), voll = UEBUNG.filter(k => thema(k).ohneTipp), drei = UEBUNG.filter(k => thema(k).sterne >= 3 && !thema(k).ohneTipp), ziel = tagHeute() >= ZIEL;
+    const code = "BT-" + h.slice(8, 10) + h.slice(5, 7) + (voll.length ? "-" + voll.map(k => "T" + k.nr).join("-") + "-OT" : "") + (drei.length ? "-" + drei.map(k => "T" + k.nr).join("-") + "-3S" : "") + (ziel ? "-Z" + ZIEL : "");
+    const zeilen = voll.map(k => `${k.titel}: 3 Sterne ohne Tipp`).concat(drei.map(k => `${k.titel}: 3 Sterne`), ziel ? [`Tagesziel: ${ZIEL} Buchungen`] : []);
+    return { datum: datumAT(h), code, zeilen, text: `Buchungstrainer – ${datumAT(h)}\n${zeilen.join("\n")}\nCode: ${code}` };
+  }
+  async function kopieren(text) {
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) { }
+    const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) { } t.remove(); return ok;
+  }
+  let offen = null;
+  function karte() {
+    if (offen || !teilbar()) return;
+    const r = ergebnis(), vorher = document.activeElement;
+    const bg = document.createElement("div"); bg.className = "tk-bg"; bg.id = "teilkarte";
+    bg.innerHTML = `<div class="tk-dlg" role="dialog" aria-modal="true" aria-labelledby="tktitel">
+      <button type="button" class="fbx" id="tkx" aria-label="Schließen">✕</button>
+      <h2 id="tktitel">Deine Ergebnis-Karte</h2>
+      <div class="tk-karte" id="tkkarte"><div class="tk-app">Buchungstrainer</div><div class="tk-datum">${esc(r.datum)}</div>
+        <ul>${r.zeilen.map(z => `<li>${ICON.ohnetipp}<span>${esc(z)}</span></li>`).join("")}</ul><div class="tk-code" id="tkcode">${esc(r.code)}</div></div>
+      <p class="small muted">Mach einen Screenshot oder kopiere den Text und schick ihn per E-Mail oder Teams an deine Lehrkraft. Der Code fasst dein Ergebnis zusammen, er ist kein Beweis.</p>
+      <textarea class="tk-text" id="tktext" readonly rows="4" aria-label="Text zum Kopieren">${esc(r.text)}</textarea>
+      <div class="fbbtns"><button type="button" class="btn ghost" id="tkzu">Schließen</button><button type="button" class="btn primary" id="tkkopie">Text kopieren</button></div>
+    </div>`;
+    document.body.appendChild(bg); document.body.classList.add("fb-offen"); offen = bg;
+    const zu = () => { if (!offen) return; offen.remove(); offen = null; document.body.classList.remove("fb-offen"); if (vorher && vorher.focus && document.contains(vorher)) vorher.focus(); };
+    $("#tkx").onclick = zu; $("#tkzu").onclick = zu; bg.addEventListener("click", ev => { if (ev.target === bg) zu(); });
+    bg.addEventListener("keydown", ev => {
+      if (ev.key === "Escape") { ev.stopPropagation(); zu(); }
+      if (ev.key === "Tab") { const f = [...bg.querySelectorAll("button, textarea")]; const i = f.indexOf(document.activeElement);
+        if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); } else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); } }
+    });
+    $("#tkkopie").onclick = async () => { const ok = await kopieren(r.text); const b = $("#tkkopie"); if (!b) return;
+      b.textContent = ok ? "Kopiert ✓" : "Bitte Text oben markieren und kopieren"; b.dataset.kopiert = String(ok); if (!ok) { const t = $("#tktext"); t.focus(); t.select(); } };
+    setTimeout(() => { const b = $("#tkkopie"); if (b) b.focus(); }, 30);
+  }
+  let zielTimer = null, zielEsc = null;
+  function zielZu() {
+    const el = document.getElementById("zieltoast"); if (el) el.remove();
+    if (zielTimer) { clearTimeout(zielTimer); zielTimer = null; }
+    if (zielEsc) { document.removeEventListener("keydown", zielEsc); zielEsc = null; }
+  }
+  function zielFeiern() {
+    zielZu();
+    const el = document.createElement("div"); el.id = "zieltoast"; el.className = "zieltoast";
+    el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+    el.innerHTML = `<div class="zieltoast-box">
+      <p class="zieltoast-txt" id="zieltoast-txt">Tagesziel geschafft – super!</p>
+      <button type="button" class="zieltoast-zu" id="zieltoast-zu" aria-label="Meldung schließen">×</button>
+    </div>`;
+    document.body.appendChild(el);
+    const zu = document.getElementById("zieltoast-zu"); if (zu) zu.onclick = zielZu;
+    zielEsc = ev => { if (ev.key === "Escape") { ev.preventDefault(); zielZu(); } };
+    document.addEventListener("keydown", zielEsc);
+    zielTimer = setTimeout(zielZu, 5000);
+  }
+  function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
+  function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
+  return { ZIEL, RAENGE, rangAb, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
+})();
+
+
+/* ---------- Feedback (einmal pro Browser für die ganze App; sendet nur beim Klick auf „Senden“) ---------- */
+/* =====================================================================
+   FEEDBACK-KONFIG – anonymes Feedback an Stefans Server (profmasar.at/live).
+   Fragen in Wortlaut und Reihenfolge wie bisher. Kein Google-Formular, keine Werbe- oder Analyse-Tracker.
+   Der Endpoint ist derselbe Ordner wie die Live-Klasse (CONFIG.klassenLive.server).
+   ===================================================================== */
+const FEEDBACK_CONFIG = {
+  nachEinheiten: 3,        // derzeit ohne Wirkung: Die App fragt nicht mehr von selbst (kein Merker im Browser), Feedback nur über den Link in der Fußzeile
+  fragen: [                // keine Pflichtfragen
+    { name: "gefallen",     frage: "Wie gefällt dir die App?",      typ: "text" },
+    { name: "schwer",       frage: "Wie schwer ist sie?",           typ: "wahl", optionen: ["zu leicht", "passt", "zu schwer"] },
+    { name: "belege",       frage: "Ich mag lieber die Beispiele",  typ: "wahl", optionen: ["mit Belegen", "ohne Belege"] },
+    { name: "verbesserung", frage: "Was können wir besser machen?", typ: "text" }
+  ]
+};
+/* ===================================================================== */
+
+const FB = (() => {
+  const C = typeof FEEDBACK_CONFIG === "object" ? FEEDBACK_CONFIG : null;
+  const fbServer = () => {
+    const s = (typeof CONFIG === "object" && CONFIG.klassenLive && CONFIG.klassenLive.server) || "";
+    return typeof s === "string" ? s.replace(/\/+$/, "") : "";
+  };
+  const aktiv = !!C && /^https?:\/\//.test(fbServer()) && Array.isArray(C.fragen) && C.fragen.length > 0 &&
+    C.fragen.every(q => /^[a-z]{2,20}$/.test(q.name || "") && q.frage && (q.typ === "text" || (q.typ === "wahl" && Array.isArray(q.optionen) && q.optionen.length)));
+  const NACH = (C && C.nachEinheiten) || 3;
+  const KEY = SKEY + ":feedback";
+  // Nichts im Browser speichern (§ 165 Abs 3 TKG 2021): Der Stand gilt nur bis zum Schließen, und die App fragt nie von selbst nach Feedback.
+  let fbStand = "";
+  try { localStorage.removeItem(KEY); } catch (e) { }   // alter Merker aus früheren Versionen
+  const lade = () => fbStand;   // "" | uebersprungen | gesendet | fehler
+  const setze = st => { fbStand = st; };
+  let offen = null, vorher = null;
+  function pruefen() { }   // früher: automatische Frage nach 3 Einheiten. Entfällt (kein Merker im Browser); Feedback über den Link in der Fußzeile.
+  function footerHtml() {
+    if (!aktiv) return "";
+    return "";   // 17.12.2026: kein "Feedback geben" mehr in der Fußzeile; Kontakt über "Impressum & Kontakt".
+    return lade() === "gesendet" ? `<br><span class="fbfoot" id="fbdank">Danke für dein Feedback</span>` : `<br><button type="button" class="linkbtn fbfoot" id="fblink">Feedback geben</button>`;
+  }
+  function bindFooter() { const l = document.getElementById("fblink"); if (l) l.onclick = () => zeige(); }
+  function frageHtml(q, i) {
+    const id = "fbq" + i;
+    if (q.typ === "wahl") return `<fieldset class="fbq"><legend>${esc(q.frage)}</legend><div class="fbopts" style="grid-template-columns:repeat(${q.optionen.length},1fr)">${q.optionen.map(o => `<button type="button" class="fbopt" data-i="${i}" data-v="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join("")}</div></fieldset>`;
+    return `<label class="fbq fbtext" for="${id}"><span class="lg">${esc(q.frage)}</span><textarea id="${id}" data-i="${i}" maxlength="500" rows="2"></textarea>
+      <span class="fbhint"><span class="fbzahl" id="${id}z">0/500</span></span></label>`;
+  }
+  function zeige() {
+    if (!aktiv || offen) return;
+    const A = C.fragen.map(() => "");
+    vorher = document.activeElement;
+    const bg = document.createElement("div"); bg.className = "fb-bg"; bg.id = "feedback";
+    bg.innerHTML = `<div class="fb-dlg" role="dialog" aria-modal="true" aria-label="Feedback">
+      <button type="button" class="fbx" id="fbx" aria-label="Schließen, jetzt kein Feedback">✕</button>
+      <div id="fbform">${C.fragen.map(frageHtml).join("")}
+      <input type="text" id="fbhp" class="fbhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="fbdsgvo">Dein Feedback ist anonym. Es wird nur auf dem Server von Stefan gespeichert, ohne Namen und ohne Werbe- oder Analyse-Tracker.</p>
+      <div class="fbbtns"><button type="button" class="btn ghost" id="fbspaeter">Jetzt nicht</button><button type="button" class="btn primary" id="fbsenden" disabled>Senden</button></div>
+      </div></div>`;
+    document.body.appendChild(bg); document.body.classList.add("fb-offen");
+    offen = { bg };
+    const dlg = bg.querySelector(".fb-dlg");
+    const knopf = () => { $("#fbsenden").disabled = !A.some(v => v.trim()); };
+    bg.querySelectorAll(".fbopt").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i; A[i] = A[i] === b.dataset.v ? "" : b.dataset.v;
+      bg.querySelectorAll(`.fbopt[data-i="${i}"]`).forEach(x => { const an = x.dataset.v === A[i]; x.classList.toggle("on", an); x.setAttribute("aria-pressed", String(an)); });
+      knopf();
+    });
+    bg.querySelectorAll("textarea[data-i]").forEach(t => t.oninput = () => {
+      if (t.value.length > 500) t.value = t.value.slice(0, 500);
+      A[+t.dataset.i] = t.value; document.getElementById(t.id + "z").textContent = t.value.length + "/500"; knopf();
+    });
+    const zu = () => schliessen(offen && offen.danach ? null : "uebersprungen");
+    $("#fbx").onclick = zu; $("#fbspaeter").onclick = zu; $("#fbsenden").onclick = () => senden(A);
+    bg.addEventListener("keydown", ev => {
+      if (ev.key === "Escape") { ev.stopPropagation(); zu(); }
+      if (ev.key === "Tab") {   // Fokus bleibt im Fenster
+        const f = [...dlg.querySelectorAll("button:not([disabled]), textarea")]; if (!f.length) return;
+        const i = f.indexOf(document.activeElement);
+        if (ev.shiftKey && i <= 0) { ev.preventDefault(); f[f.length - 1].focus(); } else if (!ev.shiftKey && i === f.length - 1) { ev.preventDefault(); f[0].focus(); }
+      }
+    });
+    bg.addEventListener("click", ev => { if (ev.target === bg) zu(); });
+    setTimeout(() => { const s = dlg.querySelector(".fbq textarea, .fbq button"); if (s) s.focus(); }, 30);
+  }
+  function danke(text, ok) {
+    offen.danach = true;
+    $("#fbform").innerHTML = `<div class="msg ${ok ? "ok" : "info"}" id="fbdanke" role="status">${text}</div><div class="fbbtns"><button type="button" class="btn primary" id="fbok">Schließen</button></div>`;
+    $("#fbok").onclick = () => schliessen(null); $("#fbok").focus();
+  }
+  async function senden(A) {
+    const body = { hp: (document.getElementById("fbhp") && document.getElementById("fbhp").value) || "" };
+    C.fragen.forEach((q, i) => { const v = (A[i] || "").slice(0, 500).trim(); if (v) body[q.name] = v; });   // nur beantwortete Felder (keine Pflichtfragen)
+    $("#fbsenden").disabled = true; $("#fbsenden").textContent = "Wird gesendet …";
+    try {
+      const r = await fetch(fbServer() + "/feedback.php", { method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error();
+      setze("gesendet"); danke("Danke für dein Feedback!", true);
+    } catch (err) {
+      setze("fehler"); danke("Das Senden hat leider nicht geklappt, vielleicht gibt es gerade kein Internet. Kein Problem, du kannst einfach weiterüben.", false);
+    }
+  }
+  function schliessen(status) {
+    if (!offen) return;
+    if (status && lade() !== "gesendet") setze(status);
+    offen.bg.remove(); document.body.classList.remove("fb-offen"); offen = null;
+    const f = document.querySelector("footer.foot"); if (f && document.getElementById("start")) { const n = document.querySelector(".fbfoot"); if (n) { n.outerHTML = footerHtml().replace(/^<br>/, ""); bindFooter(); } }
+    if (vorher && vorher.focus && document.contains(vorher)) vorher.focus();
+  }
+  return { aktiv, pruefen, lade, zeige, footerHtml, bindFooter, NACH };
+})();
+
+window.BT = { MOT: typeof MOT === "object" ? MOT : null, DATA, S, zusatzSymbol, oeffneKachelVideo, schliesseVideo, starteThema, laufPlan, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null, oeffneKontenplan, schliesseKontenplan };
+init();
+try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
+
+</script>
+<script src="tour.js?v=2026121901"></script>
+<style id="bt-andock-stil">
+/* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
+.bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
+.bt-andock-zeiger .bt-andock-dreieck{position:fixed;width:22px;height:14px;display:block}
+.bt-andock-zeiger .bt-andock-dreieck[hidden],.bt-andock-zeiger .bt-andock-pfeil[hidden]{display:none!important}
+.bt-andock-zeiger .bt-andock-dreieck::before,.bt-andock-zeiger .bt-andock-dreieck::after{content:"";position:absolute;left:0;width:0;height:0;border-style:solid}
+.bt-andock-zeiger .bt-andock-dreieck.unten::before{top:0;border-width:0 11px 13px 11px;border-color:transparent transparent #f2b134 transparent}
+.bt-andock-zeiger .bt-andock-dreieck.unten::after{top:3px;left:2px;border-width:0 9px 11px 9px;border-color:transparent transparent #fff transparent}
+.bt-andock-zeiger .bt-andock-dreieck.oben::before{bottom:0;border-width:13px 11px 0 11px;border-color:#f2b134 transparent transparent transparent}
+.bt-andock-zeiger .bt-andock-dreieck.oben::after{bottom:3px;left:2px;border-width:11px 9px 0 9px;border-color:#fff transparent transparent transparent}
+.bt-andock-zeiger .bt-andock-dreieck.rechts,.bt-andock-zeiger .bt-andock-dreieck.links{width:14px;height:22px}
+.bt-andock-zeiger .bt-andock-dreieck.rechts::before{left:0;top:0;border-width:11px 13px 11px 0;border-color:transparent #f2b134 transparent transparent}
+.bt-andock-zeiger .bt-andock-dreieck.rechts::after{left:3px;top:2px;border-width:9px 11px 9px 0;border-color:transparent #fff transparent transparent}
+.bt-andock-zeiger .bt-andock-dreieck.links::before{right:0;left:auto;top:0;border-width:11px 0 11px 13px;border-color:transparent transparent transparent #f2b134}
+.bt-andock-zeiger .bt-andock-dreieck.links::after{right:3px;left:auto;top:2px;border-width:9px 0 9px 11px;border-color:transparent transparent transparent #fff}
+.bt-andock-zeiger .bt-andock-pfeil{position:fixed;left:0;top:0;overflow:visible;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
+</style>
+<script id="bt-andock-skript">
+/* „So geht’s“/Einführung: Tour-Karte als Sprechblase direkt am hervorgehobenen Element, mit Zeiger-Dreieck bzw. Pfeil (Vorschau 17.12.2026).
+   Ergänzt die Tour aus tour.js, ohne sie zu verändern. */
+(function () {
+  "use strict";
+/* Sprechblase/Pfeil: gemeinsame Andock-Logik (wird in index.html und beamer.html eingefügt) */
+  const AD_GAP = 15, AD_RAND = 10, AD_NAH = 24;
+  const adKlemme = (x, a, z) => Math.max(a, Math.min(x, z));
+  function adUeberlappt(a, c, tol) { tol = tol || 0; return !(a.right <= c.left + tol || a.left >= c.right - tol || a.bottom <= c.top + tol || a.top >= c.bottom - tol); }
+  function adZeiger(box, id) {
+    let z = box.querySelector("#" + id);
+    if (!z) {
+      z = document.createElement("div");
+      z.id = id; z.className = "bt-andock-zeiger"; z.setAttribute("aria-hidden", "true");
+      z.innerHTML = '<span class="bt-andock-dreieck" hidden></span><svg class="bt-andock-pfeil" hidden><defs><marker id="' + id + '-spitze" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0.5 L9.5,5 L0,9.5 z" fill="#f2b134"/></marker></defs><path class="bt-andock-linie" d="" fill="none" stroke="#f2b134" stroke-width="3" stroke-linecap="round" marker-end="url(#' + id + '-spitze)"/></svg>';
+      box.appendChild(z);
+    }
+    return z;
+  }
+  function adZeigerWeg(box, id) {
+    const z = box.querySelector("#" + id); if (!z) return;
+    z.querySelector(".bt-andock-dreieck").hidden = true;
+    z.querySelector(".bt-andock-pfeil").hidden = true;
+  }
+  /* karte: Tour-Karte, ziel: hervorgehobenes Element (oder null), ring: Markierungsrahmen, unten: belegter Bereich unten (z. B. Tipp-Leiste) */
+  function adPlatzieren(box, karte, ring, ziel, unten, zeigerId) {
+    /* Sichtbarer Bereich: iOS Safari mit Adressleiste ist kleiner als innerHeight (visualViewport) */
+    const vv = window.visualViewport;
+    const vw = (vv && vv.width) || window.innerWidth;
+    const vh = (vv && vv.height) || window.innerHeight;
+    const vTop = vv ? (vv.offsetTop || 0) : 0, vLeft = vv ? (vv.offsetLeft || 0) : 0;
+    const setzen = (x, y) => {
+      const s = karte.style;
+      s.setProperty("left", Math.round(x) + "px", "important");
+      s.setProperty("right", "auto", "important");
+      s.setProperty("top", Math.round(y) + "px", "important");
+      s.setProperty("bottom", "auto", "important");
+      s.setProperty("margin", "0", "important");
+      s.setProperty("transform", "none", "important");
+    };
+    karte.style.removeProperty("max-height");
+    karte.style.setProperty("width", Math.min(440, vw - 20) + "px", "important");
+    const cw = karte.offsetWidth; let ch = karte.offsetHeight;
+    const begrenzen = h => { karte.style.setProperty("max-height", Math.floor(h) + "px", "important"); ch = karte.offsetHeight; };
+    const ganzOben = vTop + AD_RAND, ganzUnten = vTop + vh - AD_RAND;
+    const oben = ganzOben, untenMax = vTop + vh - (unten || 0) - AD_RAND;
+    const fertig = (x, y) => {
+      // Sicherheitsnetz: Karte nie höher als der sichtbare Bereich und immer ganz darin
+      if (ch > ganzUnten - ganzOben) begrenzen(ganzUnten - ganzOben);
+      y = adKlemme(y, ganzOben, Math.max(ganzOben, ganzUnten - ch));
+      x = adKlemme(x, vLeft + 4, Math.max(vLeft + 4, vLeft + vw - cw - 4));
+      setzen(x, y);
+    };
+    if (!ziel) {
+      if (ring) { ring.hidden = true; }
+      fertig(vLeft + (vw - cw) / 2, ganzOben + Math.max(0, (ganzUnten - ganzOben - ch) / 2));
+      adZeigerWeg(box, zeigerId);
+      return "mitte";
+    }
+    const p = 5;
+    const zr = ziel.getBoundingClientRect();
+    const t = { left: Math.max(vLeft + 2, zr.left - p), top: Math.max(vTop + 2, zr.top - p), right: Math.min(vLeft + vw - 2, zr.right + p), bottom: Math.min(vTop + vh - 2, zr.bottom + p) };
+    if (ring) {
+      ring.hidden = false; ring.style.display = "";
+      ring.style.left = t.left + "px"; ring.style.top = t.top + "px";
+      ring.style.width = Math.max(0, t.right - t.left) + "px"; ring.style.height = Math.max(0, t.bottom - t.top) + "px";
+    }
+    const freiUnten = untenMax - (t.bottom + AD_GAP), freiOben = (t.top - AD_GAP) - oben;
+    const freiRechts = (vLeft + vw - AD_RAND) - (t.right + AD_GAP), freiLinks = (t.left - AD_GAP) - (vLeft + AD_RAND);
+    const zmx = (Math.max(t.left, vLeft) + Math.min(t.right, vLeft + vw)) / 2, zmy = (Math.max(t.top, vTop) + Math.min(t.bottom, vTop + vh)) / 2;
+    const breit = window.innerWidth >= 700;
+    const xMitte = () => adKlemme(zmx - cw / 2, vLeft + AD_RAND, vLeft + vw - cw - AD_RAND);
+    let seite = null, x, y;
+    const senkrecht = [];
+    if (freiUnten >= ch) senkrecht.push("unten");
+    if (freiOben >= ch) senkrecht.push("oben");
+    // Wenn beide passen: die Seite mit mehr Platz
+    if (senkrecht.length === 2 && freiOben > freiUnten) senkrecht.reverse();
+    if (senkrecht.length) {
+      seite = senkrecht[0];
+      x = xMitte();
+      y = seite === "unten" ? t.bottom + AD_GAP : t.top - AD_GAP - ch;
+    } else if (breit && freiRechts >= cw) {
+      seite = "rechts"; y = adKlemme(zmy - ch / 2, oben, untenMax - ch); x = t.right + AD_GAP;
+    } else if (breit && freiLinks >= cw) {
+      seite = "links"; y = adKlemme(zmy - ch / 2, oben, untenMax - ch); x = t.left - AD_GAP - cw;
+    } else {
+      // Weder oberhalb noch unterhalb reicht der Platz für die volle Karte.
+      const platzMax = Math.max(freiUnten, freiOben);
+      const ganz = ganzUnten - ganzOben;
+      // Ganzen sichtbaren Bereich nutzen (Überdeckung des Ziels möglich), damit Text und Knöpfe vollständig sichtbar bleiben.
+      // Nur wenn die Karte höher als der sichtbare Bereich ist, wird sie begrenzt und nur der Textbereich scrollt.
+      seite = "mitte-ueber";
+      if (ch > ganz) begrenzen(ganz);
+      x = xMitte();
+      y = ganzOben + Math.max(0, (ganz - ch) / 2);
+    }
+    fertig(x, y);
+    const kr = karte.getBoundingClientRect();
+    const k = { left: kr.left, top: kr.top, right: kr.right, bottom: kr.bottom };
+    // Abstand zwischen Karte und Markierungsrahmen
+    let abstand;
+    if (seite === "unten") abstand = k.top - t.bottom;
+    else if (seite === "oben") abstand = t.top - k.bottom;
+    else if (seite === "rechts") abstand = k.left - t.right;
+    else abstand = t.left - k.right;
+    const z = adZeiger(box, zeigerId);
+    const dreieck = z.querySelector(".bt-andock-dreieck"), pfeil = z.querySelector(".bt-andock-pfeil");
+    dreieck.hidden = true; pfeil.hidden = true;
+    if (adUeberlappt(k, t, 1)) return seite;   // überdeckt: kein Zeiger
+    const G = 15;
+    if (abstand <= AD_NAH && abstand >= 6) {
+      dreieck.hidden = false;
+      dreieck.className = "bt-andock-dreieck " + seite;
+      dreieck.style.cssText = "";
+      if (seite === "unten" || seite === "oben") {
+        const cx = adKlemme(zmx, k.left + 22, k.right - 22);
+        dreieck.style.left = Math.round(cx - 11) + "px";
+        if (seite === "unten") dreieck.style.top = Math.round(k.top - 12) + "px"; else dreieck.style.top = Math.round(k.bottom - 2) + "px";
+      } else {
+        const cy = adKlemme(zmy, k.top + 22, k.bottom - 22);
+        dreieck.style.top = Math.round(cy - 11) + "px";
+        if (seite === "rechts") dreieck.style.left = Math.round(k.left - 12) + "px"; else dreieck.style.left = Math.round(k.right - 2) + "px";
+      }
+    } else if (abstand > AD_NAH) {
+      // Pfeil von der nächstgelegenen Kartenkante zum Ziel
+      let x1, y1, x2, y2;
+      const kx = adKlemme(zmx, k.left + 18, k.right - 18), ky = adKlemme(zmy, k.top + 18, k.bottom - 18);
+      const zx = adKlemme(kx, t.left + 6, t.right - 6), zy = adKlemme(ky, t.top + 6, t.bottom - 6);
+      if (k.top >= t.bottom) { x1 = kx; y1 = k.top - 2; x2 = zx; y2 = t.bottom + 3; }
+      else if (k.bottom <= t.top) { x1 = kx; y1 = k.bottom + 2; x2 = zx; y2 = t.top - 3; }
+      else if (k.left >= t.right) { x1 = k.left - 2; y1 = ky; x2 = t.right + 3; y2 = zy; }
+      else if (k.right <= t.left) { x1 = k.right + 2; y1 = ky; x2 = t.left - 3; y2 = zy; }
+      else return seite;
+      pfeil.hidden = false;
+      pfeil.setAttribute("width", vw); pfeil.setAttribute("height", vh);
+      let d;
+      if (Math.abs(x1 - x2) < 3 || Math.abs(y1 - y2) < 3) d = "M" + x1 + "," + y1 + " L" + x2 + "," + y2;
+      else {
+        // sanft geschwungene Linie
+        if (k.top >= t.bottom || k.bottom <= t.top) { const my = (y1 + y2) / 2; d = "M" + x1 + "," + y1 + " C" + x1 + "," + my + " " + x2 + "," + my + " " + x2 + "," + y2; }
+        else { const mx = (x1 + x2) / 2; d = "M" + x1 + "," + y1 + " C" + mx + "," + y1 + " " + mx + "," + y2 + " " + x2 + "," + y2; }
+      }
+      pfeil.querySelector(".bt-andock-linie").setAttribute("d", d);
+    }
+    return seite;
+  }
+
+  let laeuft = false, geplant = false;
+  const sichtbarZ = el => {
+    if (!el || !el.isConnected) return false;
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0)) return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true })) return false;
+    return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+  };
+  function untenFrei() {
+    let u = 0;
+    const st = document.querySelector(".sticky");
+    if (st && st.getBoundingClientRect().height > 0 && getComputedStyle(st).display !== "none" && getComputedStyle(st).visibility !== "hidden") {
+      const r = st.getBoundingClientRect();
+      if (r.top < window.innerHeight) u = Math.max(0, window.innerHeight - r.top);
+    }
+    return u;
+  }
+  function lauf() {
+    geplant = false;
+    const box = document.getElementById("bt-tour");
+    if (!box) return;
+    if (!box.classList.contains("open")) { adZeigerWeg(box, "bt-tour-zeiger"); return; }
+    const karte = box.querySelector(".tourin");
+    const ring = box.querySelector(".bt-tour-ring");
+    if (!karte) return;
+    let ziel = document.querySelector(".bt-tour-hl");
+    if (ziel && !sichtbarZ(ziel)) ziel = null;
+    laeuft = true;
+    try { adPlatzieren(box, karte, ring, ziel, untenFrei(), "bt-tour-zeiger"); } finally { setTimeout(() => { laeuft = false; }, 0); }
+  }
+  function planen() { if (geplant || laeuft) return; geplant = true; requestAnimationFrame(() => { lauf(); }); }
+  function spaeter() { planen(); setTimeout(planen, 60); setTimeout(planen, 280); setTimeout(planen, 650); }
+  const start = () => {
+    new MutationObserver(spaeter).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
+    window.addEventListener("resize", spaeter);
+    window.addEventListener("scroll", spaeter, { passive: true, capture: true });
+    if (window.visualViewport) { visualViewport.addEventListener("resize", spaeter); visualViewport.addEventListener("scroll", spaeter); }
+    document.addEventListener("click", spaeter, true);
+    spaeter();
+  };
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+<script>
+/* Unterrichts-Ruhe: Solange eine Live-Stunde läuft (Live-Box #kl sichtbar), ist die Video-Leiste aus; ist die Videothek offen, geht es zurück zur Startseite. */
+(function () {
+  function pruefen() {
+    const live = !!document.querySelector("#kl.an");
+    document.querySelectorAll(".vt-leiste").forEach(l => { if (l.hidden !== live) l.hidden = live; });
+    if (typeof VT === "object" && VT.istOffen() && typeof vtLiveAktiv === "function" && vtLiveAktiv()) { VT.verlassen(); renderStart({ oben: true }); }
+  }
+  let t = 0;
+  new MutationObserver(() => { if (!t) t = setTimeout(() => { t = 0; pruefen(); }, 80); }).observe(document.getElementById("app"), { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  setInterval(pruefen, 3000);
+  pruefen();
+})();
+</script>
+</body>
+</html>
