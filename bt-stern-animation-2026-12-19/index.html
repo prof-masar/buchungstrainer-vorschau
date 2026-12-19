@@ -191,12 +191,13 @@ details.tipp[open] summary::after{transform:rotate(-135deg)}
 @keyframes funke{0%{transform:rotate(var(--r)) translateY(0) scale(.3);opacity:0}25%{opacity:1}100%{transform:rotate(var(--r)) translateY(-24px) scale(1);opacity:0}}
 @media (prefers-reduced-motion: reduce){.stern-svg{animation:none}.stern-pop .funke{display:none}}
 .msg.ok:has(.stern-pop){overflow:visible}
-.tv-karte{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;margin:14px auto 4px;padding:10px;border:1px solid #e3e7ee;border-radius:14px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit;box-sizing:border-box}
+.tv-karte{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin:2px 0 8px;padding:4px 10px 4px 4px;border:1px solid #e3e7ee;border-radius:10px;background:#fff;text-align:left;cursor:pointer;font:inherit;font-size:.9em;line-height:1.2;color:inherit;box-sizing:border-box;min-height:36px}
 .tv-karte[hidden],body:not([data-stufe="leicht"]) .tv-karte,body.boss-kampf .tv-karte{display:none}
 .tv-karte:hover{border-color:#b9c6da}
-.tv-bild{position:relative;flex:0 0 112px;width:112px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#e9eef5}
+.tv-bild{position:relative;flex:0 0 48px;width:48px;height:27px;border-radius:6px;overflow:hidden;background:#e9eef5}
+.tv-bild .vt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.28)}.tv-bild .vt-play svg{width:14px;height:14px}
 .tv-bild img{width:100%;height:100%;object-fit:cover;display:block}
-.tv-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.tv-tx{min-width:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .tv-tx small{color:#667;font-size:.82em}
 .tv-tx b{overflow-wrap:anywhere}
 
@@ -4210,7 +4211,7 @@ function themaVideoHtml(istBoss, LK) {
   return '<button type="button" class="tv-karte" id="thema-video" data-qs-video="' + esc(LK.id) + '" aria-label="Erklärvideo ansehen: ' + esc(t) + '"><span class="tv-bild">'
     + (v.vorschaubild ? '<img src="' + esc(btMedienPfad(v.vorschaubild)) + '" alt="" loading="lazy" decoding="async" width="640" height="360">' : "")
     + '<span class="vt-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg></span></span>'
-    + '<span class="tv-tx"><small>Erklärvideo zum Thema' + (v.dauer ? ' · ' + esc(v.dauer) : '') + '</small><b>' + esc(t) + '</b></span></button>';
+    + '<span class="tv-tx"><b>Video: ' + esc(t) + '</b>' + (v.dauer ? '<small>' + esc(v.dauer) + '</small>' : '') + '</span></button>';
 }
 function drawAufgabe() {
   if (S.cur && S.cur.qs0 && typeof QS0 === "object") { QS0.zeige(qs0Host()); return; }
@@ -4229,7 +4230,7 @@ function drawAufgabe() {
     <div class="progress"><i style="width:${((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : ""}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     <div class="wir wir-aussen" id="wir-aussen">${wirSchildHtml(a.wir)}</div>
-    ${stufenWahlHtml("aufgabe")}
+    ${stufenWahlHtml("aufgabe")}${themaVideoHtml(istBoss, LK)}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : ""}">
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
       ${hilfeObenHtml(c)}
@@ -4247,7 +4248,7 @@ function drawAufgabe() {
       ${seiteHtml("Soll")}${seiteHtml("Haben")}
       <div id="fb"></div>
     </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}
-    </div>${fehlerMeldenHtml()}${themaVideoHtml(istBoss, LK)}`;
+    </div>${fehlerMeldenHtml()}`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
       ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
       : c.geprueft && istBoss && !c.ok
