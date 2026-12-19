@@ -7772,6 +7772,14 @@ function khFreigegeben(k) {
   if (!k || k.themen === null || k.themen === undefined) return alle.map(t => t.id);
   return alle.filter(t => k.themen.indexOf(t.id) >= 0).map(t => t.id);
 }
+/* Bugfix 19.12.2026: Der Umschalter „Normale Hausübung / Solo-Boss“ war in der normalen Ansicht nicht verbunden – jetzt ein Klick-Handler für beide Ansichten. */
+document.addEventListener("click", ev => {
+  const b = ev.target && ev.target.closest && ev.target.closest("[data-kh-typ]");
+  if (!b || !S.lsKH) return;
+  ev.preventDefault();
+  if (S.lsKH.hueTyp === b.dataset.khTyp) return;
+  S.lsKH.hueTyp = b.dataset.khTyp; renderKlasseHue();
+});
 function renderKlasseHue() {
   const se = S.lsKH; if (!se) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
   lsSetHubClass(true);
@@ -7837,8 +7845,6 @@ function renderKlasseHue() {
     </div>`;
     const $i = id => document.getElementById(id);
     if ($i("ls-kh-zurueck")) $i("ls-kh-zurueck").onclick = () => { S.lsKH = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
-  app().querySelectorAll("[data-kh-typ]").forEach(b => { b.onclick = () => { se.hueTyp = b.dataset.khTyp; renderKlasseHue(); }; });
-    app().querySelectorAll("[data-kh-typ]").forEach(b => { b.onclick = () => { se.hueTyp = b.dataset.khTyp; renderKlasseHue(); }; });
     BT_KLASSENBOSS.pickerBinden($i("kh-boss-picker"), bCfg, { art: "solo", onChange: () => { bCfg.link = ""; renderKlasseHue(); } });
     $i("kh-boss-erstellen").onclick = () => {
       const m = $i("kh-boss-msg");
@@ -14477,6 +14483,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     fehlerSetzen("");
     try {
       const body = { aktion: "neu" };
+      if (window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv) body.boss = 1;   // Klassen-Boss: Schülergeräte zeigen „Treffer“ (Server muss boss noch speichern/ausliefern)
       if (opts.modus === "tempo" || istLzk) { body.modus = istLzk ? "lzk" : "tempo"; body.faelle = liste; body.versuche = 1; const bs = bossStufeFuer(body.modus, opts); if (bs) body.stufe = bs; }   // versuche + fixe Stufe (ältere Server ignorieren unbekannte Felder)
       let { r, j } = await post(body, false);
       if (istLzk && (!r.ok || !j.ok) && (j.grund === "modus_ungueltig" || r.status === 400)) {
@@ -14551,6 +14558,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     }
     try {
       const body = { aktion: "neu" };
+      if (window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv) body.boss = 1;   // Klassen-Boss: Schülergeräte zeigen „Treffer“ (Server muss boss noch speichern/ausliefern)
       if (modus === "tempo" || modus === "lzk") { body.modus = modus; body.versuche = 1; const bs = bossStufeFuer(modus, opts); if (bs) body.stufe = bs; }   // 1 Versuch je Beleg + fixe Stufe (ältere Server ignorieren unbekannte Felder)
       const { r, j } = await post(body, false);
       if (!r.ok || !j.ok) {
@@ -14945,6 +14953,10 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
 /* „Neu hier?“ im Setup nicht schwebend über „Starten“ */
 body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.ls-themen-schirm) #bt-neu-blase{display:none!important}
 @media (max-width:760px){body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier:not(.in-leiste),body:has(#lehrerstart.ls-themen-schirm) #bt-neu-blase{display:none!important}}
+
+/* Hausübung-Umschalter: zwei gleich breite Knöpfe (Vorschau 19.12.2026) */
+.kh-boss-tabs{display:grid!important;grid-template-columns:1fr 1fr;width:100%;max-width:520px;box-sizing:border-box;flex-wrap:nowrap}
+.kh-boss-tab{width:100%;text-align:center;line-height:1.2;touch-action:manipulation;padding:8px 6px}
 </style>
 <script id="bt-btour-skript">
 /* „Neu hier?“ – Lehrerversion (beamer.html), Vorschau 17.12.2026.
