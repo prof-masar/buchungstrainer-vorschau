@@ -997,6 +997,23 @@ body.boss-kampf .stufen-aufgabe,body.boss-kampf #serie,body.boss-kampf #meilenst
 .boss-stufe-lab{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:#eef2f6;color:#475569;font-size:.72rem;font-weight:800;vertical-align:middle}
 .boss-start-stufen{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 20px}
 .boss-sieg-stufe{margin:-4px 0 10px!important;color:#157347!important}
+.boss-bar.duell{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:9px 10px}
+.duell-seite{display:flex;flex-direction:column;gap:4px;min-width:0}
+.duell-boss{align-items:flex-end;text-align:right}
+.duell-kopf{display:flex;align-items:center;gap:6px;min-width:0}
+.duell-name{font-weight:800;font-size:.86rem;line-height:1.15;color:#1f2a37;overflow:hidden;text-overflow:ellipsis}
+.duell-av{display:inline-grid;place-items:center;flex:none}
+.duell-av svg{display:block}
+.duell-du{border-radius:50%;background:#e3f4f1;color:#0b7a6f}
+.duell-mitte{display:flex;flex-direction:column;align-items:center;gap:3px}
+.duell-vs{font-weight:900;font-size:.8rem;color:#9a5b00;letter-spacing:.05em}
+.duell .boss-herz{width:17px;height:17px}.duell .boss-herz svg{width:17px;height:17px}
+.boss-bar.schaden .duell-ich .duell-av{animation:bosswackel .48s ease}
+.boss-bar.treffer .duell-boss .boss-bar-ico{animation:bosswackel .48s ease}
+.boss-fb.schaden{background:#fff1f2;border-color:#fecdd3}
+.boss-nl-duo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
+.boss-niederlage h1{font-size:1.3rem}
+@media (max-width:440px){.duell-name{font-size:.8rem}.duell .duell-kopf .duell-av svg,.duell .boss-bar-ico svg{width:34px;height:34px}}
 .boss-fb{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1.5px solid #fed7aa}
 .boss-fb-ico{flex:none;animation:bosswackel .55s ease .1s}
 .boss-fb-tx{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:#1f2a37;min-width:0}
@@ -3279,6 +3296,7 @@ const BOSS = (() => {
       n: reihenfolge.length,
       herzenMax: reihenfolge.length,
       herzen: reihenfolge.length,
+      spielerHerzen: 3, spielerMax: 3, letzterSchaden: false,
       richtig: 0,
       ohneTipp: true,
       themaVon,
@@ -3301,46 +3319,51 @@ const BOSS = (() => {
     }
     return s;
   }
+  function reihe(cur, max, weg) {
+    let s = "";
+    for (let i = 0; i < max; i++) {
+      const voll = i < cur, w = weg && i === cur;
+      s += '<span class="boss-herz ' + (voll ? "voll" : "leer") + (w ? " neuweg" : "") + '" data-herz="' + (voll ? "1" : "0") + '">' + HERZ_SVG
+        + (w ? '<i class="herz-funke f1"></i><i class="herz-funke f2"></i><i class="herz-funke f3"></i><i class="herz-funke f4"></i><b class="herz-minus" aria-hidden="true">-1 ♥</b>' : '') + '</span>';
+    }
+    return s;
+  }
+  function spieler() {
+    const av = (typeof AV === "object" && AV.karte) ? AV.karte() : null;
+    return av ? { name: av.name, svg: sz => '<span class="duell-av">' + AV.karteSvg(av.id, sz) + '</span>' }
+      : { name: "Du", svg: sz => '<span class="duell-av duell-du" style="width:' + sz + 'px;height:' + sz + 'px"><svg viewBox="0 0 24 24" width="' + Math.round(sz * .55) + '" height="' + Math.round(sz * .55) + '" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>' };
+  }
   function barHtml(L) {
     if (!L || !L.boss || !L.etappe || !window.BT_BOSS) return "";
-    const e = L.etappe, max = L.herzenMax || L.n || 4, cur = Math.max(0, L.herzen);
-    const besiegtJetzt = cur <= 0;
-    const pct = Math.round((cur / max) * 100);
-    const herzen = herzReihe(L, true);
-    return '<div class="boss-bar' + (L.letzterTreffer ? " treffer" : "") + (besiegtJetzt ? " besiegt" : "") + '" id="boss-bar" data-herzen="' + cur + '" data-herzen-max="' + max + '">'
-      + '<div class="boss-bar-ico">' + window.BT_BOSS.svg(e, 52, besiegtJetzt) + '</div>'
-      + '<div class="boss-bar-info">'
-      + '<div class="boss-bar-kopf"><span class="boss-bar-name">' + esc(e.monster.name) + ' <span class="boss-stufe-lab">' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</span></span><span class="boss-herzen" aria-label="Noch ' + cur + ' von ' + max + ' Herzen">' + herzen + '</span></div>'
-      + '<div class="boss-hp" role="progressbar" aria-label="Lebenspunkte des Monsters" aria-valuemin="0" aria-valuemax="' + max + '" aria-valuenow="' + cur + '"><i style="width:' + pct + '%' + (L.letzterTreffer ? ';--von:' + Math.round(((cur + 1) / max) * 100) + '%' : '') + '"' + (L.letzterTreffer ? ' class="sinkt"' : '') + '></i></div>'
-      + '<p class="boss-bar-spruch" id="boss-spruch">' + esc(L.trefferText || e.monster.spruchStart) + '</p>'
-      + '</div></div>';
+    const e = L.etappe, max = L.herzenMax, cur = Math.max(0, L.herzen), sp = spieler();
+    return '<div class="boss-bar duell' + (L.letzterTreffer ? " treffer" : "") + (L.letzterSchaden ? " schaden" : "") + '" id="boss-bar" data-herzen="' + cur + '" data-herzen-max="' + max + '" data-spieler="' + L.spielerHerzen + '">'
+      + '<div class="duell-seite duell-ich"><div class="duell-kopf">' + sp.svg(40) + '<span class="duell-name">' + esc(sp.name) + '</span></div><span class="boss-herzen" id="herzen-ich" aria-label="Deine Herzen: ' + L.spielerHerzen + ' von ' + L.spielerMax + '">' + reihe(L.spielerHerzen, L.spielerMax, L.letzterSchaden) + '</span></div>'
+      + '<div class="duell-mitte"><span class="duell-vs">VS</span><span class="boss-stufe-lab">' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</span></div>'
+      + '<div class="duell-seite duell-boss"><div class="duell-kopf"><span class="duell-name">' + esc(e.monster.name) + '</span><span class="boss-bar-ico">' + window.BT_BOSS.svg(e, 40, cur <= 0) + '</span></div><span class="boss-herzen" id="herzen-boss" aria-label="Herzen des Monsters: ' + cur + ' von ' + max + '">' + reihe(cur, max, L.letzterTreffer) + '</span></div>'
+      + '</div>';
   }
-
   function feedbackHtml(c) {
-    const L = S.lauf, e = L && L.etappe;
+    const L = S.lauf, e = L && L.etappe, sp = spieler();
+    if (c.ok) {
+      const rest = L.herzen;
+      return '<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">' + HAKEN + '<span><b>' + esc(c.lob || "Richtig gebucht!") + '</b></span></span></div>'
+        + '<div class="boss-fb" id="boss-fb" data-wer="boss">'
+        + '<span class="boss-fb-ico">' + window.BT_BOSS.svg(e, 40, rest <= 0) + '</span>'
+        + '<span class="boss-fb-tx"><b>' + (rest <= 0 ? 'Letztes Herz weg! ' + esc(e.monster.name) + ' besiegt!' : 'Volltreffer! ' + esc(e.monster.name) + ' verliert 1 Herz · noch ' + rest + ' ♥') + '</b>'
+        + '<span class="boss-herzen">' + reihe(rest, L.herzenMax, true) + '</span></span></div>';
+    }
     const loesung = '<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>' + loesungHtml(c.a, c.res && c.res.order) + '</div>'
       + (c.a.erklaerung ? '<div class="erkl"><b>Erklärung:</b> ' + esc(c.a.erklaerung) + '</div>' : '');
     const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => '<p class="hinweis-vorrat">' + esc(tx) + '</p>').join("");
-    if (c.ok) {
-      const rest = L.herzen;
-      const _t = rest <= 0
-        ? "Alle Herzen weg – du hast " + esc(e.monster.name) + " besiegt!"
-        : "Volltreffer! " + esc(e.monster.name) + " verliert 1 Herz (noch " + rest + " übrig).";
-      return '<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">' + HAKEN + '<span><b>' + esc(c.lob || "Richtig gebucht!") + '</b></span></span></div>'
-        + '<div class="boss-fb" id="boss-fb" data-herzen="' + rest + '">'
-        + '<span class="boss-fb-ico">' + window.BT_BOSS.svg(e, 40, rest <= 0) + '</span>'
-        + '<span class="boss-fb-tx"><b>' + (rest <= 0 ? 'Letztes Herz weg! ' + esc(e.monster.name) + ' besiegt!' : 'Volltreffer! ' + esc(e.monster.name) + ' verliert 1 Herz · noch ' + rest + ' ♥') + '</b>'
-        + '<span class="boss-herzen">' + herzReihe(L, true) + '</span></span></div>';
-    }
     const hinweise = konkreterHinweis(c, false).map(tx => '<p class="hinweis">' + esc(tx) + '</p>').join("");
-    if (c.bossLoesungOffen) {
-      return '<div class="msg bad" id="ergebnis" data-ok="false"><p style="margin:0 0 6px"><b>Hier ist die Lösung zum Nachschauen.</b></p>' + hinweise + vorrat
-        + '<p class="mut">Kein Problem – danach kommt ein frischer Beleg aus dieser Etappe, damit du dir das Herz holst.</p></div>' + loesung;
-    }
-    return '<div class="msg bad" id="ergebnis" data-ok="false"><b>Noch nicht ganz richtig – kein Problem!</b>' + hinweise + vorrat
-      + '<p class="mut">Bessere deinen Buchungssatz einfach gleich aus und prüf noch einmal.</p></div>';
+    const rest = L.spielerHerzen;
+    return '<div class="boss-fb schaden" id="boss-fb" data-wer="ich">'
+      + '<span class="boss-fb-ico">' + sp.svg(40) + '</span>'
+      + '<span class="boss-fb-tx"><b>' + (rest <= 0 ? 'Autsch! Dein letztes Herz ist weg.' : 'Autsch! Du verlierst 1 Herz · noch ' + rest + ' ♥') + '</b>'
+      + '<span class="boss-herzen">' + reihe(rest, L.spielerMax, true) + '</span></span></div>'
+      + '<div class="msg bad" id="ergebnis" data-ok="false"><b>Noch nicht ganz richtig.</b>' + hinweise + vorrat
+      + '<p class="mut">' + (rest > 0 ? 'Schau dir die Lösung kurz an. Danach kommt ein neuer Beleg aus dieser Etappe.' : 'Schau dir die Lösung kurz an – dann geht es gleich weiter.') + '</p></div>' + loesung;
   }
-
   function nochmalVersuchen() {
     const c = S.cur; if (!c) return;
     c.geprueft = false; c.res = null; c.ok = false; c.versuch = (c.versuch || 1) + 1;
@@ -3350,6 +3373,7 @@ const BOSS = (() => {
 
   function neuerBeleg() {
     const L = S.lauf; if (!L || !L.boss || !L.etappe) return;
+    if (L.spielerHerzen <= 0) { renderNiederlage(L); return; }
     const e = L.etappe;
     const benutzt = new Set(L.benutzt || []);
     const tid = e.themen[Math.floor(Math.random() * e.themen.length)];
@@ -3358,7 +3382,7 @@ const BOSS = (() => {
     benutzt.add(z.id);
     L.benutzt = [...benutzt];
     L.themaVon[z.id] = tid;
-    L.letzterTreffer = false;
+    L.letzterTreffer = false; L.letzterSchaden = false;
     L.trefferText = "Neuer Beleg! Zeig " + e.monster.name + ", wie er gebucht wird.";
     S.queue[S.idx] = z.id;
     renderAufgabe();
@@ -3387,7 +3411,22 @@ const BOSS = (() => {
     const n = $("#boss-sieg-nochmal"); if (n) n.onclick = () => zeigeStart(e.id);
   }
 
-  return { istDemo, besiegt, speichereSieg, loeschen, etappeOffen, karteHtml, starte: zeigeStart, barHtml, feedbackHtml, nochmalVersuchen, neuerBeleg, renderSieg };
+  function renderNiederlage(L) {
+    const e = L.etappe, sp = spieler();
+    S.cur = null; S.lauf = null;
+    document.body.classList.remove("boss-kampf");
+    app().classList.remove("qs-start");
+    app().innerHTML = '<section class="boss-sieg boss-niederlage" id="boss-niederlage" aria-label="Nochmal versuchen">'
+      + '<div class="boss-nl-duo">' + sp.svg(72) + '<span class="duell-vs">VS</span>' + window.BT_BOSS.svg(e, 84, false) + '</div>'
+      + '<div class="boss-sieg-kicker">Etappe ' + e.nr + ' · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</div>'
+      + '<h1>Diesmal war der Boss schneller – nochmal versuchen!</h1>'
+      + '<p>Du hast ' + (L.herzenMax - Math.max(0, L.herzen)) + ' von ' + L.herzenMax + ' Herzen geschafft. Jeder Versuch macht dich sicherer – beim nächsten Mal klappt es!</p>'
+      + '<div class="boss-sieg-btns"><button type="button" class="btn primary" id="boss-nl-nochmal">Nochmal kämpfen</button><button type="button" class="btn" id="boss-nl-zurueck">Zurück zum Lernweg</button></div></section>';
+    window.scrollTo(0, 0);
+    $("#boss-nl-nochmal").onclick = () => starteBoss(e.id, L.bossStufe);
+    $("#boss-nl-zurueck").onclick = () => renderStart({ oben: true });
+  }
+  return { renderNiederlage, istDemo, besiegt, speichereSieg, loeschen, etappeOffen, karteHtml, starte: zeigeStart, barHtml, feedbackHtml, nochmalVersuchen, neuerBeleg, renderSieg };
 })();
 
 /* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
@@ -4083,10 +4122,8 @@ function drawAufgabe() {
     </div>${fehlerMeldenHtml()}`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
       ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
-      : c.geprueft && istBoss && !c.ok && !c.bossLoesungOffen
-      ? `<button class="btn" id="boss-loesung">Lösung & neuer Beleg</button><button class="btn primary" id="boss-retry">Nochmal versuchen</button>`
-      : c.geprueft && istBoss && !c.ok && c.bossLoesungOffen
-      ? `<button class="btn primary" id="boss-neu">Nächster Beleg</button>`
+      : c.geprueft && istBoss && !c.ok
+      ? `<button class="btn primary" id="boss-neu">${L.spielerHerzen > 0 ? "Nächster Beleg →" : "Weiter"}</button>`
       : c.geprueft
       ? `<button class="btn primary" id="weiter">${istBoss ? (L.herzen <= 0 ? "Sieg feiern!" : "Nächster Beleg") : (S.idx + 1 < S.queue.length ? (L ? "Nächster Beleg" : "Weiter") : (L ? "Zur Übersicht" : "Zur Auswertung"))}</button>`
       : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`}</div></div>`;
@@ -4155,7 +4192,7 @@ function bindAufgabe() {
   const w = $("#weiter"); if (w) w.onclick = () => {
     if (S.lauf && S.lauf.boss) {
       if (S.lauf.herzen <= 0) { BOSS.renderSieg(S.lauf); return; }
-      S.lauf.letzterTreffer = false;
+      S.lauf.letzterTreffer = false; S.lauf.letzterSchaden = false;
       S.idx++;
       S.idx < S.queue.length ? renderAufgabe() : BOSS.renderSieg(S.lauf);
       return;
@@ -4555,14 +4592,15 @@ function pruefen() {
     if (alles) {
       L.richtig++;
       L.herzen = Math.max(0, L.herzen - 1);
-      L.letzterTreffer = true;
+      L.letzterTreffer = true; L.letzterSchaden = false;
       const spr = (L.etappe && L.etappe.monster && L.etappe.monster.treffer) || [];
       const hitIdx = Math.min(spr.length - 1, Math.max(0, (L.herzenMax - L.herzen) - 1));
       L.trefferText = L.herzen <= 0 ? (spr[spr.length - 1] || "Alle Herzen weg! Besiegt!") : (spr[hitIdx] || "Volltreffer! Ein Herz weniger.");
       if (L.herzen <= 0) BOSS.speichereSieg(L.boss, L.bossStufe);
     } else {
-      L.letzterTreffer = false;
-      L.trefferText = "Noch nicht ganz – schau dir die Hinweise an und besser gleich nach!";
+      L.letzterTreffer = false; L.letzterSchaden = true;
+      L.spielerHerzen = Math.max(0, L.spielerHerzen - 1);
+      L.trefferText = "Autsch! Du verlierst 1 Herz.";
     }
   } else if (L && belegFertig) {
     if (alles) L.richtig++;
