@@ -416,9 +416,20 @@ window.BT_KLASSENBOSS = (function () {
     return "Schüler wählen selbst";
   }
 
+  const THEMEN_NAMEN = {
+    "qs-01":"Wareneinkauf","qs-02":"Rücksendung Einkauf","qs-03":"Warenverkauf","qs-04":"Rücksendung Verkauf",
+    "qs-05":"Privatentnahme Waren","qs-06":"Bezugskosten","qs-07":"Ausgangsfrachten","qs-08":"Paketgebühren",
+    "qs-09":"Sofortrabatt","qs-10":"Lieferantenrabatt","qs-11":"Kunden-Nachlässe","qs-12":"Zahlung Lieferant",
+    "qs-13":"Zahlung Kunde","qs-14":"Kartenzahlung Kunden","qs-15":"Kartengutschrift","qs-16":"Firmenkarte",
+    "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
+    "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
+    "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+  };
   function themenTitelMap() {
-    const m = Object.create(null);
+    const m = Object.assign(Object.create(null), THEMEN_NAMEN);
     if (Array.isArray(window.BT_THEMEN)) window.BT_THEMEN.forEach(t => { m[t.id] = t.titel; });
+    if (typeof QS_KACHELN !== "undefined" && Array.isArray(QS_KACHELN)) QS_KACHELN.forEach(t => { m[t.id] = t.titel; });
     return m;
   }
 

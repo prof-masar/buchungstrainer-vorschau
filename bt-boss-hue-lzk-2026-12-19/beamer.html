@@ -15637,6 +15637,7 @@ const BVT = (() => {
     try { return new URLSearchParams(location.search).get("hue_lzk_demo") === "1"; } catch (e) { return false; }
   }
   if (!istHueLzkDemo()) return;
+  const _stHide = document.createElement("style"); _stHide.textContent = "#bt-btour-knopf,.bt-btour-blase,.neu-hier,.neu-hier-blase,[id*=\"btour\"]{display:none!important}"; document.head.appendChild(_stHide);
 
   const state = {
     tab: "hue", // "hue" | "tempo" | "lzk"

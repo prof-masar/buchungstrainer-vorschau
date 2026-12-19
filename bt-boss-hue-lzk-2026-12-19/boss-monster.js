@@ -392,7 +392,16 @@ window.BT_BOSS = (function () {
     const e = typeof etappeOderId === "string" ? nachId(etappeOderId) : etappeOderId;
     if (!e) return "";
     if (e.themenKurz) return e.themenKurz;
-    const map = {};
+    const map = Object.assign({}, {
+    "qs-01":"Wareneinkauf","qs-02":"Rücksendung Einkauf","qs-03":"Warenverkauf","qs-04":"Rücksendung Verkauf",
+    "qs-05":"Privatentnahme Waren","qs-06":"Bezugskosten","qs-07":"Ausgangsfrachten","qs-08":"Paketgebühren",
+    "qs-09":"Sofortrabatt","qs-10":"Lieferantenrabatt","qs-11":"Kunden-Nachlässe","qs-12":"Zahlung Lieferant",
+    "qs-13":"Zahlung Kunde","qs-14":"Kartenzahlung Kunden","qs-15":"Kartengutschrift","qs-16":"Firmenkarte",
+    "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
+    "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
+    "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+  });
     if (Array.isArray(window.BT_THEMEN)) window.BT_THEMEN.forEach(t => { map[t.id] = t.titel; });
     return (e.themen || []).map(id => map[id] || id).join(", ");
   }
@@ -400,7 +409,16 @@ window.BT_BOSS = (function () {
   function erstelleEigenenBoss(themenIds, belege, titel) {
     const sauber = Array.isArray(themenIds) && themenIds.length ? themenIds.slice() : EIGENER_BOSS.themen.slice();
     const n = Math.max(2, Math.min(10, parseInt(belege, 10) || 4));
-    const map = {};
+    const map = Object.assign({}, {
+    "qs-01":"Wareneinkauf","qs-02":"Rücksendung Einkauf","qs-03":"Warenverkauf","qs-04":"Rücksendung Verkauf",
+    "qs-05":"Privatentnahme Waren","qs-06":"Bezugskosten","qs-07":"Ausgangsfrachten","qs-08":"Paketgebühren",
+    "qs-09":"Sofortrabatt","qs-10":"Lieferantenrabatt","qs-11":"Kunden-Nachlässe","qs-12":"Zahlung Lieferant",
+    "qs-13":"Zahlung Kunde","qs-14":"Kartenzahlung Kunden","qs-15":"Kartengutschrift","qs-16":"Firmenkarte",
+    "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
+    "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
+    "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+  });
     if (Array.isArray(window.BT_THEMEN)) window.BT_THEMEN.forEach(t => { map[t.id] = t.titel; });
     const namen = sauber.map(id => map[id] || id);
     const kurz = namen.length <= 4 ? namen.join(", ") : namen.slice(0, 3).join(", ") + " +" + (namen.length - 3) + " weitere";
