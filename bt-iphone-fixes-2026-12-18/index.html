@@ -3734,7 +3734,7 @@ function openSheet(seite, i, art) {
       const chips = klassen.length > 1
         ? `<div class="kt-chips" id="kt-chips" role="group" aria-label="Kontenklasse filtern"><button type="button" class="kt-kchip an" data-kl="">Alle</button>${klassen.map(kl => `<button type="button" class="kt-kchip" data-kl="${kl}" aria-label="Klasse ${kl}">${kl}</button>`).join("")}</div>`
         : "";
-      h += `<div class="kt-sticky"><div class="kt-suchwrap"><input type="search" id="kt-filter" class="kt-filter" aria-label="Konto suchen" autocomplete="off" spellcheck="false" placeholder="Konto suchen: Nr. oder Name (z. B. 200, Kassa)"><button type="button" class="kt-clear" id="kt-clear" aria-label="Suche leeren">×</button></div>${chips}</div><div class="kt-liste klist" id="kt-liste">${kontoTippListe(sortiert, "", r.konto, "")}</div>`;
+      h += `<div class="kt-sticky"><div class="kt-suchwrap"><input type="search" id="kt-filter" class="kt-filter" aria-label="Konto suchen" autocomplete="off" spellcheck="false" placeholder="Konto oder Nummer suchen …"><button type="button" class="kt-clear" id="kt-clear" aria-label="Suche leeren">×</button></div>${chips}</div><div class="kt-liste klist" id="kt-liste">${kontoTippListe(sortiert, "", r.konto, "")}</div>`;
     } else {
       h += `<div class="klist">${kontoTippListe(sortiert, "", r.konto, "")}</div>`;
     }
