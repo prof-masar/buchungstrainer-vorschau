@@ -12,7 +12,7 @@ window.BT_BOSS = (function () {
       themen: ["qs-01", "qs-02", "qs-03", "qs-04"],
       belege: 4,
       monster: {
-        id: "beleg-kobold",
+        id: "beleg-kobold", artikel: "Der",
         name: "Beleg-Kobold",
         bg: "#dff5ea",
         ring: "#7fd3ab",
@@ -33,7 +33,7 @@ window.BT_BOSS = (function () {
       themen: ["qs-05", "qs-06", "qs-07", "qs-08", "qs-09", "qs-10", "qs-11"],
       belege: 5,
       monster: {
-        id: "rabatt-rabe",
+        id: "rabatt-rabe", artikel: "Der",
         name: "Rabatt-Rabe",
         bg: "#e6ecff",
         ring: "#9db4f5",
@@ -55,7 +55,7 @@ window.BT_BOSS = (function () {
       themen: ["qs-12", "qs-13", "qs-14", "qs-15", "qs-16"],
       belege: 4,
       monster: {
-        id: "karten-krake",
+        id: "karten-krake", artikel: "Die",
         name: "Karten-Krake",
         bg: "#dff4fb",
         ring: "#7ccae3",
@@ -76,7 +76,7 @@ window.BT_BOSS = (function () {
       themen: ["qs-17", "qs-18", "qs-19", "qs-20"],
       belege: 4,
       monster: {
-        id: "skonto-drache",
+        id: "skonto-drache", artikel: "Der",
         name: "Skonto-Drache",
         bg: "#ffedd8",
         ring: "#f4b17a",
@@ -97,7 +97,7 @@ window.BT_BOSS = (function () {
       themen: ["qs-22", "qs-23", "qs-24", "qs-25", "qs-26", "qs-27", "qs-28"],
       belege: 5,
       monster: {
-        id: "kassa-golem",
+        id: "kassa-golem", artikel: "Der",
         name: "Kassa-Golem",
         bg: "#efe9df",
         ring: "#c4b6a1",
@@ -119,7 +119,7 @@ window.BT_BOSS = (function () {
       themen: ["qs-29", "qs-30", "qs-31", "qs-32", "qs-33", "qs-34"],
       belege: 5,
       monster: {
-        id: "bilanz-boss",
+        id: "bilanz-boss", artikel: "Der",
         name: "Bilanz-Boss",
         bg: "#fdf1d4",
         ring: "#e8c266",
