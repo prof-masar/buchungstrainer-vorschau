@@ -992,6 +992,7 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .herz-funke.f1{--fx:-14px;--fy:-12px}.herz-funke.f2{--fx:14px;--fy:-12px;background:#f59e0b}.herz-funke.f3{--fx:-12px;--fy:12px;background:#f59e0b}.herz-funke.f4{--fx:13px;--fy:11px}
 .herz-minus{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:.78rem;font-weight:900;color:#e11d48;white-space:nowrap;opacity:0;animation:minus 1.3s ease-out .1s forwards;pointer-events:none}
 .boss-hp i.sinkt{animation:hpsinkt .7s ease .15s both}
+body.boss-kampf #sogehts-knopf,body.boss-kampf .neu-hier,body.boss-kampf .neu-hier-blase,body.boss-kampf [class*="neuhier"],body.boss-kampf [id*="neuhier"]{display:none!important}
 .boss-fb{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1.5px solid #fed7aa}
 .boss-fb-ico{flex:none;animation:bosswackel .55s ease .1s}
 .boss-fb-tx{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:#1f2a37;min-width:0}
@@ -3339,6 +3340,7 @@ const BOSS = (() => {
     const e = L.etappe;
     speichereSieg(e.id);
     S.cur = null; S.lauf = null;
+    document.body.classList.remove("boss-kampf");
     app().classList.remove("qs-start");
     app().innerHTML = '<section class="boss-sieg" id="boss-sieg" aria-label="Boss besiegt">'
       + '<div class="boss-sieg-ico">' + window.BT_BOSS.svg(e, 112, true) + '</div>'
@@ -3502,6 +3504,7 @@ function renderStart(opt) {
     testHinweisBinden();
     return;
   }
+  document.body.classList.remove("boss-kampf");
   if (VT.istOffen() && vtLiveAktiv()) VT.verlassen();  /* Live-Stunde startet: zurück zur Startseite mit der Live-Box */
   if (VT.istOffen()) { renderVideothek(); return; }
   const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker${CONFIG.fortschrittSpeichern && !(typeof FG === "object" && FG.stand && FG.stand.cid) ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
@@ -4019,6 +4022,7 @@ function drawAufgabe() {
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
   /* Aufgabenblock (Thema + Arbeitsauftrag) steht oben im weißen Buchungssatz-Kasten (Vorschau 18.12.2026); bei „Schritt 1: Zuerst rechnen“ in einer eigenen Karte darüber. */
   const istBoss = !!(L && L.boss);
+  document.body.classList.toggle("boss-kampf", istBoss);
   const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag">${istBoss ? "" : `<div class="einheit-tag"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>`}
       <div class="fall">${nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}</div>`;
