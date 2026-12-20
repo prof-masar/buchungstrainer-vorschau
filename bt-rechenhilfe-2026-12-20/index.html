@@ -590,6 +590,8 @@ footer.foot{color:var(--muted);font-size:.8rem;text-align:center;margin-top:18px
         applyBtn.textContent = "↘ " + fmtEur(res.value) + " in " + target.nr + " " + target.nm + " übernehmen";
         applyBtn.onclick = function() {
           var r = saveResult(res.value);
+          tokens = [{ type: "num", val: r, pct: false, label: fmtEur(r) }];
+          justEvaluated = true;
           applyAmountToActiveField(r);
           renderCalc(r);
         };
