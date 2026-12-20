@@ -1275,7 +1275,8 @@ html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(7
 .stufen-knoepfe{display:flex;flex:1 1 auto;min-width:0;border:1px solid #c9d2dc;border-radius:10px;overflow:hidden;background:#fff}
 .stufen-btn{flex:1 1 0;min-width:0;min-height:40px;border:0;border-left:1px solid #c9d2dc;background:#fff;color:#1d2430;font:inherit;font-size:.95rem;font-weight:600;padding:4px 6px;cursor:pointer}
 .stufen-btn:first-child{border-left:0}
-.stufen-btn.an{background:#0B5ED7;color:#fff}
+.stufen-btn.an{background:#0B5ED7;color:#fff;border-left-color:#0B5ED7;box-shadow:1px 0 0 #0B5ED7}
+.stufen-btn.an + .stufen-btn{border-left-color:#0B5ED7}
 .stufen-btn:focus-visible{outline:3px solid #f2b134;outline-offset:-3px}
 .stufen-aufgabe{margin:0 0 8px}
 .stufen-start{margin:10px 0 4px}
@@ -3313,9 +3314,9 @@ if (window.BT_BOSS && typeof window.BT_BOSS.nachId === "function" && !window.BT_
   window.BT_BOSS.dynOk = true;
 }
 /* 20.12.2026: Superboss "Buchungs-Kaiser" – Finale über alle sichtbaren Themen (Klasse: ab 5 freigegebenen Themen) */
-const BT_SUPER_MONSTER = { id: "buchungs-kaiser", artikel: "Der", name: "Buchungs-Kaiser", bg: "#fff4d6", ring: "#e0a83a", farbe: "#a16207",
-  spruchStart: "Ich kenne alle deine Themen – du auch?", spruchSieg: "Der Buchungs-Kaiser verneigt sich – du hast alles im Griff!",
-  treffer: ["Volltreffer! Der Kaiser rückt seine Krone zurecht.", "Sauber gebucht! Er wird nervös.", "Stark! Ein Herz weniger für den Kaiser.", "Fast geschafft! Die Krone wackelt.", "Letztes Herz weg! Der Buchungs-Kaiser ist besiegt!"] };
+const BT_SUPER_MONSTER = { id: "bilanz-koloss", artikel: "Der", name: "Bilanz-Koloss", bg: "#1b1029", ring: "#f5b82e", farbe: "#6b21a8",
+  spruchStart: "Hahaha! Alle deine Themen gegen mich – zeig, was du kannst!", spruchSieg: "Der Bilanz-Koloss bröckelt – du beherrschst alle Themen!",
+  treffer: ["Volltreffer! Der Koloss knurrt.", "Sauber gebucht! Seine Krone bekommt Risse.", "Stark! Die Glut in seinen Augen flackert.", "Er wankt! Noch ein Treffer …", "Letztes Herz weg! Der Bilanz-Koloss ist besiegt!"] };
 function btSuperboss() {
   const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : null;
   if (!E) return null;
@@ -3329,22 +3330,34 @@ function btSuperboss() {
   return { id: "superboss", nr: "", titel: "Alle Themen", themen: t, belege: 5, dyn: true, superboss: true, monster: BT_SUPER_MONSTER };
 }
 function btSuperSvg(sz, done) {
-  const augen = done ? '<path d="M25.5 30.5q2-2 4 0M34.5 30.5q2-2 4 0" stroke="#1f2a37" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
-    : '<circle cx="27.5" cy="30" r="1.9" fill="#1f2a37"/><circle cx="36.5" cy="30" r="1.9" fill="#1f2a37"/><circle cx="28.1" cy="29.4" r=".6" fill="#fff"/><circle cx="37.1" cy="29.4" r=".6" fill="#fff"/>';
+  const augen = done
+    ? '<path d="M23.5 30.5l5 3M28.5 30.5l-5 3M35.5 30.5l5 3M40.5 30.5l-5 3" stroke="#f5b82e" stroke-width="1.6" stroke-linecap="round"/>'
+    : '<circle cx="26" cy="32" r="4.6" fill="#ffb703" opacity=".35"/><circle cx="38" cy="32" r="4.6" fill="#ffb703" opacity=".35"/>'
+      + '<path d="M22.6 31.2l7 1.6-1.6 2.6q-3.6.4-5.4-4.2z" fill="#ffd23f" stroke="#ff8c00" stroke-width=".6"/><path d="M41.4 31.2l-7 1.6 1.6 2.6q3.6.4 5.4-4.2z" fill="#ffd23f" stroke="#ff8c00" stroke-width=".6"/>'
+      + '<rect x="26.6" y="31.6" width="1" height="3" rx=".5" fill="#7c2d12"/><rect x="36.4" y="31.6" width="1" height="3" rx=".5" fill="#7c2d12"/>';
   return '<svg class="boss-svg boss-super-svg' + (done ? ' besiegt' : '') + '" viewBox="0 0 64 64" width="' + sz + '" height="' + sz + '" aria-hidden="true" focusable="false">'
-    + '<defs><radialGradient id="bsk-glanz" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fffbea"/><stop offset="1" stop-color="#ffe3a0"/></radialGradient></defs>'
-    + '<circle cx="32" cy="32" r="30.5" fill="url(#bsk-glanz)" stroke="#d99b1e" stroke-width="2.4"/>'
-    + '<path d="M13 59c2-11 9-17 19-17s17 6 19 17" fill="#7c3aed" stroke="#5b21b6" stroke-width="1.4"/>'
-    + '<path d="M24.5 42.5l7.5 7 7.5-7" fill="#fff" stroke="#e9d5ff" stroke-width="1"/>'
-    + '<circle cx="32" cy="31" r="12" fill="#ffd9b0" stroke="#c98a5a" stroke-width="1.2"/>'
-    + '<circle cx="24.8" cy="34.5" r="2" fill="#fb7185" opacity=".45"/><circle cx="39.2" cy="34.5" r="2" fill="#fb7185" opacity=".45"/>'
+    + '<defs><radialGradient id="bko-bg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3b1d5c"/><stop offset="1" stop-color="#140a22"/></radialGradient>'
+    + '<linearGradient id="bko-kopf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b4bb3"/><stop offset="1" stop-color="#2b1645"/></linearGradient>'
+    + '<linearGradient id="bko-glut" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient></defs>'
+    + '<circle cx="32" cy="32" r="30.5" fill="url(#bko-bg)" stroke="#f5b82e" stroke-width="2.4"/>'
+    + (done ? '' : '<path d="M12 50q-3-10 3-17-1 6 3 8-2-9 5-15-1 7 3 9q1-8 6-12 5 4 6 12 4-2 3-9 7 6 5 15 4-2 3-8 6 7 3 17z" fill="url(#bko-glut)" opacity=".9"/>')
+    + '<path d="M21 25C13 22 8 14 9 5c4 7 9 11 15 14z" fill="#e8dcc0" stroke="#5c4a2e" stroke-width="1.1" stroke-linejoin="round"/>'
+    + '<path d="M43 25C51 22 56 14 55 5c-4 7-9 11-15 14z" fill="#e8dcc0" stroke="#5c4a2e" stroke-width="1.1" stroke-linejoin="round"/>'
+    + '<path d="M13 9.5l3 1.4M11.6 14l3.4.6M51 9.5l-3 1.4M52.4 14l-3.4.6" stroke="#5c4a2e" stroke-width=".9" stroke-linecap="round"/>'
+    + '<path d="M18 31Q18 18 32 17Q46 18 46 31L44.5 42Q39 50.5 32 50.5Q25 50.5 19.5 42Z" fill="url(#bko-kopf)" stroke="#120a1f" stroke-width="1.5"/>'
+    + '<path d="M19.5 42L16 45.5l5.2-.6M44.5 42l3.5 3.5-5.2-.6" fill="#2b1645" stroke="#120a1f" stroke-width="1.1" stroke-linejoin="round"/>'
+    + '<path d="M21 20.5L22.5 9.5l4 6 5.5-10 5.5 10 4-6 1.5 11z" fill="#1c1228" stroke="#f5b82e" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<path d="M32 10.5l1.8 3.2-1.8 3-1.8-3z" fill="#ef4444" stroke="#7f1d1d" stroke-width=".5"/>'
+    + '<path d="M21.5 27.5l8.5 3.2M42.5 27.5L34 30.7" stroke="#0d0716" stroke-width="2.8" stroke-linecap="round"/>'
     + augen
-    + '<path d="M28 35.5q4 3.6 8 0" stroke="#8a4b2a" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
-    + '<path d="M20 21.5l2.6-11 5.4 6 4-8.5 4 8.5 5.4-6 2.6 11z" fill="#f5b82e" stroke="#b7791f" stroke-width="1.3" stroke-linejoin="round"/>'
-    + '<rect x="20" y="19.5" width="24" height="3.6" rx="1.2" fill="#e3a21a"/>'
-    + '<circle cx="32" cy="13.6" r="1.6" fill="#e11d48"/><circle cx="23.4" cy="12.8" r="1.2" fill="#2563eb"/><circle cx="40.6" cy="12.8" r="1.2" fill="#16a34a"/>'
-    + '<rect x="37" y="45" width="13" height="10" rx="1.5" fill="#2f6f73" stroke="#1d4f52" stroke-width="1"/><path d="M39.5 48.5h8M39.5 51.5h6" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>'
-    + (done ? '<g fill="#f5b82e"><path d="M11 15l1.3 2.7 2.7 1.3-2.7 1.3L11 23l-1.3-2.7L7 19l2.7-1.3z"/><path d="M53 16l1.1 2.2 2.2 1.1-2.2 1.1L53 22.6l-1.1-2.2-2.2-1.1 2.2-1.1z"/></g>' : '')
+    + '<path d="M29.4 38.2q-.8-1 .2-1.4M34.6 38.2q.8-1-.2-1.4" stroke="#0d0716" stroke-width="1" fill="none" stroke-linecap="round"/>'
+    + (done ? '<path d="M26 44q6-3 12 0" stroke="#0d0716" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+      : '<path d="M23.5 41Q32 48.5 40.5 41Q32 44.6 23.5 41z" fill="#0d0716"/><path d="M27 42.6q5 3.6 10 0" stroke="#ff6a00" stroke-width="1" fill="none" opacity=".8"/>'
+        + '<path d="M25.4 41.6l1.8 4.6 1.4-3.6zM38.6 41.6l-1.8 4.6-1.4-3.6z" fill="#fff" stroke="#9ca3af" stroke-width=".3"/><path d="M30.2 43.4l.9 1.9.9-1.7M33.8 43.4l-.9 1.9-.9-1.7" fill="#fff"/>')
+    + '<path d="M11 61Q14 51 24 50L40 50Q50 51 53 61" fill="#241933" stroke="#f5b82e" stroke-width="1.2"/>'
+    + '<path d="M32 52.5l3.4 3.4-3.4 3.4-3.4-3.4z" fill="#f5b82e" stroke="#a16207" stroke-width=".6"/>'
+    + (done ? '<g fill="#f5b82e"><path d="M11 15l1.3 2.7 2.7 1.3-2.7 1.3L11 23l-1.3-2.7L7 19l2.7-1.3z"/><path d="M53 16l1.1 2.2 2.2 1.1-2.2 1.1L53 22.6l-1.1-2.2-2.2-1.1 2.2-1.1z"/></g>'
+      : '<g fill="#ffd23f"><circle cx="9" cy="40" r="1"/><circle cx="55" cy="38" r="1.2"/><circle cx="50" cy="26" r=".8"/><circle cx="14" cy="27" r=".8"/></g>')
     + '</svg>';
 }
 if (window.BT_BOSS && !window.BT_BOSS.superOk) {
@@ -3640,7 +3653,7 @@ const BOSS = (() => {
     let wahl = stufeLesen();
     app().classList.remove("qs-start");
     document.body.classList.remove("boss-kampf");
-    const HERZ_STUFE = e.superboss ? { leicht: 6, mittel: 5, schwer: 5 } : { leicht: 4, mittel: 3, schwer: 2 };
+    const HERZ_STUFE = e.superboss ? { leicht: 6, mittel: 5, schwer: 4 } : { leicht: 4, mittel: 3, schwer: 2 };
     const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '"><b class="stufe-name">' + t + '</b><small class="stufe-herz">' + (HERZ_STUFE[w] || 3) + ' ♥</small></button>').join("");
     app().innerHTML = '<section class="boss-sieg boss-start" id="boss-start" aria-label="Boss-Kampf vorbereiten">'
       + '<div class="boss-sieg-ico">' + window.BT_BOSS.svg(e, 104, false) + '</div>'
@@ -3683,7 +3696,7 @@ const BOSS = (() => {
     if (!plan.length) return;
     const reihenfolge = qsShuffle(plan);
     const gewStufe = hueStufeOk(stufe) || stufeLesen();
-    const spHerzen = e.superboss ? (gewStufe === "leicht" ? 6 : 5) : (gewStufe === "leicht" ? 4 : (gewStufe === "schwer" ? 2 : 3));
+    const spHerzen = e.superboss ? (gewStufe === "leicht" ? 6 : (gewStufe === "schwer" ? 4 : 5)) : (gewStufe === "leicht" ? 4 : (gewStufe === "schwer" ? 2 : 3));
     starte(reihenfolge, true, {
       boss: e.id,
       bossStufe: gewStufe,
