@@ -3282,10 +3282,31 @@ function qsStufenHtml() {
 
 /* Startdesign (Vorschau 9.12.2026): oben genau eine Hauptaktion „Weiter mit“, darüber die Hausübung (violett), darunter die Themen.
    Nur Darstellung: Freigabe-Regeln (FG.gesperrt, FG.kette), Demo und Übungslogik bleiben unverändert. Symbole sind eigene Inline-SVGs, nichts wird nachgeladen. */
+/* 20.12.2026: Teilfreigabe per Klassencode – freigegebene Themen in Lernweg-Reihenfolge als 4er-Etappen, Boss nur bei vollem Block.
+   Boss-Fortschritt hängt an der Block-Signatur "dyn:" + 4 Themen-IDs. Ohne Klasse oder bei voller Freigabe: null (6 Etappen wie bisher). */
+function btDynEtappen() {
+  const frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
+  const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : null;
+  if (!frei || !E) return null;
+  const reihe = E.reduce((r, e) => r.concat(e.themen), []);
+  const sicht = reihe.filter(id => frei.indexOf(id) >= 0 && qsKachel(id));
+  if (!sicht.length || sicht.length >= reihe.length) return null;
+  const bl = [];
+  for (let i = 0; i < sicht.length; i += 4) {
+    const t = sicht.slice(i, i + 4), n = bl.length, m = E[n % E.length];
+    bl.push(Object.assign({}, m, { id: "dyn:" + t.join("."), nr: n + 1, titel: "", themen: t, belege: 4, dyn: true }));
+  }
+  return bl;
+}
+if (window.BT_BOSS && typeof window.BT_BOSS.nachId === "function" && !window.BT_BOSS.dynOk) {
+  const alt = window.BT_BOSS.nachId;
+  window.BT_BOSS.nachId = id => (typeof id === "string" && id.indexOf("dyn:") === 0) ? ((btDynEtappen() || []).find(e => e.id === id) || null) : alt(id);
+  window.BT_BOSS.dynOk = true;
+}
 /* 20.12.2026: Etappe auf die in der Klasse freigegebenen Themen einschränken (ohne Klassenfreigabe unverändert) */
 function btKlassenEtappe(e) {
   const frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
-  if (!e || !frei || !Array.isArray(e.themen) || e.eigen) return e;
+  if (!e || !frei || !Array.isArray(e.themen) || e.eigen || e.dyn) return e;
   const t = e.themen.filter(id => frei.indexOf(id) >= 0);
   return t.length ? Object.assign({}, e, { themen: t }) : e;
 }
@@ -3333,6 +3354,8 @@ const SD = (() => {
   function gruppenKlasse() {
     const f = fg(), frei = f && f.freiListe ? f.freiListe() : null;
     if (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN))) return null;
+    const dyn = btDynEtappen();
+    if (dyn) return dyn.map(e => ({ id: e.id, nr: e.nr, titel: "", kurz: "", klasse: true, etappe: e, themen: e.themen.map(id => qsKachel(id)).filter(Boolean) }));
     return window.BT_BOSS.ETAPPEN.map(e => { const t = e.themen.filter(id => frei.indexOf(id) >= 0); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", klasse: true, etappe: Object.assign({}, e, { themen: t }), themen: t.map(id => qsKachel(id)).filter(Boolean) }; })
       .filter(g => g.themen.length);
   }
@@ -3435,7 +3458,7 @@ const SDV = (() => {
   function themenHtml(gr, akt, neu) {
     let i = 0, h = "";
     gr.forEach(g => {
-      h += `<div class="sd-etappe" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}<h3 class="sd-etappe-t">${esc(g.titel)}</h3></div>`;
+      h += `<div class="sd-etappe" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
       g.themen.forEach(k => {
         const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
         const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
