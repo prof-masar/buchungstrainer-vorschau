@@ -3489,7 +3489,7 @@ const SDV = (() => {
       box.querySelectorAll(".boss-karte").forEach(k => { const r = k.getBoundingClientRect(); y0 = Math.max(y0, r.bottom - b.top); });
       const y1 = b.height - 30;
       aus.setAttribute("d", y1 > y0 + 4 ? "M" + L.x.toFixed(1) + " " + (y0 + 4).toFixed(1) + " L" + (L.x + 0.01).toFixed(2) + " " + y1.toFixed(1) : "");
-      wo.style.left = (L.x - 80) + "px";
+      wo.style.left = Math.max(-b.left + 4, Math.min(b.width - 160, L.x - 80)) + "px";
     }
   }
   let ro = null;
