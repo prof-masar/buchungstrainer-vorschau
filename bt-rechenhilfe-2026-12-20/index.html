@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<title>Buchungstrainer · Rechen-Tipphilfe (Vorschau)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --text:#1d2430; --muted:#5d6778; --line:#e3e6eb;
+  --accent:#2f6f73; --accent-soft:#e6f1f1; --accent-dark:#24575a;
+  --soll:#2f5fb3; --soll-soft:#eaf0fb; --haben:#a4572a; --haben-soft:#f9eee6;
+  --ok:#1f8a4c; --ok-soft:#e5f5eb; --bad:#c2362f; --bad-soft:#fbeaea;
+  --radius:14px; --shadow:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+button,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 40px}
+
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{padding:12px 12px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-ico{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex:none}
+h1{font-size:1.15rem;line-height:1.2;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:.82rem;margin-top:1px}
+.pill{font-size:.78rem;font-weight:650;padding:4px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+
+/* Beispiel-Tabs */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+@media (min-width:600px){.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tab{min-height:44px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);text-align:left;font-weight:600;font-size:.88rem;line-height:1.2;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:.15s}
+.tab small{font-weight:500;font-size:.75rem;color:var(--muted)}
+.tab.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-dark)}
+.tab.active small{color:var(--accent)}
+.tab:active{transform:scale(.98)}
+
+/* Karten */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin:10px 0}
+.wir{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:10px;padding:8px 12px;font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wir b{font-weight:700}
+.einheit-tag{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.fall{font-size:1.02rem;line-height:1.55;margin:12px 0 4px}
+.inline-num{display:inline-flex;align-items:center;padding:1px 7px;margin:0 1px;border-radius:8px;border:1px solid rgba(47,111,115,.28);background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums;vertical-align:baseline;transition:.12s}
+.inline-num:active,.inline-num.flash{background:var(--accent);color:#fff;transform:scale(.96)}
+
+/* Rechenhilfe Toggle & Panel */
+.calc-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.calc-toggle{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-dark);font-weight:700;font-size:.92rem}
+.calc-toggle[aria-expanded="false"]{background:#fff;border-color:var(--line);color:var(--text)}
+.calc-toggle .chev{display:inline-block;transition:transform .15s;font-size:.8rem}
+.calc-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.calc-hint{font-size:.8rem;color:var(--muted)}
+
+.calc-panel{margin-top:10px;padding:12px;border-radius:12px;background:#f8fafb;border:1px solid #dce5e6}
+.calc-panel[hidden]{display:none}
+
+/* Rechenzeile */
+.calc-screen{background:#fff;border:1.5px solid #d2dcde;border-radius:11px;padding:10px 12px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.calc-expr{font-size:1rem;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;word-break:break-word;flex:1 1 140px}
+.calc-expr.empty{color:#8a94a3;font-weight:500;font-size:.9rem}
+.calc-live{font-size:1.15rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-live.err{color:var(--bad);font-size:.9rem;font-weight:650}
+
+.calc-sec-lbl{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:10px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+
+/* Zahlen-Chips */
+.chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.num-chip{min-height:42px;padding:6px 12px;border-radius:10px;border:1.5px solid #c6d8d9;background:#fff;color:var(--text);font-weight:700;font-size:.96rem;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:5px;transition:.12s}
+.num-chip:active{transform:scale(.96);background:var(--accent-soft);border-color:var(--accent)}
+.num-chip.helper{border-style:dashed;border-color:#b6c2cf;background:#fdfefe;color:var(--muted)}
+.num-chip.helper strong{color:var(--text)}
+.num-chip.helper small{font-size:.72rem;font-weight:600;color:var(--muted)}
+
+/* Rechenzeichen-Leiste */
+.op-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+.op-btn{min-height:44px;border-radius:10px;border:1px solid #d5dce3;background:#fff;font-size:1.15rem;font-weight:750;color:var(--text);display:flex;align-items:center;justify-content:center;transition:.12s}
+.op-btn:active{transform:scale(.96)}
+.op-btn.op{background:#eef5f5;border-color:#c6dadb;color:var(--accent-dark)}
+.op-btn.eq{background:var(--accent);border-color:var(--accent);color:#fff}
+.op-btn.util{background:#f2f4f7;color:var(--muted);font-size:.95rem;font-weight:700}
+
+/* Direkt-Übernehmen-Leiste */
+.apply-bar{margin-top:9px;display:flex;gap:8px;align-items:stretch}
+.apply-btn{flex:1;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:6px;transition:.12s}
+.apply-btn:active{transform:scale(.98)}
+.apply-btn[hidden]{display:none}
+
+/* Meine Ergebnisse */
+.mem-wrap{margin-top:10px;padding-top:8px;border-top:1px dashed #d3dedf}
+.mem-wrap[hidden]{display:none}
+.mem-chip{display:inline-flex;align-items:stretch;border-radius:10px;overflow:hidden;border:1.5px solid #b5d6c3;background:var(--ok-soft)}
+.mem-chip.pulse{animation:pulseChip .35s ease}
+@keyframes pulseChip{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+.mem-val{border:0;background:transparent;padding:7px 10px;min-height:40px;font-weight:750;font-size:.92rem;color:#145c32;font-variant-numeric:tabular-nums}
+.mem-val:active{background:rgba(31,138,76,.14)}
+.mem-use{border:0;border-left:1px solid #b5d6c3;background:#fff;padding:7px 10px;min-height:40px;font-weight:700;font-size:.82rem;color:var(--accent-dark);display:inline-flex;align-items:center;gap:3px}
+.mem-use:active{background:var(--accent-soft)}
+
+/* Buchungssatz */
+.bs-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.bs-head h2{font-size:1rem;margin:0}
+.bs-sub{font-size:.8rem;color:var(--muted)}
+.side{margin-top:12px}
+.side-h{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:.9rem;letter-spacing:.02em}
+.side-h .lbl{display:inline-flex;align-items:center;gap:8px}
+.side-h .dot{width:10px;height:10px;border-radius:3px}
+.soll .dot{background:var(--soll)} .haben .dot{background:var(--haben)}
+.soll .side-h{color:var(--soll)} .haben .side-h{color:var(--haben)}
+.brow{display:flex;gap:6px;align-items:stretch;margin-top:7px;padding:6px;border-radius:12px}
+.soll .brow{background:var(--soll-soft)} .haben .brow{background:var(--haben-soft)}
+.slot{min-height:50px;border-radius:10px;background:#fff;padding:7px 10px;font-size:.93rem;line-height:1.25;display:flex;flex-direction:column;justify-content:center}
+.slot.konto{flex:1 1 0;min-width:0;border:1px solid rgba(0,0,0,.07)}
+.slot .nr{display:block;font-weight:750;font-size:.9rem}
+.slot .nm{display:block;font-size:.82rem;color:var(--muted)}
+.amt-wrap{flex:0 0 124px;max-width:44%;display:flex;align-items:center;border-radius:10px;border:1.5px dashed #b9c1cc;background:#fff;padding:0 8px;transition:.12s}
+.amt-wrap.active{border-style:solid;border-color:var(--accent);box-shadow:0 0 0 2.5px rgba(47,111,115,.22)}
+.amt-wrap.filled{border-style:solid;border-color:#c6cfd9}
+.amt-wrap.ok{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.amt-wrap.bad{border-style:solid;border-color:var(--bad);background:var(--bad-soft)}
+.amt-input{width:100%;min-width:0;border:0;background:transparent;text-align:right;font-weight:750;font-size:.98rem;font-variant-numeric:tabular-nums;padding:10px 0;outline:none}
+.amt-input::placeholder{color:#9aa3b2;font-weight:500}
+.amt-cur{font-size:.86rem;color:var(--muted);margin-left:4px;font-weight:650;user-select:none}
+
+.sum-row{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding:8px 10px;border-radius:10px;background:#f5f7f9;font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.sum-row strong{color:var(--text)}
+.sum-row .bal-ok{color:var(--ok);font-weight:700}
+
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn{min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:650;font-size:.96rem}
+.btn:active{transform:scale(.98)}
+.btn.primary{flex:1;background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.secondary{background:#fff;color:var(--text)}
+
+.feedback{margin-top:12px;padding:11px 13px;border-radius:12px;font-size:.93rem;font-weight:600;line-height:1.4}
+.feedback[hidden]{display:none}
+.feedback.ok{background:var(--ok-soft);color:#145c32;border:1px solid #b5dfc6}
+.feedback.bad{background:var(--bad-soft);color:#8f211c;border:1px solid #ecc0be}
+
+footer.foot{color:var(--muted);font-size:.8rem;text-align:center;margin-top:18px;padding:0 8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="brand-ico" aria-hidden="true">BT</div>
+      <div>
+        <h1>Rechen-Tipphilfe</h1>
+        <div class="sub">Aufgaben ohne Beleg · ohne Taschenrechner</div>
+      </div>
+    </div>
+    <span class="pill">Vorschau · 4 Beispiele</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Beispiele wählen"></nav>
+
+  <section class="card" aria-label="Aufgabenstellung und Rechenhilfe">
+    <div class="wir">
+      <span>Wir sind: <b>Klangwerk Wien GmbH</b></span>
+      <span class="einheit-tag" id="taskTag"></span>
+    </div>
+    <p class="fall" id="taskText"></p>
+
+    <div class="calc-toggle-row">
+      <button type="button" class="calc-toggle" id="calcToggle" aria-expanded="true" aria-controls="calcPanel">
+        <span>Rechenhilfe</span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <span class="calc-hint" id="calcStatusHint">Zahlen antippen statt tippen</span>
+    </div>
+
+    <div class="calc-panel" id="calcPanel">
+      <div class="calc-screen" aria-live="polite">
+        <div class="calc-expr empty" id="calcExpr">Tippe eine Zahl aus der Angabe …</div>
+        <div class="calc-live" id="calcLive"></div>
+      </div>
+
+      <div class="calc-sec-lbl">
+        <span>Zahlen aus der Angabe</span>
+        <span>1 Tipp fügt ein</span>
+      </div>
+      <div class="chip-row" id="sourceChips"></div>
+
+      <div class="op-grid" role="group" aria-label="Rechenzeichen">
+        <button type="button" class="op-btn op" data-op="+">+</button>
+        <button type="button" class="op-btn op" data-op="−">−</button>
+        <button type="button" class="op-btn op" data-op="×">×</button>
+        <button type="button" class="op-btn op" data-op="÷">÷</button>
+        <button type="button" class="op-btn op" data-action="pct">%</button>
+        <button type="button" class="op-btn util" data-action="back" aria-label="Letzten Schritt löschen">⌫</button>
+        <button type="button" class="op-btn util" data-action="clear" aria-label="Rechenzeile leeren">C</button>
+        <button type="button" class="op-btn eq" data-action="eq">=</button>
+      </div>
+
+      <div class="apply-bar">
+        <button type="button" class="apply-btn" id="applyLiveBtn" hidden></button>
+      </div>
+
+      <div class="mem-wrap" id="memWrap" hidden>
+        <div class="calc-sec-lbl" style="margin-top:0">
+          <span>Meine Ergebnisse</span>
+          <span>Betrag = weiterrechnen · ↘ = ins Feld</span>
+        </div>
+        <div class="chip-row" id="memChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Buchungssatz">
+    <div class="bs-head">
+      <h2>Buchungssatz</h2>
+      <span class="bs-sub">Feld antippen → Ergebnis übernehmen oder eintippen</span>
+    </div>
+
+    <div class="side soll">
+      <div class="side-h"><span class="lbl"><span class="dot"></span>SOLL</span></div>
+      <div id="sollRows"></div>
+    </div>
+
+    <div class="side haben">
+      <div class="side-h"><span class="lbl"><span class="dot"></span>HABEN</span></div>
+      <div id="habenRows"></div>
+    </div>
+
+    <div class="sum-row" id="sumRow"></div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="checkBtn">Buchung prüfen</button>
+      <button type="button" class="btn secondary" id="resetBtn">Leeren</button>
+    </div>
+
+    <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+  </section>
+
+  <footer class="foot">
+    Buchungstrainer-Vorschau · Kein Tracking, keine Cookies · Kaufmännische Rundung auf 2 Nachkommastellen
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var TASKS = [
+    {
+      id: "wareneinkauf",
+      shortTitle: "1. Wareneinkauf",
+      shortSub: "Stück × Preis + USt",
+      tag: "Wareneinkauf · Ohne Beleg",
+      parts: [
+        "Einkauf bei Schallkern Audio GmbH: ",
+        { label: "12 Stück", chip: "12", val: 12 },
+        " Kopfhörer-Kabel à ",
+        { label: "35,00 €", chip: "35,00 €", val: 35 },
+        ", zuzüglich ",
+        { label: "20 %", chip: "20 %", val: 20, pct: true },
+        " USt, auf Ziel. Buche."
+      ],
+      helpers: [],
+      soll: [
+        { id: "s1", nr: "5010", nm: "HW-Einsatz", expected: 420.00 },
+        { id: "s2", nr: "2500", nm: "Vorsteuer", expected: 84.00 }
+      ],
+      haben: [
+        { id: "h1", nr: "3300", nm: "Verbindlichkeiten L+L", expected: 504.00 }
+      ]
+    },
+    {
+      id: "rabatt",
+      shortTitle: "2. Sofortrabatt",
+      shortSub: "Listenpreis − Rabatt + USt",
+      tag: "Warenverkauf mit Rabatt · Ohne Beleg",
+      parts: [
+        "Verkauf an Atemweide Yoga e.U.: Listenpreis netto ",
+        { label: "800,00 €", chip: "800,00 €", val: 800 },
+        ", ",
+        { label: "10 %", chip: "10 %", val: 10, pct: true },
+        " Sofortrabatt, zuzüglich ",
+        { label: "20 %", chip: "20 %", val: 20, pct: true },
+        " USt, auf Ziel. Buche."
+      ],
+      helpers: [],
+      soll: [
+        { id: "s1", nr: "2000", nm: "Forderungen L+L", expected: 864.00 }
+      ],
+      haben: [
+        { id: "h1", nr: "4000", nm: "HW-Erlöse", expected: 720.00 },
+        { id: "h2", nr: "3500", nm: "Umsatzsteuer", expected: 144.00 }
+      ]
+    },
+    {
+      id: "skonto",
+      shortTitle: "3. Skonto",
+      shortSub: "Brutto − Skonto & Netto",
+      tag: "Lieferantenskonto · Ohne Beleg",
+      parts: [
+        "Wir überweisen an Schallkern Audio GmbH per Bank: Eingangsrechnung ",
+        { label: "600,00 €", chip: "600,00 €", val: 600 },
+        " brutto abzüglich ",
+        { label: "2 %", chip: "2 %", val: 2, pct: true },
+        " Skonto (inkl. ",
+        { label: "20 %", chip: "20 %", val: 20, pct: true },
+        " USt). Buche die Zahlung inkl. Skonto."
+      ],
+      helpers: [
+        { chip: "1,2", hint: "USt-Faktor", val: 1.2 }
+      ],
+      soll: [
+        { id: "s1", nr: "3300", nm: "Verbindlichkeiten L+L", expected: 600.00 }
+      ],
+      haben: [
+        { id: "h1", nr: "2800", nm: "Bank", expected: 588.00 },
+        { id: "h2", nr: "5880", nm: "Lieferantenskonti", expected: 10.00 },
+        { id: "h3", nr: "2500", nm: "Vorsteuer", expected: 2.00 }
+      ]
+    },
+    {
+      id: "brutto",
+      shortTitle: "4. Brutto → Netto",
+      shortSub: "Treibstoff inkl. 20 % USt",
+      tag: "Lkw-Betriebsaufwand · Ohne Beleg",
+      parts: [
+        "Treibstoff für unseren Lkw bei Donautank GmbH: ",
+        { label: "144,00 €", chip: "144,00 €", val: 144 },
+        " brutto (inkl. ",
+        { label: "20 %", chip: "20 %", val: 20, pct: true },
+        " USt). Wir zahlen mit der Firmen-Debitkarte. Buche."
+      ],
+      helpers: [
+        { chip: "1,2", hint: "USt-Faktor", val: 1.2 }
+      ],
+      soll: [
+        { id: "s1", nr: "7320", nm: "Lkw-Betriebsaufwand", expected: 120.00 },
+        { id: "s2", nr: "2500", nm: "Vorsteuer", expected: 24.00 }
+      ],
+      haben: [
+        { id: "h1", nr: "2800", nm: "Bank", expected: 144.00 }
+      ]
+    }
+  ];
+
+  var activeTaskIdx = 0;
+  var tokens = [];
+  var justEvaluated = false;
+  var savedResults = [];
+  var values = {};
+  var activeFieldId = null;
+  var checkedState = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function round2(n) {
+    return Math.round((n + Number.EPSILON) * 100) / 100;
+  }
+
+  function fmtEur(n, withSym) {
+    if (withSym === undefined) withSym = true;
+    var s = round2(n).toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return withSym ? s + " €" : s;
+  }
+
+  function fmtInputVal(n) {
+    return round2(n).toFixed(2).replace(".", ",");
+  }
+
+  function parseDeAmount(str) {
+    if (typeof str !== "string") return NaN;
+    var cleaned = str.replace(/[€\s]/g, "").replace(/\.(?=\d{3}(?:,|$))/g, "").replace(",", ".");
+    if (!cleaned || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+    return round2(parseFloat(cleaned));
+  }
+
+  function currentTask() { return TASKS[activeTaskIdx]; }
+
+  function allFields(task) { return task.soll.concat(task.haben); }
+
+  function fieldMeta(fieldId) {
+    var list = allFields(currentTask());
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === fieldId) return list[i];
+    }
+    return null;
+  }
+
+  function evalTokens(list) {
+    if (!list.length) return { valid: false, value: null, error: null };
+    var effective = list[list.length - 1].type === "op" ? list.slice(0, -1) : list;
+    if (!effective.length || effective[0].type !== "num") return { valid: false, value: null, error: null };
+
+    var acc = effective[0].pct ? effective[0].val / 100 : effective[0].val;
+    var hasOp = false;
+
+    for (var i = 1; i < effective.length; i += 2) {
+      var opTok = effective[i];
+      var numTok = effective[i + 1];
+      if (!opTok || opTok.type !== "op" || !numTok || numTok.type !== "num") break;
+      hasOp = true;
+      var b = numTok.val;
+      var isPct = !!numTok.pct;
+
+      if (opTok.op === "+") {
+        acc = isPct ? acc * (1 + b / 100) : acc + b;
+      } else if (opTok.op === "−") {
+        acc = isPct ? acc * (1 - b / 100) : acc - b;
+      } else if (opTok.op === "×") {
+        acc = isPct ? acc * (b / 100) : acc * b;
+      } else if (opTok.op === "÷") {
+        var div = isPct ? b / 100 : b;
+        if (Math.abs(div) < 1e-12) return { valid: false, value: null, error: "Teilen durch 0 nicht möglich" };
+        acc = acc / div;
+      }
+    }
+
+    if (!Number.isFinite(acc)) return { valid: false, value: null, error: "Ungültige Rechnung" };
+    return { valid: true, hasOp: hasOp, value: round2(acc), error: null };
+  }
+
+  function pushNumber(val, label, pct) {
+    if (justEvaluated) {
+      tokens = [];
+      justEvaluated = false;
+    }
+    var last = tokens[tokens.length - 1];
+    if (last && last.type === "num") {
+      tokens[tokens.length - 1] = { type: "num", val: val, pct: !!pct, label: label };
+    } else {
+      tokens.push({ type: "num", val: val, pct: !!pct, label: label });
+    }
+    renderCalc();
+  }
+
+  function pushOp(op) {
+    justEvaluated = false;
+    if (!tokens.length) return;
+    var last = tokens[tokens.length - 1];
+    if (last.type === "op") {
+      tokens[tokens.length - 1] = { type: "op", op: op };
+    } else {
+      tokens.push({ type: "op", op: op });
+    }
+    renderCalc();
+  }
+
+  function applyPercentKey() {
+    if (!tokens.length) return;
+    var last = tokens[tokens.length - 1];
+    if (last.type === "num" && !last.pct) {
+      last.pct = true;
+      if (last.label.indexOf("%") === -1) last.label = last.label.replace(/\s*€$/, "") + " %";
+      justEvaluated = false;
+      renderCalc();
+    }
+  }
+
+  function saveResult(val) {
+    var r = round2(val);
+    var found = false;
+    for (var i = 0; i < savedResults.length; i++) {
+      if (Math.abs(savedResults[i] - r) < 0.001) { found = true; break; }
+    }
+    if (!found) savedResults.push(r);
+    return r;
+  }
+
+  function commitEquals() {
+    var res = evalTokens(tokens);
+    if (!res.valid || res.value === null) return;
+    var r = saveResult(res.value);
+    tokens = [{ type: "num", val: r, pct: false, label: fmtEur(r) }];
+    justEvaluated = true;
+    renderCalc(r);
+  }
+
+  function applyAmountToActiveField(val) {
+    var task = currentTask();
+    var fields = allFields(task);
+    if (!activeFieldId || !fieldMeta(activeFieldId)) {
+      var firstEmpty = fields.find(function(f){ return !values[f.id]; });
+      activeFieldId = (firstEmpty || fields[0]).id;
+    }
+    values[activeFieldId] = fmtInputVal(val);
+    checkedState = null;
+
+    var idx = fields.findIndex(function(f){ return f.id === activeFieldId; });
+    var nextEmpty = fields.slice(idx + 1).find(function(f){ return !values[f.id]; }) || fields.find(function(f){ return !values[f.id]; });
+    if (nextEmpty) activeFieldId = nextEmpty.id;
+
+    renderBooking();
+    renderCalc();
+  }
+
+  function renderTabs() {
+    var el = $("tabs");
+    el.innerHTML = "";
+    TASKS.forEach(function(t, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab" + (idx === activeTaskIdx ? " active" : "");
+      b.setAttribute("aria-pressed", idx === activeTaskIdx ? "true" : "false");
+      b.innerHTML = "<span>" + t.shortTitle + "</span><small>" + t.shortSub + "</small>";
+      b.addEventListener("click", function(){ selectTask(idx); });
+      el.appendChild(b);
+    });
+  }
+
+  function renderTask() {
+    var t = currentTask();
+    $("taskTag").textContent = t.tag;
+    var textEl = $("taskText");
+    textEl.innerHTML = "";
+    var chipsEl = $("sourceChips");
+    chipsEl.innerHTML = "";
+
+    t.parts.forEach(function(part) {
+      if (typeof part === "string") {
+        textEl.appendChild(document.createTextNode(part));
+      } else {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "inline-num";
+        btn.textContent = part.label;
+        btn.title = "In die Rechenhilfe übernehmen";
+        btn.addEventListener("click", function() {
+          ensureCalcOpen();
+          pushNumber(part.val, part.chip, !!part.pct);
+          btn.classList.add("flash");
+          setTimeout(function(){ btn.classList.remove("flash"); }, 160);
+        });
+        textEl.appendChild(btn);
+
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "num-chip";
+        chip.textContent = part.chip;
+        chip.addEventListener("click", function(){ pushNumber(part.val, part.chip, !!part.pct); });
+        chipsEl.appendChild(chip);
+      }
+    });
+
+    t.helpers.forEach(function(h) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "num-chip helper";
+      chip.innerHTML = "<strong>" + h.chip + "</strong><small>" + h.hint + "</small>";
+      chip.addEventListener("click", function(){ pushNumber(h.val, h.chip, false); });
+      chipsEl.appendChild(chip);
+    });
+  }
+
+  function ensureCalcOpen() {
+    var panel = $("calcPanel");
+    if (panel.hidden) {
+      panel.hidden = false;
+      $("calcToggle").setAttribute("aria-expanded", "true");
+    }
+  }
+
+  function renderCalc(pulseVal) {
+    if (pulseVal === undefined) pulseVal = null;
+    var exprEl = $("calcExpr");
+    var liveEl = $("calcLive");
+    var applyBtn = $("applyLiveBtn");
+
+    if (!tokens.length) {
+      exprEl.className = "calc-expr empty";
+      exprEl.textContent = "Tippe eine Zahl aus der Angabe …";
+      liveEl.className = "calc-live";
+      liveEl.textContent = "";
+      applyBtn.hidden = true;
+    } else {
+      exprEl.className = "calc-expr";
+      exprEl.textContent = tokens.map(function(t){ return t.type === "num" ? t.label : t.op; }).join(" ");
+      var res = evalTokens(tokens);
+      if (res.error) {
+        liveEl.className = "calc-live err";
+        liveEl.textContent = res.error;
+        applyBtn.hidden = true;
+      } else if (res.valid && res.value !== null) {
+        liveEl.className = "calc-live";
+        liveEl.textContent = "= " + fmtEur(res.value);
+        var target = fieldMeta(activeFieldId) || allFields(currentTask())[0];
+        applyBtn.hidden = false;
+        applyBtn.textContent = "↘ " + fmtEur(res.value) + " in " + target.nr + " " + target.nm + " übernehmen";
+        applyBtn.onclick = function() {
+          var r = saveResult(res.value);
+          applyAmountToActiveField(r);
+          renderCalc(r);
+        };
+      } else {
+        liveEl.className = "calc-live";
+        liveEl.textContent = "";
+        applyBtn.hidden = true;
+      }
+    }
+
+    var memWrap = $("memWrap");
+    var memChips = $("memChips");
+    if (!savedResults.length) {
+      memWrap.hidden = true;
+      memChips.innerHTML = "";
+    } else {
+      memWrap.hidden = false;
+      memChips.innerHTML = "";
+      savedResults.forEach(function(val) {
+        var box = document.createElement("div");
+        box.className = "mem-chip" + (pulseVal !== null && Math.abs(pulseVal - val) < 0.001 ? " pulse" : "");
+
+        var vBtn = document.createElement("button");
+        vBtn.type = "button";
+        vBtn.className = "mem-val";
+        vBtn.textContent = fmtEur(val);
+        vBtn.title = "Mit diesem Ergebnis weiterrechnen";
+        vBtn.addEventListener("click", function(){ pushNumber(val, fmtEur(val), false); });
+
+        var uBtn = document.createElement("button");
+        uBtn.type = "button";
+        uBtn.className = "mem-use";
+        uBtn.textContent = "↘ Feld";
+        uBtn.title = "Ins aktive Betragsfeld übernehmen";
+        uBtn.addEventListener("click", function(){ applyAmountToActiveField(val); });
+
+        box.appendChild(vBtn);
+        box.appendChild(uBtn);
+        memChips.appendChild(box);
+      });
+    }
+  }
+
+  function buildRow(field) {
+    var row = document.createElement("div");
+    row.className = "brow";
+
+    var kSlot = document.createElement("div");
+    kSlot.className = "slot konto";
+    kSlot.innerHTML = '<span class="nr">' + field.nr + '</span><span class="nm">' + field.nm + '</span>';
+
+    var wrap = document.createElement("div");
+    var cls = "amt-wrap";
+    if (field.id === activeFieldId) cls += " active";
+    if (values[field.id]) cls += " filled";
+    if (checkedState) {
+      cls += checkedState.fieldOk[field.id] ? " ok" : " bad";
+    }
+    wrap.className = cls;
+
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.inputMode = "decimal";
+    inp.autocomplete = "off";
+    inp.className = "amt-input";
+    inp.placeholder = "0,00";
+    inp.value = values[field.id] || "";
+    inp.setAttribute("aria-label", "Betrag für " + field.nr + " " + field.nm);
+    inp.dataset.fieldId = field.id;
+
+    inp.addEventListener("focus", function() {
+      if (activeFieldId !== field.id) {
+        activeFieldId = field.id;
+        updateActiveHighlight();
+        renderCalc();
+      }
+    });
+    inp.addEventListener("input", function() {
+      values[field.id] = inp.value;
+      checkedState = null;
+      $("feedback").hidden = true;
+      wrap.classList.remove("ok", "bad");
+      wrap.classList.toggle("filled", !!inp.value.trim());
+      renderSums();
+    });
+
+    var cur = document.createElement("span");
+    cur.className = "amt-cur";
+    cur.textContent = "€";
+
+    wrap.addEventListener("click", function() {
+      if (activeFieldId !== field.id) {
+        activeFieldId = field.id;
+        updateActiveHighlight();
+        renderCalc();
+      }
+    });
+
+    wrap.appendChild(inp);
+    wrap.appendChild(cur);
+    row.appendChild(kSlot);
+    row.appendChild(wrap);
+    return row;
+  }
+
+  function updateActiveHighlight() {
+    document.querySelectorAll(".amt-input").forEach(function(inp) {
+      var wrap = inp.closest(".amt-wrap");
+      if (wrap) wrap.classList.toggle("active", inp.dataset.fieldId === activeFieldId);
+    });
+  }
+
+  function renderSums() {
+    var t = currentTask();
+    function sumSide(arr) {
+      return arr.reduce(function(acc, f) {
+        var v = parseDeAmount(values[f.id] || "");
+        return acc + (Number.isFinite(v) ? v : 0);
+      }, 0);
+    }
+    var sSum = round2(sumSide(t.soll));
+    var hSum = round2(sumSide(t.haben));
+    var balanced = sSum > 0 && Math.abs(sSum - hSum) < 0.005;
+    $("sumRow").innerHTML =
+      "<span>Summe Soll: <strong>" + fmtEur(sSum) + "</strong></span>" +
+      '<span class="' + (balanced ? "bal-ok" : "") + '">Summe Haben: <strong>' + fmtEur(hSum) + "</strong>" + (balanced ? " ✓" : "") + "</span>";
+  }
+
+  function renderBooking() {
+    var t = currentTask();
+    var sEl = $("sollRows");
+    var hEl = $("habenRows");
+    sEl.innerHTML = "";
+    hEl.innerHTML = "";
+    t.soll.forEach(function(f){ sEl.appendChild(buildRow(f)); });
+    t.haben.forEach(function(f){ hEl.appendChild(buildRow(f)); });
+    renderSums();
+
+    var fb = $("feedback");
+    if (!checkedState) {
+      fb.hidden = true;
+    } else if (checkedState.allOk) {
+      var total = t.soll.reduce(function(a, f){ return a + f.expected; }, 0);
+      fb.hidden = false;
+      fb.className = "feedback ok";
+      fb.textContent = "Stark! Alle Beträge stimmen — Soll = Haben (" + fmtEur(total) + ").";
+    } else {
+      var wrongCount = Object.values(checkedState.fieldOk).filter(function(v){ return !v; }).length;
+      fb.hidden = false;
+      fb.className = "feedback bad";
+      fb.textContent = wrongCount === 1
+        ? "Fast geschafft! 1 Betrag passt noch nicht — tippe das rote Feld an und rechne kurz nach."
+        : wrongCount + " Beträge passen noch nicht oder fehlen noch. Tippe ein rotes Feld an und nutze die Rechenhilfe.";
+    }
+  }
+
+  function selectTask(idx) {
+    activeTaskIdx = idx;
+    tokens = [];
+    justEvaluated = false;
+    savedResults = [];
+    values = {};
+    checkedState = null;
+    activeFieldId = TASKS[idx].soll[0].id;
+    renderTabs();
+    renderTask();
+    renderBooking();
+    renderCalc();
+  }
+
+  $("calcToggle").addEventListener("click", function() {
+    var panel = $("calcPanel");
+    var open = panel.hidden;
+    panel.hidden = !open;
+    $("calcToggle").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  document.querySelectorAll(".op-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var op = btn.dataset.op;
+      var action = btn.dataset.action;
+      if (op) pushOp(op);
+      else if (action === "pct") applyPercentKey();
+      else if (action === "back") {
+        tokens.pop();
+        justEvaluated = false;
+        renderCalc();
+      } else if (action === "clear") {
+        tokens = [];
+        justEvaluated = false;
+        renderCalc();
+      } else if (action === "eq") {
+        commitEquals();
+      }
+    });
+  });
+
+  $("checkBtn").addEventListener("click", function() {
+    var fields = allFields(currentTask());
+    var fieldOk = {};
+    var allOk = true;
+    fields.forEach(function(f) {
+      var parsed = parseDeAmount(values[f.id] || "");
+      var ok = Number.isFinite(parsed) && Math.abs(parsed - f.expected) < 0.005;
+      fieldOk[f.id] = ok;
+      if (!ok) allOk = false;
+    });
+    checkedState = { fieldOk: fieldOk, allOk: allOk };
+    renderBooking();
+  });
+
+  $("resetBtn").addEventListener("click", function() {
+    tokens = [];
+    justEvaluated = false;
+    savedResults = [];
+    values = {};
+    checkedState = null;
+    activeFieldId = currentTask().soll[0].id;
+    renderBooking();
+    renderCalc();
+  });
+
+  selectTask(0);
+})();
+</script>
+</body>
+</html>
