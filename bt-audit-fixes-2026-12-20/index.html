@@ -820,6 +820,9 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .hilfzeile .hilfknopf{flex:1 1 0;min-width:0;width:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;padding:8px 10px;border-radius:12px;font-weight:700;text-align:left;line-height:1.25}
 .hilfzeile .tippmore{border:1.5px solid #f0d58a;background:var(--tipp-soft);color:var(--tipp)}
 .hilfzeile .hk-haupt{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
+.hilfzeile .tippmore.an{background:#f7d77a;border-color:#d9a92c;color:#5a3d00;box-shadow:inset 0 0 0 1px #d9a92c}
+.tipp-naechster{margin-top:6px;min-height:40px;width:auto}
+body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{display:none!important}
 .hilfzeile .tippmore .bulb{width:20px;height:20px;flex:0 0 auto}
 .hilfzeile .tippmore .small{flex-basis:100%;font-size:.8rem;font-weight:500;line-height:1.3}
 .sogehts-knopf{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -1489,7 +1492,7 @@ header.top .top-zeile .vt-kopfknopf{position:static;margin-left:auto}
 .hilfzeile .hk-haupt{flex:0 1 auto;justify-content:center}
 .hilfzeile .hk-video{border:1.5px solid #b9d3ea;background:#eef5fc;color:#1f4f7a;font-weight:700;cursor:pointer}
 .hilfzeile .hk-video .hkv-ico{flex:0 0 auto}
-.hk-video[hidden],body:not([data-stufe="leicht"]) .hk-video,body.boss-kampf .hk-video{display:none!important}
+.hk-video[hidden],body[data-stufe="schwer"] .hk-video,body.boss-kampf .hk-video{display:none!important}
 body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.boss-kampf .hilfzeile,body.boss-kampf .hk-hinweis{display:none!important}
 .hk-hinweis{margin:4px 2px 0;font-size:.8rem}
 .hilfzeile .hilfknopf{flex:1 1 auto;min-width:max-content;gap:5px}
@@ -4249,7 +4252,7 @@ function impressumKontaktFuss() {
 }
 new MutationObserver(() => impressumKontaktFuss()).observe(document.getElementById("app"), { childList: true, subtree: true });
 /* Erklärvideo zum aktuellen Thema ganz unten beim normalen Üben (Vorschau 19.12.2026): nur in Stufe Leicht, nur mit passendem Video, nicht im Boss-Kampf, nicht während einer Live-Stunde. */
-function themaVideoErlaubt() { try { return stufeLesen() === "leicht" && !vtLiveAktiv() && !document.body.classList.contains("boss-kampf"); } catch (e) { return false; } }
+function themaVideoErlaubt() { try { return stufeLesen() !== "schwer" && !vtLiveAktiv() && !document.body.classList.contains("boss-kampf"); } catch (e) { return false; } }
 function themaVideoHtml(istBoss, LK) {
   if (istBoss || !LK || vtLiveAktiv()) return "";
   const v = qsVideo(LK); if (!v) return "";
@@ -4363,6 +4366,7 @@ function bindAufgabe() {
   const p = $("#pruefen"); if (p) p.onclick = () => { if (bereit()) pruefen(); };
   if (S.cur.rz) bindRechenzeile();
   app().querySelectorAll("[data-tipp]").forEach(b => b.onclick = naechsterTipp);
+  app().querySelectorAll("[data-tipp-toggle]").forEach(b => b.onclick = () => { const c = S.cur; if (!c || c.geprueft) return; if (!c.tipps) { naechsterTipp(); return; } c.tippBlockZu = !c.tippBlockZu; drawKeepScroll(); });
   app().querySelectorAll("#tipps details").forEach(d => d.addEventListener("toggle", () => { S.cur.tippZu[d.dataset.stufe] = !d.open; }));
   const w = $("#weiter"); if (w) w.onclick = () => {
     if (S.lauf && S.lauf.boss) {
@@ -4477,7 +4481,7 @@ function bereit() {
 }
 function naechsterTipp() {
   const c = S.cur; if (c.geprueft || c.tipps >= 3) return;
-  c.tipps++;
+  c.tipps++; c.tippBlockZu = false;
   if (typeof AV === "object" && AV.nachTipp) AV.nachTipp();
   if (typeof KL === "object" && KL.imLzk && KL.imLzk()) KL.versuch(c.a.id, "tipp", false, "");
   drawKeepScroll();
@@ -4500,15 +4504,16 @@ function soGehtsKnopfHtml(c) {
 }
 function tippKnopfHtml() {
   const c = S.cur, n = c.tipps;
-  if (c.geprueft || n >= 3) return "";
+  if (c.geprueft) return "";
   const lzk = typeof KL === "object" && KL.imLzk && KL.imLzk();
   const hinweis = lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 && !S.lauf ? "Richtig mit Tipp = ½ Punkt" : "");
   tippKnopfHtml.hinweis = hinweis;
-  return `<button type="button" class="hilfknopf tippmore" data-tipp aria-label="${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}"><span class="hk-haupt">${BULB}<span>${n === 0 ? "Tipp" : `Tipp ${n + 1}/3`}</span></span></button>`;
+  const offen = n > 0 && !c.tippBlockZu;
+  return `<button type="button" class="hilfknopf tippmore${offen ? " an" : ""}" data-tipp-toggle aria-expanded="${offen}" aria-controls="tipps" aria-label="${offen ? "Tipps einklappen" : "Tipp anzeigen"}"><span class="hk-haupt">${BULB}<span>Tipp</span></span></button>`;
 }
 function tippListeHtml() {
   const c = S.cur, a = c.a, n = c.tipps;
-  if (!n) return "";
+  if (!n || c.tippBlockZu) return "";
   const e = EINHEITEN.find(x => x.nr === a.einheit);
   const lzk = typeof KL === "object" && KL.imLzk && KL.imLzk();
   const konten = [...new Set(a.loesung.map(l => l.konto))].sort(kontoSort);
@@ -4523,6 +4528,7 @@ function tippListeHtml() {
   ];
   let h = typeof KL === "object" ? KL.zahlHtml(c) : "";
   for (let i = 0; i < n; i++) h += `<details class="tipp" data-stufe="${i + 1}" ${c.tippZu[i + 1] ? "" : "open"}><summary>${BULB}${st[i][0]}</summary><div class="tbody">${st[i][1]}</div></details>`;
+  if (n < 3 && !c.geprueft) h += `<button type="button" class="tippmore tipp-naechster" data-tipp aria-label="Nächster Tipp (${n + 1} von 3)">${BULB}<span>Nächster Tipp (${n + 1}/3)</span></button>`;
   return h;
 }
 function soGehtsText() {
@@ -4530,7 +4536,7 @@ function soGehtsText() {
   const ohne = S.lauf && S.lauf.wort === "Aufgabe" && c && !qsHatBeleg(c.a);
   return (ohne ? "Lies zuerst die Aufgabe" : "Lies zuerst den Beleg") + SOGEHTS_TEXT.slice("Lies zuerst den Beleg".length);
 }
-/* 3er-Hilfeleiste über dem Beleg (Vorschau 19.12.2026): Video (nur Leicht, mit Video, ohne Live-Stunde) · So geht’s · Tipp. Schwer: keine Leiste. */
+/* 3er-Hilfeleiste über dem Beleg (Vorschau 19.12.2026): Video (Leicht und Mittel, mit Video, ohne Live-Stunde) · So geht’s · Tipp. Schwer: keine Leiste. */
 function videoKnopfHtml(c) {
   try {
     const L = S.lauf; if (!c || c.qs0 || !L || L.boss || vtLiveAktiv()) return "";
