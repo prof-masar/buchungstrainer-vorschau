@@ -976,6 +976,9 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 .sd-weg path{fill:none;stroke-linecap:round}
 .sd-weg-zu{stroke:#d6dce3;stroke-width:4;stroke-dasharray:2 10}
 .sd-weg-auf{stroke:var(--sd);stroke-width:6;opacity:.85}
+.sd-weg-aus{stroke:url(#sd-nebel-fade);stroke-width:4;stroke-dasharray:2 10}
+.sd-weg-box.sd-teil{padding-bottom:96px}
+.sd-wolke{position:absolute;bottom:0;width:160px;height:70px;pointer-events:none}
 .sd-etappe{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;margin:26px 0 10px;padding:0 2px}
 .sd-etappe:first-child{margin-top:10px}
 .sd-etappe-nr{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sd);background:var(--bg);padding-right:2px;flex:none}
@@ -3468,7 +3471,7 @@ const SDV = (() => {
       /* 20.12.2026: im Klassen-Lernweg Boss nur, wenn mindestens so viele Themen freigegeben sind, wie der Boss Belege hat */
       if (g.etappe && typeof BOSS === "object" && (!g.klasse || g.themen.length >= (g.etappe.belege || 4))) h += BOSS.karteHtml(g.etappe);
     });
-    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div></section>`;
   }
   /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
   function weg() {
@@ -3480,6 +3483,14 @@ const SDV = (() => {
     let letzte = -1; pkt.forEach((p, j) => { if (p.auf) letzte = j; });
     svg.querySelector(".sd-weg-zu").setAttribute("d", pfad(pkt));
     svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfad(pkt.slice(0, letzte + 1)) : "");
+    const aus = svg.querySelector(".sd-weg-aus"), wo = box.querySelector(".sd-wolke");
+    if (aus && wo && pkt.length) {
+      const L = pkt[pkt.length - 1]; let y0 = L.y;
+      box.querySelectorAll(".boss-karte").forEach(k => { const r = k.getBoundingClientRect(); y0 = Math.max(y0, r.bottom - b.top); });
+      const y1 = b.height - 30;
+      aus.setAttribute("d", y1 > y0 + 4 ? "M" + L.x.toFixed(1) + " " + (y0 + 4).toFixed(1) + " L" + (L.x + 0.01).toFixed(2) + " " + y1.toFixed(1) : "");
+      wo.style.left = (L.x - 80) + "px";
+    }
   }
   let ro = null;
   function nachRender() {
