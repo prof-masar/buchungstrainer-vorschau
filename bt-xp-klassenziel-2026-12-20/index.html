@@ -1637,7 +1637,9 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 
 /* 20.12.2026: XP-Rangsystem, +XP-Badge, Rang-Up-Banner & Gemeinsames Klassenziel / Faires Klassen-Highlight */
 .sd-med-blitz{fill:var(--ms)}
-.sd-rang-sum{display:inline-flex;align-items:center;gap:3px;font-weight:800;color:#8a4f00;background:#fff5d6;border:1px solid #f2d58b;border-radius:999px;padding:1px 8px;margin-right:4px;font-size:.82rem}
+.sd-rang-noch{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:.84rem;color:#4a5465}
+.sd-rang-sum{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#8a4f00;background:#fff5d6;border:1px solid #f2d58b;border-radius:999px;padding:2px 9px;font-size:.82rem}
+.sd-rang-sterne{display:inline-flex;align-items:center;gap:3px;font-weight:800;color:#8a5a00;background:#fffbeb;border:1px solid #f0d78c;border-radius:999px;padding:2px 9px;font-size:.82rem;white-space:nowrap}
 .xp-toast{position:fixed;top:64px;right:16px;z-index:66;pointer-events:none;display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;background:#1e4d50;color:#fff7d6;font-weight:800;font-size:.9rem;box-shadow:0 6px 20px rgba(20,30,50,.22);border:1.5px solid #f5c344;animation:xpAuf 1.75s ease-out forwards}
 @keyframes xpAuf{0%{opacity:0;transform:translateY(10px) scale(.92)}14%{opacity:1;transform:translateY(0) scale(1)}78%{opacity:1;transform:translateY(-8px) scale(1)}100%{opacity:0;transform:translateY(-18px) scale(.97)}}
 .rang-up-banner{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:68;width:min(92vw,440px);pointer-events:none}
@@ -1650,31 +1652,33 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 .rang-up-sub{font-size:.82rem;color:#e4f3f3;margin:0}
 .rang-up-zu{flex:0 0 36px;width:36px;height:36px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .rang-up-zu:hover,.rang-up-zu:focus-visible{background:rgba(255,255,255,.24);outline:2px solid #fff;outline-offset:2px}
-.kz-karte{background:#fff;border-radius:20px;padding:15px 16px;margin:8px 0 12px;border:1px solid #e4ebf2;box-shadow:0 1px 2px rgba(20,30,50,.04),0 8px 22px rgba(20,30,50,.05);display:grid;gap:14px}
-.kz-kicker{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2f6f73;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.kz-demo-pill{font-size:.68rem;font-weight:700;text-transform:none;letter-spacing:0;background:#eef5f5;color:#24575a;border-radius:999px;padding:2px 8px}
-.kz-ziel-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:5px 0 6px}
-.kz-ziel-zahl{font-size:1.12rem;font-weight:800;color:#1b2838}
-.kz-ziel-meta{font-size:.82rem;font-weight:700;color:#2f6f73;background:#eef7f6;border-radius:999px;padding:2px 9px}
-.kz-balken{height:10px;border-radius:999px;background:#eaf0f4;overflow:hidden;margin:0 0 6px}
+.kz-karte{background:#fff;border-radius:18px;padding:12px 14px;margin:8px 0 12px;border:1px solid #e4ebf2;box-shadow:0 1px 2px rgba(20,30,50,.04),0 6px 18px rgba(20,30,50,.045);display:grid;gap:10px}
+.kz-kicker{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2f6f73;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kz-ziel-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.kz-ziel-zahl{font-size:1.04rem;font-weight:800;color:#1b2838;white-space:nowrap}
+.kz-bosse{display:inline-flex;align-items:center;gap:5px}
+.kz-boss-dot{position:relative;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px}
+.kz-boss-dot svg{width:18px;height:18px;display:block}
+.kz-boss-dot.besiegt{background:linear-gradient(135deg,#fff3c4,#f6c84c);border:1.5px solid #d4940a;color:#5a3700;box-shadow:0 1px 3px rgba(180,120,0,.18)}
+.kz-boss-dot.besiegt::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:#1e9b64;color:#fff;font-size:8.5px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;line-height:1}
+.kz-boss-dot.offen{background:#f1f5f9;border:1.5px dashed #cbd5e1;color:#94a3b8;opacity:.62}
+.kz-balken{height:8px;border-radius:999px;background:#eaf0f4;overflow:hidden;margin:0}
 .kz-balken i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2f6f73,#28a07a);transition:width .3s ease}
-.kz-beitrag{margin:0;font-size:.84rem;color:#4a5465}
+.kz-beitrag{margin:5px 0 0;font-size:.78rem;color:#526071}
 .kz-beitrag b{color:#1d4f52}
-.kz-hl{border-top:1px solid #edf2f7;padding-top:12px;display:flex;flex-direction:column;gap:8px}
-.kz-hl-zeile{display:flex;align-items:center;gap:11px;min-width:0}
-.kz-hl-av{flex:0 0 46px;width:46px;height:46px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#eef4f8;border:2px solid #dbe7ee}
-.kz-hl-av svg{width:46px;height:46px;display:block}
-.kz-hl-tx{flex:1;min-width:0;font-size:.9rem;line-height:1.35;color:#1f2937}
-.kz-hl-tx b{color:#163f43}
-.kz-hl-fuss{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.kz-hl-runde{font-size:.76rem;color:#5c6878}
-.kz-hl-btn{appearance:none;border:1px solid #cfdbe4;background:#f7fafc;color:#1e4d50;border-radius:999px;padding:5px 12px;min-height:34px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
-.kz-hl-btn:hover,.kz-hl-btn:focus-visible{background:#eaf4f4;border-color:#2f6f73;outline:none}
-@media (min-width:860px){.kz-karte{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:center;padding:16px 20px}.kz-hl{border-top:0;border-left:1px solid #edf2f7;padding-top:0;padding-left:20px}}
+.kz-news{background:#fdfaf2;border:1px solid #e6dcc3;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.kz-news-kopf{display:flex;align-items:center;gap:6px;font-size:.69rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#6e5832;border-bottom:1px solid #ece2ca;padding-bottom:5px}
+.kz-news-kopf svg{width:14px;height:14px;flex:0 0 14px;color:#8a6b35}
+.kz-news-zeile{display:flex;align-items:center;gap:10px;min-width:0}
+.kz-news-av{flex:0 0 42px;width:42px;height:42px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid #dfd3b5;box-shadow:0 1px 2px rgba(90,70,30,.08)}
+.kz-news-av svg{width:42px;height:42px;display:block}
+.kz-news-tx{flex:1;min-width:0;font-size:.89rem;line-height:1.34;color:#2c2519}
+.kz-news-tx b{color:#1d4649}
+@media (min-width:860px){.kz-karte{grid-template-columns:minmax(0,1.08fr) minmax(0,.95fr);gap:16px;align-items:center;padding:13px 16px}}
 @media (prefers-reduced-motion:reduce){.xp-toast,.rang-up-box{animation:none}.kz-balken i{transition:none}}
 html.bf-ruhig .xp-toast,html.bf-ruhig .rang-up-box{animation:none}
 html.bf-kontrast .rang-up-box{background:#000;color:#fff;border:2px solid #fff}
-html.bf-kontrast .kz-karte{border:2px solid #111}
+html.bf-kontrast .kz-karte,html.bf-kontrast .kz-news{border:2px solid #111;background:#fff}
 
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
@@ -3618,17 +3622,16 @@ const SDV = (() => {
     return `<svg class="sd-med" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><path class="sd-med-band" d="M20 46l-6 24 10-5 6 7 2-24zM44 46l6 24-10-5-6 7-2-24z"/><circle class="sd-med-r" cx="32" cy="30" r="26"/><circle class="sd-med-i" cx="32" cy="30" r="20"/><path class="sd-med-blitz" d="M35 16L22 32h9l-2 12 13-16h-9l2-12z"/></svg>`;
   }
   const kopfHtml = (akt) => {
-    const st = MOT.stand(), R = MOT.RAENGE, xp = st.xp || 0, i = MOT.rangIndex(st), naechster = R[i + 1] ? MOT.rangAb(i + 1) : null;
+    const st = MOT.stand(), R = MOT.RAENGE, xp = st.xp || 0, sterne = st.summe || 0, i = MOT.rangIndex(st), naechster = R[i + 1] ? MOT.rangAb(i + 1) : null;
     const von = MOT.rangAb(i), bis = naechster === null ? von : naechster;
     const anteil = naechster === null ? 1 : Math.max(0, Math.min(1, (xp - von) / Math.max(1, bis - von)));
-    const fehlt = naechster === null ? 0 : Math.max(0, naechster - xp);
-    const text = naechster === null ? "Höchster Rang erreicht!" : `Noch ${fehlt} XP bis <b>${esc(R[i + 1].name)}</b>`;
+    const xpText = naechster === null ? `⚡ ${xp} XP · Höchster Rang` : `⚡ ${xp} / ${bis} XP`;
     return `<section class="sd-spieler" aria-label="Dein Rang und Weiterlernen">
       ${(() => { const av = (typeof AV === "object" && AV.karte) ? AV.karte() : null;
         return av ? `<div class="sd-rang sd-rang-av" id="sd-rang" data-rang="${i}"><div class="sd-av" aria-hidden="true"><span class="sd-av-bild">${AV.karteSvg(av.id, 64)}</span><span class="sd-av-med">${medaille(i)}</span></div><div class="sd-rang-tx"><p class="sd-av-name"><b>${esc(av.name)}</b> <span>· ${esc(av.hinweis)}</span></p><small>Dein Rang</small><b id="sd-rang-name">${esc(R[i].name)}</b>`
           : `<div class="sd-rang" id="sd-rang" data-rang="${i}">${medaille(i)}<div class="sd-rang-tx"><small>Dein Rang</small><b id="sd-rang-name">${esc(R[i].name)}</b>`; })()}
         <div class="sd-balken" id="sd-rang-balken" role="progressbar" aria-label="Fortschritt zum nächsten Rang" aria-valuemin="${von}" aria-valuemax="${bis}" aria-valuenow="${xp}"><i style="width:${(anteil * 100).toFixed(1)}%"></i></div>
-        <p class="sd-rang-noch" id="sd-rang-noch"><span class="sd-rang-sum" id="sd-rang-xp">⚡ ${xp} XP</span> · ${text}</p></div></div>
+        <p class="sd-rang-noch" id="sd-rang-noch"><span class="sd-rang-sum" id="sd-rang-xp">${xpText}</span><span class="sd-rang-sterne" id="sd-rang-sterne" title="Gesammelte Themen-Sterne" aria-label="${sterne} gesammelte Themen-Sterne">★ ${sterne}</span></p></div></div>
       ${akt ? SD.weiterKnopf(akt) : ""}</section>`;
   };
   function reihenTeilen(liste) {
@@ -7752,10 +7755,10 @@ const MOT = (() => {
   function rangKarteLiveAktualisieren() {
     const card = document.getElementById("sd-rang");
     if (!card) return;
-    const xp = M.xp || 0, i = rangIndex({ xp }), naechster = RAENGE[i + 1] ? rangAb(i + 1) : null;
+    const xp = M.xp || 0, sterne = UEBUNG.reduce((a, k) => a + thema(k).sterne, 0);
+    const i = rangIndex({ xp }), naechster = RAENGE[i + 1] ? rangAb(i + 1) : null;
     const von = rangAb(i), bis = naechster === null ? von : naechster;
     const anteil = naechster === null ? 1 : Math.max(0, Math.min(1, (xp - von) / Math.max(1, bis - von)));
-    const fehlt = naechster === null ? 0 : Math.max(0, naechster - xp);
     card.dataset.rang = String(i);
     const nm = document.getElementById("sd-rang-name"); if (nm) nm.textContent = RAENGE[i].name;
     const bk = document.getElementById("sd-rang-balken");
@@ -7767,8 +7770,8 @@ const MOT = (() => {
     }
     const noch = document.getElementById("sd-rang-noch");
     if (noch) {
-      const text = naechster === null ? "Höchster Rang erreicht!" : ("Noch " + fehlt + " XP bis <b>" + esc(RAENGE[i + 1].name) + "</b>");
-      noch.innerHTML = '<span class="sd-rang-sum" id="sd-rang-xp">⚡ ' + xp + ' XP</span> · ' + text;
+      const xpText = naechster === null ? ("⚡ " + xp + " XP · Höchster Rang") : ("⚡ " + xp + " / " + bis + " XP");
+      noch.innerHTML = '<span class="sd-rang-sum" id="sd-rang-xp">' + xpText + '</span><span class="sd-rang-sterne" id="sd-rang-sterne" title="Gesammelte Themen-Sterne" aria-label="' + sterne + ' gesammelte Themen-Sterne">★ ' + sterne + '</span>';
     }
   }
   function xpDazu(betrag, quelle, info) {
@@ -7801,7 +7804,7 @@ const MOT = (() => {
   return { ZIEL, RAENGE, rangAb, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, xp: () => M.xp || 0, xpDazu, videoXp, hatVideoXp, rangUpZu, get M() { return M; }, get T() { return T; } };
 })();
 
-/* ---------- Gemeinsames Klassenziel & faires Klassen-Highlight (Klassenmodus; Vorschau-Demo via ?demo_klasse=1) ---------- */
+/* ---------- Gemeinsames Klassenziel & Klassen-News (Klassenmodus; Vorschau-Demo via ?demo_klasse=1) ---------- */
 const KZ = (() => {
   const DEMO_PARAM = (() => { try { return new URLSearchParams(location.search).get("demo_klasse") === "1"; } catch (e) { return false; } })();
   const ZIEL_XP = 600, ZIEL_BOSSE = 5;
@@ -7813,6 +7816,8 @@ const KZ = (() => {
     { avatarId: "schlaue-eule", name: "Schlaue Eule", text: "hat ein Erklärvideo geschaut und 3 Sterne geholt!" },
     { avatarId: "kluger-luchs", name: "Kluger Luchs", text: "hat den Beleg-Golem besiegt!" }
   ];
+  const NEWS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>';
+  const BOSS_HEAD_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 7 3.2 3.4 8 5.2A7.5 7.5 0 0 1 12 4c1.4 0 2.8.4 4 1.2l4.8-1.8L19 7a7 7 0 0 1 1.5 4.4c0 4.5-3.6 8.1-8.5 8.1S3.5 15.9 3.5 11.4A7 7 0 0 1 5 7Z"/><circle cx="9.2" cy="11.4" r="1.4" fill="#fff"/><circle cx="14.8" cy="11.4" r="1.4" fill="#fff"/><path d="M9 15.2c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
   function aktiv() {
     if (DEMO_PARAM) return true;
     return !!(typeof FG === "object" && FG.stand && (FG.stand.cid > 0 || FG.stand.demo));
@@ -7856,21 +7861,7 @@ const KZ = (() => {
     }
     return liste;
   }
-  function sicherstellen(st) {
-    const pool = poolVon(st);
-    const gueltigIds = new Set(pool.map(x => x.avatarId));
-    st.bereitsGezeigt = st.bereitsGezeigt.filter(id => gueltigIds.has(id));
-    if (!st.aktuellId || !gueltigIds.has(st.aktuellId)) {
-      const erster = pool[0];
-      st.aktuellId = erster ? erster.avatarId : "";
-      if (st.aktuellId && !st.bereitsGezeigt.includes(st.aktuellId)) st.bereitsGezeigt.push(st.aktuellId);
-      speichern(st);
-    }
-    return { pool, aktuell: pool.find(x => x.avatarId === st.aktuellId) || pool[0] };
-  }
-  function naechstes() {
-    const st = laden();
-    const pool = poolVon(st);
+  function naechstesIn(st, pool) {
     if (!pool.length) return null;
     const gueltigIds = new Set(pool.map(x => x.avatarId));
     st.bereitsGezeigt = st.bereitsGezeigt.filter(id => gueltigIds.has(id));
@@ -7882,6 +7873,38 @@ const KZ = (() => {
     const wahl = offen[0];
     st.aktuellId = wahl.avatarId;
     st.bereitsGezeigt.push(wahl.avatarId);
+    return wahl;
+  }
+  let seiteGedreht = false;
+  function sicherstellen(st) {
+    const pool = poolVon(st);
+    const gueltigIds = new Set(pool.map(x => x.avatarId));
+    st.bereitsGezeigt = st.bereitsGezeigt.filter(id => gueltigIds.has(id));
+    if (!st.aktuellId || !gueltigIds.has(st.aktuellId)) {
+      const erster = pool[0];
+      st.aktuellId = erster ? erster.avatarId : "";
+      if (st.aktuellId && !st.bereitsGezeigt.includes(st.aktuellId)) st.bereitsGezeigt.push(st.aktuellId);
+      speichern(st);
+      seiteGedreht = true;
+    } else if (!seiteGedreht) {
+      seiteGedreht = true;
+      try {
+        const sk = key() + ":visit";
+        if (sessionStorage.getItem(sk)) {
+          naechstesIn(st, pool);
+          speichern(st);
+        } else {
+          sessionStorage.setItem(sk, "1");
+        }
+      } catch (e) { }
+    }
+    return { pool, aktuell: pool.find(x => x.avatarId === st.aktuellId) || pool[0] };
+  }
+  function naechstes() {
+    const st = laden();
+    const pool = poolVon(st);
+    const wahl = naechstesIn(st, pool);
+    if (!wahl) return null;
     speichern(st);
     aktualisieren();
     return wahl;
@@ -7903,48 +7926,56 @@ const KZ = (() => {
     aktualisieren();
   }
   function avSvg(avatarId) {
-    if (window.BT_AVATARE && typeof window.BT_AVATARE.svg === "function") return window.BT_AVATARE.svg(avatarId, 46);
-    return '<span aria-hidden="true" style="font-size:1.3rem">🐾</span>';
+    if (window.BT_AVATARE && typeof window.BT_AVATARE.svg === "function") return window.BT_AVATARE.svg(avatarId, 42);
+    return '<span aria-hidden="true" style="font-size:1.2rem">🐾</span>';
+  }
+  function bossePunkteHtml(besiegt) {
+    const n = Math.min(ZIEL_BOSSE, Math.max(0, besiegt));
+    let out = '<span class="kz-bosse" id="kz-ziel-bosse" role="img" aria-label="' + n + ' von ' + ZIEL_BOSSE + ' Bossen besiegt" title="' + n + ' von ' + ZIEL_BOSSE + ' Bossen besiegt">';
+    for (let i = 0; i < ZIEL_BOSSE; i++) {
+      out += '<span class="kz-boss-dot ' + (i < n ? 'besiegt' : 'offen') + '" aria-hidden="true">' + BOSS_HEAD_SVG + '</span>';
+    }
+    return out + '</span>';
   }
   function innenHtml() {
     const st = laden();
-    const { pool, aktuell } = sicherstellen(st);
+    const { aktuell } = sicherstellen(st);
     const gesamtXp = BASIS_XP + st.eigeneXp;
     const gesamtBosse = BASIS_BOSSE + st.eigeneBosse;
     const anteil = Math.min(1, gesamtXp / ZIEL_XP);
     const geschafft = gesamtXp >= ZIEL_XP;
-    const kn = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK (Demo-Klasse)";
-    const demoBadge = DEMO_PARAM ? '<span class="kz-demo-pill">Klassen-Demo</span>' : '';
+    const knRaw = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK";
+    const kn = knRaw.replace(/\s*\(Demo-Klasse\)$/i, "");
+    let beitragHtml = "";
+    if (st.eigeneXp > 0) {
+      beitragHtml = '<p class="kz-beitrag" id="kz-beitrag">' + (geschafft ? '<b>Wochenziel gemeinsam geschafft!</b> · ' : '') + 'Dein Beitrag diese Woche: <b>⚡ ' + st.eigeneXp + ' XP</b></p>';
+    } else if (geschafft) {
+      beitragHtml = '<p class="kz-beitrag" id="kz-beitrag"><b>Wochenziel gemeinsam geschafft!</b></p>';
+    }
     return '<div class="kz-ziel">'
-      + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + '</span>' + demoBadge + '</div>'
+      + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + '</span></div>'
       + '<div class="kz-ziel-kopf"><span class="kz-ziel-zahl" id="kz-ziel-xp">⚡ ' + gesamtXp + ' / ' + ZIEL_XP + ' XP</span>'
-      + '<span class="kz-ziel-meta" id="kz-ziel-bosse">' + gesamtBosse + ' / ' + ZIEL_BOSSE + ' Bosse</span></div>'
+      + bossePunkteHtml(gesamtBosse) + '</div>'
       + '<div class="kz-balken" role="progressbar" aria-label="Gemeinsames Wochenziel der Klasse" aria-valuemin="0" aria-valuemax="' + ZIEL_XP + '" aria-valuenow="' + Math.min(gesamtXp, ZIEL_XP) + '"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></div>'
-      + '<p class="kz-beitrag" id="kz-beitrag">' + (geschafft ? '<b>Wochenziel gemeinsam geschafft!</b> ' : '') + 'Du hast diese Woche <b>⚡ ' + st.eigeneXp + ' XP</b> beigetragen.</p>'
+      + beitragHtml
       + '</div>'
-      + '<div class="kz-hl" aria-live="polite">'
-      + '<div class="kz-kicker"><span>Faires Klassen-Highlight</span><span class="kz-hl-runde" id="kz-hl-runde">Jeder kommt dran · ' + st.bereitsGezeigt.length + ' von ' + pool.length + '</span></div>'
-      + '<div class="kz-hl-zeile" id="kz-hl-zeile" data-avatar="' + esc(aktuell.avatarId) + '">'
-      + '<span class="kz-hl-av" aria-hidden="true">' + avSvg(aktuell.avatarId) + '</span>'
-      + '<div class="kz-hl-tx"><b>' + esc(aktuell.name) + '</b> ' + esc(aktuell.text) + '</div>'
+      + '<aside class="kz-news" aria-live="polite" aria-label="Klassen-News">'
+      + '<div class="kz-news-kopf">' + NEWS_ICON + '<span>Klassen-News</span></div>'
+      + '<div class="kz-news-zeile" id="kz-hl-zeile" data-avatar="' + esc(aktuell.avatarId) + '">'
+      + '<span class="kz-news-av" aria-hidden="true">' + avSvg(aktuell.avatarId) + '</span>'
+      + '<div class="kz-news-tx"><b>' + esc(aktuell.name) + '</b> ' + esc(aktuell.text) + '</div>'
       + '</div>'
-      + '<div class="kz-hl-fuss"><span class="kz-hl-runde">Nur Avatar-Namen · keine Bestenliste</span>'
-      + '<button type="button" class="kz-hl-btn" id="kz-hl-weiter">Nächstes Highlight</button></div>'
-      + '</div>';
+      + '</aside>';
   }
   function html() {
     if (!aktiv()) return "";
-    return '<section class="kz-karte" id="kz-karte" aria-label="Gemeinsames Klassenziel und faires Klassen-Highlight">' + innenHtml() + '</section>';
+    return '<section class="kz-karte" id="kz-karte" aria-label="Gemeinsames Klassenziel und Klassen-News">' + innenHtml() + '</section>';
   }
-  function bind() {
-    const b = document.getElementById("kz-hl-weiter");
-    if (b) b.onclick = () => naechstes();
-  }
+  function bind() {}
   function aktualisieren() {
     const el = document.getElementById("kz-karte");
     if (!el || !aktiv()) return;
     el.innerHTML = innenHtml();
-    bind();
   }
   function loeschen() {
     try { localStorage.removeItem(key()); } catch (e) { }
