@@ -3363,7 +3363,7 @@ const SD = (() => {
   /* Den vollen Hinweis zeigt nur das nächste Schloss (direkt nach einem offenen Thema); die anderen zeigen ihn beim Antippen. Für Screenreader steht er immer da. */
   const tor = z => z.art === "kette" && z.vor && zustand(z.vor).art === "offen";
   const klassen = (z, k, akt, neu) => ["qs-kachel", z.art === "offen" ? "offen" : "zu", z.art === "kette" ? "kette" : "", tor(z) ? "sd-tor" : "", akt && akt.id === k.id ? "aktuell" : "", neu === k.id ? "sd-neu" : "", z.art === "offen" && z.sterne >= 3 ? "voll" : ""].filter(Boolean).join(" ");
-  const sterneZeile = z => `<span class="sd-st">${MOT.sterneKlein(z.sterne, 3)}${z.geuebt ? "" : `<span class="sd-noch">Noch nicht geübt</span>`}</span>`;
+  const sterneZeile = z => z.geuebt ? `<span class="sd-st">${MOT.sterneKlein(z.sterne, 3)}</span>` : "";   /* 20.12.2026: ungeübt nur Icon + Titel */
   const videoLeiste = k => { const b = qsVideoBtnHtml(k, "sd-vidlink"); if (!b) return ""; const v = qsVideo(k) || {};
     return `<div class="sd-vidzeile">${b.replace(">Video</button>", `>${PLAY}<span>Erklärvideo ansehen${v.dauer ? ` <small>(${esc(v.dauer)})</small>` : ""}</span></button>`)}</div>`; };
   function weiterKnopf(akt, extra) {
@@ -7283,6 +7283,7 @@ const MOT = (() => {
   function themaHtml(k) {
     if (!k || k.typ === "auswahl") return "";
     const x = thema(k);
+    if (!x.geuebt) return "";
     return `<p class="qs-fort${x.geuebt ? "" : " leer"}" data-fort="${esc(k.id)}" data-sterne="${x.sterne}"><span class="sterne" aria-hidden="true">${STERNE(x.sterne, 3, 16)}</span><span>${x.geuebt ? `${x.sterne} von 3 Sternen` : "Noch nicht geübt"}</span></p>`;
   }
   const sterneKlein = (n, max) => `<span class="sterne" aria-hidden="true">${STERNE(n, max || 3, 14)}</span><span class="nur-sr">${n} von ${max || 3} Sternen</span>`;
