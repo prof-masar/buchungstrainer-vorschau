@@ -1807,6 +1807,73 @@ html.bf-kontrast .kz-karte,html.bf-kontrast .kz-news{border:2px solid #111;backg
 html.bf-ruhig .vid-xp-pill{animation:vidXpFade 2.5s ease forwards}
 html.bf-kontrast .vid-xp-pill{background:#000;color:#fff;border:2px solid #fff;box-shadow:none}
 
+
+.tf-spr{display:flex;justify-content:flex-end;gap:0;margin:0 0 10px;align-self:flex-end}
+.tf-spr-btn{min-height:36px;padding:6px 13px;border:1.5px solid #cfe3e0;background:#fff;color:#2f6f73;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.tf-spr-btn:first-child{border-radius:999px 0 0 999px}.tf-spr-btn:last-child{border-radius:0 999px 999px 0;border-left:0}
+.tf-spr-btn.an{background:#2f6f73;border-color:#2f6f73;color:#fff}
+.tf-spr-btn:focus-visible{outline:2px solid #2f6f73;outline-offset:2px}
+/* 20.12.2026 b: Theoriefragen hübscher */
+.tf-fkarte{position:relative;overflow:hidden;padding:22px 20px 20px;border-radius:20px;box-shadow:0 6px 24px rgba(24,42,58,.07)}
+.tf-fkarte::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2f6f73,#5fa8a0)}
+.tf-fort{min-height:30px}
+.tf-fort-bar{height:8px;background:#e9f0ef}
+.tf-fort-bar i{background:linear-gradient(90deg,#2f6f73,#4f9c94);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.tf-frage{font-size:1.1rem;line-height:1.5;margin:4px 0 18px}
+.tf-xp-pille{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,#fff8dc,#ffe58f);border:1px solid #e9bf3c;color:#7a4500;font-weight:800;font-size:.84rem}
+.tf-xp-pille.pop{animation:tfXpPop .7s cubic-bezier(.22,1,.36,1)}
+@keyframes tfXpPop{0%{transform:scale(.6);opacity:0;box-shadow:0 0 0 0 rgba(255,200,60,.0)}55%{transform:scale(1.12);opacity:1;box-shadow:0 0 0 6px rgba(255,205,70,.35)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,205,70,0)}}
+.tf-rf-grid{gap:12px}
+.tf-rf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:14px 10px;border-radius:18px;border:1.5px solid #d6dee6;background:linear-gradient(180deg,#fff,#f7faf9);color:#1d2430;font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;box-shadow:0 2px 0 #e1e8ee;transition:transform .12s,box-shadow .12s,border-color .15s,background .15s}
+.tf-rf-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-size:1.25rem;line-height:1}
+.tf-rf-ja .tf-rf-ic{background:#e3f5ec;color:#16865a}
+.tf-rf-nein .tf-rf-ic{background:#fde9e6;color:#c8463a}
+.tf-rf:hover:not(:disabled){border-color:#2f6f73;transform:translateY(-1px);box-shadow:0 4px 12px rgba(24,42,58,.08)}
+.tf-rf:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:0 1px 0 #e1e8ee}
+.tf-rf:focus-visible{outline:2px solid #2f6f73;outline-offset:3px}
+.tf-rf:disabled{cursor:default}
+.tf-rf.ok{border-color:#2fa572;background:#ecf9f2;color:#11593a}
+.tf-rf.ok .tf-rf-ic{background:#2fa572;color:#fff}
+.tf-rf.bad{border-color:#e0756a;background:#fdf1ef;color:#8a2a22}
+.tf-rf.bad .tf-rf-ic{background:#e0756a;color:#fff}
+.tf-opt{border-radius:16px;padding:14px 16px;gap:12px;align-items:center;box-shadow:0 1px 0 #e6ecf1;transition:transform .12s,border-color .15s,background .15s}
+.tf-opt:active:not(:disabled){transform:scale(.99)}
+.tf-opt-k{flex:0 0 30px;height:30px;font-size:.88rem;background:#e8f2f1;color:#2f6f73}
+.tf-opt.ok{border-color:#2fa572;background:#ecf9f2}
+.tf-opt.ok .tf-opt-k{background:#2fa572}
+.tf-opt.bad{border-color:#e0756a;background:#fdf1ef}
+.tf-opt.bad .tf-opt-k{background:#e0756a}
+.tf-m-begriffe{display:flex;flex-direction:column;gap:9px;margin:0 0 14px}
+.tf-m-begriff{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;min-height:52px;padding:11px 14px;border-radius:14px;border:1.5px solid #d6dee6;background:#fff;color:#1d2430;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.tf-m-begriff.aktiv{border-color:#2f6f73;box-shadow:0 0 0 3px rgba(47,111,115,.16);background:#f4fbfa}
+.tf-m-begriff:focus-visible{outline:2px solid #2f6f73;outline-offset:2px}
+.tf-m-name{flex:1 1 180px;font-weight:700;font-size:.95rem;line-height:1.35}
+.tf-m-leer{font-size:.82rem;color:#8a96a3;font-style:italic}
+.tf-m-tag{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:.84rem;font-weight:700;background:var(--tfb,#e8f2f1);color:var(--tfc,#1d4a4d);border:1px solid var(--tfr,#bcdcd8);animation:tfSnap .28s cubic-bezier(.22,1,.36,1)}
+@keyframes tfSnap{0%{transform:scale(.85);opacity:.3}100%{transform:scale(1);opacity:1}}
+.tf-m-sol{flex-basis:100%;font-size:.82rem;font-weight:600;color:#11593a}
+.tf-m-begriff.ok{border-color:#2fa572;background:#f1faf5}
+.tf-m-begriff.bad{border-color:#e0756a;background:#fdf3f1}
+.tf-m-hint{margin:0 0 8px;font-size:.84rem;color:#5a6676}
+.tf-m-kats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.tf-m-kat{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--tfr,#bcdcd8);background:var(--tfb,#e8f2f1);color:var(--tfc,#1d4a4d);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;text-align:left;transition:transform .12s,box-shadow .12s}
+.tf-m-kat:hover{box-shadow:0 3px 10px rgba(24,42,58,.1)}
+.tf-m-kat:active{transform:scale(.97)}
+.tf-m-kat:focus-visible{outline:2px solid #2f6f73;outline-offset:2px}
+.tf-m-kat.benutzt{opacity:.62}
+.f0{--tfb:#e6f3f1;--tfc:#1d4a4d;--tfr:#b7dad5}
+.f1{--tfb:#fff3dc;--tfc:#7a4a00;--tfr:#f1d39a}
+.f2{--tfb:#ecebfb;--tfc:#3d3487;--tfr:#cbc7f0}
+.f3{--tfb:#fde9ec;--tfc:#8a2840;--tfr:#f2c3cd}
+.f4{--tfb:#e5f1fb;--tfc:#1f4f7a;--tfr:#bcd7ef}
+.f5{--tfb:#eef6e2;--tfc:#3e5f14;--tfr:#cfe2ae}
+.tf-ergebnis{padding:30px 20px 24px}
+.tf-pokal{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.3rem;background:#f3f8f7}
+.tf-pokal.gold{background:radial-gradient(circle,#fff6d6 0%,#fdecb2 70%);box-shadow:0 0 0 6px rgba(255,214,90,.18)}
+.tf-ergebnis h3{font-size:1.35rem}
+@media (max-width:420px){.tf-fkarte{padding:20px 15px 16px}.tf-rf{min-height:86px}}
+@media (prefers-reduced-motion:reduce){.tf-xp-pille.pop,.tf-m-tag{animation:none}.tf-rf,.tf-opt,.tf-m-kat{transition:none}.tf-rf:hover:not(:disabled),.tf-rf:active:not(:disabled){transform:none}}
+html.bf-ruhig .tf-xp-pille.pop,html.bf-ruhig .tf-m-tag{animation:none}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -1824,7 +1891,7 @@ html.bf-kontrast .vid-xp-pill{background:#000;color:#fff;border:2px solid #fff;b
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
 <script src="boss-monster.js?v=2026121904"></script>
-<script src="theoriefragen.js?v=2026122001"></script>
+<script src="theoriefragen.js?v=2026122003"></script>
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -4502,7 +4569,9 @@ const TF = (() => {
       aktOk: false,
       aktAuswahl: null,
       luecken: [],
-      zuordnung: []
+      zuordnung: [],
+      zAktiv: 0,
+      xpPop: false
     };
     initFrageState();
     render();
@@ -4518,6 +4587,7 @@ const TF = (() => {
       runde.luecken = Array(k).fill(null);
     } else if (q.typ === "zuordnung") {
       runde.zuordnung = (q.paare || []).map(() => "");
+      runde.zAktiv = 0;
     }
   }
   function loesungText(q) {
@@ -4538,6 +4608,7 @@ const TF = (() => {
       runde.beantwortet.add(q.id);
       runde.richtig++;
       runde.xp += 10;
+      runde.xpPop = true;
       if (typeof MOT === "object" && MOT.xpDazu) MOT.xpDazu(10, "theorie", { id: q.id });
     } else {
       runde.beantwortet.add(q.id);
@@ -4580,8 +4651,8 @@ const TF = (() => {
         return "";
       };
       body = '<div class="tf-rf-grid">'
-        + '<button type="button" class="tf-opt' + cls(true) + '" data-tf-rf="true"' + (runde.aktGeprueft ? " disabled" : "") + '><span>Richtig</span></button>'
-        + '<button type="button" class="tf-opt' + cls(false) + '" data-tf-rf="false"' + (runde.aktGeprueft ? " disabled" : "") + '><span>Falsch</span></button>'
+        + '<button type="button" class="tf-rf tf-rf-ja' + cls(true) + '" data-tf-rf="true"' + (runde.aktGeprueft ? " disabled" : "") + ' aria-pressed="' + (runde.aktAuswahl === true) + '"><span class="tf-rf-ic" aria-hidden="true">✓</span><span>Richtig</span></button>'
+        + '<button type="button" class="tf-rf tf-rf-nein' + cls(false) + '" data-tf-rf="false"' + (runde.aktGeprueft ? " disabled" : "") + ' aria-pressed="' + (runde.aktAuswahl === false) + '"><span class="tf-rf-ic" aria-hidden="true">✗</span><span>Falsch</span></button>'
         + '</div>';
     } else if (q.typ === "sc") {
       const letters = ["A", "B", "C", "D", "E", "F"];
@@ -4618,18 +4689,25 @@ const TF = (() => {
         + (!runde.aktGeprueft ? '<div class="tf-aktionen"><button type="button" class="tf-start-btn" id="tf-pruefen"' + (bereit ? "" : " disabled") + '>Antwort prüfen</button></div>' : "");
     } else if (q.typ === "zuordnung") {
       const kats = q.kategorien || [];
-      const rows = (q.paare || []).map((p, i) => {
-        const val = runde.zuordnung[i];
-        let cls = "";
-        if (runde.aktGeprueft) cls = String(val) === String(p.loesung) ? " ok" : " bad";
-        const opts = '<option value="">Bitte wählen …</option>' + kats.map((k, ki) => '<option value="' + ki + '"' + (String(val) === String(ki) ? " selected" : "") + '>' + esc(k) + '</option>').join("");
-        const sol = (runde.aktGeprueft && String(val) !== String(p.loesung))
-          ? '<div class="tf-zuord-sol">Richtig: ' + esc(kats[p.loesung] || "") + '</div>' : "";
-        return '<div class="tf-zuord-row' + cls + '"><div class="tf-zuord-txt">' + esc(p.begriff) + '</div>'
-          + '<select class="tf-zuord-sel" data-tf-zu="' + i + '"' + (runde.aktGeprueft ? " disabled" : "") + ' aria-label="' + esc(p.begriff) + '">' + opts + '</select>' + sol + '</div>';
+      const FARBEN = 6;
+      const zl = runde.zuordnung;
+      if (!runde.aktGeprueft && (zl[runde.zAktiv] !== "" || runde.zAktiv >= zl.length)) { const f = zl.findIndex(v => v === ""); if (f >= 0) runde.zAktiv = f; }
+      const begriffe = (q.paare || []).map((p, i) => {
+        const val = zl[i], hat = val !== "";
+        let cls = hat ? " zu f" + (Number(val) % FARBEN) : "";
+        if (!runde.aktGeprueft && i === runde.zAktiv) cls += " aktiv";
+        if (runde.aktGeprueft) cls += String(val) === String(p.loesung) ? " ok" : " bad";
+        const tag = hat ? '<span class="tf-m-tag">' + esc(kats[val] || "") + '</span>' : '<span class="tf-m-leer">Bedeutung antippen …</span>';
+        const sol = (runde.aktGeprueft && String(val) !== String(p.loesung)) ? '<span class="tf-m-sol">Richtig: ' + esc(kats[p.loesung] || "") + '</span>' : "";
+        return '<button type="button" class="tf-m-begriff' + cls + '" data-tf-mb="' + i + '"' + (runde.aktGeprueft ? " disabled" : "") + ' aria-pressed="' + (!runde.aktGeprueft && i === runde.zAktiv) + '" aria-label="' + esc(p.begriff) + (hat ? ": zugeordnet zu " + esc(kats[val] || "") : ": noch offen") + '">'
+          + '<span class="tf-m-name">' + esc(p.begriff) + '</span>' + tag + sol + '</button>';
       }).join("");
-      const bereit = runde.zuordnung.length > 0 && runde.zuordnung.every(v => v !== "");
-      body = '<div class="tf-zuord">' + rows + '</div>'
+      const kChips = runde.aktGeprueft ? "" : '<p class="tf-m-hint">Tippe oben einen Begriff an und dann unten die passende Bedeutung.</p><div class="tf-m-kats">' + kats.map((k, ki) => {
+        const n = zl.filter(v => String(v) === String(ki)).length;
+        return '<button type="button" class="tf-m-kat f' + (ki % FARBEN) + (n ? " benutzt" : "") + '" data-tf-mk="' + ki + '">' + esc(k) + '</button>';
+      }).join("") + '</div>';
+      const bereit = zl.length > 0 && zl.every(v => v !== "");
+      body = '<div class="tf-m-begriffe">' + begriffe + '</div>' + kChips
         + (!runde.aktGeprueft ? '<div class="tf-aktionen"><button type="button" class="tf-start-btn" id="tf-pruefen"' + (bereit ? "" : " disabled") + '>Antwort prüfen</button></div>' : "");
     }
     let fb = "";
@@ -4646,8 +4724,8 @@ const TF = (() => {
     return '<div class="tf-wrap" id="tf-view">'
       + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-abbrechen">← Themenwahl</button>'
       + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2></div></div>'
-      + '<section class="tf-karte">'
-      + '<div class="tf-fort"><span>Frage ' + nr + ' von ' + ges + '</span><span>⚡ +' + runde.xp + ' XP in dieser Runde</span></div>'
+      + '<section class="tf-karte tf-fkarte">'
+      + '<div class="tf-fort"><span>Frage ' + nr + ' von ' + ges + '</span>' + (runde.xp > 0 ? '<span class="tf-xp-pille' + (runde.xpPop ? ' pop' : '') + '">⚡ +' + runde.xp + ' XP</span>' : '') + '</div>'
       + '<div class="tf-fort-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
       + '<div class="tf-tag">Etappe ' + esc(String(q.etappe)) + ' · ' + esc(q.thema || q.einheit) + '</div>'
       + (q.typ !== "luecke" ? '<p class="tf-frage" id="tf-frage-txt">' + esc(q.frage) + '</p>' : '<p class="tf-frage" id="tf-frage-txt">Tippe die passenden Begriffe in die Lücken:</p>')
@@ -4656,24 +4734,42 @@ const TF = (() => {
   }
   function renderErgebnis() {
     const ges = runde.liste.length, ok = runde.richtig;
-    const lob = ok === ges ? "Stark gemacht – alles richtig!" : ok >= Math.ceil(ges * 0.7) ? "Sehr gut – das sitzt schon richtig fest!" : "Gute Übungsrunde – mit jedem Durchgang wird es sicherer.";
+    const satz = ok === ges ? "Alles richtig – stark gemacht!" : ok >= Math.ceil(ges * 0.7) ? "Sehr gut – das sitzt schon richtig fest." : "Gute Runde – mit jedem Durchgang wird es sicherer.";
+    const pille = ok + "/" + ges + " richtig" + (runde.xp > 0 ? " · +" + runde.xp + " XP" : "");
     return '<div class="tf-wrap" id="tf-view">'
       + '<section class="tf-karte tf-ergebnis">'
-      + '<div class="tf-ergebnis-ico" aria-hidden="true">' + (ok === ges ? "🏆" : "✨") + '</div>'
-      + '<h3 id="tf-h" tabindex="-1">' + ok + ' von ' + ges + ' richtig</h3>'
-      + '<p>' + esc(lob) + '</p>'
-      + (runde.xp > 0 ? '<div class="tf-ergebnis-pille">⚡ +' + runde.xp + ' XP gesammelt</div>' : '')
+      + '<div class="tf-pokal' + (ok === ges ? " gold" : "") + '" aria-hidden="true">' + (ok === ges ? "🏆" : "⭐") + '</div>'
+      + '<h3 id="tf-h" tabindex="-1">Runde geschafft!</h3>'
+      + '<p>' + esc(satz) + '</p>'
+      + '<div class="tf-ergebnis-pille">' + esc(pille) + '</div>'
       + '<div class="tf-ergebnis-btns">'
-      + '<button type="button" class="tf-start-btn" id="tf-nochmal">Neue Runde starten</button>'
-      + '<button type="button" class="tf-link-btn" id="tf-themenwahl">Andere Etappe wählen</button>'
+      + '<button type="button" class="tf-start-btn" id="tf-nochmal">Neue Runde</button>'
       + '<button type="button" class="tf-link-btn" id="tf-zurueck">Zurück zum Lernweg</button>'
       + '</div></section></div>';
+  }
+  function fokus(sel) { try { const el = app().querySelector(sel); if (el) el.focus({ preventScroll: true }); } catch (e) { } }
+  let tfSprache = "einfach";
+  try { tfSprache = localStorage.getItem("bt_tf_sprache") === "fach" ? "fach" : "einfach"; } catch (e) { }
+  if (window.BT_THEORIE_META && BT_THEORIE_META.sprache) BT_THEORIE_META.sprache(tfSprache);
+  function spracheHtml() {
+    const b = (w, t) => '<button type="button" class="tf-spr-btn' + (tfSprache === w ? ' an' : '') + '" data-tf-spr="' + w + '" aria-pressed="' + (tfSprache === w) + '">' + t + '</button>';
+    return '<div class="tf-spr" role="group" aria-label="Sprache der Fragen">' + b("einfach", "Einfache Sprache") + b("fach", "Fachsprache") + '</div>';
   }
   function render() {
     qsStartLeisteWeg();
     if (!runde) app().innerHTML = renderAuswahl();
     else if (runde.idx >= runde.liste.length) app().innerHTML = renderErgebnis();
     else app().innerHTML = renderFrage();
+    if (runde) runde.xpPop = false;
+    const tv = document.getElementById("tf-view");
+    if (tv && !(runde && runde.idx >= runde.liste.length)) tv.insertAdjacentHTML("afterbegin", spracheHtml());
+    app().querySelectorAll("[data-tf-spr]").forEach(b => b.onclick = () => {
+      tfSprache = b.dataset.tfSpr === "fach" ? "fach" : "einfach";
+      try { localStorage.setItem("bt_tf_sprache", tfSprache); } catch (e) { }
+      if (window.BT_THEORIE_META && BT_THEORIE_META.sprache) BT_THEORIE_META.sprache(tfSprache);
+      if (runde && !runde.aktGeprueft && Array.isArray(runde.luecken)) runde.luecken = runde.luecken.map(() => "");
+      render(); const f = app().querySelector('[data-tf-spr="' + tfSprache + '"]'); if (f) f.focus({ preventScroll: true });
+    });
     bind();
   }
   function bind() {
@@ -4722,12 +4818,26 @@ const TF = (() => {
         if (runde.luecken[pos]) { runde.luecken[pos] = null; render(); }
       };
     });
-    app().querySelectorAll("[data-tf-zu]").forEach(sel => {
-      sel.onchange = () => {
+    app().querySelectorAll("[data-tf-mb]").forEach(b => {
+      b.onclick = () => {
         if (!runde || runde.aktGeprueft) return;
-        runde.zuordnung[Number(sel.dataset.tfZu)] = sel.value;
-        const btn = document.getElementById("tf-pruefen");
-        if (btn) btn.disabled = !runde.zuordnung.every(v => v !== "");
+        const i = Number(b.dataset.tfMb);
+        if (runde.zuordnung[i] !== "" && runde.zAktiv === i) runde.zuordnung[i] = "";
+        runde.zAktiv = i;
+        render(); fokus('[data-tf-mb="' + i + '"]');
+      };
+    });
+    app().querySelectorAll("[data-tf-mk]").forEach(b => {
+      b.onclick = () => {
+        if (!runde || runde.aktGeprueft) return;
+        const zl = runde.zuordnung; let i = runde.zAktiv;
+        if (i == null || i >= zl.length) i = zl.findIndex(v => v === "");
+        if (i < 0) return;
+        zl[i] = b.dataset.tfMk;
+        const n = zl.findIndex((v, j) => v === "" && j > i), n2 = zl.findIndex(v => v === "");
+        runde.zAktiv = n >= 0 ? n : (n2 >= 0 ? n2 : zl.length);
+        render();
+        fokus(runde.zAktiv < zl.length ? '[data-tf-mk="' + b.dataset.tfMk + '"]' : '#tf-pruefen');
       };
     });
     const pr = document.getElementById("tf-pruefen");
