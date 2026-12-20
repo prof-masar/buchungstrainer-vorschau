@@ -1514,8 +1514,6 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 .we-pop-zu{appearance:none;border:0;background:#f1f5f9;color:#475569;border-radius:8px;width:30px;height:30px;min-width:30px;min-height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1;cursor:pointer;padding:0}
 .we-pop-zu:hover{background:#e2e8f0;color:#0f172a}
 .we-pop-text{margin:0;color:var(--text)}
-.we-pop-hinweis{margin:8px 0 0;padding:7px 9px;border-radius:8px;background:#f0f8f8;border:1px solid #c5dfe1;color:#1d4e52;font-size:.85rem;line-height:1.38}
-.we-pop-hinweis b{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.03em;color:#2f6f73;margin-bottom:2px}
 .we-pop-pfeil{position:absolute;width:10px;height:10px;background:#fff;border-left:1px solid #cbd5e1;border-top:1px solid #cbd5e1;transform:rotate(45deg);pointer-events:none}
 .we-pop[data-pos="unten"] .we-pop-pfeil{top:-6px}
 .we-pop[data-pos="oben"] .we-pop-pfeil{bottom:-6px;transform:rotate(225deg)}
@@ -4726,8 +4724,7 @@ const WE_LEXIKON = [
       "zu je",
       "à"
     ],
-    "erklaerung": "Heißt „je Stück“ – gemeint ist der Preis für ein einzelnes Stück.",
-    "hinweis": "Rechne Stückzahl × Einzelpreis."
+    "erklaerung": "Heißt „je Stück“ – gemeint ist der Preis für ein einzelnes Stück."
   },
   {
     "id": "zuzueglich",
@@ -4736,8 +4733,7 @@ const WE_LEXIKON = [
       "zuzüglich",
       "zzgl."
     ],
-    "erklaerung": "Kommt noch oben drauf – die Umsatzsteuer ist im genannten Preis noch nicht enthalten.",
-    "hinweis": "Der Betrag ist netto; die USt wird dazugerechnet."
+    "erklaerung": "Kommt noch oben drauf – die Umsatzsteuer ist im genannten Preis noch nicht enthalten."
   },
   {
     "id": "inklusive",
@@ -4746,8 +4742,7 @@ const WE_LEXIKON = [
       "inklusive",
       "inkl."
     ],
-    "erklaerung": "Ist schon eingerechnet – die Umsatzsteuer steckt bereits im Preis drin.",
-    "hinweis": "Der Betrag ist brutto. Für netto durch 1,2 (bei 20 % USt) bzw. 1,1 (bei 10 % USt) teilen."
+    "erklaerung": "Ist schon eingerechnet – die Umsatzsteuer steckt bereits im Preis drin."
   },
   {
     "id": "abzueglich",
@@ -4756,8 +4751,7 @@ const WE_LEXIKON = [
       "abzüglich",
       "abzgl."
     ],
-    "erklaerung": "Wird vorher weggerechnet bzw. abgezogen.",
-    "hinweis": "Ziehe diesen Betrag vom ursprünglichen Betrag ab."
+    "erklaerung": "Wird vorher weggerechnet bzw. abgezogen."
   },
   {
     "id": "netto",
@@ -4765,8 +4759,7 @@ const WE_LEXIKON = [
     "formen": [
       "netto"
     ],
-    "erklaerung": "Preis ohne Umsatzsteuer.",
-    "hinweis": "Auf den Nettobetrag kommt die Umsatzsteuer noch dazu."
+    "erklaerung": "Preis ohne Umsatzsteuer."
   },
   {
     "id": "brutto",
@@ -4774,8 +4767,7 @@ const WE_LEXIKON = [
     "formen": [
       "brutto"
     ],
-    "erklaerung": "Gesamtpreis inklusive Umsatzsteuer (Rechnungsbetrag).",
-    "hinweis": "Im Bruttobetrag ist die USt schon enthalten – für netto durch 1,2 (bzw. 1,1) teilen."
+    "erklaerung": "Gesamtpreis inklusive Umsatzsteuer (Rechnungsbetrag)."
   },
   {
     "id": "ohne_ust",
@@ -4784,8 +4776,7 @@ const WE_LEXIKON = [
       "ohne USt",
       "keine USt"
     ],
-    "erklaerung": "Für diesen Vorgang fällt keine Umsatzsteuer an.",
-    "hinweis": "Kein Vorsteuer- oder Umsatzsteuerkonto buchen."
+    "erklaerung": "Für diesen Vorgang fällt keine Umsatzsteuer an."
   },
   {
     "id": "ust",
@@ -4794,8 +4785,7 @@ const WE_LEXIKON = [
       "Umsatzsteuer",
       "USt"
     ],
-    "erklaerung": "Steuer auf Lieferungen und Leistungen (in Österreich meist 20 % oder 10 %).",
-    "hinweis": "Beim Einkauf ist es Vorsteuer (2500), beim Verkauf Umsatzsteuer (3500)."
+    "erklaerung": "Steuer auf Lieferungen und Leistungen (in Österreich meist 20 % oder 10 %)."
   },
   {
     "id": "bar",
@@ -4806,8 +4796,7 @@ const WE_LEXIKON = [
       "Barkauf",
       "bar"
     ],
-    "erklaerung": "Wird sofort mit Bargeld bezahlt.",
-    "hinweis": "Dabei ist das Konto Kassa (2700) betroffen."
+    "erklaerung": "Wird sofort mit Bargeld bezahlt."
   },
   {
     "id": "auf_ziel",
@@ -4817,8 +4806,7 @@ const WE_LEXIKON = [
       "Zielkauf",
       "auf Ziel"
     ],
-    "erklaerung": "Wird nicht sofort bezahlt, sondern erst später überwiesen (Kauf oder Verkauf auf Rechnung).",
-    "hinweis": "Beim Einkauf entsteht eine Lieferverbindlichkeit (3300), beim Verkauf eine Lieferforderung (2000)."
+    "erklaerung": "Wird nicht sofort bezahlt, sondern erst später überwiesen (Kauf oder Verkauf auf Rechnung)."
   },
   {
     "id": "eingangsrechnung",
@@ -4826,8 +4814,7 @@ const WE_LEXIKON = [
     "formen": [
       "Eingangsrechnung"
     ],
-    "erklaerung": "Eine Rechnung, die wir von einem Lieferanten erhalten.",
-    "hinweis": "Wir sind Käufer – meist auf Ziel über Lieferverbindlichkeiten (3300)."
+    "erklaerung": "Eine Rechnung, die wir von einem Lieferanten erhalten."
   },
   {
     "id": "ausgangsrechnung",
@@ -4835,8 +4822,7 @@ const WE_LEXIKON = [
     "formen": [
       "Ausgangsrechnung"
     ],
-    "erklaerung": "Eine Rechnung, die wir an einen Kunden ausstellen.",
-    "hinweis": "Wir sind Verkäufer – meist auf Ziel über Lieferforderungen (2000)."
+    "erklaerung": "Eine Rechnung, die wir an einen Kunden ausstellen."
   },
   {
     "id": "gutschrift",
@@ -4845,8 +4831,7 @@ const WE_LEXIKON = [
       "Zinsgutschrift",
       "Gutschrift"
     ],
-    "erklaerung": "Ein Betrag wird gutgeschrieben – z. B. weil Ware zurückging, ein Nachlass gewährt wurde oder Geld am Konto eingeht.",
-    "hinweis": "Bei Rücksendung oder Nachlass wird der ursprüngliche Einkauf bzw. Verkauf rückgängig gemacht oder vermindert."
+    "erklaerung": "Ein Betrag wird zu unseren Gunsten angerechnet – z. B. weil Ware zurückging, ein Nachlass gewährt wurde oder Geld bei der Bank eingeht."
   },
   {
     "id": "skonto",
@@ -4855,8 +4840,7 @@ const WE_LEXIKON = [
       "Skontofrist",
       "Skonto"
     ],
-    "erklaerung": "Preisabzug, weil eine offene Rechnung besonders rasch (innerhalb der vereinbarten Frist) bezahlt wird.",
-    "hinweis": "Skonto mindert den Zahlungsbetrag und auch die USt – Skontobetrag brutto durch 1,2 (bzw. 1,1) teilen."
+    "erklaerung": "Preisabzug, weil eine offene Rechnung besonders rasch (innerhalb der vereinbarten Frist) bezahlt wird."
   },
   {
     "id": "rabatt",
@@ -4865,8 +4849,7 @@ const WE_LEXIKON = [
       "Sofortrabatt",
       "Rabatt"
     ],
-    "erklaerung": "Preisnachlass, der sofort beim Kauf oder Verkauf direkt vom Listenpreis abgezogen wird.",
-    "hinweis": "Sofortrabatt wird nicht extra gebucht – gebucht wird nur der verminderte Preis (+ USt)."
+    "erklaerung": "Preisnachlass, der sofort beim Kauf oder Verkauf direkt vom Listenpreis abgezogen wird."
   },
   {
     "id": "preisnachlass",
@@ -4875,8 +4858,7 @@ const WE_LEXIKON = [
       "Preisnachlass",
       "Nachlass"
     ],
-    "erklaerung": "Nachträgliche Vergünstigung (z. B. wegen kleiner Mängel), bei der die Ware beim Käufer bleibt.",
-    "hinweis": "Wie eine kleine Rücksendung buchen: Nettobetrag und USt vermindern die offene Rechnung."
+    "erklaerung": "Nachträgliche Vergünstigung (z. B. wegen kleiner Mängel), bei der die Ware beim Käufer bleibt."
   },
   {
     "id": "ruecksendung",
@@ -4884,8 +4866,7 @@ const WE_LEXIKON = [
     "formen": [
       "Rücksendung"
     ],
-    "erklaerung": "Gelieferte Ware wird ganz oder teilweise wieder zurückgeschickt (z. B. weil sie beschädigt ist).",
-    "hinweis": "Die ursprüngliche Einkaufs- oder Verkaufsbuchung wird in Höhe der Rücksendung umgedreht."
+    "erklaerung": "Gelieferte Ware wird ganz oder teilweise wieder zurückgeschickt (z. B. weil sie beschädigt ist)."
   },
   {
     "id": "privatentnahme",
@@ -4894,8 +4875,7 @@ const WE_LEXIKON = [
       "Privatentnahme",
       "Eigenverbrauch"
     ],
-    "erklaerung": "Der Unternehmer bzw. die Unternehmerin entnimmt Waren aus dem Betrieb für den privaten Gebrauch.",
-    "hinweis": "Wird auf Privat (9600) im Soll gegen Eigenverbrauch (4900) und USt (3500) im Haben gebucht."
+    "erklaerung": "Der Unternehmer bzw. die Unternehmerin entnimmt Waren aus dem Betrieb für den privaten Gebrauch."
   },
   {
     "id": "mahnspesen",
@@ -4903,8 +4883,7 @@ const WE_LEXIKON = [
     "formen": [
       "Mahnspesen"
     ],
-    "erklaerung": "Gebühren, die bei verspäteter Zahlung für das Mahnschreiben verrechnet werden.",
-    "hinweis": "Mahnspesen sind ohne USt – je nach Richtung Mahnspesenaufwand (8321) oder Mahnspesenertrag (4890)."
+    "erklaerung": "Gebühren, die bei verspäteter Zahlung für das Mahnschreiben verrechnet werden."
   },
   {
     "id": "verzugszinsen",
@@ -4912,8 +4891,7 @@ const WE_LEXIKON = [
     "formen": [
       "Verzugszinsen"
     ],
-    "erklaerung": "Zinsen, die anfallen, wenn eine Rechnung erst nach dem Fälligkeitsdatum bezahlt wird.",
-    "hinweis": "Ohne USt – als Aufwand (8320) wenn wir zu spät zahlen, als Ertrag (8130) wenn Kunden zu spät zahlen."
+    "erklaerung": "Zinsen, die anfallen, wenn eine Rechnung erst nach dem Fälligkeitsdatum bezahlt wird."
   },
   {
     "id": "debitkarte",
@@ -4924,8 +4902,7 @@ const WE_LEXIKON = [
       "Debitkartenzahlung",
       "Debitkarte"
     ],
-    "erklaerung": "Bankomatkarte: Der Betrag wird direkt vom Bankkonto abgebucht (bei Kunden erst mit kurzer Verzögerung gutgeschrieben).",
-    "hinweis": "Kundenzahlung zunächst auf Forderungen Debitkarten (2794); unsere Firmen-Debitkarte über 3190 bzw. Bank."
+    "erklaerung": "Bankomatkarte: Der Betrag wird direkt vom Bankguthaben abgezogen (bei Kunden kommt das Geld mit kurzer Verzögerung an)."
   },
   {
     "id": "kreditkarte",
@@ -4935,8 +4912,7 @@ const WE_LEXIKON = [
       "Kreditkartenzahlung",
       "Kreditkarte"
     ],
-    "erklaerung": "Zahlung über ein Kartenunternehmen; die Abrechnung erfolgt gesammelt (oft mit Gebühr für den Händler).",
-    "hinweis": "Kundenzahlung auf Forderungen Kreditkarten (2790); Firmen-Kreditkarte auf Verbindlichkeiten Kreditkarten (3180)."
+    "erklaerung": "Zahlung über ein Kartenunternehmen; die Abrechnung erfolgt gesammelt (oft mit Gebühr für den Händler)."
   },
   {
     "id": "ueberweisung",
@@ -4947,8 +4923,7 @@ const WE_LEXIKON = [
       "überweisen",
       "überweist"
     ],
-    "erklaerung": "Bargeldlose Zahlung direkt von einem Bankkonto auf ein anderes.",
-    "hinweis": "Dabei ist das Konto Bank (2800) betroffen."
+    "erklaerung": "Bargeldlose Zahlung direkt von einem Bankkonto auf ein anderes."
   },
   {
     "id": "ohne_abzug",
@@ -4957,8 +4932,7 @@ const WE_LEXIKON = [
       "ohne Gebührenabzug",
       "ohne Abzug"
     ],
-    "erklaerung": "Der volle Betrag wird bezahlt bzw. gutgeschrieben – es wird weder Skonto noch Gebühr abgezogen.",
-    "hinweis": "Einfach den gesamten offenen Rechnungsbetrag über Bank (2800) ausgleichen."
+    "erklaerung": "Der volle Betrag wird bezahlt bzw. gutgeschrieben – es wird weder Skonto noch Gebühr abgezogen."
   },
   {
     "id": "bezugskosten",
@@ -4967,8 +4941,7 @@ const WE_LEXIKON = [
       "Bezugskosten",
       "Fracht"
     ],
-    "erklaerung": "Transportkosten, die für die Lieferung von Waren anfallen.",
-    "hinweis": "Für eingekaufte Ware zu uns sind es Bezugskosten (5000 HW-Einsatz); für Ware an Kunden Ausgangsfrachten (7300)."
+    "erklaerung": "Transportkosten, die für die Lieferung von Waren anfallen."
   },
   {
     "id": "spedition",
@@ -4976,8 +4949,7 @@ const WE_LEXIKON = [
     "formen": [
       "Spedition"
     ],
-    "erklaerung": "Transportunternehmen, das Waren per Lkw, Bahn oder Schiff befördert.",
-    "hinweis": "Achte genau auf die Richtung: Lieferung zu uns = Bezugskosten (5000), Versand an Kunden = Ausgangsfrachten (7300)."
+    "erklaerung": "Transportunternehmen, das Waren per Lkw, Bahn oder Schiff befördert."
   },
   {
     "id": "ausgangsfracht",
@@ -4987,8 +4959,7 @@ const WE_LEXIKON = [
       "Ausgangsfracht",
       "Versand"
     ],
-    "erklaerung": "Transport- oder Lieferkosten, wenn wir verkaufte Ware an unsere Kunden schicken.",
-    "hinweis": "Wird als Ausgangsfracht (7300) bzw. bei Paketen auf Paketgebühren (7310) gebucht."
+    "erklaerung": "Transport- oder Lieferkosten, wenn wir verkaufte Ware an unsere Kunden schicken."
   },
   {
     "id": "vorrat",
@@ -4997,8 +4968,7 @@ const WE_LEXIKON = [
       "Vorrat",
       "Lager"
     ],
-    "erklaerung": "Material oder Waren werden zunächst eingelagert und erst später nach und nach verbraucht.",
-    "hinweis": "Bei Einkauf auf Vorrat wird das entsprechende Vorratskonto in Klasse 1 gebucht."
+    "erklaerung": "Material oder Waren werden zunächst eingelagert und erst später nach und nach verbraucht."
   },
   {
     "id": "sofortiger_verbrauch",
@@ -5008,8 +4978,7 @@ const WE_LEXIKON = [
       "sofortiger Verbrauch",
       "eigenen Verbrauch"
     ],
-    "erklaerung": "Das gekaufte Material wird direkt im Betrieb verwendet (nicht weiterverkauft und nicht langfristig eingelagert).",
-    "hinweis": "Direkt als Verbrauch in Klasse 5 (z. B. Hilfs-/Betriebsstoff- oder Heizölverbrauch) buchen."
+    "erklaerung": "Das gekaufte Material wird direkt im Betrieb verwendet (nicht weiterverkauft und nicht langfristig eingelagert)."
   },
   {
     "id": "kest",
@@ -5017,8 +4986,7 @@ const WE_LEXIKON = [
     "formen": [
       "KESt"
     ],
-    "erklaerung": "Steuer auf Zinserträge (25 %), die die Bank automatisch einbehält und ans Finanzamt abführt.",
-    "hinweis": "Bei Einzelunternehmen ist die KESt privat – Konto Privat (9600) im Soll gegen Bank (2800)."
+    "erklaerung": "Steuer auf Zinserträge (25 %), die die Bank automatisch einbehält und ans Finanzamt abführt."
   },
   {
     "id": "habenzinsen",
@@ -5026,8 +4994,7 @@ const WE_LEXIKON = [
     "formen": [
       "Habenzinsen"
     ],
-    "erklaerung": "Zinsen, die uns die Bank für Guthaben auf unserem Konto gutschreibt.",
-    "hinweis": "Das ist ein Zinsertrag – Konto Zinserträge aus Bankguthaben (8100) im Haben."
+    "erklaerung": "Zinsen, die uns die Bank für unser Guthaben zahlt."
   },
   {
     "id": "sollzinsen",
@@ -5035,8 +5002,7 @@ const WE_LEXIKON = [
     "formen": [
       "Sollzinsen"
     ],
-    "erklaerung": "Zinsen, die die Bank verlangt, weil das Konto im Minus (überzogen) war.",
-    "hinweis": "Das ist ein Zinsaufwand – Konto Zinsaufwand für Bankkredite (8280) im Soll."
+    "erklaerung": "Zinsen, die die Bank verlangt, weil wir mehr Geld ausgegeben haben, als am Bankkonto war (überzogen)."
   },
   {
     "id": "bankspesen",
@@ -5046,8 +5012,7 @@ const WE_LEXIKON = [
       "Kontoführung",
       "Buchungsentgelte"
     ],
-    "erklaerung": "Laufende Gebühren der Bank für das Führen des Kontos und für einzelne Buchungen.",
-    "hinweis": "Ohne USt – Konto Spesen des Geldverkehrs (7790) im Soll gegen Bank (2800)."
+    "erklaerung": "Laufende Gebühren, die die Bank für ihre Leistungen rund um unser Bankkonto verlangt."
   },
   {
     "id": "grundsteuer",
@@ -5055,8 +5020,7 @@ const WE_LEXIKON = [
     "formen": [
       "Grundsteuer"
     ],
-    "erklaerung": "Laufende Gemeindesteuer für den Besitz eines betrieblichen Grundstücks.",
-    "hinweis": "Betriebssteuer – Konto Grundsteuer (7100) im Soll gegen Bank (2800)."
+    "erklaerung": "Laufende Gemeindesteuer für den Besitz eines betrieblichen Grundstücks."
   },
   {
     "id": "grunderwerbsteuer",
@@ -5064,8 +5028,7 @@ const WE_LEXIKON = [
     "formen": [
       "Grunderwerbsteuer"
     ],
-    "erklaerung": "Einmalige Steuer beim Kauf eines Grundstücks (in Österreich meist 3,5 % vom Kaufpreis).",
-    "hinweis": "Gehört als Anschaffungsnebenkosten direkt zum Grundstückswert (Konto 0200 Unbebaute Grundstücke)."
+    "erklaerung": "Einmalige Steuer beim Kauf eines Grundstücks (in Österreich meist 3,5 % vom Kaufpreis)."
   },
   {
     "id": "kammerumlage",
@@ -5073,8 +5036,7 @@ const WE_LEXIKON = [
     "formen": [
       "Kammerumlage"
     ],
-    "erklaerung": "Pflichtbeitrag von Unternehmen an die Wirtschaftskammer.",
-    "hinweis": "Konto Kammerumlage (7780) im Soll gegen Bank (2800)."
+    "erklaerung": "Pflichtbeitrag von Unternehmen an die Wirtschaftskammer."
   },
   {
     "id": "einkommensteuer",
@@ -5083,8 +5045,7 @@ const WE_LEXIKON = [
       "Einkommensteuer-Vorauszahlung",
       "Einkommensteuer"
     ],
-    "erklaerung": "Persönliche Steuer des Inhabers bzw. der Inhaberin auf den Gewinn – keine Betriebsausgabe.",
-    "hinweis": "Wird über das Privatkonto (9600) im Soll gegen Bank (2800) gebucht."
+    "erklaerung": "Persönliche Steuer des Inhabers bzw. der Inhaberin auf den Gewinn – keine Betriebsausgabe."
   },
   {
     "id": "zahllast",
@@ -5093,8 +5054,7 @@ const WE_LEXIKON = [
       "USt-Zahllast",
       "Zahllast"
     ],
-    "erklaerung": "Der Umsatzsteuer-Betrag, den das Unternehmen nach Abzug der Vorsteuer ans Finanzamt zahlen muss.",
-    "hinweis": "Konto USt-Zahllast (3520) im Soll gegen Bank (2800) im Haben."
+    "erklaerung": "Der Umsatzsteuer-Betrag, den das Unternehmen nach Abzug der Vorsteuer ans Finanzamt zahlen muss."
   },
   {
     "id": "motorbez_vers",
@@ -5103,8 +5063,7 @@ const WE_LEXIKON = [
       "motorbezogener Versicherungssteuer",
       "motorbezogene Versicherungssteuer"
     ],
-    "erklaerung": "Steuer auf Kraftfahrzeuge, die gemeinsam mit der Kfz-Versicherung eingehoben wird.",
-    "hinweis": "Wird zusammen mit der Kfz-Versicherung (ohne USt) am Pkw- bzw. Lkw-Versicherungskonto gebucht."
+    "erklaerung": "Steuer auf Kraftfahrzeuge, die gemeinsam mit der Kfz-Versicherung eingehoben wird."
   },
   {
     "id": "kfz_vers",
@@ -5113,8 +5072,7 @@ const WE_LEXIKON = [
       "Kfz-Versicherung",
       "Lkw-Versicherung"
     ],
-    "erklaerung": "Versicherung für ein Firmenfahrzeug (Haftpflicht und ggf. Kasko).",
-    "hinweis": "Versicherungen haben keine USt – je nach Fahrzeug Pkw- (7325) oder Lkw-Versicherung (7335)."
+    "erklaerung": "Versicherung für ein Firmenfahrzeug (Haftpflicht und ggf. Kasko)."
   },
   {
     "id": "nova",
@@ -5122,8 +5080,7 @@ const WE_LEXIKON = [
     "formen": [
       "NoVA"
     ],
-    "erklaerung": "Normverbrauchsabgabe – einmalige Steuer beim erstmaligen Kauf eines Pkw in Österreich.",
-    "hinweis": "Erhöht beim Pkw-Kauf direkt die Anschaffungskosten am Konto Pkw (0630)."
+    "erklaerung": "Normverbrauchsabgabe – einmalige Steuer beim erstmaligen Kauf eines Pkw in Österreich."
   },
   {
     "id": "bareinzahlung",
@@ -5132,8 +5089,7 @@ const WE_LEXIKON = [
       "Bareinzahlung",
       "Tageslosung"
     ],
-    "erklaerung": "Bargeld aus der Geschäftskassa (z. B. die Tageseinnahmen) wird auf das Bankkonto eingezahlt.",
-    "hinweis": "Läuft immer über das Zwischenkonto Schwebende Geldbewegungen (2870) – je nachdem ob Kassa- oder Bankbeleg."
+    "erklaerung": "Bargeld aus der Geschäftskassa (z. B. die Tageseinnahmen) wird auf das Bankkonto eingezahlt."
   },
   {
     "id": "barbehebung",
@@ -5142,8 +5098,7 @@ const WE_LEXIKON = [
       "Barbehebung",
       "Wechselgeld"
     ],
-    "erklaerung": "Bargeld wird vom Bankkonto abgehoben und in die Geschäftskassa gelegt.",
-    "hinweis": "Läuft über das Zwischenkonto Schwebende Geldbewegungen (2870) – achte darauf, welcher Beleg gebucht wird."
+    "erklaerung": "Bargeld wird vom Bankkonto abgehoben und in die Geschäftskassa gelegt."
   },
   {
     "id": "inventur",
@@ -5153,8 +5108,7 @@ const WE_LEXIKON = [
       "Inventurliste",
       "Inventur"
     ],
-    "erklaerung": "Zählen und Bewerten aller vorhandenen Waren am Jahresende (Vergleich Anfangs- mit Endbestand).",
-    "hinweis": "Wird der Vorrat größer, steigt Klasse 1 (Soll); wird er kleiner, sinkt Klasse 1 (Haben) – Gegenkonto 5000."
+    "erklaerung": "Zählen und Bewerten aller vorhandenen Waren am Jahresende (Vergleich Anfangs- mit Endbestand)."
   },
   {
     "id": "listenpreis",
@@ -5162,8 +5116,7 @@ const WE_LEXIKON = [
     "formen": [
       "Listenpreis"
     ],
-    "erklaerung": "Der reguläre Ausgangspreis vor Abzug von Rabatten.",
-    "hinweis": "Zuerst den Rabatt vom Listenpreis abziehen, erst danach die USt berechnen."
+    "erklaerung": "Der reguläre Ausgangspreis vor Abzug von Rabatten."
   },
   {
     "id": "universaldienst",
@@ -5171,8 +5124,7 @@ const WE_LEXIKON = [
     "formen": [
       "Universaldienst"
     ],
-    "erklaerung": "Gesetzlich geregelte Grundversorgung bei Postpaketen (in Österreich bis 10 kg umsatzsteuerfrei).",
-    "hinweis": "Pakete bis 10 kg im Universaldienst sind ohne USt – nur Paketgebühren (7310) buchen."
+    "erklaerung": "Gesetzlich geregelte Grundversorgung bei Postpaketen (in Österreich bis 10 kg umsatzsteuerfrei)."
   },
   {
     "id": "ueberzogen",
@@ -5180,8 +5132,7 @@ const WE_LEXIKON = [
     "formen": [
       "überzogen"
     ],
-    "erklaerung": "Vom Bankkonto wurde mehr ausgegeben als Guthaben vorhanden war – das Konto war im Minus.",
-    "hinweis": "Dafür verlangt die Bank Sollzinsen (Zinsaufwand 8280)."
+    "erklaerung": "Es wurde mehr Geld ausgegeben, als am Bankkonto war – das Bankkonto ist im Minus."
   }
 ];
 const WE_BY_ID = Object.fromEntries(WE_LEXIKON.map(e => [e.id, e]));
@@ -5285,16 +5236,13 @@ function weOeffnen(btn) {
   if (weAktivBtn) weAktivBtn.setAttribute("aria-expanded", "false");
   weAktivBtn = btn;
   btn.setAttribute("aria-expanded", "true");
-  const st = stufeLesen();
-  const zeigeHinweis = st === "leicht" && eintrag.hinweis;
   const pop = wePopEl();
   pop.innerHTML = '<span class="we-pop-pfeil" aria-hidden="true"></span>'
     + '<div class="we-pop-kopf">'
     + '<span class="we-pop-titel">' + esc(eintrag.titel) + '</span>'
     + '<button type="button" class="we-pop-zu" aria-label="Erklärung schließen">&times;</button>'
     + '</div>'
-    + '<p class="we-pop-text">' + esc(eintrag.erklaerung) + '</p>'
-    + (zeigeHinweis ? '<div class="we-pop-hinweis"><b>Buchungshinweis</b>' + esc(eintrag.hinweis) + '</div>' : '');
+    + '<p class="we-pop-text">' + esc(eintrag.erklaerung) + '</p>';
   pop.hidden = false;
   const zu = pop.querySelector(".we-pop-zu");
   if (zu) zu.onclick = () => { const b = weAktivBtn; weSchliessen(); if (b) try { b.focus({ preventScroll: true }); } catch (e) { } };
