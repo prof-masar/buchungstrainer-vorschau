@@ -2478,8 +2478,8 @@ function logoHtml(name, h) {
 function belegSymbol(text) { const m = /\((E|A|K|B|S|I) (\d+)\)/.exec(text || ""); return m ? m[1] + "\u00a0" + m[2] : ""; }
 /* ---------- Interaktive Belege (nur Schwierigkeitsgrad Leicht, keine Buchungshinweise) ---------- */
 const BELEG_TIPS = {
-  stempel: { titel: "Belegsymbol", erklaerung: "Kürzel für die Beleggruppe und fortlaufende Nummer, z. B. E für Eingangsrechnung, A für Ausgangsrechnung, K für Kassa, B für Bank oder I für Inventur." },
-  aussteller_re: { titel: "Aussteller (Absender)", erklaerung: "Das Unternehmen, das diesen Beleg ausgestellt hat. Vergleiche den Namen mit unserer eigenen Firma oben, um zu erkennen, ob wir kaufen oder verkaufen." },
+  stempel: { titel: "Belegsymbol", erklaerung: "Kürzel für die Beleggruppe und fortlaufende Nummer, z. B. E (Eingangsrechnung), A (Ausgangsrechnung), K (Kassa), B (Bank), S (Sonstiges) oder I (Inventur)." },
+  aussteller_re: { titel: "Aussteller (Absender)", erklaerung: "Das Unternehmen, das diesen Beleg ausgestellt hat. Vergleiche den Namen mit „Wir sind“ oben, um zu erkennen, ob wir kaufen oder verkaufen." },
   aussteller_bank: { titel: "Aussteller (Bank)", erklaerung: "Die Bank, die diesen Kontoauszug bzw. diese Kontoabrechnung erstellt hat." },
   aussteller_inv: { titel: "Unternehmen (Aussteller)", erklaerung: "Unser eigener Betrieb, für den diese Inventurliste erstellt wurde." },
   aussteller_bon: { titel: "Aussteller (Geschäft)", erklaerung: "Das Unternehmen, das diesen Kassen- oder Kartenbeleg ausgestellt hat." },
@@ -2487,8 +2487,8 @@ const BELEG_TIPS = {
   kontoinhaber: { titel: "Kontoinhaber", erklaerung: "Der Betrieb, dem dieses Bankkonto gehört." },
   titel_rechnung: { titel: "Rechnung", erklaerung: "Offizielle Zahlungsaufforderung über gelieferte Waren oder erbrachte Leistungen." },
   titel_gutschrift: { titel: "Gutschrift", erklaerung: "Beleg über eine Rücksendung oder einen nachträglichen Preisnachlass: Ein Betrag wird gutgeschrieben bzw. angerechnet." },
-  titel_kassabeleg: { titel: "Kassabeleg", erklaerung: "Nachweis über einen Barverkauf oder Bareinkauf aus der Registrierkasse." },
-  titel_kartenbeleg: { titel: "Kartenbeleg", erklaerung: "Nachweis über eine Zahlung mit Debit- oder Kreditkarte an der Kasse." },
+  titel_kassabeleg: { titel: "Kassabeleg", erklaerung: "Nachweis über einen Barverkauf oder Bareinkauf an der Kassa." },
+  titel_kartenbeleg: { titel: "Kartenbeleg", erklaerung: "Nachweis über eine Zahlung mit Debit- oder Kreditkarte an der Kassa." },
   titel_kontoauszug: { titel: "Bankkontoauszug", erklaerung: "Übersicht der Bank über Einzahlungen, Auszahlungen und den aktuellen Stand des Bankkontos." },
   titel_mahnung: { titel: "Mahnung", erklaerung: "Schriftliche Erinnerung an eine überfällige Rechnung, oft mit zusätzlichen Mahnspesen oder Verzugszinsen." },
   titel_bankabrechnung: { titel: "Kontoabrechnung", erklaerung: "Abrechnung der Bank über Zinsen, Kapitalertragsteuer (KESt) und Bankspesen für einen bestimmten Zeitraum." },
@@ -2503,7 +2503,7 @@ const BELEG_TIPS = {
   zeitraum: { titel: "Abrechnungszeitraum", erklaerung: "Die Zeitspanne, für die diese Abrechnung oder Abgabe gilt." },
   kassen_id: { titel: "Kassen-ID", erklaerung: "Eindeutige Kennung der Registrierkasse, die diesen Beleg erstellt hat." },
   iban_bic: { titel: "Bankverbindung (IBAN / BIC)", erklaerung: "Eindeutige Kontonummer (IBAN) und Bankkennung (BIC) für Überweisungen." },
-  bezug: { titel: "Bezug", erklaerung: "Hinweis auf die ursprüngliche Rechnung, auf die sich diese Mahnung bezieht." },
+  bezug: { titel: "Bezug", erklaerung: "Hinweis auf die ursprüngliche Rechnung, auf die sich dieser Beleg (z. B. Mahnung oder Gutschrift) bezieht." },
   materialart: { titel: "Materialart", erklaerung: "Gibt an, welche Art von Vorräten auf dieser Inventurliste gezählt wurde." },
   positionen: { titel: "Position (Menge × Einzelpreis)", erklaerung: "Zeigt genau, welche Ware oder Leistung in welcher Menge und zu welchem Stückpreis verrechnet wird." },
   pos_versand: { titel: "Versand- / Transportkosten", erklaerung: "Nebenkosten für Transport, Lieferung, Fracht oder Versand der Ware." },
@@ -2537,7 +2537,7 @@ const BELEG_TIPS = {
   steuerbefreiung: { titel: "Hinweis zur Steuerbefreiung", erklaerung: "Begründung, warum auf diesem Beleg keine Umsatzsteuer verrechnet wird." },
   zb_ziel: { titel: "Zahlungsbedingung (auf Ziel)", erklaerung: "Die Rechnung wird nicht sofort bezahlt, sondern innerhalb der genannten Frist überwiesen." },
   zb_skonto: { titel: "Zahlungsbedingung mit Skonto", erklaerung: "Bei rascher Zahlung innerhalb der kürzeren Frist darf ein Preisnachlass (Skonto) abgezogen werden; sonst gilt der volle Betrag bis zur längeren Frist." },
-  zb_bar: { titel: "Zahlungsart: Barzahlung", erklaerung: "Der Betrag wurde sofort in bar an der Kasse bezahlt." },
+  zb_bar: { titel: "Zahlungsart: Barzahlung", erklaerung: "Der Betrag wurde sofort in bar an der Kassa bezahlt." },
   zb_karte: { titel: "Zahlungsart: Kartenzahlung", erklaerung: "Der Betrag wurde direkt mit Debit- oder Kreditkarte am Kartenterminal bezahlt." },
   zb_verrechnung: { titel: "Verrechnung mit offener Rechnung", erklaerung: "Der Betrag wird nicht extra überwiesen, sondern direkt von der genannten offenen Rechnung abgezogen." },
   zb_allgemein: { titel: "Zahlungsbedingung", erklaerung: "Gibt an, wie und bis wann dieser Beleg bezahlt oder ausgeglichen wird." },
@@ -3282,6 +3282,13 @@ function qsStufenHtml() {
 
 /* Startdesign (Vorschau 9.12.2026): oben genau eine Hauptaktion „Weiter mit“, darüber die Hausübung (violett), darunter die Themen.
    Nur Darstellung: Freigabe-Regeln (FG.gesperrt, FG.kette), Demo und Übungslogik bleiben unverändert. Symbole sind eigene Inline-SVGs, nichts wird nachgeladen. */
+/* 20.12.2026: Etappe auf die in der Klasse freigegebenen Themen einschränken (ohne Klassenfreigabe unverändert) */
+function btKlassenEtappe(e) {
+  const frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
+  if (!e || !frei || !Array.isArray(e.themen) || e.eigen) return e;
+  const t = e.themen.filter(id => frei.indexOf(id) >= 0);
+  return t.length ? Object.assign({}, e, { themen: t }) : e;
+}
 const SD = (() => {
   const SVG = d => `<svg class="sd-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const P = {
@@ -3322,9 +3329,17 @@ const SD = (() => {
     const v = f ? f.kette(k.id) : null;
     return { art: v ? "kette" : "offen", vor: v, sterne: x.sterne, geuebt: x.geuebt };
   }
+  /** 20.12.2026: Klassen-Lernweg – bei aktiver Freigabe nur freigegebene Themen; leere Etappen fallen weg */
+  function gruppenKlasse() {
+    const f = fg(), frei = f && f.freiListe ? f.freiListe() : null;
+    if (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN))) return null;
+    return window.BT_BOSS.ETAPPEN.map(e => { const et = btKlassenEtappe(e); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", etappe: et, themen: et.themen.map(id => qsKachel(id)).filter(Boolean) }; })
+      .filter(g => g.themen.length);
+  }
   /** Gruppen: 6 inhaltliche Etappen (alle bestehenden Themen in unveränderter Reihenfolge) */
   function gruppen() {
     const f = fg();
+    const gk = gruppenKlasse(); if (gk && gk.length) return gk;
     if (f && f.begrenzt()) return [{ id: "lehrkraft", titel: "Von deiner Lehrkraft freigegeben", kurz: "", themen: f.kacheln().filter(k => k.typ !== "auswahl") }];
     if (window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN)) {
       return window.BT_BOSS.ETAPPEN.map(e => ({
@@ -3484,10 +3499,12 @@ const BOSS = (() => {
     if (!istDemo()) { try { localStorage.removeItem(KEY); } catch (e) { } }
   }
   function etappeOffen(e) {
+    e = btKlassenEtappe(e);
     if (!e || !Array.isArray(e.themen)) return false;
     return e.themen.every(id => { const k = qsKachel(id); return k && SD.zustand(k).art === "offen"; });
   }
   function etappeNurDemoZu(e) {
+    e = btKlassenEtappe(e);
     if (!e || !Array.isArray(e.themen)) return false;
     return e.themen.some(id => { const k = qsKachel(id); return k && SD.zustand(k).art === "zu"; });
   }
@@ -3553,6 +3570,7 @@ const BOSS = (() => {
   }
   function starteBossObjekt(e, stufe, hueCfg) {
     if (!window.BT_BOSS || !e) return;
+    if (!hueCfg) e = btKlassenEtappe(e);
     if (!hueCfg && !etappeOffen(e)) {
       if (etappeNurDemoZu(e) && typeof FG === "object") FG.zuKlick();
       return;
@@ -6683,7 +6701,7 @@ const FG = (() => {
       };
     }
   }
-  return { klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
+  return { freiListe: () => (hatFreigabe() ? st.themen.slice() : null), klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE: Live-Klasse über den Klassencode, ohne Namen und ohne Spitznamen ----------
