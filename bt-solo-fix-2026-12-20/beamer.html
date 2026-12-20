@@ -5174,7 +5174,7 @@ function qsVideo(k) {
 function qsVideosAnwenden(liste) {
   if (!Array.isArray(liste)) return;
   const byId = {};
-  const vp = s => (typeof s === "string" && s.indexOf("/buchungstrainer/videos/") === 0) ? "/buchungstrainer/" + s : s;   // Vorschau: Videos aus dem Live-Ordner
+  const vp = s => (typeof s === "string" && s.indexOf("videos/") === 0) ? "/buchungstrainer/" + s : s;   // Vorschau: Videos aus dem Live-Ordner
   liste.forEach(x => { if (x && x.id) { const v = x.video; if (v && typeof v === "object") { v.src = vp(v.src); v.vorschaubild = vp(v.vorschaubild); } byId[x.id] = v; } });
   QS_KACHELN.forEach(k => {
     if (Object.prototype.hasOwnProperty.call(byId, k.id)) k.video = byId[k.id];
