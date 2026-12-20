@@ -3333,7 +3333,7 @@ const SD = (() => {
   function gruppenKlasse() {
     const f = fg(), frei = f && f.freiListe ? f.freiListe() : null;
     if (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN))) return null;
-    return window.BT_BOSS.ETAPPEN.map(e => { const et = btKlassenEtappe(e); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", etappe: et, themen: et.themen.map(id => qsKachel(id)).filter(Boolean) }; })
+    return window.BT_BOSS.ETAPPEN.map(e => { const t = e.themen.filter(id => frei.indexOf(id) >= 0); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", etappe: Object.assign({}, e, { themen: t }), themen: t.map(id => qsKachel(id)).filter(Boolean) }; })
       .filter(g => g.themen.length);
   }
   /** Gruppen: 6 inhaltliche Etappen (alle bestehenden Themen in unveränderter Reihenfolge) */
