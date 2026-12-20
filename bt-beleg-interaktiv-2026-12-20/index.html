@@ -3333,7 +3333,7 @@ const SD = (() => {
   function gruppenKlasse() {
     const f = fg(), frei = f && f.freiListe ? f.freiListe() : null;
     if (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN))) return null;
-    return window.BT_BOSS.ETAPPEN.map(e => { const t = e.themen.filter(id => frei.indexOf(id) >= 0); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", etappe: Object.assign({}, e, { themen: t }), themen: t.map(id => qsKachel(id)).filter(Boolean) }; })
+    return window.BT_BOSS.ETAPPEN.map(e => { const t = e.themen.filter(id => frei.indexOf(id) >= 0); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", klasse: true, etappe: Object.assign({}, e, { themen: t }), themen: t.map(id => qsKachel(id)).filter(Boolean) }; })
       .filter(g => g.themen.length);
   }
   /** Gruppen: 6 inhaltliche Etappen (alle bestehenden Themen in unveränderter Reihenfolge) */
@@ -3442,7 +3442,8 @@ const SDV = (() => {
           <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
         h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x}" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
       });
-      if (g.etappe && typeof BOSS === "object") h += BOSS.karteHtml(g.etappe);
+      /* 20.12.2026: im Klassen-Lernweg Boss nur, wenn mindestens so viele Themen freigegeben sind, wie der Boss Belege hat */
+      if (g.etappe && typeof BOSS === "object" && (!g.klasse || g.themen.length >= (g.etappe.belege || 4))) h += BOSS.karteHtml(g.etappe);
     });
     return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
   }
