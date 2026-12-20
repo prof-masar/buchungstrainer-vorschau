@@ -7810,11 +7810,11 @@ const KZ = (() => {
   const ZIEL_XP = 600, ZIEL_BOSSE = 5;
   const BASIS_XP = 420, BASIS_BOSSE = 3;
   const DEMO_POOL = [
-    { avatarId: "flinker-fuchs", name: "Flinker Fuchs", text: "hat den Beleg-Kobold besiegt!" },
-    { avatarId: "flotter-dachs", name: "Flotter Dachs", text: "ist jetzt Belegspürnase!" },
-    { avatarId: "mutiger-otter", name: "Mutiger Otter", text: "hat 5 Belege fehlerfrei gelöst!" },
-    { avatarId: "schlaue-eule", name: "Schlaue Eule", text: "hat ein Erklärvideo geschaut und 3 Sterne geholt!" },
-    { avatarId: "kluger-luchs", name: "Kluger Luchs", text: "hat den Beleg-Golem besiegt!" }
+    { avatarId: "flinker-fuchs", name: "Flinker Fuchs", text: "hat den Beleg-Kobold besiegt – stark!" },
+    { avatarId: "flotter-dachs", name: "Flotter Dachs", text: "ist jetzt Belegspürnase – super!" },
+    { avatarId: "mutiger-otter", name: "Mutiger Otter", text: "hat 5 Belege fehlerfrei gelöst – richtig toll!" },
+    { avatarId: "schlaue-eule", name: "Schlaue Eule", text: "hat ein Erklärvideo geschaut und 3 Sterne geholt – weiter so!" },
+    { avatarId: "kluger-luchs", name: "Kluger Luchs", text: "hat den Beleg-Golem besiegt – klasse gemacht!" }
   ];
   const NEWS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>';
   const BOSS_HEAD_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 7 3.2 3.4 8 5.2A7.5 7.5 0 0 1 12 4c1.4 0 2.8.4 4 1.2l4.8-1.8L19 7a7 7 0 0 1 1.5 4.4c0 4.5-3.6 8.1-8.5 8.1S3.5 15.9 3.5 11.4A7 7 0 0 1 5 7Z"/><circle cx="9.2" cy="11.4" r="1.4" fill="#fff"/><circle cx="14.8" cy="11.4" r="1.4" fill="#fff"/><path d="M9 15.2c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
@@ -7916,11 +7916,11 @@ const KZ = (() => {
     if (quelle === "boss" || quelle === "superboss") {
       st.eigeneBosse += 1;
       const bName = (info && info.name) ? info.name : "Boss";
-      st.eigeneLeistung = "hat den " + bName + " besiegt!";
+      st.eigeneLeistung = "hat den " + bName + " besiegt" + (quelle === "superboss" ? " – richtig toll!" : " – stark!");
     } else if (rangNeu && rangNeu.name) {
-      st.eigeneLeistung = "ist jetzt " + rangNeu.name + "!";
+      st.eigeneLeistung = "ist jetzt " + rangNeu.name + " – super!";
     } else if (!st.eigeneLeistung) {
-      st.eigeneLeistung = quelle === "video" ? "hat ein Erklärvideo geschaut und XP gesammelt!" : "hat fehlerfrei gebucht und XP für die Klasse gesammelt!";
+      st.eigeneLeistung = quelle === "video" ? "hat ein Erklärvideo geschaut und XP gesammelt – weiter so!" : "hat fehlerfrei gebucht und XP für die Klasse gesammelt – klasse gemacht!";
     }
     speichern(st);
     aktualisieren();
