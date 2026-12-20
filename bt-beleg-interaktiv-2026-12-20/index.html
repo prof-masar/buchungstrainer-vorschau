@@ -3533,8 +3533,10 @@ const SDV = (() => {
     svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfad(pkt.slice(0, letzte + 1)) : "");
     const aus = svg.querySelector(".sd-weg-aus"), wo = box.querySelector(".sd-wolke");
     if (aus && wo && pkt.length) {
-      const L = pkt[pkt.length - 1]; let y0 = L.y;
+      const L = Object.assign({}, pkt[pkt.length - 1]); let y0 = L.y;
       box.querySelectorAll(".boss-karte").forEach(k => { const r = k.getBoundingClientRect(); y0 = Math.max(y0, r.bottom - b.top); });
+      const kn = [...box.querySelectorAll(".sd-stn, .boss-karte")].pop();
+      if (kn && kn.classList.contains("boss-karte")) { const r = kn.getBoundingClientRect(); L.x = r.left - b.left + r.width / 2; }
       const y1 = b.height - 30;
       aus.setAttribute("d", y1 > y0 + 4 ? "M" + L.x.toFixed(1) + " " + (y0 + 4).toFixed(1) + " L" + (L.x + 0.01).toFixed(2) + " " + y1.toFixed(1) : "");
       wo.style.left = Math.max(-b.left + 4, Math.min(b.width - 160, L.x - 80)) + "px";
