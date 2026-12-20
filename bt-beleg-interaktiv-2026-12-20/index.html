@@ -549,14 +549,7 @@ html.bf-kontrast .hue-toast-box{background:#000;border:2px solid #fff}
 .fg-sterne{margin:0 0 6px;font-size:1.2rem;letter-spacing:.04em;line-height:1.2}
 .fg-klasse{margin:0 0 2px;font-weight:600}
 .fg-platz{display:inline;margin:0 0 0 .45em;font-size:13px;font-weight:500;color:#5d6778}
-.hue-frueher{margin:10px 0 0;border-top:1px solid #dfe5ec}
-.hue-frueher>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:1rem;cursor:pointer}
-.hue-frueher>summary::-webkit-details-marker{display:none}
-.hue-frueher>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
-.hue-frueher[open]>summary::before{transform:rotate(45deg)}
-.hue-frueher>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){.hue-frueher>summary::before{transition:none}}
-.hue-auftrag .hue-stand[data-sterne]{margin:8px 0 6px;font-size:18px;font-weight:700;color:#1d2430}
+@media (prefers-reduced-motion:reduce){.hue-auftrag .hue-stand[data-sterne]{margin:8px 0 6px;font-size:18px;font-weight:700;color:#1d2430}
 .hue-auftrag .hue-stand[data-sterne] .sterne{margin:0 8px 0 0;display:inline-flex;vertical-align:middle;transform:scale(1.15);transform-origin:left center}
 .fg-wechsel{margin:4px 16px 0;text-align:center}
 .fg-wechsel-link{appearance:none;background:none;border:0;padding:4px 6px;font:inherit;font-size:13px;line-height:1.4;color:#5d6778;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
@@ -6306,7 +6299,6 @@ const HUE = (() => {
     if (/^HÜ\b/i.test(t)) return t;
     return "HÜ " + t;
   };
-  let frueherAuf = false;   // „Frühere Hausübungen“ sind zugeklappt, aufgeklappt bleibt es nur in dieser Sitzung
   const lernAuf = new Set();   // nur in dieser Sitzung: aufgeklappt bleibt beim Neuzeichnen aufgeklappt
   function lernHtml(a) {
     const ids = Array.isArray(a.fehler) ? a.fehler : [];
@@ -6365,19 +6357,15 @@ const HUE = (() => {
       ${(knopf && knopf.indexOf("starten") < 0) || !a.klasse ? `<div class="row-btns">${knopf && knopf.indexOf("starten") < 0 ? knopf : ""}${!a.klasse ? `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>` : ""}</div>` : ""}</div>`;
   }
   function html() {
-    if (!L.length && !msg) return "";
-    const offen = L.filter(a => a.status !== "abgeschlossen"), frueher = L.filter(a => a.status === "abgeschlossen"), n = naechsteB();
-    const rest = offen.filter(a => a !== n);
-    if (!msg && !rest.length && !frueher.length && !n) return "";
-    if (!msg && !offen.length && !frueher.length) return "";
-    if (!msg && !offen.length) return `<section class="hue hs hs-b" id="hue" aria-label="Hausübung">
-      <details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(detailB).join("")}</details></section>`;
-    const sum = n ? `Zur Hausübung: ${esc(gezeigtB(n))}` : `Hausübungen (${rest.length})`;
+    /* 20.12.2026: Nur wirklich offene Hausübungen (nicht abgeschlossen, noch nicht gemacht). Keine „Frühere Hausübungen“ mehr. */
+    const offen = L.filter(a => a.status !== "abgeschlossen" && a.s === null), n = offen[0] || null;
+    if (!msg && !n) return "";
+    const rest = offen.slice(1);
+    const sum = n ? `Zur Hausübung: ${esc(gezeigtB(n))}` : "Hausübung";
     return `<section class="hue hs hs-b" id="hue" aria-label="Hausübung">
       ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}
-      <details class="hb-det" id="hb-det"${detAuf ? " open" : ""}><summary>${sum}${(rest.length + frueher.length) && n ? ` <span class="pill">${rest.length + frueher.length} weitere</span>` : ""}</summary>
-        ${n ? detailB(n) : ""}${rest.map(detailB).join("")}
-        ${frueher.length ? `<details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(detailB).join("")}</details>` : ""}</details></section>`;
+      ${n ? `<details class="hb-det" id="hb-det"${detAuf ? " open" : ""}><summary>${sum}${rest.length ? ` <span class="pill">${rest.length} weitere</span>` : ""}</summary>
+        ${detailB(n)}${rest.map(detailB).join("")}</details>` : ""}</section>`;
   }
   /* Hausübung fertig: im Hausübungsfeld kurz „Erledigt“ mit Haken (ca. 1 s), dann klappt es weg. Übrig bleibt die eingeklappte Zeile „Hausübungen (Anzahl)“. */
   function fertigAnimation(e) {
@@ -6415,7 +6403,6 @@ const HUE = (() => {
   }
   function bind() {
     document.querySelectorAll("[data-hue-start]").forEach(b => { b.onclick = () => starten(b.dataset.hueStart); });
-    const fr = document.getElementById("hue-frueher"); if (fr) fr.ontoggle = () => { frueherAuf = fr.open; };
     document.querySelectorAll("details[data-hue-lernen]").forEach(d => { d.ontoggle = () => { d.open ? lernAuf.add(d.dataset.hueLernen) : lernAuf.delete(d.dataset.hueLernen); }; });
     const hd = document.getElementById("hb-det"); if (hd) hd.ontoggle = () => { detAuf = hd.open; };
     document.querySelectorAll("[data-hue-weg]").forEach(b => {
