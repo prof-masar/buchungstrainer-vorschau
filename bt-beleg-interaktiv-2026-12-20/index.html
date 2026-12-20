@@ -3556,7 +3556,7 @@ const SDV = (() => {
   function themenHtml(gr, akt, neu) {
     let i = 0, h = "", dirR = false, rNr = 0;
     gr.forEach(g => {
-      h += `<div class="sd-etappe" data-seite="${dirR ? "r" : "l"}" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
+      if (!(g.etappe && g.etappe.dyn)) h += `<div class="sd-etappe" data-seite="${dirR ? "r" : "l"}" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
       reihenTeilen(g.themen).forEach(reihe => {
         const dir = dirR ? "rtl" : "ltr", w = WELLE[rNr++ % 2];
         h += `<div class="sd-reihe" data-dir="${dir}">`;
