@@ -727,6 +727,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 /* Themen-Durchlauf (30.11.2026): 3 Belege, je 1 Versuch, Sterne je Thema */
 .qs-regel{margin:2px 0 10px;color:var(--muted);font-size:.92rem;line-height:1.35}
 .qs-fort.leer{color:var(--muted)}
+.zu-kurz .qs-zu-rest{display:none}
 .lauf-ende{position:relative;text-align:center;padding-top:18px}
 .lauf-ende .big{font-size:1.5rem}
 .lauf-sterne .sterne{justify-content:center;color:#d59a12;gap:6px;margin:6px 0 2px}
@@ -3355,7 +3356,7 @@ const SD = (() => {
   const mitHinweis = (innen, h) => innen.indexOf("<!--H-->") >= 0 ? innen.replace("<!--H-->", h) : innen + h;
   function knopf(k, z, innen) {
     const f = fg();
-    if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu">${SCHLOSS}<span>Gesperrt · Klassencode deiner Lehrkraft eingeben</span></span>`)}</button>`;
+    if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu">${SCHLOSS}<span>Gesperrt<span class="qs-zu-rest"> · Klassencode deiner Lehrkraft eingeben</span></span></span>`)}</button>`;
     if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-describedby="kh-${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu" id="kh-${esc(k.id)}">${SCHLOSS}<span>Schaffe ${f.KETTE_STERNE} Sterne in „${esc(z.vor.titel)}“, dann geht dieses Thema auf.</span></span>`)}</button>`;
     innen = innen.replace("<!--H-->", "");
     return `<button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" title="${esc(k.gedanke || k.titel)}" aria-label="${esc(k.titel)}: ${MOT.themaText(k)}. Starten">${innen}</button>`;
@@ -3939,7 +3940,8 @@ function renderStart(opt) {
   qsStartLeisteWeg();
   app().innerHTML = h;
   app().querySelectorAll("[data-qs]").forEach(b => { b.onclick = () => starteThema(b.dataset.qs); });
-  app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
+  /* 20.12.2026: voller Sperr-Hinweis nur beim ersten gesperrten Thema, bei weiteren erst nach Klick */
+  app().querySelectorAll("[data-qs-zu]").forEach((b, i) => { if (i > 0 && b.dataset.qsZu !== window.btZuOffen && b.querySelector(".qs-zu-rest")) b.classList.add("zu-kurz"); b.onclick = () => { window.btZuOffen = b.dataset.qsZu; FG.zuKlick(); }; });
   app().querySelectorAll("[data-boss-start]").forEach(b => { b.onclick = () => BOSS.starte(b.dataset.bossStart); });
   app().querySelectorAll("[data-boss-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
   app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); }; });
