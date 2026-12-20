@@ -1210,7 +1210,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         nummer: ebNr, datum: datum, leistungsdatum: datum,
         symbol: "S " + ebSymNr,
         grund: "Entnahme durch Inhaber/in für private Zwecke",
-        bewertung: "Einkaufspreis / Wiederbeschaffungswert netto",
+        bewertung: "Einkaufspreis netto",
         positionen: positionen, ust_satz: ustSatz, netto: netto, ust: ust, brutto: brutto,
         zahlungsbedingungen: ""
       });

@@ -956,7 +956,7 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 @media (prefers-reduced-motion:reduce){.sd-mehr>summary::before{transition:none}}
 #app .qs-kachel.kette:not(.sd-tor):not(.hinweis) .qs-zu{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #app .qs-kachel.kette.hinweis .qs-zu{color:#7a4300}
-.sd-vidzeile{margin:0 0 4px}
+.sd-vidzeile{margin:0 0 8px}.sd-aktion{display:flex;flex-direction:column}
 .sd-vidlink{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:0;border-radius:99px;background:transparent;color:var(--sd);font-weight:700;font-size:.92rem}
 .sd-vidlink .sd-svg{width:18px;height:18px}
 .sd-vidlink small{font-weight:500;color:var(--muted)}
@@ -1197,7 +1197,7 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 .sd-rang-noch{margin:0;font-size:.85rem;color:#4a5465}
 .sd-rang-sum{font-weight:800;color:#9a5b00;margin-right:4px}
 .sd-spieler .sd-weiter-zeile{margin:4px 0 2px}
-@media (min-width:860px){.sd-spieler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;padding:18px 20px}.sd-rang{margin:0}.sd-spieler .sd-weiter-zeile{margin:0}.sd-spieler .sd-vidzeile{grid-column:2;margin:-10px 0 -6px}}
+@media (min-width:860px){.sd-spieler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;padding:18px 20px}.sd-rang{margin:0}.sd-spieler .sd-aktion{display:flex;flex-direction:column;gap:6px}.sd-spieler .sd-weiter-zeile{margin:0}.sd-spieler .sd-vidzeile{margin:0 0 2px}}
 /* Hausübung schlank B */
 #app.qs-start .card.hue.hs-b,.hue.hs-b{padding:0 6px;margin:8px 0 4px;border:0;background:transparent;box-shadow:none}
 .sd-weiter-btn.hb-hue{background:var(--hue);box-shadow:0 10px 26px rgba(91,47,184,.3)}
@@ -2170,11 +2170,21 @@ const LZ = (() => {
     if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
     return post("/api/avatar.php", Object.assign({ aktion: "melden", ks }, daten || {}));
   }
-  const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); if (typeof AV === "object" && AV.statusPruefen) AV.statusPruefen(true); });
+  function klassenzielStand(rotate) {
+    const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
+    if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
+    return post("/api/klassenziel.php", { aktion: "stand", ks, rotate: rotate !== false }).catch(() => ({ ok: false }));
+  }
+  function klassenzielMelden(daten) {
+    const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
+    if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
+    return post("/api/klassenziel.php", Object.assign({ aktion: "melden", ks }, daten || {})).catch(() => ({ ok: false }));
+  }
+  const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); if (typeof AV === "object" && AV.statusPruefen) AV.statusPruefen(true); if (typeof KZ === "object" && KZ.serverLaden) KZ.serverLaden(true); });
   window.BT_LZ = { bereit, status: () => (bewerten(), zustand), demoGezaehlt: () => demoListe().length, _verifyJS: verifyJS, _tokenLesen: tokenLesen };
   return { aktiv: true, pflicht: !!C.pflicht, test: !!C.test, html, lernHtml, bind, status: () => zustand, darfBuchen, gebucht, hinweis,
     lehrkraft: () => !!(zustand && zustand.rol === "lehrer" && (bewerten(), !zustand.gesperrt)),
-    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden, hatKlasse, klasseId, avatarStatus, avatarZuweisen, avatarMelden };
+    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden, hatKlasse, klasseId, avatarStatus, avatarZuweisen, avatarMelden, klassenzielStand, klassenzielMelden };
 })();
 
 /* ---------- Feste Avatar-Pseudonyme mit eindeutiger Zufalls-Zuweisung & Geschenkbox-Enthüllung ---------- */
@@ -2590,7 +2600,7 @@ const BELEG_TIPS = {
   aussteller_eb: { titel: "Unternehmen", erklaerung: "Unser eigener Betrieb, aus dem die Ware für private Zwecke entnommen wird." },
   titel_eigenbeleg: { titel: "Eigenbeleg (Private Warenentnahme)", erklaerung: "Interner Beleg, den der Betrieb selbst ausstellt, weil es bei einer privaten Entnahme keine Rechnung von einem fremden Unternehmen gibt." },
   eb_grund: { titel: "Grund der Entnahme", erklaerung: "Zeigt, dass die Inhaberin oder der Inhaber die Ware nicht verkauft, sondern für den eigenen privaten Bedarf mitnimmt." },
-  eb_bewertung: { titel: "Bewertung zum Einkaufspreis", erklaerung: "Entnommene Waren werden mit dem Einkaufspreis bzw. Wiederbeschaffungswert (netto) angesetzt – nicht mit dem höheren Verkaufspreis." },
+  eb_bewertung: { titel: "Bewertung zum Einkaufspreis", erklaerung: "Entnommene Waren werden mit dem Einkaufspreis (netto) angesetzt – nicht mit dem höheren Verkaufspreis." },
   eb_netto: { titel: "Entnahmewert netto", erklaerung: "Der reine Warenwert ohne Umsatzsteuer, berechnet zum Einkaufspreis." },
   eb_ust: { titel: "Umsatzsteuer auf die Entnahme", erklaerung: "Auch bei einer privaten Warenentnahme fällt Umsatzsteuer an, weil der Betrieb beim Einkauf Vorsteuer geltend machen konnte." },
   eb_brutto: { titel: "Gesamtbetrag (brutto)", erklaerung: "Der gesamte Wert der entnommenen Ware inklusive Umsatzsteuer." },
@@ -2699,7 +2709,7 @@ const kurzDatum = x => String(x || "").replace(/^0?(\d+)\.0?(\d+)\./, "$1.$2.");
 function eigenbelegHtml(b) {
   const f = FIRMEN[(b.aussteller && b.aussteller.name) || ""] || {};
   const grund = b.grund || "Entnahme durch Inhaber/in für private Zwecke";
-  const bewertung = b.bewertung || "Einkaufspreis / Wiederbeschaffungswert netto";
+  const bewertung = b.bewertung || "Einkaufspreis netto";
   let sum = "";
   sum += `<tr${btTipAttr("eb_netto")}><td>Entnahmewert netto (Einkaufspreis)</td><td class="num">${eur(b.netto)}</td></tr>`;
   sum += `<tr${btTipAttr(b.ust_satz ? "eb_ust" : "ust_null")}><td>${b.ust_satz ? `${menge(b.ust_satz)} % Umsatzsteuer` : "0 % Umsatzsteuer"}</td><td class="num">${eur(b.ust)}</td></tr>`;
@@ -3589,14 +3599,14 @@ const SD = (() => {
   function weiterKnopf(akt, extra) {
     const x = mt(akt), los = !(typeof MOT === "object" && MOT.hatFortschritt());
     const hue = typeof HUE === "object" && HUE.naechste ? HUE.naechste() : null;
-    if (hue) return `<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn hb-hue" id="weiter-mit" data-hue-start="${esc(hue.id)}" aria-label="Hausübung: ${esc(HUE.gezeigt(hue))}, ${hue.n} ${hue.n === 1 ? "Beleg" : "Belege"}, noch offen">
+    if (hue) return `<div class="sd-aktion">${akt ? themaLeiste(akt) : ""}<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn hb-hue" id="weiter-mit" data-hue-start="${esc(hue.id)}" aria-label="Hausübung: ${esc(HUE.gezeigt(hue))}, ${hue.n} ${hue.n === 1 ? "Beleg" : "Belege"}, noch offen">
         <span class="sd-weiter-ic">${HEFT}</span>
         <span class="sd-weiter-tx"><small>Hausübung</small><b>${esc(HUE.gezeigt(hue))}</b><span class="sd-weiter-st"><span>0 von ${hue.n} Belegen</span></span></span>
-        <span class="sd-weiter-pf">${PFEIL}</span></button></div>${akt ? themaLeiste(akt) : ""}${extra || ""}`;
-    return `<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-qs="${esc(akt.id)}" aria-label="${los ? "Starte mit" : "Weiter mit"}: ${esc(akt.titel)}, ${MOT.themaText(akt)}">
+        <span class="sd-weiter-pf">${PFEIL}</span></button></div></div>${extra || ""}`;
+    return `<div class="sd-aktion">${videoLeiste(akt)}<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-qs="${esc(akt.id)}" aria-label="${los ? "Starte mit" : "Weiter mit"}: ${esc(akt.titel)}, ${MOT.themaText(akt)}">
         <span class="sd-weiter-ic">${symbol(akt.id)}</span>
         <span class="sd-weiter-tx"><small>${los ? "Starte mit" : "Weiter mit"}</small><b>${esc(akt.titel)}</b><span class="sd-weiter-st">${MOT.sterneKlein(x.sterne, 3)}<span>${x.geuebt ? `${x.sterne} von 3 Sternen` : `<span class="sd-weiter-n">${LAUF_BELEGE} ${belegArtLesen() === "mit" ? "Belege" : "Aufgaben"}</span>`}</span></span></span>
-        <span class="sd-weiter-pf">${PFEIL}</span></button></div>${videoLeiste(akt)}${extra || ""}`;
+        <span class="sd-weiter-pf">${PFEIL}</span></button></div></div>${extra || ""}`;
   }
   const HEFT = SVG('<path d="M6 3h12a1 1 0 0 1 1 1v17H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M5 17h14M9 7h6"/>');
   const themaLeiste = k => videoLeiste(k);
@@ -7809,6 +7819,24 @@ const KZ = (() => {
   const DEMO_PARAM = (() => { try { return new URLSearchParams(location.search).get("demo_klasse") === "1"; } catch (e) { return false; } })();
   const ZIEL_XP = 600, ZIEL_BOSSE = 5;
   const BASIS_XP = 420, BASIS_BOSSE = 3;
+  let srvStand = null, srvGeladen = false;
+  function istEchteKlasse() { return !DEMO_PARAM && typeof LZ === "object" && LZ.hatKlasse && LZ.hatKlasse(); }
+  function serverLaden(rotieren) {
+    if (!istEchteKlasse() || !LZ.klassenzielStand) return;
+    srvGeladen = true;
+    LZ.klassenzielStand(rotieren !== false).then(r => {
+      if (r && r.ok) {
+        srvStand = {
+          xp: Math.max(0, Number(r.woche_xp) || 0),
+          bosse: Math.max(0, Number(r.woche_bosse) || 0),
+          zielXp: Math.max(100, Number(r.woche_ziel_xp) || ZIEL_XP),
+          zielBosse: Math.max(1, Number(r.woche_ziel_bosse) || ZIEL_BOSSE),
+          news: (r.news && r.news.avatar_id && r.news.text) ? { avatarId: r.news.avatar_id, name: r.news.avatar_name || r.news.avatar_id, text: r.news.text } : null
+        };
+        aktualisieren();
+      }
+    }).catch(() => {});
+  }
   const DEMO_POOL = [
     { avatarId: "flinker-fuchs", name: "Flinker Fuchs", text: "hat den Beleg-Kobold besiegt – stark!" },
     { avatarId: "flotter-dachs", name: "Flotter Dachs", text: "ist jetzt Belegspürnase – super!" },
@@ -7923,6 +7951,22 @@ const KZ = (() => {
       st.eigeneLeistung = quelle === "video" ? "hat ein Erklärvideo geschaut und XP gesammelt – weiter so!" : "hat fehlerfrei gebucht und XP für die Klasse gesammelt – klasse gemacht!";
     }
     speichern(st);
+    if (istEchteKlasse() && LZ.klassenzielMelden) {
+      const av = eigenerAvatar();
+      const dbosse = (quelle === "boss" || quelle === "superboss") ? 1 : 0;
+      LZ.klassenzielMelden({ dxp: delta, dbosse, avatar_id: av.id, text: st.eigeneLeistung }).then(r => {
+        if (r && r.ok) {
+          srvStand = {
+            xp: Math.max(0, Number(r.woche_xp) || 0),
+            bosse: Math.max(0, Number(r.woche_bosse) || 0),
+            zielXp: Math.max(100, Number(r.woche_ziel_xp) || ZIEL_XP),
+            zielBosse: Math.max(1, Number(r.woche_ziel_bosse) || ZIEL_BOSSE),
+            news: (r.news && r.news.avatar_id && r.news.text) ? { avatarId: r.news.avatar_id, name: r.news.avatar_name || r.news.avatar_id, text: r.news.text } : (srvStand ? srvStand.news : null)
+          };
+          aktualisieren();
+        }
+      }).catch(() => {});
+    }
     aktualisieren();
   }
   function avSvg(avatarId) {
@@ -7939,11 +7983,15 @@ const KZ = (() => {
   }
   function innenHtml() {
     const st = laden();
-    const { aktuell } = sicherstellen(st);
-    const gesamtXp = BASIS_XP + st.eigeneXp;
-    const gesamtBosse = BASIS_BOSSE + st.eigeneBosse;
-    const anteil = Math.min(1, gesamtXp / ZIEL_XP);
-    const geschafft = gesamtXp >= ZIEL_XP;
+    const echt = istEchteKlasse();
+    if (echt && !srvGeladen) serverLaden(true);
+    const { aktuell: demoAktuell } = sicherstellen(st);
+    const zielXp = (echt && srvStand) ? srvStand.zielXp : ZIEL_XP;
+    const gesamtXp = echt ? (srvStand ? srvStand.xp : st.eigeneXp) : (BASIS_XP + st.eigeneXp);
+    const gesamtBosse = echt ? (srvStand ? srvStand.bosse : st.eigeneBosse) : (BASIS_BOSSE + st.eigeneBosse);
+    const anteil = Math.min(1, gesamtXp / zielXp);
+    const geschafft = gesamtXp >= zielXp;
+    const aktuell = echt ? (srvStand && srvStand.news ? srvStand.news : (st.eigeneLeistung ? { avatarId: eigenerAvatar().id, name: eigenerAvatar().name, text: st.eigeneLeistung } : null)) : demoAktuell;
     const knRaw = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK";
     const kn = knRaw.replace(/\s*\(Demo-Klasse\)$/i, "");
     let beitragHtml = "";
@@ -7954,18 +8002,18 @@ const KZ = (() => {
     }
     return '<div class="kz-ziel">'
       + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + '</span></div>'
-      + '<div class="kz-ziel-kopf"><span class="kz-ziel-zahl" id="kz-ziel-xp">⚡ ' + gesamtXp + ' / ' + ZIEL_XP + ' XP</span>'
+      + '<div class="kz-ziel-kopf"><span class="kz-ziel-zahl" id="kz-ziel-xp">⚡ ' + gesamtXp + ' / ' + zielXp + ' XP</span>'
       + bossePunkteHtml(gesamtBosse) + '</div>'
       + '<div class="kz-balken" role="progressbar" aria-label="Gemeinsames Wochenziel der Klasse" aria-valuemin="0" aria-valuemax="' + ZIEL_XP + '" aria-valuenow="' + Math.min(gesamtXp, ZIEL_XP) + '"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></div>'
       + beitragHtml
       + '</div>'
-      + '<aside class="kz-news" aria-live="polite" aria-label="Klassen-News">'
+      + (aktuell ? ('<aside class="kz-news" aria-live="polite" aria-label="Klassen-News">'
       + '<div class="kz-news-kopf">' + NEWS_ICON + '<span>Klassen-News</span></div>'
       + '<div class="kz-news-zeile" id="kz-hl-zeile" data-avatar="' + esc(aktuell.avatarId) + '">'
       + '<span class="kz-news-av" aria-hidden="true">' + avSvg(aktuell.avatarId) + '</span>'
       + '<div class="kz-news-tx"><b>' + esc(aktuell.name) + '</b> ' + esc(aktuell.text) + '</div>'
       + '</div>'
-      + '</aside>';
+      + '</aside>') : '<aside class="kz-news" aria-live="polite" aria-label="Klassen-News"><div class="kz-news-kopf">' + NEWS_ICON + '<span>Klassen-News</span></div><div class="kz-news-tx">Neue Woche – sammelt gemeinsam eure ersten XP!</div></aside>');
   }
   function html() {
     if (!aktiv()) return "";
@@ -7980,7 +8028,7 @@ const KZ = (() => {
   function loeschen() {
     try { localStorage.removeItem(key()); } catch (e) { }
   }
-  return { aktiv, html, bind, naechstes, aufXp, aktualisieren, loeschen, get DEMO_PARAM() { return DEMO_PARAM; } };
+  return { aktiv, html, bind, naechstes, aufXp, aktualisieren, loeschen, serverLaden, get DEMO_PARAM() { return DEMO_PARAM; } };
 })();
 
 

@@ -2739,7 +2739,7 @@ function belegSymbol(text) { const m = /\((E|A|K|B|S|I) (\d+)\)/.exec(text || ""
 function eigenbelegHtml(b) {
   const f = FIRMEN[(b.aussteller && b.aussteller.name) || ""] || {};
   const grund = b.grund || "Entnahme durch Inhaber/in für private Zwecke";
-  const bewertung = b.bewertung || "Einkaufspreis / Wiederbeschaffungswert netto";
+  const bewertung = b.bewertung || "Einkaufspreis netto";
   let sum = "";
   sum += `<tr><td>Entnahmewert netto (Einkaufspreis)</td><td class="num">${erklaerTreffer("netto", eur(b.netto))}</td></tr>`;
   sum += `<tr class="bm-ustzeile"><td>${b.ust_satz ? `${menge(b.ust_satz)} % Umsatzsteuer` : "0 % Umsatzsteuer"}</td><td class="num">${b.ust_satz ? erklaerTreffer("ust", eur(b.ust)) : eur(b.ust)}</td></tr>`;
@@ -10238,7 +10238,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         nummer: ebNr, datum: datum, leistungsdatum: datum,
         symbol: "S " + ebSymNr,
         grund: "Entnahme durch Inhaber/in für private Zwecke",
-        bewertung: "Einkaufspreis / Wiederbeschaffungswert netto",
+        bewertung: "Einkaufspreis netto",
         positionen: positionen, ust_satz: ustSatz, netto: netto, ust: ust, brutto: brutto,
         zahlungsbedingungen: ""
       });
