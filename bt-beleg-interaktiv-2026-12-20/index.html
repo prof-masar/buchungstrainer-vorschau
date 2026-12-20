@@ -979,6 +979,32 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 .sd-weg-aus{stroke:url(#sd-nebel-fade);stroke-width:4;stroke-dasharray:2 10}
 .sd-weg-box.sd-teil{padding-bottom:96px}
 .sd-wolke{position:absolute;bottom:0;width:160px;height:70px;pointer-events:none}
+.sd-reihe{display:contents}
+@media (min-width:860px){
+  body.qs-start-sicht #app.qs-start{max-width:1120px}
+  .sd-weg-box{padding:8px 0 12px}
+  .sd-weg-box.sd-teil{padding-bottom:104px}
+  .sd-etappe{max-width:460px;margin:24px auto 8px;justify-content:center;gap:10px}
+  .sd-etappe:first-child{margin-top:8px}
+  .sd-etappe::before{content:"";flex:1;height:1px;background:linear-gradient(270deg,#d8e3e1,transparent);align-self:center;min-width:24px}
+  .sd-etappe::after{background:linear-gradient(90deg,#d8e3e1,transparent);min-width:24px}
+  .sd-etappe-nr,.sd-etappe-t{padding:0 2px}
+  .sd-reihe{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-evenly;gap:12px;padding:18px 84px 10px}
+  .sd-reihe[data-dir="rtl"]{flex-direction:row-reverse}
+  #app .sd-reihe .sd-stn.qs-kachel{padding:0;width:205px;flex:0 1 205px;justify-content:center;margin-top:var(--vy,0px)}
+  #app .sd-reihe .sd-stn .qs-kachel-wahl{flex-direction:column;align-items:center;gap:10px;min-height:0;padding:4px;text-align:center}
+  #app .sd-reihe .sd-stn:not(.aktuell) .sd-dot{margin-top:5px;margin-bottom:5px}
+  #app .sd-reihe .sd-stn.aktuell .sd-dot{margin:0}
+  #app .sd-reihe .sd-txt{align-items:center;flex:none;padding:2px 6px;max-width:196px}
+  #app .sd-reihe .sd-stn h3{text-align:center}
+  #app .sd-reihe .sd-st{justify-content:center}
+  #app .sd-reihe .sd-hier{align-self:center}
+  .sd-weg-box .boss-karte{max-width:510px;margin:18px auto 14px;padding:12px 18px}
+  .sd-weg-box .boss-karte.boss-super{max-width:560px;margin:24px auto 14px;padding:16px 20px}
+  .sd-weg-box .boss-karte .boss-karte-tx{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}
+  .sd-weg-box .boss-karte .boss-karte-kicker,.sd-weg-box .boss-karte .boss-karte-name,.sd-weg-box .boss-karte .boss-karte-sub,.sd-weg-box .boss-karte .boss-super-neu,.sd-weg-box .boss-karte .boss-rang-abz{grid-column:1}
+  .sd-weg-box .boss-karte .boss-karte-act{grid-column:2;grid-row:1 / span 4;margin:0}
+}
 .sd-etappe{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;margin:26px 0 10px;padding:0 2px}
 .sd-etappe:first-child{margin-top:10px}
 .sd-etappe-nr{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sd);background:var(--bg);padding-right:2px;flex:none}
@@ -3518,18 +3544,35 @@ const SDV = (() => {
         <p class="sd-rang-noch"><span class="sd-rang-sum">${summe} ★</span> ${text}</p></div></div>
       ${akt ? SD.weiterKnopf(akt) : ""}</section>`;
   };
+  function reihenTeilen(liste) {
+    const n = liste.length;
+    if (n <= 4) return [liste];
+    if (n === 5) return [liste.slice(0, 3), liste.slice(3)];
+    if (n === 6) return [liste.slice(0, 3), liste.slice(3)];
+    if (n === 7) return [liste.slice(0, 4), liste.slice(4)];
+    const r = []; for (let j = 0; j < n; j += 4) r.push(liste.slice(j, j + 4)); return r;
+  }
+  const WELLE = [[-14, 14, -10, 14], [12, -14, 14, -10]];
   function themenHtml(gr, akt, neu) {
-    let i = 0, h = "";
+    let i = 0, h = "", dirR = false, rNr = 0;
     gr.forEach(g => {
       h += `<div class="sd-etappe" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
-      g.themen.forEach(k => {
-        const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
-        const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
-          <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
-        h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x}" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
+      reihenTeilen(g.themen).forEach(reihe => {
+        const dir = dirR ? "rtl" : "ltr", w = WELLE[rNr++ % 2];
+        h += `<div class="sd-reihe" data-dir="${dir}">`;
+        reihe.forEach((k, idx) => {
+          const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
+          const vy = reihe.length === 1 ? 0 : (w[idx % w.length] || 0);
+          const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
+            <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
+          h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x};--vy:${vy}px" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
+        });
+        h += `</div>`;
+        dirR = !dirR;
       });
       /* 20.12.2026: im Klassen-Lernweg Boss nur, wenn mindestens so viele Themen freigegeben sind, wie der Boss Belege hat */
-      if (g.etappe && typeof BOSS === "object" && (!g.klasse || g.themen.length >= (g.etappe.belege || 4))) h += BOSS.karteHtml(g.etappe);
+      const hatBoss = g.etappe && typeof BOSS === "object" && (!g.klasse || g.themen.length >= (g.etappe.belege || 4));
+      if (hatBoss) { h += BOSS.karteHtml(g.etappe); dirR = !dirR; }
     });
     { const sb = (typeof BOSS === "object" && gr.some(g => g.etappe)) ? btSuperboss() : null; if (sb) h += BOSS.karteHtml(sb); }
     return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div></section>`;
@@ -3538,20 +3581,71 @@ const SDV = (() => {
   function weg() {
     const box = document.querySelector(".sd-weg-box"); if (!box) return;
     const svg = box.querySelector(".sd-weg"), b = box.getBoundingClientRect();
-    const pkt = [...box.querySelectorAll(".sd-stn .sd-dot")].map(d => { const r = d.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, auf: !d.closest(".zu") }; });
-    svg.setAttribute("width", b.width); svg.setAttribute("height", b.height); svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
-    const pfad = l => l.map((p, j) => { if (!j) return `M${p.x.toFixed(1)} ${p.y.toFixed(1)}`; const q = l[j - 1], dy = (p.y - q.y) / 2; return `C${q.x.toFixed(1)} ${(q.y + dy).toFixed(1)} ${p.x.toFixed(1)} ${(p.y - dy).toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(" ");
-    let letzte = -1; pkt.forEach((p, j) => { if (p.auf) letzte = j; });
-    svg.querySelector(".sd-weg-zu").setAttribute("d", pfad(pkt));
-    svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfad(pkt.slice(0, letzte + 1)) : "");
+    const breit = window.matchMedia && window.matchMedia("(min-width: 860px)").matches;
+    svg.setAttribute("width", b.width); svg.setAttribute("height", b.height); svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+    const F = n => n.toFixed(1);
+    let pkt = [];
+    if (breit) {
+      const knoten = [...box.querySelectorAll(".sd-stn .sd-dot, .boss-karte")].map(el => {
+        const r = el.getBoundingClientRect();
+        if (el.classList.contains("boss-karte")) {
+          return { art: "boss", x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, bt: r.bottom - b.top, auf: !el.classList.contains("gesperrt") };
+        }
+        const reihe = el.closest(".sd-reihe");
+        return { art: "dot", x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, reihe, dir: reihe ? reihe.dataset.dir : "ltr", auf: !el.closest(".zu") };
+      });
+      const bogen = (x1, y1, x2, y2, rechts) => {
+        const xOut = rechts ? Math.max(b.width - 26, Math.max(x1, x2) + 64) : Math.min(26, Math.min(x1, x2) - 64);
+        const xo = Math.max(14, Math.min(b.width - 14, xOut)), ym = (y1 + y2) / 2;
+        return "C" + F(x1 + (xo - x1) * 0.88) + " " + F(y1) + " " + F(xo) + " " + F(y1 + (ym - y1) * 0.14) + " " + F(xo) + " " + F(ym)
+          + " C" + F(xo) + " " + F(y2 - (y2 - ym) * 0.14) + " " + F(x2 + (xo - x2) * 0.88) + " " + F(y2) + " " + F(x2) + " " + F(y2);
+      };
+      const pfadB = l => {
+        let outSide = "left";
+        return l.map((p, j) => {
+          if (!j) return "M" + F(p.x) + " " + F(p.y);
+          const q = l[j - 1];
+          if (q.art === "dot" && p.art === "dot") {
+            if (q.reihe && q.reihe === p.reihe) {
+              const mx = (q.x + p.x) / 2;
+              return "C" + F(mx) + " " + F(q.y) + " " + F(mx) + " " + F(p.y) + " " + F(p.x) + " " + F(p.y);
+            }
+            return bogen(q.x, q.y, p.x, p.y, q.dir === "ltr");
+          }
+          if (q.art === "dot" && p.art === "boss") {
+            const rechts = q.dir === "ltr";
+            outSide = rechts ? "left" : "right";
+            const ex = rechts ? p.r : p.l;
+            return bogen(q.x, q.y, ex, p.y, rechts) + " L" + F(p.x) + " " + F(p.y);
+          }
+          if (q.art === "boss" && p.art === "dot") {
+            const rechts = outSide === "right";
+            const sx = rechts ? q.r : q.l;
+            return "L" + F(sx) + " " + F(q.y) + " " + bogen(sx, q.y, p.x, p.y, rechts);
+          }
+          return "L" + F(p.x) + " " + F(p.y);
+        }).join(" ");
+      };
+      let letzte = -1; knoten.forEach((p, j) => { if (p.auf) letzte = j; });
+      svg.querySelector(".sd-weg-zu").setAttribute("d", pfadB(knoten));
+      svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfadB(knoten.slice(0, letzte + 1)) : "");
+      pkt = knoten;
+    } else {
+      pkt = [...box.querySelectorAll(".sd-stn .sd-dot")].map(d => { const r = d.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, auf: !d.closest(".zu") }; });
+      const pfad = l => l.map((p, j) => { if (!j) return "M" + F(p.x) + " " + F(p.y); const q = l[j - 1], dy = (p.y - q.y) / 2; return "C" + F(q.x) + " " + F(q.y + dy) + " " + F(p.x) + " " + F(p.y - dy) + " " + F(p.x) + " " + F(p.y); }).join(" ");
+      let letzte = -1; pkt.forEach((p, j) => { if (p.auf) letzte = j; });
+      svg.querySelector(".sd-weg-zu").setAttribute("d", pfad(pkt));
+      svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfad(pkt.slice(0, letzte + 1)) : "");
+    }
     const aus = svg.querySelector(".sd-weg-aus"), wo = box.querySelector(".sd-wolke");
     if (aus && wo && pkt.length) {
       const L = Object.assign({}, pkt[pkt.length - 1]); let y0 = L.y;
       box.querySelectorAll(".boss-karte").forEach(k => { const r = k.getBoundingClientRect(); y0 = Math.max(y0, r.bottom - b.top); });
       const kn = [...box.querySelectorAll(".sd-stn, .boss-karte")].pop();
-      if (kn && kn.classList.contains("boss-karte")) { const r = kn.getBoundingClientRect(); L.x = r.left - b.left + r.width / 2; }
+      if (kn && kn.classList.contains("boss-karte")) { const r = kn.getBoundingClientRect(); L.x = r.left - b.left + r.width / 2; y0 = r.bottom - b.top; }
+      else if (breit && kn) { const r = kn.getBoundingClientRect(); y0 = Math.max(y0, r.bottom - b.top); }
       const y1 = b.height - 30;
-      aus.setAttribute("d", y1 > y0 + 4 ? "M" + L.x.toFixed(1) + " " + (y0 + 4).toFixed(1) + " L" + (L.x + 0.01).toFixed(2) + " " + y1.toFixed(1) : "");
+      aus.setAttribute("d", y1 > y0 + 4 ? "M" + F(L.x) + " " + F(y0 + 4) + " L" + (L.x + 0.01).toFixed(2) + " " + F(y1) : "");
       wo.style.left = Math.max(-b.left + 4, Math.min(b.width - 160, L.x - 80)) + "px";
     }
   }
@@ -3651,7 +3745,7 @@ const BOSS = (() => {
     if (!etappeOffen(e)) { if (etappeNurDemoZu(e) && typeof FG === "object") FG.zuKlick(); return; }
     if (typeof VT === "object") VT.verlassen();
     let wahl = stufeLesen();
-    app().classList.remove("qs-start");
+    qsStartLeisteWeg();
     document.body.classList.remove("boss-kampf");
     const HERZ_STUFE = e.superboss ? { leicht: 6, mittel: 5, schwer: 4 } : { leicht: 4, mittel: 3, schwer: 2 };
     const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '"><b class="stufe-name">' + t + '</b><small class="stufe-herz">' + (HERZ_STUFE[w] || 3) + ' ♥</small></button>').join("");
@@ -3750,7 +3844,7 @@ const BOSS = (() => {
     const fix = cfg.stufe === "leicht" || cfg.stufe === "mittel" || cfg.stufe === "schwer";
     let wahl = fix ? cfg.stufe : stufeLesen();
     if (typeof VT === "object") VT.verlassen();
-    app().classList.remove("qs-start");
+    qsStartLeisteWeg();
     document.body.classList.remove("boss-kampf");
     const HERZ_STUFE = { leicht: 4, mittel: 3, schwer: 2 };
     const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '"><b class="stufe-name">' + t + '</b><small class="stufe-herz">' + (HERZ_STUFE[w] || 3) + ' ♥</small></button>').join("");
@@ -3861,7 +3955,7 @@ const BOSS = (() => {
     if (!L.hueCfg && !e.eigen) speichereSieg(e.id, L.bossStufe);
     S.cur = null; S.lauf = null;
     document.body.classList.remove("boss-kampf");
-    app().classList.remove("qs-start");
+    qsStartLeisteWeg();
     app().innerHTML = '<section class="boss-sieg" id="boss-sieg" aria-label="Boss besiegt">'
       + '<div class="sieg-buehne" aria-hidden="true"><span class="sieg-boss">' + window.BT_BOSS.svg(e, 104, false) + '</span><span class="sieg-puff"><i></i><i></i><i></i><i></i><i></i><b class="puff-txt">Puff!</b><em></em><em></em><em></em><em></em></span><span class="sieg-pokal"><svg class="sieg-trophy" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><path d="M20 10h24v14a12 12 0 0 1-24 0z" fill="#f6c33e" stroke="#b97d10" stroke-width="2"/><path d="M20 14h-7a7 7 0 0 0 9 10M44 14h7a7 7 0 0 1-9 10" fill="none" stroke="#b97d10" stroke-width="2.4" stroke-linecap="round"/><rect x="29" y="35" width="6" height="9" fill="#e0a82e" stroke="#b97d10" stroke-width="1.6"/><rect x="21" y="44" width="22" height="7" rx="2" fill="#8a5a12"/><path d="M32 15l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#fff6d0"/></svg></span></div>'
       + '<div class="boss-sieg-kicker">👑 Boss-Challenge geschafft</div>'
@@ -3882,7 +3976,7 @@ const BOSS = (() => {
     const e = L.etappe, sp = spieler();
     S.cur = null; S.lauf = null;
     document.body.classList.remove("boss-kampf");
-    app().classList.remove("qs-start");
+    qsStartLeisteWeg();
     app().innerHTML = '<section class="boss-sieg boss-niederlage" id="boss-niederlage" aria-label="Nochmal versuchen">'
       + '<div class="boss-nl-duo"><span class="nl-avatar"><svg class="nl-sterne" viewBox="0 0 60 20" width="60" height="20" aria-hidden="true"><g class="nl-kreis"><path d="M10 4l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6L5 7.9l3.6-.5z" fill="#f5b82e"/><path d="M30 2l1.2 2.6 2.8.4-2 1.9.5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-1.9 2.8-.4z" fill="#fbbf24"/><path d="M50 4l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6L45 7.9l3.6-.5z" fill="#f59e0b"/></g></svg><span class="nl-kipp">' + sp.svg(72) + '</span></span><span class="duell-vs">VS</span>' + window.BT_BOSS.svg(e, 84, false) + '</div>'
       + '<div class="boss-sieg-kicker">' + (e.eigen ? 'Hausübung · Eigener Boss' : e.superboss ? 'Superboss · Alle Themen' : ('Etappe ' + e.nr)) + ' · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</div>'
