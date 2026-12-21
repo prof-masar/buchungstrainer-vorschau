@@ -9497,9 +9497,9 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
 @media(max-width:640px){.bdp-grid{grid-template-columns:1fr}}
 .bdp-col{background:#f8fafc;border:1px solid #dce3ec;border-radius:10px;padding:10px}
 .bdp-col h3{margin:0 0 8px;font-size:13.5px;color:#1e3a5f}
-.bdp-z{display:flex;gap:6px;margin-bottom:6px}
-.bdp-z select{flex:1 1 130px;min-width:0;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
-.bdp-z input{width:92px;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
+.bdp-z{display:flex;gap:6px;margin-bottom:6px;min-width:0;max-width:100%;box-sizing:border-box}
+.bdp-z select{flex:1 1 0;width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis;min-width:0;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
+.bdp-z input{flex:0 0 92px;width:92px;max-width:40%;box-sizing:border-box;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
 .bdp-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .bdp-btn.pri{background:#1e6b6b;border-color:#1e6b6b;color:#fff}
 .bdp-btn.sm{padding:5px 10px;font-size:12.5px}
