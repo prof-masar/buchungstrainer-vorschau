@@ -2316,6 +2316,43 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 .bl.afakarte .ak-ico{width:24px;height:24px;color:#c85a17;flex:0 0 auto}
 .bl.afakarte .ak-titel{margin:0;font-size:19px;font-weight:800;color:#c85a17;letter-spacing:-.01em}
 .bl.afakarte .ak-inv{font-size:12.5px;font-weight:700;color:#7c2d12;background:#fff5eb;border:1px solid #f4c8a3;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.bl.afakarte .ak-box-v.ein{padding:6px 8px}
+.bl.afakarte .ak-in{display:block;width:100%;box-sizing:border-box;font-size:16px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:#1f2937;background:#fff;border:1.5px dashed #e3a576;border-radius:6px;padding:6px 4px;min-width:0;font-family:inherit}
+.bl.afakarte .ak-in:focus{outline:3px solid rgba(200,90,23,.25);border-style:solid;border-color:#c85a17}
+.bl.afakarte .ak-in::placeholder{color:#b8a596;font-weight:600}
+.bl.afakarte .ak-box.ok{border-color:#2e9e6b;background:#effaf4}.bl.afakarte .ak-box.ok .ak-box-h{background:#d7f2e4;color:#1d6b47;border-color:#a6dcc0}.bl.afakarte .ak-box.ok .ak-in{border:1.5px solid #2e9e6b;background:#f6fdf9;color:#14532d}
+.bl.afakarte .ak-box.bad{border-color:#d9534f;background:#fff4f3}.bl.afakarte .ak-box.bad .ak-box-h{background:#fbe0de;color:#9b2c2c;border-color:#f0b7b3}.bl.afakarte .ak-box.bad .ak-in{border:1.5px solid #d9534f;background:#fff;color:#9b2c2c}
+.bl.afakarte .ak-richtig{font-size:12px;font-weight:700;color:#1d6b47;margin-top:5px}
+.msg.ak-fb{margin:0 0 10px}.msg.ak-fb ul{margin:6px 0 0;padding-left:18px}
+.bm-rh-box{background:#fff;border:1px solid #d9dee5;border-radius:14px;padding:0;margin:0;box-shadow:0 1px 3px rgba(15,23,42,.04);overflow:hidden}
+.bm-rh-box>summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:700;font-size:14.5px;color:#1e3a5f;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
+.bm-rh-box>summary::-webkit-details-marker{display:none}
+.bm-rh-box>summary .bm-rh-chev{transition:transform .16s ease;color:#64748b;font-size:12px}
+.bm-rh-box[open]>summary{border-bottom:1px solid #e6ebf1;background:#f8fafc}
+.bm-rh-box[open]>summary .bm-rh-chev{transform:rotate(180deg)}
+.bm-rh-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.bm-rh-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bm-rh-in{flex:1 1 88px;min-width:74px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;font-family:inherit;color:#0f172a;background:#fff;box-sizing:border-box}
+.bm-rh-in:focus{outline:none;border-color:#2f6f73;box-shadow:0 0 0 3px rgba(47,111,115,.16)}
+.bm-rh-ops{display:flex;gap:4px;flex-wrap:wrap}
+.bm-rh-op{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;min-width:34px}
+.bm-rh-op.on{background:#2f6f73;border-color:#2f6f73;color:#fff}
+.bm-rh-res{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f1f7f7;border:1px solid #cde0e1;border-radius:10px;padding:9px 12px}
+.bm-rh-val{font-size:17px;font-weight:800;color:#184e52;font-variant-numeric:tabular-nums}
+.bm-rh-acts{display:flex;gap:6px;flex-wrap:wrap}
+.bm-rh-btn{border:1px solid #9ec2c4;background:#fff;color:#184e52;border-radius:7px;padding:5px 9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.bm-rh-btn.prim{background:#2f6f73;border-color:#2f6f73;color:#fff}
+.bm-rh-hist{font-size:12.5px;color:#475569;display:flex;flex-direction:column;gap:3px;border-top:1px dashed #e2e8f0;padding-top:7px}
+.bm-rh-hist:empty{display:none;border:0;padding:0}
+.bm-actions .tippbtn{background:#fef9e7;border:1.5px solid #e0b94b;color:#7a5600;font-weight:700}
+@media (hover:hover) and (pointer:fine){.bm-actions .tippbtn:hover:not(:disabled){background:#fdf1c4;border-color:#d4a32c}}
+.tipp-head-bar{display:flex;justify-content:flex-end;margin:6px 0 4px}
+.tipp-close-btn{background:transparent;border:1px solid #d6c58b;color:#6e5310;border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+@media (hover:hover) and (pointer:fine){.tipp-close-btn:hover{background:#fef6da}}
+details.tipp>summary{display:flex;align-items:center;gap:6px;cursor:pointer}
+details.tipp>summary::after{content:"▾";margin-left:auto;font-size:12px;color:#8a6d1b;transition:transform .15s ease}
+details.tipp[open]>summary::after{transform:rotate(180deg)}
+
 .bl.afakarte .ak-meta{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:13px}
 .bl.afakarte .ak-meta td{padding:6px 4px;border-bottom:1px solid #f3e4d7;vertical-align:top}
 .bl.afakarte .ak-meta td:first-child{width:140px;color:#7c4a28;font-weight:600}
@@ -2927,12 +2964,57 @@ function ortAusAdresse(adr) {
   const teile = String(adr || "").split(",").map(s => s.trim()).filter(Boolean);
   return teile.length > 1 ? teile[teile.length - 1] : (teile[0] || "");
 }
+function akSoll(b) {
+  const aw = Number(b.anschaffungswert) || 0, nd = Number(b.nutzungsdauer) || 1;
+  const ms = /(\d{4})$/.exec(String(b.datum || "")) || [0, "2026"];
+  const zielJahr = +ms[1] || 2026;
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(b.inbetriebnahme || "")) || [0, 1, 1, zielJahr];
+  const y0 = +m[3], halb = +m[2] >= 7, jahr = Math.round(aw / nd * 100) / 100;
+  let kum = 0, afa = 0;
+  for (let y = y0; y <= zielJahr; y++) {
+    const soll = (y === y0 && halb) ? Math.round(jahr / 2 * 100) / 100 : jahr;
+    const a = Math.max(0, Math.min(soll, Math.round((aw - 1 - kum) * 100) / 100));
+    kum = Math.round((kum + a) * 100) / 100; if (y === zielJahr) afa = a;
+  }
+  return { afa, bw: Math.round((aw - kum) * 100) / 100, jahr, halb, y0, aw, zielJahr };
+}
+function akZahl(v) {
+  let t = String(v == null ? "" : v).replace(/[\s\u00a0€]/g, "");
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  const n = Number(t); return isFinite(n) ? Math.round(n * 100) / 100 : null;
+}
+function akFeld(c, key, label) {
+  const r = c && c.akRes, wert = c && c.ak ? (c.ak[key] || "") : "";
+  const st = r ? (r[key] ? " ok" : " bad") : "";
+  const richtig = r && !r[key] ? `<div class="ak-richtig">Richtig: ${esc(eur(r.soll[key]).replace(/\s*€$/, ""))}</div>` : "";
+  return `<div class="ak-box${st}" data-ak-box="${key}"><div class="ak-box-h">${label}</div><div class="ak-box-v ein"><input class="ak-in" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-ak="${key}" aria-label="${esc(label)} eintragen" placeholder="?" value="${esc(wert)}"${c && c.geprueft ? " disabled" : ""}>${richtig}</div></div>`;
+}
+function akPruefen(c) {
+  const a = c.a; c.akRes = null;
+  if (!a || !a.beleg || a.beleg.typ !== "Abschreibungsbeleg" || !document.querySelector(".bl.afakarte .ak-in")) return true;
+  const soll = akSoll(a.beleg), ak = c.ak || {};
+  const afaIn = akZahl(ak.afa), bwIn = akZahl(ak.bw);
+  const r = { soll, afa: afaIn != null && cents(afaIn) === cents(soll.afa), bw: bwIn != null && cents(bwIn) === cents(soll.bw), tipps: [] };
+  if (!r.afa) r.tipps.push(afaIn == null ? `Trag die AfA ${soll.zielJahr} in die Anlagenkarte ein.` : (soll.halb && soll.y0 === soll.zielJahr && cents(afaIn) === cents(soll.jahr)) ? `AfA ${soll.zielJahr}: Inbetriebnahme ab 1. Juli – im ersten Jahr gibt es nur die halbe Jahres-AfA.` : `AfA ${soll.zielJahr}: Rechne Anschaffungswert ÷ Nutzungsdauer. Prüf, ob die Inbetriebnahme vor oder ab 1. Juli war.`);
+  if (!r.bw) r.tipps.push(bwIn == null ? `Trag den Buchwert zum 31.12.${soll.zielJahr} in die Anlagenkarte ein.` : soll.y0 < soll.zielJahr ? `Buchwert: Das Anlagegut wird seit ${soll.y0} abgeschrieben. Zieh die AfA aller Jahre bis ${soll.zielJahr} vom Anschaffungswert ab.` : `Buchwert: Anschaffungswert − AfA ${soll.zielJahr}.`);
+  c.akRes = r; return r.afa && r.bw;
+}
+function akFbHtml(c) {
+  const r = c && c.akRes; if (!r) return "";
+  if (r.afa && r.bw) return `<div class="msg ok ak-fb" id="ak-fb"><b>Anlagenkarte stimmt:</b> AfA ${r.soll.zielJahr} und Buchwert sind richtig berechnet.</div>`;
+  return '<div class="msg bad ak-fb" id="ak-fb" data-ok="false"><b>Anlagenkarte: noch nicht ganz.</b><ul>' + r.tipps.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>";
+}
 function abschreibungBelegHtml(b) {
+  const akC = (typeof S === "object" && S.cur && S.cur.a && S.cur.a.beleg === b) ? S.cur : null;
   const ort = ortAusAdresse(b.aussteller && b.aussteller.adresse);
   const nd = Number(b.nutzungsdauer) || 1;
   const firma = (b.aussteller && b.aussteller.name) || "Gipfelgriff Sport e.U.";
   const stichtag = b.datum || "31.12.2026";
-  const invNr = b.inventarnr || ("AN-" + String(b.nummer || "2026-01"));
+  const mJ = /(\d{4})$/.exec(String(stichtag));
+  const jahrTxt = mJ ? mJ[1] : "2026";
+  const invNr = b.inventarnr || ("AN-" + String(b.nummer || (jahrTxt + "-01")));
   const awOhneEuro = eur(b.anschaffungswert).replace(/\s*€$/, "");
   const ico = '<svg class="ak-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h4"/></svg>';
   return `<div class="bl a4 afakarte">
@@ -2948,8 +3030,8 @@ function abschreibungBelegHtml(b) {
 </table>
 <div class="ak-grid">
   <div class="ak-box"><div class="ak-box-h">Anschaffungswert €</div><div class="ak-box-v">${esc(awOhneEuro)}</div></div>
-  <div class="ak-box"><div class="ak-box-h">AfA 2026 €</div><div class="ak-box-v leer">?</div></div>
-  <div class="ak-box"><div class="ak-box-h">Buchwert ${esc(stichtag)} €</div><div class="ak-box-v leer">?</div></div>
+  ${akC ? akFeld(akC, "afa", "AfA " + esc(jahrTxt) + " €") : '<div class="ak-box"><div class="ak-box-h">AfA ' + esc(jahrTxt) + ' €</div><div class="ak-box-v leer">?</div></div>'}
+  ${akC ? akFeld(akC, "bw", "Buchwert " + esc(stichtag) + " €") : '<div class="ak-box"><div class="ak-box-h">Buchwert ' + esc(stichtag) + ' €</div><div class="ak-box-v leer">?</div></div>'}
 </div>
 <div class="ak-fuss">${esc(firma)}${ort ? " · " + esc(ort) : ""}</div>
 </div>`;
@@ -3254,6 +3336,7 @@ function nochmalVersuchen() {
   c.geprueft = false;
   c.ok = false;
   c.res = null;
+  c.akRes = null;
   c.rows = { Soll: [neueZeile()], Haben: [neueZeile()] };
   c.pick = null;
   c.meilenstein = 0;
@@ -3394,25 +3477,51 @@ function bereit() {
   if (c.rz && !c.rz.fertig) return false;
   return ["Soll", "Haben"].every(s => c.rows[s].some(r => r.konto != null && r.betrag != null));
 }
+const EXTRA_THEORIE = {
+  18: [
+    "Planmäßige lineare Abschreibung verteilt den Anschaffungswert (Netto) gleichmäßig auf die Nutzungsdauer: Jahres-AfA = Anschaffungswert ÷ Nutzungsdauer.",
+    "Halbjahresregel (Österreich): Inbetriebnahme im 1. Halbjahr (bis 30. Juni) → volle Jahres-AfA; Inbetriebnahme im 2. Halbjahr (ab 1. Juli) → halbe Jahres-AfA im ersten Jahr.",
+    "Direkte Abschreibung bucht man am 31.12. auf 7010 Abschreibung von Sachanlagen im Soll an das jeweilige Anlagenkonto (z. B. 0620, 0630, 0640, 0660) im Haben.",
+    "Der Buchwert zum 31.12. ist der Anschaffungswert abzüglich aller bisherigen Abschreibungen. Solange das Anlagegut genutzt wird, bleibt mindestens 1,00 € Erinnerungseuro stehen.",
+    "Geringwertige Wirtschaftsgüter (GWG bis 1.000,00 € netto) dürfen im Jahr der Anschaffung sofort voll abgeschrieben werden (7030 GWG)."
+  ],
+  19: [
+    "Bei zusammengesetzten Buchungssätzen stehen auf mindestens einer Seite (Soll oder Haben) mehrere Konten – die Summe im Soll muss aber immer genau gleich groß sein wie die Summe im Haben.",
+    "Verschiedene Positionen auf einem Beleg (z. B. Waren mit 10 % und 20 % USt oder unterschiedliche Aufwände/Anlagen) werden auf die jeweils passenden Konten aufgeteilt.",
+    "Gemischte Zahlungen (z. B. Teilzahlung bar/Karte und Rest auf Ziel) teilt man auf die jeweiligen Zahlungs- bzw. Personenkonten (2700 Kassa, 2800 Bank, 33xxx Lieferant) auf."
+  ]
+};
+function tippStufen(a) {
+  const e = EINHEITEN.find(x => x.nr === a.einheit);
+  const konten = [...new Set(a.loesung.map(l => l.konto))].sort(kontoSort);
+  const ks = (e && Array.isArray(e.kernsaetze) && e.kernsaetze.length) ? e.kernsaetze : (EXTRA_THEORIE[a.einheit] || []);
+  const st = [
+    ["Tipp 1 · Denkfrage", `<p>${nbsp(esc(a.tipp || "Was passiert hier genau? Wer bekommt oder zahlt Geld?"))}</p>`],
+    ["Tipp 2 · Diese Konten brauchst du", `<ul class="tkonten">${konten.map(k => `<li><b>${esc(k)}</b> ${esc(KONTO[k])}</li>`).join("")}</ul><p class="small muted">Auf welche Seite und mit welchem Betrag? Das findest du selbst heraus.</p>`]
+  ];
+  if (ks.length) st.push(["Tipp 3 · Theorie", `<ul>${ks.map(k => `<li>${esc(k)}</li>`).join("")}</ul>`]);
+  return st;
+}
 function naechsterTipp() {
-  const c = S.cur; if (c.geprueft || c.tipps >= 3) return;
+  const c = S.cur; if (!c || c.geprueft) return;
+  const maxT = tippStufen(c.a).length;
+  if (c.tipps >= maxT) { c.tipps = 0; c.tippZu = {}; drawKeepScroll(); return; }
   c.tipps++; drawKeepScroll();
   const el = document.querySelector(`#tipps details[data-stufe="${c.tipps}"]`);
   if (el) { const r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > window.innerHeight - 90) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
 }
+function tippsAusblenden() {
+  const c = S.cur; if (!c) return;
+  c.tipps = 0; c.tippZu = {};
+  drawKeepScroll();
+}
 function tippHtml() {
   const c = S.cur, a = c.a, n = c.tipps;
-  if (!n && c.geprueft) return "";
-  const e = EINHEITEN.find(x => x.nr === a.einheit);
-  const konten = [...new Set(a.loesung.map(l => l.konto))].sort(kontoSort);
-  const st = [
-    ["Tipp 1 · Denkfrage", `<p>${nbsp(esc(a.tipp || "Was passiert hier genau? Wer bekommt oder zahlt Geld?"))}</p>`],
-    ["Tipp 2 · Diese Konten brauchst du", `<ul class="tkonten">${konten.map(k => `<li><b>${esc(k)}</b> ${esc(KONTO[k])}</li>`).join("")}</ul><p class="small muted">Auf welche Seite und mit welchem Betrag? Das findest du selbst heraus.</p>`],
-    ["Tipp 3 · Theorie", `<ul>${(e ? e.kernsaetze : []).map(k => `<li>${esc(k)}</li>`).join("")}</ul>`]
-  ];
-  let h = "";
-  for (let i = 0; i < n; i++) h += `<details class="tipp" data-stufe="${i + 1}" ${c.tippZu[i + 1] ? "" : "open"}><summary>${BULB}${st[i][0]}</summary><div class="tbody">${st[i][1]}</div></details>`;
-  if (!c.geprueft && n < 3) h += `<button class="tippmore" data-tipp>${BULB}<span>${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}</span><span class="small muted">${n === 0 ? "Richtig mit Tipp = ½ Punkt" : ""}</span></button>`;
+  if (!n) return "";
+  const st = tippStufen(a);
+  const zeigen = Math.min(n, st.length);
+  let h = `<div class="tipp-head-bar"><button type="button" class="tipp-close-btn" data-tipp-close>× Tipps ausblenden</button></div>`;
+  for (let i = 0; i < zeigen; i++) h += `<details class="tipp" data-stufe="${i + 1}" ${c.tippZu[i + 1] ? "" : "open"}><summary>${BULB}<span>${st[i][0]}</span></summary><div class="tbody">${st[i][1]}</div></details>`;
   return h;
 }
 
@@ -3697,6 +3806,7 @@ function pruefen() {
     else if (kontenOk) { res.art = "betraege"; res.gesamt = "Die Konten stimmen, aber die Beträge nicht."; }
     else { res.art = "falsch"; res.gesamt = "Noch nicht ganz richtig."; }
   }
+  const akOk = akPruefen(c); if (!akOk) alles = false;
   c.res = res; c.geprueft = true; c.ok = alles;
   const tp = c.tipps + (c.rz && c.rz.hilfe ? 1 : 0); c.tippsWertung = tp;   // v10: aufgedeckte Rechenzeile zählt wie ein Tipp
   const wieTipp = tp > 0 || !!c.wiederholt;   // zweiter Versuch zählt wie ein Tipp: höchstens ½ Punkt
@@ -3791,9 +3901,10 @@ function konkreterHinweis(c, mitLoesung) {
 }
 function feedbackHtml() {
   const c = S.cur;
+  const akFb = akFbHtml(c);
   if (c.ok) {
     const punkt = c.wiederholt ? "Im zweiten Versuch: ½ Punkt." : c.tippsWertung ? "Mit Tipp gelöst: ½ Punkt. Beim nächsten Mal schaffst du es allein." : "1 Punkt.";
-    return `<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> ${esc(punkt)}</span></span></div>
+    return `${akFb}<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> ${esc(punkt)}</span></span></div>
     ${c.ok && c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}
     ${c.ok && c.zielNeu ? `<div class="meilenstein ziel" id="zielneu">${FLAMME}<span>Tagesziel geschafft: ${MOT.ZIEL} richtige Buchungen heute!</span></div>` : ""}
     <div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>
@@ -3801,7 +3912,7 @@ function feedbackHtml() {
   }
   const hinweise = konkreterHinweis(c, true);
   const andere = typeof andereSatz === "function" ? andereSatz(c.andere) : "";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}"><b>Noch nicht ganz richtig.</b>${hinweise.map(t => `<p class="hinweis">${esc(t)}</p>`).join("")}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : ""}<p class="mut">Kein Problem. Schau dir die Lösung an und versuche es beim nächsten Beleg gleich so.</p></div>
+  return `${akFb}<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}"><b>Noch nicht ganz richtig.</b>${hinweise.map(t => `<p class="hinweis">${esc(t)}</p>`).join("")}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : ""}<p class="mut">Kein Problem. Schau dir die Lösung an und versuche es beim nächsten Beleg gleich so.</p></div>
     <div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>
     ${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
 }
@@ -4539,11 +4650,13 @@ drawAufgabe = function () {
         <div class="blist">${c.betraege.map(bt => `<button class="bchip ${r.betrag === bt ? "cur" : ""}" data-betrag="${bt}">${eur(bt)}</button>`).join("")}</div></div>`;
     }
   }
+  const maxT = tippStufen(a).length;
+  const tippLabel = c.tipps === 0 ? "Tipp" : c.tipps < maxT ? `Tipp ${c.tipps + 1}/${maxT}` : "Tipps zu";
   const actions = c.rz && !c.rz.fertig
-    ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""}>Tipp</button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
+    ? `<button class="btn tippbtn" data-tipp>${BULB}<span>${tippLabel}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
     : c.geprueft
     ? weiterAktionen()
-    : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`;
+    : `<button class="btn tippbtn" data-tipp aria-label="Tipp anzeigen oder ausblenden">${BULB}<span>${tippLabel}</span></button><button type="button" class="btn" id="bm-loesung">Lösung zeigen</button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`;
   const bmK = bmThemaVon(a), bmV = bmK && typeof qsVideo === "function" ? qsVideo(bmK) : null;   // Erklärvideo des Themas (wie in der Schülerversion)
   const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Video: Erklärvideo ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="Erklärvideo: ${esc(bmV.titel || bmK.titel)}">Video</button>` : "";
 
@@ -4568,6 +4681,7 @@ drawAufgabe = function () {
           ${hatBeleg ? `<div class="fall">${fall}</div>` : ""}
           <div id="tipps">${tippHtml()}</div>
         </div>
+        ${bmRechenhilfeHtml(c)}
         ${c.rz ? rechenzeileHtml() : ""}
         ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung">
           <div class="buchung-kopf"><div class="bm-satz-h">Dein Buchungssatz</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
@@ -4582,6 +4696,7 @@ drawAufgabe = function () {
   bindAufgabe();
   if (pick && !c.geprueft) bindBeamerPick();
   bindErklaer();
+  bindBeamerAkUndRh();
   $("#zurueck") && ($("#zurueck").onclick = () => geheZu(S.idx - 1));
   $("#vor") && ($("#vor").onclick = () => geheZu(S.idx + 1));
   app().querySelectorAll("[data-video]").forEach(b => b.onclick = ev => {
@@ -4594,6 +4709,128 @@ drawAufgabe = function () {
   app().querySelectorAll(".beleg-frame img").forEach(img => img.addEventListener("load", fitBelege));
 };
 
+function bmBrauchtRechenhilfe(a) {
+  if (!a) return false;
+  if (a.beleg && a.beleg.typ === "Abschreibungsbeleg") return true;
+  if (a.einheit === 19 || /^E19/i.test(String(a.id || "")) || a.einheit === 18 || /^E18/i.test(String(a.id || ""))) return true;
+  if (!a.beleg && !a.zusatzbeleg) return true;
+  return false;
+}
+function bmRechenhilfeHtml(c) {
+  if (!c || !bmBrauchtRechenhilfe(c.a)) return "";
+  const rh = c.bmRh || (c.bmRh = { open: false, a: "", b: "", op: "/", hist: [] });
+  const istAfa = !!(c.a && c.a.beleg && c.a.beleg.typ === "Abschreibungsbeleg");
+  const ops = [["+", "+"], ["-", "−"], ["*", "×"], ["/", "÷"], ["%", "% von"], ["d12", "÷ 1,2"], ["m12", "× 1,2"], ["d11", "÷ 1,1"], ["m11", "× 1,1"]];
+  return `<details class="bm-rh-box" id="bm-rh"${rh.open ? " open" : ""}>
+    <summary><span>Rechenhilfe</span><span class="bm-rh-chev">▼</span></summary>
+    <div class="bm-rh-body">
+      <div class="bm-rh-row">
+        <input class="bm-rh-in" id="bm-rh-a" type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl 1" value="${esc(rh.a)}">
+        <input class="bm-rh-in" id="bm-rh-b" type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl 2" value="${esc(rh.b)}"${/^[dm]1[12]$/.test(rh.op) ? " hidden" : ""}>
+      </div>
+      <div class="bm-rh-ops" id="bm-rh-ops">${ops.map(([k, lbl]) => `<button type="button" class="bm-rh-op${rh.op === k ? " on" : ""}" data-op="${k}">${lbl}</button>`).join("")}</div>
+      <div class="bm-rh-res">
+        <span class="bm-rh-val" id="bm-rh-val">–</span>
+        <div class="bm-rh-acts">
+          <button type="button" class="bm-rh-btn" id="bm-rh-weiter" title="Ergebnis als Zahl 1 weiterrechnen">Weiterrechnen</button>
+          ${istAfa ? `<button type="button" class="bm-rh-btn prim" id="bm-rh-to-afa">→ AfA</button><button type="button" class="bm-rh-btn prim" id="bm-rh-to-bw">→ Buchwert</button>` : ""}
+          <button type="button" class="bm-rh-btn" id="bm-rh-clr">C</button>
+        </div>
+      </div>
+      <div class="bm-rh-hist" id="bm-rh-hist">${(rh.hist || []).map(x => `<div>${esc(x)}</div>`).join("")}</div>
+    </div>
+  </details>`;
+}
+function bmLoesungZeigen() {
+  const c = S.cur; if (!c || !c.a || c.geprueft) return;
+  if (c.a.beleg && c.a.beleg.typ === "Abschreibungsbeleg") {
+    const soll = akSoll(c.a.beleg);
+    c.ak = { afa: eur(soll.afa).replace(/\s*€$/, ""), bw: eur(soll.bw).replace(/\s*€$/, "") };
+    c.akRes = { soll, afa: true, bw: true, tipps: [] };
+  }
+  c.rows = {
+    Soll: c.a.loesung.filter(l => l.seite === "Soll").map(l => ({ konto: l.konto, betrag: l.betrag })),
+    Haben: c.a.loesung.filter(l => l.seite === "Haben").map(l => ({ konto: l.konto, betrag: l.betrag }))
+  };
+  c.res = {
+    Soll: c.rows.Soll.map(r => ({ r, ok: true, hint: "", art: "" })),
+    Haben: c.rows.Haben.map(r => ({ r, ok: true, hint: "", art: "" })),
+    fehlt: {}, order: c.a.loesung, gesamt: "", art: ""
+  };
+  c.geprueft = true; c.ok = true; c.lob = "Lösung eingeblendet";
+  drawAufgabe();
+}
+function bindBeamerAkUndRh() {
+  const c = S.cur; if (!c) return;
+  const lb = document.getElementById("bm-loesung");
+  if (lb) lb.onclick = () => bmLoesungZeigen();
+  app().querySelectorAll("[data-tipp-close]").forEach(b => b.onclick = () => tippsAusblenden());
+  app().querySelectorAll(".bl.afakarte .ak-in").forEach(inp => {
+    const key = inp.dataset.ak;
+    inp.addEventListener("click", ev => ev.stopPropagation());
+    inp.addEventListener("mousedown", ev => ev.stopPropagation());
+    inp.addEventListener("touchstart", ev => ev.stopPropagation(), { passive: true });
+    inp.addEventListener("input", () => { c.ak = c.ak || {}; c.ak[key] = inp.value; });
+  });
+  const box = document.getElementById("bm-rh");
+  if (!box) return;
+  const rh = c.bmRh || (c.bmRh = { open: false, a: "", b: "", op: "/", hist: [] });
+  box.addEventListener("toggle", () => { rh.open = box.open; });
+  const inA = document.getElementById("bm-rh-a"), inB = document.getElementById("bm-rh-b");
+  const out = document.getElementById("bm-rh-val"), histEl = document.getElementById("bm-rh-hist");
+  let lastVal = null, lastTxt = "";
+  const parseN = v => akZahl(v);
+  const fmtN = n => eur(n).replace(/\s*€$/, "");
+  function calc() {
+    rh.a = inA.value; rh.b = inB.value;
+    const x = parseN(rh.a), y = parseN(rh.b);
+    let r = null, expr = "";
+    if (x != null) {
+      if (rh.op === "d12") { r = x / 1.2; expr = `${fmtN(x)} ÷ 1,2`; }
+      else if (rh.op === "m12") { r = x * 1.2; expr = `${fmtN(x)} × 1,2`; }
+      else if (rh.op === "d11") { r = x / 1.1; expr = `${fmtN(x)} ÷ 1,1`; }
+      else if (rh.op === "m11") { r = x * 1.1; expr = `${fmtN(x)} × 1,1`; }
+      else if (y != null) {
+        if (rh.op === "+") { r = x + y; expr = `${fmtN(x)} + ${fmtN(y)}`; }
+        else if (rh.op === "-") { r = x - y; expr = `${fmtN(x)} − ${fmtN(y)}`; }
+        else if (rh.op === "*") { r = x * y; expr = `${fmtN(x)} × ${fmtN(y)}`; }
+        else if (rh.op === "/" && y !== 0) { r = x / y; expr = `${fmtN(x)} ÷ ${fmtN(y)}`; }
+        else if (rh.op === "%") { r = x * y / 100; expr = `${fmtN(y)} % von ${fmtN(x)}`; }
+      }
+    }
+    if (r != null && isFinite(r)) {
+      lastVal = Math.round(r * 100) / 100;
+      lastTxt = `${expr} = ${eur(lastVal)}`;
+      out.textContent = eur(lastVal);
+    } else { lastVal = null; lastTxt = ""; out.textContent = "–"; }
+  }
+  inA.addEventListener("input", calc);
+  inB.addEventListener("input", calc);
+  box.querySelectorAll(".bm-rh-op").forEach(b => b.onclick = () => {
+    rh.op = b.dataset.op;
+    box.querySelectorAll(".bm-rh-op").forEach(x => x.classList.toggle("on", x === b));
+    inB.hidden = /^[dm]1[12]$/.test(rh.op);
+    calc();
+  });
+  const btnW = document.getElementById("bm-rh-weiter");
+  if (btnW) btnW.onclick = () => {
+    if (lastVal == null) return;
+    if (lastTxt) { rh.hist = [lastTxt].concat(rh.hist || []).slice(0, 4); histEl.innerHTML = rh.hist.map(x => `<div>${esc(x)}</div>`).join(""); }
+    inA.value = fmtN(lastVal); inB.value = ""; calc(); inB.focus();
+  };
+  const uebernehmen = key => {
+    if (lastVal == null || c.geprueft) return;
+    const valStr = fmtN(lastVal);
+    c.ak = c.ak || {}; c.ak[key] = valStr;
+    const inp = app().querySelector(`.bl.afakarte .ak-in[data-ak="${key}"]`);
+    if (inp) inp.value = valStr;
+  };
+  const bAfa = document.getElementById("bm-rh-to-afa"); if (bAfa) bAfa.onclick = () => uebernehmen("afa");
+  const bBw = document.getElementById("bm-rh-to-bw"); if (bBw) bBw.onclick = () => uebernehmen("bw");
+  const bClr = document.getElementById("bm-rh-clr");
+  if (bClr) bClr.onclick = () => { inA.value = ""; inB.value = ""; rh.hist = []; histEl.innerHTML = ""; calc(); };
+  calc();
+}
 function bindBeamerPick() {
   const c = S.cur, pick = c.pick; if (!pick) return;
   const box = document.getElementById("bmpick"); if (!box) return;
@@ -9576,11 +9813,13 @@ drawAufgabe = function () {
     pickHtml = `<div class="bm-pick" id="bmpick"><h3>Betrag wählen</h3>
       <div class="blist">${c.betraege.map(bt => `<button class="bchip ${r.betrag === bt ? "cur" : ""}" data-betrag="${bt}">${eur(bt)}</button>`).join("")}</div></div>`;
   }
+  const maxT = tippStufen(a).length;
+  const tippLabel = c.tipps === 0 ? "Tipp" : c.tipps < maxT ? `Tipp ${c.tipps + 1}/${maxT}` : "Tipps zu";
   const actions = c.rz && !c.rz.fertig
-    ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""}>Tipp</button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
+    ? `<button class="btn tippbtn" data-tipp>${BULB}<span>${tippLabel}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
     : c.geprueft
     ? weiterAktionen()
-    : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`;
+    : `<button class="btn tippbtn" data-tipp aria-label="Tipp anzeigen oder ausblenden">${BULB}<span>${tippLabel}</span></button><button type="button" class="btn" id="bm-loesung">Lösung zeigen</button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`;
   const bmK = bmThemaVon(a), bmV = bmK && typeof qsVideo === "function" ? qsVideo(bmK) : null;   // Erklärvideo des Themas (wie in der Schülerversion)
   const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Video: Erklärvideo ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="Erklärvideo: ${esc(bmV.titel || bmK.titel)}">Video</button>` : "";
 
@@ -9609,6 +9848,7 @@ drawAufgabe = function () {
       <div class="bm-neben-satz">
         <div class="bm-wirzeile" title="${esc(a.text)}"><div class="wir">${wirSchildHtml(a.wir)}</div> <span class="bm-fallmini">${fall}</span></div>
         ${leisteHtml(a)}
+        ${bmRechenhilfeHtml(c)}
         ${c.rz ? rechenzeileHtml() : ""}
         ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung">
           <div class="buchung-kopf"><div class="bm-satz-h">Dein Buchungssatz</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
@@ -9627,6 +9867,7 @@ drawAufgabe = function () {
         ${mit ? leisteHtml(a) : ""}
       </div>
       <div class="bm-unten">
+        ${bmRechenhilfeHtml(c)}
         ${c.rz ? rechenzeileHtml() : ""}
         ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung">
           <div class="buchung-kopf"><div class="bm-satz-h">Dein Buchungssatz</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
@@ -9644,6 +9885,7 @@ drawAufgabe = function () {
   bindErklaer();
   bindBelegKlicks();
   bindKontoListe();
+  bindBeamerAkUndRh();
   const chromeM = document.getElementById("bmchrome-mitte") || document;
   chromeM.querySelectorAll(".bm-satzlage [data-satz]").forEach(b => {
     b.onclick = () => setzeSatzLage(b.dataset.satz, true);
