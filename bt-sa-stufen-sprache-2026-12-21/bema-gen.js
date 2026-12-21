@@ -55,61 +55,134 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       verkauf: ["Fernseher 55 Zoll", "Fernseher 65 Zoll", "Soundbar", "Kopfhörer, kabellos", "Funk-Lautsprecher", "Funk-Kopfhörer", "Smartphone", "Laptop 15 Zoll", "Spielkonsole", "HDMI-Kabel 2 m", "USB-C-Ladekabel"]
     },
     outdoor: {
-      verkauf: ["Kletterseil 60 m", "Karabiner mit Schraubverschluss", "Yogamatte", "Kettlebell 16 kg", "Kletterhelm"]
+      "33010": ["Tourenrucksack 35 l", "Trekkingstöcke Carbon", "Regenjacke Alpin", "Klettergurt Pro", "Kletterseil 60 m", "Kletterhelm"],
+      "33020": ["Wanderschuhe Gore-Tex", "Schlafsack Daune", "Isomatte Therm", "Yogamatte Kork", "Kettlebell 16 kg", "Karabiner Schraubverschluss"],
+      verkauf: ["Tourenrucksack 35 l", "Trekkingstöcke Carbon", "Regenjacke Alpin", "Klettergurt Pro", "Kletterseil 60 m", "Kletterhelm", "Wanderschuhe Gore-Tex", "Schlafsack Daune", "Isomatte Therm", "Yogamatte Kork", "Kettlebell 16 kg", "Karabiner Schraubverschluss"]
     },
     moebel: {
-      verkauf: ["Esstisch Massivholz", "Stuhl Eiche", "Sideboard Wildeiche", "Wohnwand Massivholz"]
+      "33010": ["Esstisch Eiche massiv", "Polsterstuhl Samt", "Sideboard Wildeiche", "Stehleuchte Messing", "Wollteppich 200×300 cm", "Couchtisch Nussbaum"],
+      "33020": ["Regalwand Eiche", "Armlehnstuhl Leder", "Esstisch Eiche massiv", "Stehleuchte Messing", "Tischlampe Keramik", "Sitzbank Massivholz"],
+      verkauf: ["Esstisch Eiche massiv", "Polsterstuhl Samt", "Sideboard Wildeiche", "Stehleuchte Messing", "Wollteppich 200×300 cm", "Couchtisch Nussbaum", "Regalwand Eiche", "Armlehnstuhl Leder", "Tischlampe Keramik", "Sitzbank Massivholz"]
     },
     gastro: {
       "5340": ["Produktkartons 25 × 25 cm", "Papiertragtaschen", "Luftpolsterbeutel 16 × 20 cm", "Warnaufkleber"],
       "5450": ["Allzweckreiniger Profi, Kanister 10 l", "Glasreiniger 1 l"],
       "7240": ["Heizöl extra leicht im Tank, Liter"],
       "7280": ["Buchenholz-Scheiter für die Betriebslokal-Heizung, Raummeter"],
-      "7600": ["Kassenrollen Thermopapier 80 mm", "Kopierpapier A4, 500 Blatt", "Ordner A4, breit", "Kugelschreiber blau"],
-      "33050": ["Kassenrollen Thermopapier 80 mm", "Kopierpapier A4, 500 Blatt", "Produktkartons 25 × 25 cm", "Papiertragtaschen"]
+      "7600": ["Kassenrollen Thermopapier 80 mm", "Kopierpapier A4 80 g (500 Blatt)", "Ringordner A4 8 cm", "Kugelschreiber blau"],
+      "33050": ["Kassenrollen Thermopapier 80 mm", "Kopierpapier A4 80 g (500 Blatt)", "Produktkartons 25 × 25 cm", "Papiertragtaschen"]
     },
     buero: {
-      verkauf: ["Kopierpapier A4, 500 Blatt", "Ordner A4, breit", "Tischrechner Solar 12-stellig", "Aktenvernichter P-4", "Etikettendrucker Kompakt"],
-      "33010": ["Tischrechner Solar 12-stellig", "Aktenvernichter P-4", "Etikettendrucker Kompakt", "Kopierpapier A4, 500 Blatt"],
-      "33020": ["Ordner A4, breit", "Kugelschreiber blau", "Kopierpapier A4, 500 Blatt"]
+      "33010": ["Kopierpapier A4 80 g (500 Blatt)", "Tintenpatrone Schwarz XL", "Ringordner A4 8 cm", "Schreibtischlampe LED", "Tischrechner Solar 12-stellig", "Aktenvernichter P-4"],
+      "33020": ["Etikettendrucker Kompakt", "Laminiergerät A4", "Ringordner A4 8 cm", "Kopierpapier A4 80 g (500 Blatt)", "Präsentationsmappe Leder", "Locher Metall schwer"],
+      verkauf: ["Kopierpapier A4 80 g (500 Blatt)", "Tintenpatrone Schwarz XL", "Ringordner A4 8 cm", "Schreibtischlampe LED", "Tischrechner Solar 12-stellig", "Aktenvernichter P-4", "Etikettendrucker Kompakt", "Laminiergerät A4", "Präsentationsmappe Leder", "Locher Metall schwer"]
     },
+    /* Feinkost: Standard-20-%-Aufgaben nutzen ausschließlich echte österreichische 20-%-Artikel (Wein, Sekt, Spirituosen, Säfte, Non-Food-Feinkostzubehör). 10-%-Lebensmittel nur bei 10-%-Positionen! */
     feinkost: {
-      verkauf: ["Olivenöl nativ extra 500 ml", "Bergkäse gereift 1 kg", "Honig Blütenlese 500 g", "Kaffeebohnen Röstung Wien 1 kg", "Karaffe Kristallglas 1 l"],
-      "33010": ["Olivenöl nativ extra 500 ml", "Kaffeebohnen Röstung Wien 1 kg", "Karaffe Kristallglas 1 l"],
-      "33020": ["Bergkäse gereift 1 kg", "Honig Blütenlese 500 g", "Olivenöl nativ extra 500 ml"]
+      "33010": ["Zweigelt Reserve 0,75 l", "Grüner Veltliner DAC 0,75 l", "Winzersekt Brut 0,75 l", "Apfelsaft naturtrüb 1 l", "Geschenkkorb Holz geflochten", "Schneidebrett Olivenholz", "Espressokocher Edelstahl"],
+      "33020": ["Blaufränkisch Reserve 0,75 l", "Riesling Wachau DAC 0,75 l", "Marillenbrand 0,5 l", "Traubensaft rot 1 l", "Karaffe Kristallglas 1 l", "Käsemesser-Set Edelstahl", "Geschenkkorb Holz geflochten"],
+      verkauf: ["Zweigelt Reserve 0,75 l", "Grüner Veltliner DAC 0,75 l", "Winzersekt Brut 0,75 l", "Blaufränkisch Reserve 0,75 l", "Riesling Wachau DAC 0,75 l", "Marillenbrand 0,5 l", "Apfelsaft naturtrüb 1 l", "Traubensaft rot 1 l", "Geschenkkorb Holz geflochten", "Schneidebrett Olivenholz", "Espressokocher Edelstahl", "Karaffe Kristallglas 1 l", "Käsemesser-Set Edelstahl"],
+      lebensmittel10: ["Olivenöl extra vergine 0,5 l", "Bergkäse gereift 1 kg", "Bio-Blütenhonig 500 g", "Sauerteig-Knäckebrot 250 g", "Kaffeebohnen Arabica 1 kg", "Bio-Kräutertee 100 g"]
     }
   };
 
+  /* Branchenreine Lieferanten (33010/33020) und Kunden (20010/20020/20030) je Branche */
+  const BRANCHEN_PARTNER = {
+    outdoor: {
+      "33010": { name: "Alpengrat Outdoor Großhandel GmbH", adresse: "Mariahilfer Straße 144, 1150 Wien", uid: "ATU90810112" },
+      "33020": { name: "Bergkamm Sportartikel Vertrieb GmbH", adresse: "Innsbrucker Bundesstraße 62, 5020 Salzburg", uid: "ATU90810121" },
+      "20010": { name: "Kammfeder Fitness e.U.", adresse: "Neubaugasse 31, 1070 Wien", uid: "ATU90800214" },
+      "20020": { name: "Atemweide Yoga & Pilates e.U.", adresse: "Lindengasse 18, 1070 Wien", uid: "ATU90800223" },
+      "20030": { name: "Dachstein Alpinschule GmbH", adresse: "Bahnhofstraße 19, 8970 Schladming", uid: "ATU90810139" }
+    },
+    moebel: {
+      "33010": { name: "Salzkammergut Holzwerk GmbH", adresse: "Linzer Straße 84, 4810 Gmunden", uid: "ATU90810210" },
+      "33020": { name: "Eichenkron Wohnkultur Großhandel GmbH", adresse: "Grieskai 34, 8020 Graz", uid: "ATU90810229" },
+      "20010": { name: "Hotel Tannenhof GmbH", adresse: "Hauptplatz 11, 5700 Zell am See", uid: "ATU90810238" },
+      "20020": { name: "Architekturbüro Lindenhof KG", adresse: "Kaiserstraße 48, 1070 Wien", uid: "ATU90810247" },
+      "20030": { name: "Bistro Stadtpark e.U.", adresse: "Herrengasse 16, 8010 Graz", uid: "ATU90810256" }
+    },
+    buero: {
+      "33010": { name: "Donaupapier Großhandel GmbH", adresse: "Industriezeile 56, 4020 Linz", uid: "ATU90810318" },
+      "33020": { name: "Schreibkultur Austria GmbH", adresse: "Triester Straße 92, 1100 Wien", uid: "ATU90810327" },
+      "20010": { name: "Steuerberatung Hofbauer & Partner OG", adresse: "Mozartstraße 22, 4020 Linz", uid: "ATU90810336" },
+      "20020": { name: "Rechtsanwaltskanzlei Dr. Leitner", adresse: "Graben 14, 1010 Wien", uid: "ATU90810345" },
+      "20030": { name: "Volksbildungsverein Donautal", adresse: "Hauptstraße 31, 4040 Linz", uid: "ATU90810354" }
+    },
+    feinkost: {
+      "33010": { name: "Wachau Genuss Großhandel GmbH", adresse: "Kremser Landstraße 44, 3100 St. Pölten", uid: "ATU90810416" },
+      "33020": { name: "Alpenkäserei & Delikatessen Vertrieb GmbH", adresse: "Alpenstraße 78, 5020 Salzburg", uid: "ATU90810425" },
+      "20010": { name: "Landgasthof Silberbach GmbH", adresse: "Dorfstraße 9, 5301 Eugendorf", uid: "ATU90810434" },
+      "20020": { name: "Café Mirabell e.U.", adresse: "Rainerstraße 15, 5020 Salzburg", uid: "ATU90810443" },
+      "20030": { name: "Hotel Festungsblick GmbH", adresse: "Nonntaler Hauptstraße 28, 5020 Salzburg", uid: "ATU90810452" }
+    }
+  };
+  let AKT_BRANCHE = "elektronik";
+
   const PREIS_ART_FALLBACK = {
-    "Kletterseil 60 m": [50, 150],
-    "Karabiner mit Schraubverschluss": [8, 40],
-    "Yogamatte": [15, 60],
-    "Kettlebell 16 kg": [30, 90],
+    "Tourenrucksack 35 l": [65, 190],
+    "Trekkingstöcke Carbon": [55, 160],
+    "Regenjacke Alpin": [90, 280],
+    "Klettergurt Pro": [45, 130],
+    "Kletterseil 60 m": [55, 170],
     "Kletterhelm": [40, 120],
-    "Kopierpapier A4, 500 Blatt": [3, 15],
-    "Ordner A4, breit": [2, 10],
-    "Kugelschreiber blau": [0.5, 3],
-    "Kassenrollen Thermopapier 80 mm": [1, 8],
-    "Produktkartons 25 × 25 cm": [0.5, 3],
-    "Papiertragtaschen": [0.5, 2],
-    "Luftpolsterbeutel 16 × 20 cm": [0.5, 1.5],
-    "Warnaufkleber": [0.5, 1],
-    "Allzweckreiniger Profi, Kanister 10 l": [8, 25],
-    "Glasreiniger 1 l": [1, 8],
+    "Wanderschuhe Gore-Tex": [95, 260],
+    "Schlafsack Daune": [110, 320],
+    "Isomatte Therm": [45, 140],
+    "Yogamatte Kork": [25, 75],
+    "Kettlebell 16 kg": [35, 95],
+    "Karabiner Schraubverschluss": [12, 38],
+    "Kopierpapier A4 80 g (500 Blatt)": [4, 16],
+    "Kopierpapier A4, 500 Blatt": [4, 16],
+    "Tintenpatrone Schwarz XL": [22, 65],
+    "Ringordner A4 8 cm": [3, 12],
+    "Ordner A4, breit": [3, 12],
+    "Schreibtischlampe LED": [35, 120],
+    "Kugelschreiber blau": [1, 4],
+    "Kassenrollen Thermopapier 80 mm": [2, 10],
+    "Produktkartons 25 × 25 cm": [1, 4],
+    "Papiertragtaschen": [0.5, 3],
+    "Luftpolsterbeutel 16 × 20 cm": [0.5, 2],
+    "Warnaufkleber": [0.5, 1.5],
+    "Allzweckreiniger Profi, Kanister 10 l": [10, 28],
+    "Glasreiniger 1 l": [2, 9],
     "Heizöl extra leicht im Tank, Liter": [0.8, 1.8],
     "Buchenholz-Scheiter für die Betriebslokal-Heizung, Raummeter": [40, 120],
-    "Tischrechner Solar 12-stellig": [12, 45],
-    "Aktenvernichter P-4": [65, 220],
-    "Etikettendrucker Kompakt": [45, 160],
-    "Olivenöl nativ extra 500 ml": [8, 28],
-    "Bergkäse gereift 1 kg": [14, 38],
-    "Honig Blütenlese 500 g": [6, 22],
-    "Kaffeebohnen Röstung Wien 1 kg": [16, 42],
-    "Karaffe Kristallglas 1 l": [18, 65],
-    "Esstisch Massivholz": [400, 2500],
-    "Stuhl Eiche": [80, 400],
-    "Sideboard Wildeiche": [300, 2000],
-    "Wohnwand Massivholz": [600, 3500]
+    "Tischrechner Solar 12-stellig": [15, 55],
+    "Aktenvernichter P-4": [75, 240],
+    "Etikettendrucker Kompakt": [55, 190],
+    "Laminiergerät A4": [45, 160],
+    "Präsentationsmappe Leder": [28, 95],
+    "Locher Metall schwer": [18, 65],
+    "Zweigelt Reserve 0,75 l": [14, 42],
+    "Grüner Veltliner DAC 0,75 l": [12, 38],
+    "Winzersekt Brut 0,75 l": [18, 48],
+    "Blaufränkisch Reserve 0,75 l": [15, 45],
+    "Riesling Wachau DAC 0,75 l": [16, 48],
+    "Marillenbrand 0,5 l": [25, 65],
+    "Apfelsaft naturtrüb 1 l": [3, 12],
+    "Traubensaft rot 1 l": [4, 14],
+    "Geschenkkorb Holz geflochten": [35, 95],
+    "Schneidebrett Olivenholz": [24, 72],
+    "Espressokocher Edelstahl": [30, 88],
+    "Karaffe Kristallglas 1 l": [22, 75],
+    "Käsemesser-Set Edelstahl": [25, 78],
+    "Olivenöl extra vergine 0,5 l": [10, 28],
+    "Bergkäse gereift 1 kg": [16, 42],
+    "Bio-Blütenhonig 500 g": [8, 24],
+    "Sauerteig-Knäckebrot 250 g": [4, 12],
+    "Kaffeebohnen Arabica 1 kg": [18, 45],
+    "Bio-Kräutertee 100 g": [5, 16],
+    "Esstisch Eiche massiv": [450, 1800],
+    "Polsterstuhl Samt": [90, 280],
+    "Sideboard Wildeiche": [350, 1500],
+    "Stehleuchte Messing": [110, 340],
+    "Wollteppich 200×300 cm": [240, 850],
+    "Couchtisch Nussbaum": [220, 750],
+    "Regalwand Eiche": [380, 1600],
+    "Armlehnstuhl Leder": [160, 480],
+    "Tischlampe Keramik": [45, 165],
+    "Sitzbank Massivholz": [180, 560]
   };
   function preisregeln() {
     const p = ((regeln() || {}).preisspannen) || {};
@@ -358,7 +431,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const erlaubte = {
       elektronik: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
       outdoor: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
-      moebel: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020"],
+      moebel: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
       buero: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
       feinkost: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
       gastro: ["33050"]
@@ -374,10 +447,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const kat = WAREN[b] || WAREN.elektronik;
     const kto = partnerKonto ? String(partnerKonto) : "";
     let liste = null;
-    if (kto === "33010" && WAREN.elektronik["33010"]) liste = WAREN.elektronik["33010"];
-    else if (kto === "33020" && WAREN.elektronik["33020"]) liste = WAREN.elektronik["33020"];
+    if (kto === "33010" && kat["33010"]) liste = kat["33010"];
+    else if (kto === "33020" && kat["33020"]) liste = kat["33020"];
     else if (aufwand && WAREN.gastro[aufwand]) liste = WAREN.gastro[aufwand];
-    else if (kto === "33050") liste = (b === "gastro" || b === "outdoor") ? WAREN.gastro["33050"] : WAREN.buero;
+    else if (kto === "33050") liste = (b === "gastro" || b === "outdoor") ? WAREN.gastro["33050"] : (WAREN.gastro["33050"] || []);
     else if (/E2_warenverkauf|E2_ruecksendung|E5_sofortrabatt_verkauf|E5_nachlass_kunde|E7_kunde_|E2_eigen/.test(typId || "") && kat.verkauf)
       liste = kat.verkauf;
     else if (kat.verkauf) liste = kat.verkauf;
@@ -387,7 +460,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const fit = liste.filter(function (w) { return warePasstInRahmen(w, minN, maxN, !!opts.bar); });
     if (fit.length) liste = fit;
     else if (opts.bar) {
-      const alle = [].concat(WAREN.elektronik["33010"] || [], WAREN.elektronik["33020"] || [], WAREN.elektronik.verkauf || []);
+      const alle = [].concat(kat["33010"] || [], kat["33020"] || [], kat.verkauf || []);
       const barfit = alle.filter(function (w) { return warePasstInRahmen(w, minN, maxN, true); });
       if (barfit.length) liste = barfit;
     }
@@ -994,10 +1067,13 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return list.length ? pick(rng, list).wir : "Ohmreich Elektrofachhandel GmbH, Elektronikhandel";
   }
   function partnerVonKonto(konto) {
+    const k = String(konto);
+    const bp = BRANCHEN_PARTNER[AKT_BRANCHE] && BRANCHEN_PARTNER[AKT_BRANCHE][k];
+    if (bp) return { name: bp.name, adresse: bp.adresse || "", uid: bp.uid || "", konto: k };
     const name = ((regeln() || {}).personenkonten || {})[konto];
     if (!name) return null;
     const p = ((stamm() || {}).parteien || {})[name] || { name, adresse: "", uid: "" };
-    return { name: p.name || name, adresse: p.adresse || "", uid: p.uid || "", konto: String(konto) };
+    return { name: p.name || name, adresse: p.adresse || "", uid: p.uid || "", konto: k };
   }
   function partnerOhneKonto(name) {
     const p = ((stamm() || {}).parteien || {})[name];
@@ -1269,7 +1345,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
 
   function generate(typId, opts) {
-    const prevStufe = AKT_SCHWIERIGKEIT;
+    const prevStufe = AKT_SCHWIERIGKEIT, prevBr = AKT_BRANCHE;
     const prevVon = AKT_DATUM_VON, prevBis = AKT_DATUM_BIS, prevJahr = AKT_JAHR;
     AKT_SCHWIERIGKEIT = (opts && (opts.schwierigkeit === "leicht" || opts.schwierigkeit === "schwer")) ? opts.schwierigkeit : "mittel";
     if (opts && opts.zeitraum && opts.zeitraum.von && opts.zeitraum.bis) {
@@ -1278,7 +1354,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       AKT_JAHR = opts.zeitraum.jahr || opts.zeitraum.von.getFullYear();
     }
     try { return generateCore(typId, opts); } finally {
-      AKT_SCHWIERIGKEIT = prevStufe;
+      AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
       AKT_DATUM_VON = prevVon; AKT_DATUM_BIS = prevBis; AKT_JAHR = prevJahr;
     }
   }
@@ -1298,6 +1374,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       if (!eu.einzelunternehmen) wirStr = defaultWir(rng, true);
     }
     const wir = wirObjekt(wirStr);
+    AKT_BRANCHE = brancheKey(wir.wir || wir.name);
     let datum = opts.datum || verschiebeDatum(rng, opts.basisDatum || werktagImFenster(rng, opts.vermeideDatum || []));
     if (/E12_habenzinsen|E12_kest|E12_soll|E12_bank/.test(typId) && !opts.datum) datum = quartalsultimoImFenster();
     const twist = opts.twist === true ? true : !!opts.twist;
@@ -2357,8 +2434,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const vNet = [150, 200, 250, 300][Math.floor(rng() * 4)];
       setSteuer(r2(wNet + vNet), 20);
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
+      const wArt19 = wareFuer(rng, wir.wir, "33010", typId, "Handelsware", { min: wNet, max: wNet });
+      const wSp19 = preisspanneFuer(wArt19) || [20, 200];
+      const wEp19 = wSp19[1] >= 100 ? 100 : (wSp19[1] >= 50 ? 50 : (wSp19[1] >= 25 ? 25 : (wSp19[1] >= 20 ? 20 : 10)));
+      const wMenge19 = Math.max(1, Math.round(wNet / wEp19));
       positionen = [
-        { bezeichnung: ["Wasserkocher Edelstahl 1,7 l", "Stabmixer 800 W", "Toaster 2-Schlitz"][Math.floor(rng() * 3)], menge: 1, einzelpreis: wNet },
+        { bezeichnung: wArt19, menge: wMenge19, einzelpreis: r2(wNet / wMenge19) },
         { bezeichnung: "Versandkartons 60 × 40 × 40 cm", menge: Math.round(vNet * 0.8 / 1.6), einzelpreis: 1.6 },
         { bezeichnung: "Packband braun 50 m", menge: Math.round(vNet * 0.2 / 2), einzelpreis: 2 }
       ];
@@ -2385,25 +2466,33 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       g = { was: "Bareinkauf von Büromaterial und Reinigungsmitteln für den sofortigen Verbrauch.",
         konten: "Soll 7600, 5450 und 2500; Haben 2700 Kassa.", art: "", steuer: "20 % Vorsteuer.", bg: "K", warum: "Beide Aufwände getrennt im Soll, Gesamtbetrag im Haben auf Kassa." };
     } else if (typId === "E19_er_teilzahlung") {
-      partner = { name: "Nadelstrom Elektronik Großhandel GmbH", konto: "33010", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" };
-      const wNet = [1500, 2000, 2500, 3000][Math.floor(rng() * 4)];
+      partner = partnerVonKonto("33010");
+      const wNet = [1200, 1500, 1800, 2400][Math.floor(rng() * 4)];
       setSteuer(wNet, 20);
       const bar = [300, 400, 500, 600][Math.floor(rng() * 4)];
       const rest = r2(brutto - bar);
       zahlungsweg = "teilzahlung"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [{ bezeichnung: ["Bluetooth-Lautsprecher BT-200", "Kopfhörer Over-Ear", "Powerbank 20.000 mAh"][Math.floor(rng() * 3)], menge: Math.round(wNet / 100), einzelpreis: 100 }];
+      const tArt = wareFuer(rng, wir.wir, "33010", typId, "Handelsware", { min: wNet, max: wNet });
+      const tSp = preisspanneFuer(tArt) || [20, 200];
+      const tEp = tSp[1] >= 100 ? 100 : (tSp[1] >= 60 ? 60 : (tSp[1] >= 50 ? 50 : (tSp[1] >= 30 ? 30 : 20)));
+      const tMenge = Math.max(1, Math.round(wNet / tEp));
+      positionen = [{ bezeichnung: tArt, menge: tMenge, einzelpreis: r2(wNet / tMenge) }];
       loesung = [z("Soll", "5000", wNet), z("Soll", "2500", ust), z("Haben", "2700", bar), z("Haben", "33010", rest)];
       beleg = erBeleg(partner, positionen, "Offener Restbetrag zahlbar innerhalb von 30 Tagen ohne Abzug."); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER"; beleg.teilzahlung = { bar: bar, rest: rest };
       g = { was: "Wareneinkauf mit Teilzahlung (bar und auf Ziel).",
         konten: "Soll 5000 und 2500; Haben 2700 Kassa und 33010 Lieferant.", art: "", steuer: "20 % Vorsteuer.", bg: "ER", warum: "Der Bruttobetrag teilt sich auf Kassa und Lieferantenkonto auf." };
     } else if (typId === "E19_ar_teilzahlung") {
-      partner = { name: "Innquell Möbelmanufaktur GmbH", konto: "20030", adresse: "Innstraße 27, 4910 Ried im Innkreis", uid: "ATU90800037" };
-      const wNet = [2000, 2500, 3000, 3500][Math.floor(rng() * 4)];
+      partner = partnerVonKonto("20030");
+      const wNet = [1200, 1500, 1800, 2400][Math.floor(rng() * 4)];
       setSteuer(wNet, 20);
-      const bar = [400, 500, 600, 700][Math.floor(rng() * 4)];
+      const bar = [300, 400, 500, 600][Math.floor(rng() * 4)];
       const rest = r2(brutto - bar);
       zahlungsweg = "teilzahlung"; beleggruppe = "AR"; belegtyp = "Ausgangsrechnung";
-      positionen = [{ bezeichnung: ["Einbauleuchten-Set LED", "Stehleuchte Eiche", "Pendelleuchte Messing"][Math.floor(rng() * 3)], menge: 1, einzelpreis: wNet }];
+      const aArt = wareFuer(rng, wir.wir, null, "E2_warenverkauf_ziel", "Handelsware", { min: wNet, max: wNet });
+      const aSp = preisspanneFuer(aArt) || [20, 200];
+      const aEp = aSp[1] >= 100 ? 100 : (aSp[1] >= 60 ? 60 : (aSp[1] >= 50 ? 50 : (aSp[1] >= 30 ? 30 : 20)));
+      const aMenge = Math.max(1, Math.round(wNet / aEp));
+      positionen = [{ bezeichnung: aArt, menge: aMenge, einzelpreis: r2(wNet / aMenge) }];
       loesung = [z("Soll", "2700", bar), z("Soll", "20030", rest), z("Haben", "4000", wNet), z("Haben", "3500", ust)];
       beleg = a4Beleg("Ausgangsrechnung", wir, partner, { nummer: neueNummer("M", rng, opts, wir), datum: datum, leistungsdatum: datum, positionen: positionen, ust_satz: 20, netto: netto, ust: ust, brutto: brutto, zahlungsbedingungen: "Offener Restbetrag zahlbar innerhalb von 30 Tagen ohne Abzug." }); beleg.symbol = "AR"; beleg.teilzahlung = { bar: bar, rest: rest };
       g = { was: "Warenverkauf mit Teilzahlung (bar und auf Ziel).",
@@ -2435,13 +2524,16 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const paar19 = ({
         elektronik: ["Fachbuch „Smart Home & Netzwerktechnik“", "USB-C-Hub 7-in-1 Aluminium"],
         outdoor: ["Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", "Sport-Trinkflasche 750 ml BPA-frei"],
-        moebel: ["Bildband „Wohnen mit Massivholz“", "Tischleuchte Eiche/Leinen"],
+        moebel: ["Bildband „Wohnen mit Massivholz“", "Tischlampe Keramik"],
         buero: ["Fachbuch „Praxis-Ratgeber Buchhaltung“", "Tischrechner Solar 12-stellig"],
-        feinkost: ["Olivenöl nativ extra 500 ml", "Karaffe Kristallglas 1 l"]
+        feinkost: [pick(rng, ["Olivenöl extra vergine 0,5 l", "Bergkäse gereift 1 kg", "Bio-Blütenhonig 500 g", "Kaffeebohnen Arabica 1 kg"]),
+                   pick(rng, ["Zweigelt Reserve 0,75 l", "Grüner Veltliner DAC 0,75 l", "Winzersekt Brut 0,75 l", "Schneidebrett Olivenholz", "Espressokocher Edelstahl"])]
       })[b19] || ["Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", "Sport-Trinkflasche 750 ml BPA-frei"];
+      const ep10 = b19 === "feinkost" ? 20 : 10;
+      const ep20 = b19 === "feinkost" ? 25 : 20;
       positionen = [
-        { bezeichnung: paar19[0], menge: n10 / 10, einzelpreis: 10, ust_satz: 10 },
-        { bezeichnung: paar19[1], menge: n20 / 20, einzelpreis: 20, ust_satz: 20 }
+        { bezeichnung: paar19[0], menge: Math.round(n10 / ep10), einzelpreis: ep10, ust_satz: 10 },
+        { bezeichnung: paar19[1], menge: Math.round(n20 / ep20), einzelpreis: ep20, ust_satz: 20 }
       ];
       loesung = [z("Soll", "5000", n20), z("Soll", "5001", n10), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
