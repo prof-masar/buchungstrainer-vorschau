@@ -2360,6 +2360,43 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 /* Digitale Prüfung */
 .sa-firma-sel{max-width:100%;box-sizing:border-box;min-width:0;width:100%}
 .sa-niveau-grp{max-width:100%;min-width:0}
+.sa-vorl-box{background:#f8fafc;border:1px solid #d7e1ee;border-radius:12px;padding:12px 14px;margin:12px 0}
+.sa-vorl-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sa-vorl-title{font-weight:800;font-size:14px;color:#1e3a5f}
+.sa-vorl-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sa-vorl-in{flex:1 1 200px;min-width:160px;padding:7px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:#0f172a;box-sizing:border-box}
+.sa-vorl-list{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.sa-vorl-list:empty{display:none;margin:0}
+.sa-vorl-item{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid #dce3ec;border-radius:10px;padding:8px 11px}
+.sa-vorl-meta{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1 1 180px}
+.sa-vorl-name{font-weight:700;font-size:14px;color:#0f172a}
+.sa-vorl-sub{font-size:12px;color:#64748b}
+.sa-vorl-acts{display:flex;gap:5px;flex-wrap:wrap}
+.sa-vorl-btn{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:7px;padding:5px 9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.sa-vorl-btn.acc{background:#eef6f6;border-color:#9bc2c4;color:#164e52}
+.sa-vorl-btn.del{color:#991b1b;border-color:#fecaca;background:#fef2f2}
+.sa-act-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dp-mode-box{background:#f8fafc;border:1px solid #d7e1ee;border-radius:12px;padding:12px 14px;margin:10px 0}
+.dp-mode-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.dp-mode-hint{font-size:13px;color:#475569;margin:6px 0 0;line-height:1.45}
+.dp-kl-codebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.dp-kl-code{font-size:26px;font-weight:900;letter-spacing:.08em;color:#1e3a5f}
+.dp-kl-link{font-size:13px;color:#1d4ed8;word-break:break-all;text-decoration:underline}
+.dp-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0 16px}
+.dp-kpi{background:#f8fafc;border:1px solid #dce3ec;border-radius:12px;padding:12px 14px}
+.dp-kpi-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b}
+.dp-kpi-val{font-size:24px;font-weight:900;color:#0f172a;margin-top:4px}
+.dp-kpi-sub{font-size:12.5px;color:#475569;margin-top:2px}
+.dp-anon-badge{display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;margin-bottom:12px}
+.dp-stat-wrap{overflow-x:auto;border:1px solid #dce3ec;border-radius:12px;background:#fff}
+.dp-stat-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.dp-stat-tbl th{background:#f1f5f9;color:#334155;text-align:left;padding:9px 11px;font-weight:800;border-bottom:1px solid #dce3ec;white-space:nowrap}
+.dp-stat-tbl td{padding:9px 11px;border-bottom:1px solid #eef2f7;vertical-align:middle}
+.dp-stat-tbl tr:last-child td{border-bottom:none}
+.dp-bar-cell{min-width:130px}
+.dp-bar-track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px}
+.dp-bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.dp-bar-ok{background:#16a34a}.dp-bar-mid{background:#d97706}.dp-bar-low{background:#dc2626}
 .dp-notice{background:#f0f6fa;border:1px solid #c5dce8;border-left:4px solid #1f5c7a;border-radius:10px;padding:10px 13px;font-size:13.5px;color:#1e3a4c;line-height:1.45;margin:0 0 14px}
 .dp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:12px;margin-bottom:12px}
 .dp-bar .dp-title{font-weight:800;font-size:15px}
@@ -8633,7 +8670,26 @@ function renderDigitalePruefung() {
       '<p class="msg bad" id="dp-err" hidden></p>' +
       '<div class="sa-fuss" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
         '<span id="dp-sum" class="muted"></span>' +
-        '<button type="button" class="btn primary" id="dp-start">Digitale Prüfung starten</button>' +
+      '</div>' +
+      '<div class="dp-mode-box" id="dp-mode-box">' +
+        '<span class="sa-niveau-lbl">Durchführung</span>' +
+        '<div class="sa-seg" id="dp-mode-seg" style="margin-top:6px">' +
+          '<button type="button" data-dp-mode="solo" aria-pressed="' + (cfg.modus !== "klasse") + '">Solo auf diesem Gerät</button>' +
+          '<button type="button" data-dp-mode="klasse" aria-pressed="' + (cfg.modus === "klasse") + '">Für eine Klasse starten (Klassencode)</button>' +
+        '</div>' +
+        (Array.isArray(LS_HUB.klassen) && LS_HUB.klassen.length
+          ? ('<div class="dp-mode-row" id="dp-klasse-row"' + (cfg.modus === "klasse" ? "" : " hidden") + '>' +
+              '<label class="sa-niveau-lbl" for="dp-klasse-sel">Klasse:</label>' +
+              '<select class="sa-firma-sel" id="dp-klasse-sel">' +
+              LS_HUB.klassen.map(kl => '<option value="' + esc(String(kl.id)) + '" data-code="' + esc(kl.code || "") + '"' + (String(cfg.klasseId || (k && k.id) || LS_HUB.klassen[0].id) === String(kl.id) ? " selected" : "") + '>' + esc(kl.name) + (kl.code ? " (Code: " + esc(kl.code) + ")" : "") + '</option>').join("") +
+              '</select></div>')
+          : ('<div class="dp-mode-row" id="dp-klasse-row"' + (cfg.modus === "klasse" ? "" : " hidden") + '>' +
+              '<label class="sa-niveau-lbl" for="dp-testcode-in">Vorschau-Klassencode:</label>' +
+              '<input type="text" class="sa-vorl-in" id="dp-testcode-in" value="' + esc(cfg.testCode || "KLASSE1") + '" style="max-width:160px;text-transform:uppercase">' +
+            '</div><p class="dp-mode-hint">Mit Lehrkraft-Anmeldung wählst du hier direkt deine Klasse aus. Ohne Anmeldung kannst du den Klassen-Ablauf über den Vorschau-Klassencode lokal testen.</p>')) +
+      '</div>' +
+      '<div class="leb-aktionen" style="margin-top:10px">' +
+        '<button type="button" class="btn primary" id="dp-start">' + (cfg.modus === "klasse" ? "Für Klasse starten" : "Digitale Prüfung starten") + '</button>' +
       '</div>' +
     '</section></div>';
 
@@ -8727,7 +8783,7 @@ function renderDigitalePruefung() {
     const items = [];
     (grp.faelle || []).forEach((f, idx) => {
       const fall = f.fall || f;
-      const pkt = f.punkte || 3;
+      const pkt = Number(typeof f.punkte === "object" ? (f.punkte && (f.punkte.gesamt || f.punkte.punkte)) : f.punkte) || 3;
       items.push({
         art: "beleg", titel: "Beleg " + (idx + 1), punkte: pkt,
         fall, beleg: fall.beleg || null, text: fall.text || "",
@@ -8737,7 +8793,7 @@ function renderDigitalePruefung() {
     });
     (grp.ohneBeleg || []).forEach((ob, idx) => {
       items.push({
-        art: "ob", titel: "Ohne Beleg " + (idx + 1), punkte: ob.punkte || 3,
+        art: "ob", titel: "Ohne Beleg " + (idx + 1), punkte: Number(typeof ob.punkte === "object" ? (ob.punkte && (ob.punkte.gesamt || ob.punkte.punkte)) : ob.punkte) || 3,
         text: ob.text || ob.angabe || "",
         loesung: (ob.loesung || []).map(l => ({ seite: l.seite, konto: String(l.konto), betrag: Number(l.betrag) })),
         ans: { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }] }
@@ -8749,11 +8805,172 @@ function renderDigitalePruefung() {
         q, ans: { val: "", map: {} }
       });
     });
+    if (cfg.modus === "klasse") {
+      let klId = null, klName = "Vorschau-Klasse", klCode = "";
+      const kSel = $i("dp-klasse-sel");
+      if (kSel && kSel.value) {
+        klId = Number(kSel.value);
+        const found = (LS_HUB.klassen || []).find(x => String(x.id) === String(klId));
+        klName = found ? found.name : "Klasse";
+        klCode = (found && found.code) ? String(found.code).toUpperCase() : ("KL" + klId);
+      } else {
+        klCode = String(($i("dp-testcode-in") && $i("dp-testcode-in").value) || cfg.testCode || "KLASSE1").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "KLASSE1";
+        cfg.testCode = klCode;
+      }
+      const titel = "Digitale Prüfung · " + klName;
+      dpKlasseStarten({ klasseId: klId, klasseName: klName, code: klCode, titel, items, firmaInfo: grp.firmaInfo || null });
+      return;
+    }
     S.dp = { aktiv: true, idx: 0, items, firmaInfo: grp.firmaInfo || null, fertig: false };
     S.lehrerScreen = "dp-lauf";
     renderDpAufgabe();
   };
+  document.querySelectorAll("#dp-mode-seg button").forEach(b => b.onclick = () => {
+    cfg.modus = b.dataset.dpMode;
+    document.querySelectorAll("#dp-mode-seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    const row = $i("dp-klasse-row"); if (row) row.hidden = cfg.modus !== "klasse";
+    if ($i("dp-start")) $i("dp-start").textContent = cfg.modus === "klasse" ? "Für Klasse starten" : "Digitale Prüfung starten";
+  });
+  if ($i("dp-klasse-sel")) $i("dp-klasse-sel").onchange = () => { cfg.klasseId = $i("dp-klasse-sel").value; };
   dpSync();
+}
+
+const DP_API_URL = "https://api.profmasar.at/live/pruefung.php";
+let dpPollTimer = null;
+function dpPollStop() { if (dpPollTimer) { clearInterval(dpPollTimer); dpPollTimer = null; } }
+
+function dpKlassePayloadBauen(info) {
+  const maxPkt = info.items.reduce((s, it) => s + (it.punkte || 1), 0);
+  const pubItems = info.items.map((it, i) => {
+    const base = { idx: i, art: it.art, titel: it.titel, punkte: it.punkte || 1 };
+    if (it.art === "beleg") {
+      base.text = it.text || "";
+      base.belegHtml = typeof renderBelegHtml === "function" ? renderBelegHtml(it.fall) : "";
+      base.fallTyp = (it.fall && (it.fall.typ || it.fall.id)) || "";
+      base.e18 = !!(it.fall && it.fall.anlagenkarte);
+      base.anlagenkarte = (it.fall && it.fall.anlagenkarte) || null;
+      base.brauchtRh = !!(it.fall && (it.fall.anlagenkarte || /E18|E19/i.test(String(it.fall.id || it.fall.typ || ""))));
+      base.loesung = it.loesung || [];
+      base.kurz = (it.fall && it.fall.kurz) || (it.beleg && it.beleg.typ) || it.titel;
+    } else if (it.art === "ob") {
+      base.text = it.text || "";
+      base.brauchtRh = true;
+      base.loesung = it.loesung || [];
+      base.kurz = (it.text || it.titel).slice(0, 68);
+    } else {
+      base.q = it.q;
+      base.kurz = ((it.q && it.q.frage) || it.titel).slice(0, 68);
+    }
+    return base;
+  });
+  return { code: info.code, titel: info.titel, klasseName: info.klasseName, maxPunkte: maxPkt, erstelltAm: new Date().toISOString(), items: pubItems };
+}
+
+function dpLocalStatsLesen(code, items) {
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem("bt_dp_stats_" + code) || "null"); } catch (e) {}
+  if (!raw || !Array.isArray(raw.aufgaben)) {
+    return { abgaben: 0, schnittPunkte: 0, schnittProzent: 0, aufgaben: items.map((it, i) => ({ idx: i, richtig: 0, abgaben: 0, punkteSumme: 0 })) };
+  }
+  const maxP = items.reduce((s, it) => s + (it.punkte || 1), 0) || 1;
+  const sumP = raw.aufgaben.reduce((s, a) => s + (Number(a.punkteSumme) || 0), 0);
+  const abg = Number(raw.abgaben) || 0;
+  const schnittP = abg > 0 ? +(sumP / abg).toFixed(1) : 0;
+  const schnittPct = abg > 0 ? Math.round((schnittP / maxP) * 100) : 0;
+  return { abgaben: abg, schnittPunkte: schnittP, schnittProzent: schnittPct, aufgaben: raw.aufgaben };
+}
+
+async function dpKlasseStarten(info) {
+  dpPollStop();
+  const payload = dpKlassePayloadBauen(info);
+  try {
+    localStorage.setItem("bt_dp_live_" + payload.code, JSON.stringify(payload));
+    localStorage.setItem("bt_dp_stats_" + payload.code, JSON.stringify({ abgaben: 0, aufgaben: payload.items.map((_, i) => ({ idx: i, richtig: 0, abgaben: 0, punkteSumme: 0 })) }));
+  } catch (e) {}
+  let apiAktiv = false, pruefungId = null;
+  if (info.klasseId && typeof LK_TOKEN === "string" && LK_TOKEN) {
+    try {
+      const resp = await fetch(DP_API_URL, {
+        method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + LK_TOKEN },
+        body: JSON.stringify({ aktion: "starten", klasse_id: info.klasseId, titel: payload.titel, max_punkte: payload.maxPunkte, aufgaben_json: payload })
+      });
+      if (resp.ok) { const j = await resp.json(); if (j && j.ok) { apiAktiv = true; pruefungId = j.pruefung_id || null; } }
+    } catch (e) {}
+  }
+  S.dpKlasse = { payload, apiAktiv, pruefungId, stats: dpLocalStatsLesen(payload.code, payload.items), beendet: false };
+  S.lehrerScreen = "dp-klasse";
+  renderDpKlasseLive();
+  dpPollTimer = setInterval(() => { if (S.lehrerScreen === "dp-klasse" && S.dpKlasse && !S.dpKlasse.beendet) dpKlasseAktualisieren(); else dpPollStop(); }, 5000);
+}
+
+async function dpKlasseAktualisieren() {
+  const dpk = S.dpKlasse; if (!dpk) return;
+  if (dpk.apiAktiv && typeof LK_TOKEN === "string" && LK_TOKEN) {
+    try {
+      const resp = await fetch(DP_API_URL + "?aktion=status&code=" + encodeURIComponent(dpk.payload.code), { headers: { "Authorization": "Bearer " + LK_TOKEN } });
+      if (resp.ok) {
+        const j = await resp.json();
+        if (j && j.ok && j.stats) { dpk.stats = j.stats; renderDpKlasseLive(); return; }
+      }
+    } catch (e) {}
+  }
+  dpk.stats = dpLocalStatsLesen(dpk.payload.code, dpk.payload.items);
+  renderDpKlasseLive();
+}
+
+function renderDpKlasseLive() {
+  const dpk = S.dpKlasse; if (!dpk) return lsDigitalePruefungOeffnen();
+  lsSetHubClass(true);
+  const pl = dpk.payload, st = dpk.stats || { abgaben: 0, schnittPunkte: 0, schnittProzent: 0, aufgaben: [] };
+  const baseUrl = new URL("index.html", location.href).href;
+  const schuelerUrl = baseUrl + "?pruefung=" + encodeURIComponent(pl.code);
+  const rowsHtml = pl.items.map((it, i) => {
+    const a = (st.aufgaben && st.aufgaben[i]) || { richtig: 0, abgaben: 0, punkteSumme: 0 };
+    const n = a.abgaben || st.abgaben || 0;
+    const pct = n > 0 ? Math.round(((a.richtig || 0) / n) * 100) : null;
+    const avgP = n > 0 ? ((a.punkteSumme || 0) / n).toFixed(1).replace(".", ",") : "–";
+    const barCls = pct === null ? "" : (pct >= 75 ? "dp-bar-ok" : (pct >= 45 ? "dp-bar-mid" : "dp-bar-low"));
+    const typLbl = it.art === "beleg" ? "Beleg" : (it.art === "ob" ? "Ohne Beleg" : "Theorie");
+    return "<tr>" +
+      "<td><strong>" + (i + 1) + "</strong></td>" +
+      "<td><strong>" + esc(it.titel) + "</strong><div style=\"font-size:12px;color:#64748b\">" + esc(it.kurz || "") + "</div></td>" +
+      "<td>" + esc(typLbl) + "</td>" +
+      "<td class=\"dp-bar-cell\">" + (pct === null ? "<span class=\"muted\">noch keine Abgabe</span>" : ("<strong>" + pct + " %</strong><div class=\"dp-bar-track\"><div class=\"dp-bar-fill " + barCls + "\" style=\"width:" + pct + "%\"></div></div>")) + "</td>" +
+      "<td><strong>" + avgP + "</strong> / " + it.punkte + " Pkt.</td>" +
+    "</tr>";
+  }).join("");
+  app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
+    '<div class="ls-kopf"><h1>' + esc(pl.titel) + '</h1>' +
+      '<p class="ls-lead">Anonyme Klassen-Auswertung – live nach jeder Schüler-Abgabe.</p>' +
+      '<div class="leb-aktionen">' +
+        '<button type="button" class="btn" id="dp-kl-refresh">Aktualisieren</button>' +
+        (!dpk.beendet ? '<button type="button" class="btn" id="dp-kl-stop">Prüfung beenden</button>' : '') +
+        '<button type="button" class="btn" id="dp-kl-back">Zurück</button>' +
+      '</div></div>' +
+    '<section class="leb-karte sa-karte">' +
+      '<div class="dp-kl-codebar">' +
+        '<div><div class="dp-kpi-lbl">Klassencode für Schülergeräte</div><div class="dp-kl-code" id="dp-kl-code">' + esc(pl.code) + '</div></div>' +
+        '<div><div class="dp-kpi-lbl">Direktlink für Schüler</div><a class="dp-kl-link" id="dp-kl-link" href="' + esc(schuelerUrl) + '" target="_blank" rel="noopener">' + esc(schuelerUrl) + '</a></div>' +
+      '</div>' +
+      '<div class="dp-anon-badge" role="note">Streng anonym · keine Schülernamen, keine Gerätenamen, keine Einzelergebnisse</div>' +
+      '<div class="dp-kpi-grid">' +
+        '<div class="dp-kpi"><div class="dp-kpi-lbl">Abgaben</div><div class="dp-kpi-val" id="dp-kpi-abgaben">' + st.abgaben + '</div><div class="dp-kpi-sub">anonyme Einreichungen</div></div>' +
+        '<div class="dp-kpi"><div class="dp-kpi-lbl">Klassendurchschnitt</div><div class="dp-kpi-val" id="dp-kpi-schnitt">' + String(st.schnittPunkte).replace(".", ",") + ' / ' + pl.maxPunkte + ' Pkt.</div><div class="dp-kpi-sub">' + st.schnittProzent + ' % im Klassenschnitt</div></div>' +
+        '<div class="dp-kpi"><div class="dp-kpi-lbl">Aufgaben</div><div class="dp-kpi-val">' + pl.items.length + '</div><div class="dp-kpi-sub">' + (dpk.beendet ? "Prüfung beendet" : "Prüfung läuft") + '</div></div>' +
+      '</div>' +
+      '<h2 style="font-size:16px;margin:8px 0 10px;color:#1e3a5f">Auswertung pro Aufgabe / Fragestellung</h2>' +
+      '<div class="dp-stat-wrap"><table class="dp-stat-tbl" id="dp-stat-tbl"><thead><tr><th>#</th><th>Aufgabe</th><th>Typ</th><th>% richtig</th><th>Ø Punkte</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+    '</section></div>';
+  const $i = id => document.getElementById(id);
+  $i("dp-kl-refresh").onclick = () => dpKlasseAktualisieren();
+  if ($i("dp-kl-stop")) $i("dp-kl-stop").onclick = async () => {
+    dpk.beendet = true; dpPollStop();
+    if (dpk.apiAktiv && typeof LK_TOKEN === "string" && LK_TOKEN) {
+      try { await fetch(DP_API_URL, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + LK_TOKEN }, body: JSON.stringify({ aktion: "beenden", code: pl.code }) }); } catch (e) {}
+    }
+    renderDpKlasseLive();
+  };
+  $i("dp-kl-back").onclick = () => { dpPollStop(); S.lehrerScreen = "dp"; renderDigitalePruefung(); };
 }
 
 function dpKontoOptionenHtml(sel) {
@@ -9131,8 +9348,22 @@ function renderSchularbeit() {
         <p class="sa-summe" id="sa-summe" aria-live="polite"></p>
         <span class="sa-summe-pkt" id="sa-summe-pkt" aria-live="polite"></span>
       </div>
+      <div class="sa-vorl-box" id="sa-vorlagen-box">
+        <div class="sa-vorl-head"><span class="sa-vorl-title">Vorlagen (lokal speichern · Export/Import für Schul-PC &amp; Laptop)</span></div>
+        <div class="sa-vorl-bar">
+          <input type="text" class="sa-vorl-in" id="sa-vorl-name" placeholder="Name der Vorlage (z. B. 2FWA – SA 2 – Dez 2026)" aria-label="Name der Vorlage">
+          <button type="button" class="btn" id="sa-vorl-save">Als Vorlage speichern</button>
+          <button type="button" class="btn" id="sa-vorl-imp-btn">Import (.json)</button>
+          <input type="file" id="sa-vorl-imp-file" accept=".json,application/json" hidden>
+        </div>
+        <div class="sa-vorl-list" id="sa-vorl-list"></div>
+      </div>
       <p class="ls-fehler" id="sa-msg" role="alert" hidden></p>
-      <div class="leb-aktionen"><button type="button" class="btn primary" id="sa-los">Word-Dokumente herunterladen</button></div>
+      <div class="leb-aktionen sa-act-row">
+        <button type="button" class="btn primary" id="sa-los">Schularbeit erstellen</button>
+        <button type="button" class="btn" id="sa-gruppeb-btn">Gruppe B erzeugen</button>
+        <button type="button" class="btn" id="sa-nachtermin-btn">Nachtermin erzeugen</button>
+      </div>
       <p class="ls-mini-hinweis" id="sa-status" role="status" aria-live="polite"></p>
     </section>
   </div>`;
@@ -9242,7 +9473,7 @@ function renderSchularbeit() {
     if (!prev) return 0;
     if (anz <= 0 || !window.BEMA || !BEMA.theorieFragenAuswaehlen) { prev.hidden = true; return 0; }
     const gewThemen = gewaehlteBelegThemen();
-    const fragen = BEMA.theorieFragenAuswaehlen({ themen: gewThemen, anzahl: anz, sprache: spr, schwierigkeit: se.schwierigkeit, seed: se.tfSeed, punkteModus: se.punkte });
+    const fragen = BEMA.theorieFragenAuswaehlen({ themen: gewThemen, anzahl: anz, sprache: spr, schwierigkeit: se.schwierigkeit, seed: se.tfSeed, punkteModus: se.punkte , vermeideIds: opts.vermeideTheorieIds || [] });
     if (!fragen.length) { prev.hidden = true; return 0; }
     prev.hidden = false;
     const nBelege = lsSaGesamt(), nOb = lsSaObGesamt();
@@ -9451,39 +9682,86 @@ function renderSchularbeit() {
   if ($i("sa-tf-neu")) $i("sa-tf-neu").onclick = () => { se.tfSeed = ((se.tfSeed || 1) + 7919) % 1e9; zeigen(); };
   if ($i("sa-ob-neu")) $i("sa-ob-neu").onclick = () => { se.obSeed = ((se.obSeed || 1) + 5113) % 1e9; zeigen(); };
   $i("sa-je").oninput = () => { const v = parseInt($i("sa-je").value, 10); if (v >= 1 && v <= 10) { se.je = v; zeigen(); } };
-  $i("sa-los").onclick = () => {
-    melden(""); $i("sa-status").textContent = "";
-    const themen = gewaehlteBelegThemen();
-    const obTh = gewaehlteObThemen();
-    if (!themen.length && !obTh.length) return melden("Bitte wähle mindestens einen Beleg oder eine Aufgabe ohne Beleg.");
-    if (!window.BEMA || !window.BEMA_DOCX || !BEMA.schularbeitErzeugen) return melden("Das Word-Werkzeug ist nicht geladen. Bitte lade die Seite neu.");
-    const je = parseInt($i("sa-je").value, 10);
-    if (se.punkte === "jefall" && !(je >= 1 && je <= 10)) return melden("Punkte je Normalbeleg: bitte eine ganze Zahl von 1 bis 10.");
+  const VORL_KEY = "bt_sa_vorlagen_v1";
+  function vorlLesen() { try { return JSON.parse(localStorage.getItem(VORL_KEY) || "[]") || []; } catch (e) { return []; } }
+  function vorlSpeichernListe(arr) { try { localStorage.setItem(VORL_KEY, JSON.stringify(arr)); } catch (e) {} }
+  function vorlVorschlagName() {
+    const fmt = se.format || "schularbeit", nrT = String(se.nr || "").trim().replace(/[^0-9]/g, "");
+    const mon = ["Jän","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"][(se.monat || 11) - 1] || "Dez";
+    const base = fmt === "wiederholung" ? ("Wiederholung" + (nrT ? " " + nrT : "")) : fmt === "lernzielkontrolle" ? ("LZK" + (nrT ? " " + nrT : "")) : "SA";
+    return base + " – " + mon + " " + (se.jahr || 2026);
+  }
+  function saPackBauen(variante, refSrc) {
+    const src = refSrc || se;
+    const themen = nutzbar.filter(t => (src.n && src.n[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: src.n[t.id], typIds: t.typIds }));
+    const obAll = (window.BEMA && BEMA.OHNE_BELEG_THEMEN) ? BEMA.OHNE_BELEG_THEMEN : [];
+    const obTh = obAll.filter(t => (src.ob && src.ob[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: src.ob[t.id] }));
+    if (!themen.length && !obTh.length) return { ok: false, fehler: "Bitte wähle mindestens einen Beleg oder eine Aufgabe ohne Beleg." };
+    const je = Number(src.je) || 3;
     const titelTeile = themen.map(t => t.titel).concat(obTh.length ? ["Aufgaben ohne Belege"] : []);
     const titel = titelTeile.join(", ");
     const d = new Date(), p2 = x => String(x).padStart(2, "0");
-    const fmt = se.format || "schularbeit";
-    const nrTxt = String(se.nr || "").trim().replace(/[^0-9]/g, "");
-    const docTitel = fmt === "wiederholung" ? ("Schriftliche Wiederholung" + (nrTxt ? " " + nrTxt : ""))
+    const fmt = src.format || "schularbeit";
+    const nrTxt = String(src.nr || "").trim().replace(/[^0-9]/g, "");
+    const baseTitel = fmt === "wiederholung" ? ("Schriftliche Wiederholung" + (nrTxt ? " " + nrTxt : ""))
       : fmt === "lernzielkontrolle" ? ("Lernzielkontrolle" + (nrTxt ? " " + nrTxt : ""))
       : "Schularbeit";
-    const fileBase = fmt === "wiederholung" ? ("Schriftliche_Wiederholung" + (nrTxt ? "_" + nrTxt : ""))
+    const baseFile = fmt === "wiederholung" ? ("Schriftliche_Wiederholung" + (nrTxt ? "_" + nrTxt : ""))
       : fmt === "lernzielkontrolle" ? ("Lernzielkontrolle" + (nrTxt ? "_" + nrTxt : ""))
       : "Schularbeit";
+    const seedShift = variante === "gruppeB" ? 104729 : (variante === "nachtermin" ? 524287 : 0);
+    const bSeed = ((Number(src.belegSeed) || 20261215) + seedShift) % 1e9;
+    const oSeed = ((Number(src.obSeed) || 20261216) + seedShift) % 1e9;
+    const tSeed = ((Number(src.tfSeed) || 20261217) + seedShift) % 1e9;
+    const avoidTf = variante === "nachtermin" ? (src.refTheorieIds || (se.lastRef && se.lastRef.theorieIds) || []) : [];
     const pack = BEMA.schularbeitErzeugen({
-      themen, ohneBeleg: obTh, seed: se.belegSeed, ohneBelegSeed: se.obSeed, theorieSeed: se.tfSeed,
-      punkteModus: se.punkte, punkteJeFall: je, theorieAnzahl: se.theorie || 0, theorieFill50: !!se.theorieFill50,
-      schwierigkeit: se.schwierigkeit,
-      sprache: se.sprache === "fach" ? "fach" : "einfach",
-      wir: se.firma !== "auto" ? se.firma : undefined,
-      zeitraum: BEMA.berechneZeitraum ? BEMA.berechneZeitraum(se.monat, se.dauer, se.jahr) : undefined,
-      theorieSprache: se.sprache === "fach" ? "fach" : "einfach",
-      themaText: titel.length > 80 ? titel.slice(0, 77).replace(/[,\s]+\S*$/, "") + " u. a." : titel,
-      dateiname: fileBase + "_" + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate())
+      themen, ohneBeleg: obTh, seed: bSeed, ohneBelegSeed: oSeed, theorieSeed: tSeed,
+      punkteModus: src.punkte || "jefall", punkteJeFall: je, theorieAnzahl: src.theorie || 0, theorieFill50: !!src.theorieFill50,
+      schwierigkeit: src.schwierigkeit || "mittel",
+      sprache: src.sprache === "fach" ? "fach" : "einfach",
+      wir: src.firma && src.firma !== "auto" ? src.firma : undefined,
+      zeitraum: BEMA.berechneZeitraum ? BEMA.berechneZeitraum(src.monat || 11, src.dauer || 1, src.jahr || 2026) : undefined,
+      theorieSprache: src.sprache === "fach" ? "fach" : "einfach",
+      vermeideTheorieIds: avoidTf,
+      themaText: titel.length > 80 ? titel.slice(0, 77).replace(/[,s]+S*$/, "") + " u. a." : titel,
+      dateiname: baseFile + (variante === "gruppeB" ? "_GruppeB" : (variante === "nachtermin" ? "_Nachtermin" : "")) + "_" + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate())
     });
-    if (pack && pack.ok) { pack.titel = docTitel; pack.format = fmt; }
-    if (!pack || !pack.ok) return melden((pack && pack.fehler) || "Die Schularbeit konnte nicht erzeugt werden.");
-    $i("sa-los").disabled = true; $i("sa-status").textContent = "Word-Dokumente werden erstellt …";
+    if (!pack || !pack.ok) return pack;
+    /* Bei Gruppe B & Nachtermin Reihenfolge innerhalb des Pakets gezielt mischen (garantiert anders bei >= 2 Elementen) */
+    if (variante === "gruppeB" || variante === "nachtermin") {
+      const rot = (arr, shift) => { if (!Array.isArray(arr) || arr.length < 2) return arr; const k = ((shift % (arr.length - 1)) + 1); return arr.slice(k).concat(arr.slice(0, k)); };
+      (pack.gruppen || [pack]).forEach(g => {
+        if (Array.isArray(g.faelle) && g.faelle.length >= 2) g.faelle = rot(g.faelle.slice().reverse(), variante === "gruppeB" ? 1 : 2);
+        if (Array.isArray(g.ohneBeleg) && g.ohneBeleg.length >= 2) g.ohneBeleg = rot(g.ohneBeleg.slice().reverse(), 1);
+        if (Array.isArray(g.fragen) && g.fragen.length >= 2) g.fragen = rot(g.fragen.slice().reverse(), 1);
+      });
+    }
+    pack.format = fmt;
+    pack.variante = variante;
+    if (variante === "gruppeB") {
+      pack.gruppeLabel = fmt === "schularbeit" ? "B" : "";
+      pack.titel = fmt === "schularbeit" ? baseTitel : (baseTitel + " – Gruppe B");
+    } else if (variante === "nachtermin") {
+      pack.gruppeLabel = "";
+      pack.titel = baseTitel + " – Nachtermin";
+    } else {
+      pack.gruppeLabel = "";
+      pack.titel = baseTitel;
+      const g0 = (pack.gruppen && pack.gruppen[0]) || pack;
+      se.lastRef = {
+        belegSeed: bSeed, obSeed: oSeed, tfSeed: tSeed,
+        theorieIds: (g0.fragen || []).map(q => q.id).filter(Boolean)
+      };
+    }
+    return pack;
+  }
+  window.__saPackBauenTest = saPackBauen;
+  function saExportieren(variante, refSrc) {
+    melden(""); $i("sa-status").textContent = "";
+    if (!window.BEMA || !window.BEMA_DOCX || !BEMA.schularbeitErzeugen) return melden("Das Word-Werkzeug ist nicht geladen. Bitte lade die Seite neu.");
+    const pack = saPackBauen(variante, refSrc);
+    if (!pack || !pack.ok) return melden((pack && pack.fehler) || "Das Dokument konnte nicht erzeugt werden.");
+    $i("sa-status").textContent = "Word-Dokumente werden erstellt …";
     BEMA_DOCX.whDocsAsync(pack).then(docs => {
       const x = docs[0];
       BEMA_DOCX.downloadQueue([
@@ -9491,7 +9769,87 @@ function renderSchularbeit() {
         { filename: x.loesung.filename, bytes: x.loesung.bytes, label: "Lösung" }
       ], $i("sa-status"));
     }).catch(() => { $i("sa-status").textContent = ""; melden("Das Word-Dokument konnte nicht erstellt werden. Bitte versuche es noch einmal."); });
+  }
+  function vorlRender() {
+    const list = vorlLesen();
+    const box = $i("sa-vorl-list");
+    if (!box) return;
+    if ($i("sa-vorl-name") && !$i("sa-vorl-name").value) $i("sa-vorl-name").value = vorlVorschlagName();
+    box.innerHTML = list.map(v => {
+      const bn = Object.values(v.n || {}).reduce((a, b) => a + (b || 0), 0);
+      const on = Object.values(v.ob || {}).reduce((a, b) => a + (b || 0), 0);
+      const fLbl = v.format === "wiederholung" ? ("Wiederholung" + (v.nr ? " " + v.nr : "")) : v.format === "lernzielkontrolle" ? ("LZK" + (v.nr ? " " + v.nr : "")) : "Schularbeit";
+      return '<div class="sa-vorl-item" data-vid="' + esc(v.id) + '">' +
+        '<div class="sa-vorl-meta"><span class="sa-vorl-name">' + esc(v.name) + '</span><span class="sa-vorl-sub">' + esc(fLbl) + ' · ' + bn + ' Belege · ' + on + ' o. Beleg · ' + (v.theorie || 0) + ' Theorie</span></div>' +
+        '<div class="sa-vorl-acts">' +
+          '<button type="button" class="sa-vorl-btn" data-va="laden">Laden</button>' +
+          '<button type="button" class="sa-vorl-btn acc" data-va="gruppeB">Gruppe B</button>' +
+          '<button type="button" class="sa-vorl-btn acc" data-va="nachtermin">Nachtermin</button>' +
+          '<button type="button" class="sa-vorl-btn" data-va="export">Export (.json)</button>' +
+          '<button type="button" class="sa-vorl-btn del" data-va="del">Löschen</button>' +
+        '</div></div>';
+    }).join("");
+    box.querySelectorAll(".sa-vorl-item").forEach(row => {
+      const vid = row.dataset.vid;
+      row.querySelectorAll("[data-va]").forEach(btn => btn.onclick = () => {
+        const arr = vorlLesen(), v = arr.find(x => x.id === vid);
+        if (!v) return;
+        const act = btn.dataset.va;
+        if (act === "laden") {
+          Object.assign(se, { format: v.format || "schularbeit", nr: v.nr || "", n: Object.assign({}, v.n || {}), ob: Object.assign({}, v.ob || {}), punkte: v.punkte || "jefall", je: v.je || 3, theorie: v.theorie || 0, theorieFill50: !!v.theorieFill50, schwierigkeit: v.schwierigkeit || "mittel", sprache: v.sprache || "einfach", firma: v.firma || "auto", monat: v.monat || 11, dauer: v.dauer || 1, jahr: v.jahr || 2026, belegSeed: v.belegSeed, obSeed: v.obSeed, tfSeed: v.tfSeed, lastRef: { belegSeed: v.belegSeed, obSeed: v.obSeed, tfSeed: v.tfSeed, theorieIds: v.refTheorieIds || [] } });
+          saFormatSync(); zeigen(); $i("sa-status").textContent = "Vorlage „" + v.name + "“ geladen.";
+        } else if (act === "gruppeB") { saExportieren("gruppeB", v); }
+        else if (act === "nachtermin") { saExportieren("nachtermin", v); }
+        else if (act === "export") {
+          const blob = new Blob([JSON.stringify(v, null, 2)], { type: "application/json" });
+          const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+          a.download = (v.name || "Vorlage").replace(/[^a-zA-Z0-9äöüÄÖÜß_-]+/g, "_") + ".json";
+          a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        } else if (act === "del") {
+          vorlSpeichernListe(arr.filter(x => x.id !== vid)); vorlRender();
+        }
+      });
+    });
+  }
+  if ($i("sa-vorl-save")) $i("sa-vorl-save").onclick = () => {
+    const nm = ($i("sa-vorl-name").value || vorlVorschlagName()).trim();
+    const refPack = saPackBauen("original");
+    const g0 = refPack && refPack.ok ? ((refPack.gruppen && refPack.gruppen[0]) || refPack) : null;
+    const item = {
+      id: "v_" + Date.now(), name: nm, gespeichertAm: new Date().toISOString(),
+      format: se.format || "schularbeit", nr: se.nr || "",
+      n: Object.assign({}, se.n || {}), ob: Object.assign({}, se.ob || {}),
+      punkte: se.punkte || "jefall", je: se.je || 3, theorie: se.theorie || 0, theorieFill50: !!se.theorieFill50,
+      schwierigkeit: se.schwierigkeit || "mittel", sprache: se.sprache || "einfach",
+      firma: se.firma || "auto", monat: se.monat || 11, dauer: se.dauer || 1, jahr: se.jahr || 2026,
+      belegSeed: se.belegSeed || 20261215, obSeed: se.obSeed || 20261216, tfSeed: se.tfSeed || 20261217,
+      refTheorieIds: g0 ? (g0.fragen || []).map(q => q.id).filter(Boolean) : []
+    };
+    const arr = [item].concat(vorlLesen()).slice(0, 30);
+    vorlSpeichernListe(arr); vorlRender();
+    $i("sa-status").textContent = "Vorlage „" + nm + "“ gespeichert.";
   };
+  if ($i("sa-vorl-imp-btn") && $i("sa-vorl-imp-file")) {
+    $i("sa-vorl-imp-btn").onclick = () => $i("sa-vorl-imp-file").click();
+    $i("sa-vorl-imp-file").onchange = ev => {
+      const f = ev.target.files && ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const obj = JSON.parse(String(r.result || ""));
+          if (!obj || typeof obj !== "object") throw new Error("invalid");
+          obj.id = "v_" + Date.now(); obj.name = obj.name || f.name.replace(/.json$/i, "");
+          vorlSpeichernListe([obj].concat(vorlLesen()).slice(0, 30)); vorlRender();
+          $i("sa-status").textContent = "Vorlage „" + obj.name + "“ importiert.";
+        } catch (e) { melden("Die JSON-Datei konnte nicht als Vorlage gelesen werden."); }
+      };
+      r.readAsText(f, "utf-8");
+    };
+  }
+  $i("sa-los").onclick = () => saExportieren("original");
+  if ($i("sa-gruppeb-btn")) $i("sa-gruppeb-btn").onclick = () => saExportieren("gruppeB");
+  if ($i("sa-nachtermin-btn")) $i("sa-nachtermin-btn").onclick = () => saExportieren("nachtermin");
+  vorlRender();
   function saFormatSync() {
     const fmt = se.format || "schularbeit";
     document.querySelectorAll("#sa-format-seg [data-sa-fmt]").forEach(b => b.setAttribute("aria-pressed", b.dataset.saFmt === fmt ? "true" : "false"));
@@ -14157,7 +14515,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
           return mapped.some(function (id) { return chosenIds.has(id); });
         })
       : aktiveTf;
-    const poolTf = passend.length >= anzahl ? passend : passend.concat(aktiveTf.filter(function (q) { return passend.indexOf(q) < 0; }));
+    const rawPool = passend.length >= anzahl ? passend : passend.concat(aktiveTf.filter(function (q) { return passend.indexOf(q) < 0; }));
+    const avoidTf = new Set(Array.isArray(opts.vermeideIds) ? opts.vermeideIds : []);
+    const frisch = avoidTf.size ? rawPool.filter(function (q) { return !avoidTf.has(q.id); }) : rawPool;
+    const poolTf = frisch.length >= anzahl ? frisch : frisch.concat(rawPool.filter(function (q) { return frisch.indexOf(q) < 0; }));
     const tfRng = mulberry(Number(opts.seed) || 1337);
     const stufe = (opts.schwierigkeit === "leicht" || opts.schwierigkeit === "schwer") ? opts.schwierigkeit : "mittel";
     let gewaehlt;
@@ -14717,7 +15078,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       ? P("Datum: ____________", { size: 11, after: 0 })
       : fmt === "lernzielkontrolle"
       ? (P("Klasse: ________", { size: 11, after: 40, keepNext: true }) + P("Datum:  ________", { size: 11, before: 40, after: 0 }))
-      : (P("Klasse: ________", { size: 11, after: 40, keepNext: true }) + P("Gruppe: ________", { size: 11, before: 40, after: 0 }));
+      : (P("Klasse: ________", { size: 11, after: 40, keepNext: true }) + P(opts.gruppeLabel ? ("Gruppe: " + opts.gruppeLabel) : "Gruppe: ________", { size: 11, bold: !!opts.gruppeLabel, before: 40, after: 0 }));
     if (opts.ohnePunkte) {
       const cols = [cm(8.9), TEXTW - cm(8.9)];
       return tableFixed(cols, [[{ xml: c0 }, { xml: c1 }]], {
@@ -14806,7 +15167,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       s += Pparts([[sub, {}], ["  ·  Datum: ________", { color: "FFFFFF" }]], { size: 10, color: C_GREY, after: 80, keepNext: true });
     } else s += P(sub, { size: 10, color: C_GREY, after: 80, keepNext: true });
     if (!opts.loesung) {
-      if (opts.nameTable !== false) s += nameTable(opts.summe, { ohnePunkte: !!opts.ohnePunkte, format: opts.format });
+      if (opts.nameTable !== false) s += nameTable(opts.summe, { ohnePunkte: !!opts.ohnePunkte, format: opts.format, gruppeLabel: opts.gruppeLabel || "" });
       if (opts.dauer) s += P("Dauer: ________ Min.", { size: 10, color: C_GREY, after: 80, keepNext: true });
     } else {
       const pkt = opts.summe != null ? ("Lösung  ·  " + opts.summe + " Punkte") : "Lösung";
@@ -15557,6 +15918,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         loesung: istLoesung,
         titel: packW.titel || "Schriftliche Wiederholung",
         format: packW.format || "schularbeit",
+        gruppeLabel: packW.gruppeLabel || "",
         thema: thema,
         summe: summe,
         dauer: dauer,
