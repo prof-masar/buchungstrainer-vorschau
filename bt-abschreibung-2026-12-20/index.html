@@ -5308,7 +5308,7 @@ function renderAufgabe() {
     return;
   }
   S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: stufenKonten(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, lzkFehl: 0, versuch: 1,
-    rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null, rh: (!(a.beleg || a.zusatzbeleg) && !a.rechenzeile) ? { offen: true, tokens: [], justEvaluated: false, savedResults: [], letzteSeite: "Soll", teile: null, helpers: null } : null };
+    rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null, rh: ((!(a.beleg || a.zusatzbeleg) || (a.beleg && a.beleg.typ === "Abschreibungsbeleg")) && !a.rechenzeile) ? { offen: true, tokens: [], justEvaluated: false, savedResults: [], letzteSeite: "Soll", teile: null, helpers: null } : null };
   window.scrollTo(0, 0);
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
   drawAufgabe();
@@ -5873,7 +5873,7 @@ const KONTO_KLASSEN_NAMEN = {
 };
 /* ---------- Rechen-Tipphilfe für Aufgaben ohne Beleg (Vorschau 20.12.2026) ---------- */
 function rechenhilfeAktiv(c) {
-  return !!(c && c.rh && c.a && !c.qs0 && !c.rz && !(c.a.beleg || c.a.zusatzbeleg));
+  return !!(c && c.rh && c.a && !c.qs0 && !c.rz && (!(c.a.beleg || c.a.zusatzbeleg) || (c.a.beleg && c.a.beleg.typ === "Abschreibungsbeleg")));
 }
 function rhParseAufgabe(c) {
   const rh = c.rh;
@@ -5913,6 +5913,13 @@ function rhParseAufgabe(c) {
   }
   if (/nach Abzug von 25\s*%\s*KESt/i.test(text)) {
     helpers.push({ val: 0.75, chip: "0,75", hint: "75 % nach KESt" });
+  }
+  /* 21.12.2026: Abschreibung – Zahlen der Anlagenkarte als Bausteine (AW, ND, Halbjahr ÷ 2) */
+  if (c.a.beleg && c.a.beleg.typ === "Abschreibungsbeleg") {
+    const bb = c.a.beleg;
+    helpers.push({ val: Number(bb.anschaffungswert) || 0, chip: eur(Number(bb.anschaffungswert) || 0), hint: "Anschaffungswert" });
+    helpers.push({ val: Number(bb.nutzungsdauer) || 1, chip: String(Number(bb.nutzungsdauer) || 1), hint: "Nutzungsdauer (Jahre)" });
+    helpers.push({ val: 2, chip: "2", hint: "Halbjahr: ÷ 2" });
   }
   rh.teile = teile;
   rh.quellen = quellen;
