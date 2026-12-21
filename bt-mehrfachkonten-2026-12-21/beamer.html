@@ -2200,6 +2200,7 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 .bl .quittung{margin:10px 0 8px;padding:8px 10px;border:1.5px dashed #8a9bb0;border-radius:6px;font-size:13px;line-height:1.4;box-sizing:border-box;max-width:100%}
 .bl .q-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:#555}
 .bl .q-linie{border-top:1px solid #777;padding-top:2px;min-width:140px;text-align:center}
+.bl .pos-ust,.bl td .pos-ust{border:0!important;outline:0!important;box-shadow:none!important;background:none!important;text-decoration:none!important;padding:0;color:#666;font-size:.9em;cursor:default}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 <style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
@@ -2808,7 +2809,7 @@ function inventurHtml(b) {
 /* Symbol des Zusatzbelegs (Inventurliste Vorjahr „V n“) aus dem Aufgabentext, sonst aus dem Feld symbol */
 const zusatzSymbol = (z, text) => { if (!z) return ""; const sy = z.symbol || "V"; const m = new RegExp("\\(" + sy + " (\\d+)\\)").exec(text || ""); return m ? sy + "\u00a0" + m[1] : ""; };
 function posRows(b) {
-  return (b.positionen || []).map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.bezeichnung)}${p.ust_satz != null ? " <span class=\"kl\">(" + menge(p.ust_satz) + " % USt)</span>" : ""}</td><td class=\"num\">${menge(p.menge)}</td><td class=\"num\">${eur(p.einzelpreis)}</td><td class=\"num\">${p.menge != null && p.einzelpreis != null ? erklaerTreffer("pos-" + i, eur(p.menge * p.einzelpreis)) : eur(p.menge * p.einzelpreis)}</td></tr>`).join("");
+  return (b.positionen || []).map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.bezeichnung)}${p.ust_satz != null ? " <span class=\"pos-ust\">(" + menge(p.ust_satz) + " % USt)</span>" : ""}</td><td class=\"num\">${menge(p.menge)}</td><td class=\"num\">${eur(p.einzelpreis)}</td><td class=\"num\">${p.menge != null && p.einzelpreis != null ? erklaerTreffer("pos-" + i, eur(p.menge * p.einzelpreis)) : eur(p.menge * p.einzelpreis)}</td></tr>`).join("");
 }
 function tzZeilen(b) {
   if (!b || !b.teilzahlung) return "";
