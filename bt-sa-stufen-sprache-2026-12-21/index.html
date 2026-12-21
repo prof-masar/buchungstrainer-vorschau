@@ -9558,7 +9558,7 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
   async function abgeben(pl, viaApi, ergebnisse){
     const treffer = ergebnisse.map((e, i) => ({ idx: i, ok: !!e.ok, punkte: e.punkte }));
     if (viaApi) {
-      try { await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ aktion: "abgeben", code: pl.code, aufgaben: treffer }) }); } catch (e) {}
+      try { await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ aktion: "abgeben", code: pl.code, aufgaben: treffer }) }); } catch (e) {}
     }
     try {
       let st = JSON.parse(localStorage.getItem("bt_dp_stats_" + pl.code) || "null");

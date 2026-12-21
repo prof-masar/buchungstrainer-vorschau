@@ -2397,6 +2397,8 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 .dp-bar-track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px}
 .dp-bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
 .dp-bar-ok{background:#16a34a}.dp-bar-mid{background:#d97706}.dp-bar-low{background:#dc2626}
+.dp-beleg-frame{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;background:#fff;border-radius:10px}
+.dp-beleg-frame>*{max-width:none}
 .dp-notice{background:#f0f6fa;border:1px solid #c5dce8;border-left:4px solid #1f5c7a;border-radius:10px;padding:10px 13px;font-size:13.5px;color:#1e3a4c;line-height:1.45;margin:0 0 14px}
 .dp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:12px;margin-bottom:12px}
 .dp-bar .dp-title{font-weight:800;font-size:15px}
@@ -8786,17 +8788,20 @@ function renderDigitalePruefung() {
     const items = [];
     (grp.faelle || []).forEach((f, idx) => {
       const fall = f.fall || f;
-      const pkt = Number(typeof f.punkte === "object" ? (f.punkte && (f.punkte.gesamt || f.punkte.punkte)) : f.punkte) || 3;
+      const auf = f.aufgabe || fall;
+      const pkt = Number(f.punkteVergeben) || Number(typeof f.punkte === "object" ? (f.punkte && (f.punkte.summe || f.punkte.gesamt)) : f.punkte) || 3;
       items.push({
         art: "beleg", titel: "Beleg " + (idx + 1), punkte: pkt,
-        fall, beleg: fall.beleg || null, text: fall.text || "",
-        loesung: (fall.loesung || []).map(l => ({ seite: l.seite, konto: String(l.konto), betrag: Number(l.betrag) })),
+        fall, aufgabe: auf, typId: fall.geschaeftstyp_id || auf.id || "",
+        beleg: auf.beleg || fall.beleg || null, zusatzbeleg: auf.zusatzbeleg || null,
+        text: auf.text || fall.angabe || "",
+        loesung: (auf.loesung || fall.loesung || []).map(l => ({ seite: l.seite, konto: String(l.konto), betrag: Number(l.betrag) })),
         ans: { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }], ak: { afa: "", bw: "" } }
       });
     });
     (grp.ohneBeleg || []).forEach((ob, idx) => {
       items.push({
-        art: "ob", titel: "Ohne Beleg " + (idx + 1), punkte: Number(typeof ob.punkte === "object" ? (ob.punkte && (ob.punkte.gesamt || ob.punkte.punkte)) : ob.punkte) || 3,
+        art: "ob", titel: "Ohne Beleg " + (idx + 1), punkte: Number(typeof ob.punkte === "object" ? (ob.punkte && (ob.punkte.summe || ob.punkte.gesamt)) : (ob.punkteVergeben || ob.punkte)) || 3,
         text: ob.text || ob.angabe || "",
         loesung: (ob.loesung || []).map(l => ({ seite: l.seite, konto: String(l.konto), betrag: Number(l.betrag) })),
         ans: { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }] }
@@ -8848,13 +8853,13 @@ function dpKlassePayloadBauen(info) {
     const base = { idx: i, art: it.art, titel: it.titel, punkte: it.punkte || 1 };
     if (it.art === "beleg") {
       base.text = it.text || "";
-      base.belegHtml = typeof renderBelegHtml === "function" ? renderBelegHtml(it.fall) : "";
-      base.fallTyp = (it.fall && (it.fall.typ || it.fall.id)) || "";
-      base.e18 = !!(it.fall && it.fall.anlagenkarte);
-      base.anlagenkarte = (it.fall && it.fall.anlagenkarte) || null;
-      base.brauchtRh = !!(it.fall && (it.fall.anlagenkarte || /E18|E19/i.test(String(it.fall.id || it.fall.typ || ""))));
+      base.belegHtml = dpBelegeHtml(it);
+      base.fallTyp = it.typId || "";
+      base.e18 = false;
+      base.anlagenkarte = null;
+      base.brauchtRh = /E18|E19/.test(String(it.typId || "")) || !!(it.beleg && it.beleg.typ === "Abschreibungsbeleg");
       base.loesung = it.loesung || [];
-      base.kurz = (it.fall && it.fall.kurz) || (it.beleg && it.beleg.typ) || it.titel;
+      base.kurz = (it.beleg && it.beleg.typ) || it.titel;
     } else if (it.art === "ob") {
       base.text = it.text || "";
       base.brauchtRh = true;
@@ -8890,17 +8895,15 @@ async function dpKlasseStarten(info) {
     localStorage.setItem("bt_dp_live_" + payload.code, JSON.stringify(payload));
     localStorage.setItem("bt_dp_stats_" + payload.code, JSON.stringify({ abgaben: 0, aufgaben: payload.items.map((_, i) => ({ idx: i, richtig: 0, abgaben: 0, punkteSumme: 0 })) }));
   } catch (e) {}
-  let apiAktiv = false, pruefungId = null;
-  if (info.klasseId && typeof LK_TOKEN === "string" && LK_TOKEN) {
-    try {
-      const resp = await fetch(DP_API_URL, {
-        method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + LK_TOKEN },
-        body: JSON.stringify({ aktion: "starten", klasse_id: info.klasseId, titel: payload.titel, max_punkte: payload.maxPunkte, aufgaben_json: payload })
-      });
-      if (resp.ok) { const j = await resp.json(); if (j && j.ok) { apiAktiv = true; pruefungId = j.pruefung_id || null; } }
-    } catch (e) {}
-  }
-  S.dpKlasse = { payload, apiAktiv, pruefungId, stats: dpLocalStatsLesen(payload.code, payload.items), beendet: false };
+  let apiAktiv = false, pruefungId = null, apiToken = null;
+  try {
+    const resp = await fetch(DP_API_URL, {
+      method: "POST", headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({ aktion: "starten", code: payload.code, klasse_id: info.klasseId || null, titel: payload.titel, max_punkte: payload.maxPunkte, aufgaben_json: payload })
+    });
+    if (resp.ok) { const j = await resp.json(); if (j && j.ok) { apiAktiv = true; pruefungId = j.pruefung_id || j.code || null; apiToken = j.token || null; } }
+  } catch (e) {}
+  S.dpKlasse = { payload, apiAktiv, pruefungId, apiToken, stats: dpLocalStatsLesen(payload.code, payload.items), beendet: false };
   S.lehrerScreen = "dp-klasse";
   renderDpKlasseLive();
   dpPollTimer = setInterval(() => { if (S.lehrerScreen === "dp-klasse" && S.dpKlasse && !S.dpKlasse.beendet) dpKlasseAktualisieren(); else dpPollStop(); }, 5000);
@@ -8908,9 +8911,9 @@ async function dpKlasseStarten(info) {
 
 async function dpKlasseAktualisieren() {
   const dpk = S.dpKlasse; if (!dpk) return;
-  if (dpk.apiAktiv && typeof LK_TOKEN === "string" && LK_TOKEN) {
+  if (dpk.apiAktiv && dpk.apiToken) {
     try {
-      const resp = await fetch(DP_API_URL + "?aktion=status&code=" + encodeURIComponent(dpk.payload.code), { headers: { "Authorization": "Bearer " + LK_TOKEN } });
+      const resp = await fetch(DP_API_URL + "?aktion=status&code=" + encodeURIComponent(dpk.payload.code), { headers: { "X-Lk-Token": dpk.apiToken } });
       if (resp.ok) {
         const j = await resp.json();
         if (j && j.ok && j.stats) { dpk.stats = j.stats; renderDpKlasseLive(); return; }
@@ -8968,16 +8971,38 @@ function renderDpKlasseLive() {
   $i("dp-kl-refresh").onclick = () => dpKlasseAktualisieren();
   if ($i("dp-kl-stop")) $i("dp-kl-stop").onclick = async () => {
     dpk.beendet = true; dpPollStop();
-    if (dpk.apiAktiv && typeof LK_TOKEN === "string" && LK_TOKEN) {
-      try { await fetch(DP_API_URL, { method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + LK_TOKEN }, body: JSON.stringify({ aktion: "beenden", code: pl.code }) }); } catch (e) {}
+    if (dpk.apiAktiv && dpk.apiToken) {
+      try { await fetch(DP_API_URL, { method: "POST", headers: { "Content-Type": "text/plain", "X-Lk-Token": dpk.apiToken }, body: JSON.stringify({ aktion: "beenden", code: pl.code }) }); } catch (e) {}
     }
     renderDpKlasseLive();
   };
   $i("dp-kl-back").onclick = () => { dpPollStop(); S.lehrerScreen = "dp"; renderDigitalePruefung(); };
 }
 
+function dpBelegeHtml(it, mitId) {
+  if (!it || !it.beleg) return "";
+  const prevCur = S.cur;
+  let html = "";
+  try {
+    S.cur = { a: it.aufgabe || { beleg: it.beleg }, ak: (it.ans && it.ans.ak) || {}, akRes: null, geprueft: false };
+    html = '<div class="beleg-frame dp-beleg-frame"' + (mitId ? ' id="dp-belegframe"' : '') + '>' + belegHtml(it.beleg, it.beleg.symbol || "") + '</div>';
+    if (it.zusatzbeleg) html += '<div class="beleg-frame dp-beleg-frame" style="margin-top:10px">' + belegHtml(it.zusatzbeleg, it.zusatzbeleg.symbol || "") + '</div>';
+  } catch (e) { html = ""; }
+  S.cur = prevCur;
+  return html;
+}
+
+function dpBelegFit() {
+  document.querySelectorAll(".dp-beleg-frame").forEach(fr => {
+    const c = fr.firstElementChild; if (!c) return;
+    c.style.zoom = "";
+    const w = c.scrollWidth, avail = fr.clientWidth;
+    if (w > avail + 1 && avail > 0) c.style.zoom = String(Math.max(0.45, avail / w));
+  });
+}
+
 function dpKontoOptionenHtml(sel) {
-  const keys = Object.keys(KONTO || {}).sort((a, b) => Number(a) - Number(b));
+  const keys = Object.keys(KONTO || {}).filter(k => !/^13[4-9]\d$/.test(k)).sort((a, b) => Number(a) - Number(b));
   return '<option value="">Konto wählen …</option>' + keys.map(k => '<option value="' + esc(k) + '"' + (sel === k ? ' selected' : '') + '>' + esc(k) + ' ' + esc(KONTO[k]) + '</option>').join("");
 }
 
@@ -8988,15 +9013,12 @@ function renderDpAufgabe() {
   const pct = Math.round(((dp.idx + 1) / dp.items.length) * 100);
   const brauchtRh = it.art === "ob" || (it.art === "beleg" && (
     (it.beleg && it.beleg.typ === "Abschreibungsbeleg") ||
-    /E18|E19/.test(String((it.fall && it.fall.geschaeftstyp_id) || ""))
+    /E18|E19/.test(String(it.typId || ""))
   ));
 
   let bodyHtml = "";
   if (it.art === "beleg") {
-    const prevCur = S.cur;
-    S.cur = { a: { beleg: it.beleg }, ak: it.ans.ak, akRes: null, geprueft: false };
-    const bHtml = it.beleg ? '<div class="beleg-frame" id="dp-belegframe"><div class="scaler">' + belegHtml(it.beleg, it.beleg.symbol || "") + '</div></div>' : "";
-    S.cur = prevCur;
+    const bHtml = dpBelegeHtml(it, true);
     bodyHtml += '<div class="dp-card">' +
       (dp.firmaInfo ? '<div class="wir" style="margin-bottom:8px">' + wirSchildHtml(dp.firmaInfo.name) + '</div>' : '') +
       '<div class="fall" style="margin-bottom:10px">' + esc(it.text || "Verbuche den folgenden Beleg.") + '</div>' +
@@ -9057,7 +9079,7 @@ function renderDpAufgabe() {
     '<div class="dp-notice" style="margin-bottom:10px;padding:7px 11px;font-size:12.5px">' + esc(DP_RECHT_HINWEIS) + '</div>' +
     bodyHtml +
     '<div class="dp-nav">' +
-      '<button type="button" class="btn" id="dp-prev"' + (dp.idx === 0 ? ' disabled' : '') + '>← Zurück</button>' +
+      (dp.idx === 0 ? '<span></span>' : '<button type="button" class="btn" id="dp-prev">← Zurück</button>') +
       (istLetzte ? '<button type="button" class="btn primary" id="dp-finish">Prüfung auswerten</button>' : '<button type="button" class="btn primary" id="dp-next">Weiter →</button>') +
     '</div></div>';
 
@@ -9065,6 +9087,8 @@ function renderDpAufgabe() {
   const $i = id => document.getElementById(id);
   $i("dp-abbruch").onclick = () => { S.dp = null; lsDigitalePruefungOeffnen(); };
   if ($i("dp-kp")) $i("dp-kp").onclick = () => { if (typeof oeffneKontenplan === "function") oeffneKontenplan(); };
+  dpBelegFit();
+  if (!window.__dpFitHook) { window.__dpFitHook = true; window.addEventListener("resize", () => { if (document.querySelector(".dp-beleg-frame")) dpBelegFit(); }); }
   if ($i("dp-prev")) $i("dp-prev").onclick = () => { dp.idx--; renderDpAufgabe(); window.scrollTo(0, 0); };
   if ($i("dp-next")) $i("dp-next").onclick = () => { dp.idx++; renderDpAufgabe(); window.scrollTo(0, 0); };
   if ($i("dp-finish")) $i("dp-finish").onclick = () => { dp.fertig = true; renderDpAuswertung(); window.scrollTo(0, 0); };
