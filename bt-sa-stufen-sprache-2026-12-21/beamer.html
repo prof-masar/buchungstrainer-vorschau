@@ -1625,7 +1625,9 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .sa-stufe{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:6px 14px;margin:0 0 6px}
 #lehrerstart .sa-stufe h3{grid-column:1/-1;margin:10px 0 2px;font-size:16px;color:#216b43}
 #lehrerstart .sa-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 10px 6px 14px;border:1px solid rgba(31,46,64,.12);border-left:6px solid #d5dbe2;border-radius:12px;background:#fff;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,box-shadow .15s}
-#lehrerstart .sa-zeile:hover{background:#f7faf8;border-color:rgba(33,107,67,.28)}
+@media (hover:hover) and (pointer:fine){#lehrerstart .sa-zeile:not(.sa-aktiv):hover{background:#f7faf8;border-color:rgba(33,107,67,.28);border-left-color:#d5dbe2}}
+#lehrerstart .sa-zeile,#lehrerstart .sa-zeile .sa-b,#lehrerstart .sa-seg button,#lehrerstart .sa-fill50-btn,#lehrerstart .sa-tf-btn-mini{-webkit-tap-highlight-color:transparent}
+#lehrerstart .sa-zeile:focus:not(:focus-visible){outline:none}
 #lehrerstart .sa-zeile:focus-visible{outline:2px solid #216b43;outline-offset:2px}
 #lehrerstart .sa-zeile.sa-aktiv{background:#eaf7ef;border-color:rgba(33,107,67,.35);border-left-color:#216b43;box-shadow:0 1px 4px rgba(33,107,67,.08)}
 #lehrerstart .sa-zeile:not(.sa-aktiv) .sa-schritt{display:none}
@@ -1672,7 +1674,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .sa-tf-lbl{font-size:14px;font-weight:600;color:#2c3d4f}
 #lehrerstart .sa-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;border-radius:10px;background:#e5eee8;border:1px solid rgba(33,107,67,.16)}
 #lehrerstart .sa-seg button{min-height:36px;min-width:36px;padding:5px 12px;border:0;border-radius:8px;background:transparent;color:#234434;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
-#lehrerstart .sa-seg button:hover{background:rgba(255,255,255,.65)}
+@media (hover:hover) and (pointer:fine){#lehrerstart .sa-seg button:hover{background:rgba(255,255,255,.65)}}
 #lehrerstart .sa-seg button[aria-pressed="true"]{background:#216b43;color:#fff;box-shadow:0 1px 3px rgba(24,74,47,.25)}
 #lehrerstart .sa-seg button:focus-visible{outline:2px solid #1F4E79;outline-offset:2px}
 #lehrerstart .sa-tf-preview{margin-top:16px;padding:18px 20px;border:1px solid rgba(31,46,64,.14);border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(31,46,64,.05)}
@@ -1683,7 +1685,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .sa-tf-pmeta{font-size:12.5px;font-weight:600;color:#4f5f6d;background:#edf3f8;padding:3px 9px;border-radius:999px}
 #lehrerstart .sa-tf-pakt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #lehrerstart .sa-tf-btn-mini{min-height:34px;padding:5px 11px;border-radius:8px;border:1px solid rgba(31,78,121,.28);background:#fff;color:#1F4E79;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s}
-#lehrerstart .sa-tf-btn-mini:hover{background:#edf3f8}
+@media (hover:hover) and (pointer:fine){#lehrerstart .sa-tf-btn-mini:hover{background:#edf3f8}}
 #lehrerstart .sa-tf-liste{display:flex;flex-direction:column;gap:18px}
 #lehrerstart .sa-tf-item{padding:14px 16px;border:1px solid #dde4ec;border-radius:10px;background:#fcfdff}
 #lehrerstart .sa-tf-ikopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
@@ -1736,7 +1738,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .sa-ob-bs-tbl td.num,#lehrerstart .sa-ob-bs-tbl th.num{text-align:right;white-space:nowrap}
 #lehrerstart .sa-ob-bs-tbl td.mid,#lehrerstart .sa-ob-bs-tbl th.mid{border-left:1.5px solid #9db1c5}
 #lehrerstart .sa-fill50-btn{min-height:42px;padding:7px 14px;border-radius:10px;border:1.5px solid #216b43;background:#fff;color:#184a2f;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
-#lehrerstart .sa-fill50-btn:hover{background:#eaf7ef}
+@media (hover:hover) and (pointer:fine){#lehrerstart .sa-fill50-btn:hover{background:#eaf7ef}}
 #lehrerstart .sa-fill50-btn[aria-pressed="true"]{background:#216b43;color:#fff;box-shadow:0 2px 6px rgba(24,74,47,.22)}
 #lehrerstart .sa-fill50-btn:disabled{opacity:.5;cursor:not-allowed}
 #lehrerstart .sa-fill50-hint{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#eaf4ee;border:1px solid rgba(33,107,67,.22);color:#184a2f;font-size:13.5px;font-weight:600}
@@ -8645,7 +8647,7 @@ function renderSchularbeit() {
   const toggleZeile = z => {
     const id = z.dataset.sa, alt = se.n[id] || 0;
     melden("");
-    if (alt > 0) { se.n[id] = 0; zeigen(); return; }
+    if (alt > 0) { se.n[id] = 0; zeigen(); if (z.blur) z.blur(); return; }
     if (lsSaGesamt() + 1 > LS_SA_MAX_GESAMT) { melden("Insgesamt sind höchstens " + LS_SA_MAX_GESAMT + " Belege möglich."); return; }
     se.n[id] = 1; zeigen();
   };
@@ -8667,7 +8669,7 @@ function renderSchularbeit() {
   const toggleObZeile = z => {
     const id = z.dataset.ob, alt = se.ob[id] || 0;
     melden("");
-    if (alt > 0) { se.ob[id] = 0; zeigen(); return; }
+    if (alt > 0) { se.ob[id] = 0; zeigen(); if (z.blur) z.blur(); return; }
     if (lsSaObGesamt() + 1 > LS_SA_OB_MAX_GESAMT) { melden("Insgesamt sind höchstens " + LS_SA_OB_MAX_GESAMT + " Aufgaben ohne Belege möglich."); return; }
     se.ob[id] = 1; zeigen();
   };
