@@ -7,12 +7,20 @@
    "name": "Unbebaute Grundstücke"
   },
   {
+   "nummer": "0620",
+   "name": "Büromaschinen, EDV-Anlagen"
+  },
+  {
    "nummer": "0630",
    "name": "Pkw und Kombis"
   },
   {
    "nummer": "0640",
    "name": "Lkw"
+  },
+  {
+   "nummer": "0660",
+   "name": "Betriebs- und Geschäftsausstattung"
   },
   {
    "nummer": "1340",
@@ -33,6 +41,18 @@
   {
    "nummer": "1390",
    "name": "Vorrat Büromaterial"
+  },
+  {
+   "nummer": "20010",
+   "name": "Kammfeder Fitness e.U."
+  },
+  {
+   "nummer": "20020",
+   "name": "Atemweide Yoga & Pilates e.U."
+  },
+  {
+   "nummer": "20030",
+   "name": "Innquell Möbelmanufaktur GmbH"
   },
   {
    "nummer": "2500",
@@ -67,6 +87,26 @@
    "name": "Verbindlichkeiten Debitkarten"
   },
   {
+   "nummer": "33010",
+   "name": "Nadelstrom Elektronik Großhandel GmbH"
+  },
+  {
+   "nummer": "33020",
+   "name": "Schallkern Audio GmbH"
+  },
+  {
+   "nummer": "33030",
+   "name": "Tauernlogistik Spedition GmbH"
+  },
+  {
+   "nummer": "33040",
+   "name": "Wachaustern Transport AG"
+  },
+  {
+   "nummer": "33050",
+   "name": "Kammerstapel Großhandel GmbH"
+  },
+  {
    "nummer": "3500",
    "name": "Umsatzsteuer"
   },
@@ -99,6 +139,10 @@
    "name": "Handelswareneinsatz 20 %"
   },
   {
+   "nummer": "5001",
+   "name": "Handelswareneinsatz 10 %"
+  },
+  {
    "nummer": "5340",
    "name": "Verpackungsmaterialverbrauch"
   },
@@ -113,6 +157,10 @@
   {
    "nummer": "7010",
    "name": "Abschreibungen von Sachanlagen (Absetzung für Abnutzung, AfA)"
+  },
+  {
+   "nummer": "7060",
+   "name": "Abschreibungen geringwertiger Wirtschaftsgüter"
   },
   {
    "nummer": "7100",
@@ -189,38 +237,6 @@
   {
    "nummer": "9600",
    "name": "Privat"
-  },
-  {
-   "nummer": "20010",
-   "name": "Kammfeder Fitness e.U."
-  },
-  {
-   "nummer": "20020",
-   "name": "Atemweide Yoga & Pilates e.U."
-  },
-  {
-   "nummer": "20030",
-   "name": "Innquell Möbelmanufaktur GmbH"
-  },
-  {
-   "nummer": "33010",
-   "name": "Nadelstrom Elektronik Großhandel GmbH"
-  },
-  {
-   "nummer": "33020",
-   "name": "Schallkern Audio GmbH"
-  },
-  {
-   "nummer": "33030",
-   "name": "Tauernlogistik Spedition GmbH"
-  },
-  {
-   "nummer": "33040",
-   "name": "Wachaustern Transport AG"
-  },
-  {
-   "nummer": "33050",
-   "name": "Kammerstapel Großhandel GmbH"
   }
  ],
  "einheiten": [
@@ -9763,17 +9779,17 @@
      "adresse": "Wagramer Straße 188, 1220 Wien",
      "uid": "ATU90800019"
     },
-    "nummer": "KS-26-44108",
+    "nummer": "26-44108",
     "datum": "12.11.2026",
     "leistungsdatum": "12.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Handelswaren (Elektrokleingeräte, zum Weiterverkauf)",
+      "bezeichnung": "Wasserkocher Edelstahl 1,7 l",
       "menge": 15,
       "einzelpreis": 100
      },
      {
-      "bezeichnung": "Verpackungsmaterial (Versandkartons, sofortiger Verbrauch)",
+      "bezeichnung": "Versandkartons & Packband",
       "menge": 1,
       "einzelpreis": 200
      }
@@ -9782,14 +9798,15 @@
     "netto": 1700,
     "ust": 340,
     "brutto": 2040,
-    "zahlungsbedingungen": "Zahlbar innerhalb von 30 Tagen netto"
+    "zahlungsbedingungen": "Zahlbar innerhalb von 30 Tagen netto",
+    "symbol": "ER"
    }
   },
   {
    "id": "E19-02",
    "einheit": 19,
    "wir": "Ohmreich Elektrofachhandel GmbH, Elektronikhandel",
-   "text": "Buche diesen Kassabeleg über Druckerpapier und Reinigungsmittel für den sofortigen Verbrauch (bar bezahlt).",
+   "text": "Buche diesen Kassabeleg über Kopierpapier und Reinigungsmittel für den sofortigen Verbrauch (bar bezahlt).",
    "loesung": [
     {
      "seite": "Soll",
@@ -9832,19 +9849,19 @@
      "adresse": "Wagramer Straße 188, 1220 Wien",
      "uid": "ATU90800019"
     },
-    "nummer": "PM-2026-09142",
+    "nummer": "2026-09142",
     "datum": "14.11.2026",
     "leistungsdatum": "14.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Druckerpapier A4 (Büromaterial, sofortiger Verbrauch)",
+      "bezeichnung": "Kopierpapier A4, Toner & Aktenordner",
       "menge": 1,
-      "einzelpreis": 150
+      "einzelpreis": 180
      },
      {
-      "bezeichnung": "Reinigungsmittel für Verkaufsraum (sofortiger Verbrauch)",
+      "bezeichnung": "Allzweckreiniger, Glasreiniger & Wischtücher",
       "menge": 1,
-      "einzelpreis": 100
+      "einzelpreis": 120
      }
     ],
     "ust_satz": 20,
@@ -9856,7 +9873,8 @@
      "id": "PM-W15-K02",
      "zeit": "10:18",
      "rksv": "RKSV-Muster"
-    }
+    },
+    "symbol": "K"
    }
   },
   {
@@ -9906,12 +9924,12 @@
      "adresse": "Wagramer Straße 188, 1220 Wien",
      "uid": "ATU90800019"
     },
-    "nummer": "NS-26-88310",
+    "nummer": "26-88310",
     "datum": "16.11.2026",
     "leistungsdatum": "16.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Handelswaren (Bluetooth-Lautsprecher, zum Weiterverkauf)",
+      "bezeichnung": "Bluetooth-Lautsprecher BT-200",
       "menge": 20,
       "einzelpreis": 100
      }
@@ -9920,7 +9938,12 @@
     "netto": 2000,
     "ust": 400,
     "brutto": 2400,
-    "zahlungsbedingungen": "Teilzahlung: 400,00 € sofort bar bezahlt, Restbetrag (2.000,00 €) zahlbar innerhalb von 30 Tagen"
+    "zahlungsbedingungen": "Offener Restbetrag zahlbar innerhalb von 30 Tagen ohne Abzug.",
+    "symbol": "ER",
+    "teilzahlung": {
+     "bar": 400,
+     "rest": 2000
+    }
    }
   },
   {
@@ -9970,12 +9993,12 @@
      "adresse": "Innstraße 27, 4910 Ried im Innkreis",
      "uid": "ATU90800037"
     },
-    "nummer": "AR-2026-3104",
+    "nummer": "2026-3104",
     "datum": "18.11.2026",
     "leistungsdatum": "18.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Handelswaren (Einbauleuchten-Set)",
+      "bezeichnung": "Einbauleuchten-Set LED",
       "menge": 30,
       "einzelpreis": 100
      }
@@ -9984,7 +10007,12 @@
     "netto": 3000,
     "ust": 600,
     "brutto": 3600,
-    "zahlungsbedingungen": "Teilzahlung: 600,00 € sofort bar erhalten, Restbetrag (3.000,00 €) zahlbar innerhalb von 30 Tagen"
+    "zahlungsbedingungen": "Offener Restbetrag zahlbar innerhalb von 30 Tagen ohne Abzug.",
+    "symbol": "AR",
+    "teilzahlung": {
+     "bar": 600,
+     "rest": 3000
+    }
    }
   },
   {
@@ -10034,17 +10062,17 @@
      "adresse": "Wagramer Straße 188, 1220 Wien",
      "uid": "ATU90800019"
     },
-    "nummer": "SW-26-5092",
+    "nummer": "26-5092",
     "datum": "20.11.2026",
     "leistungsdatum": "20.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Jahresservice Firmen-Pkw (500,00 € netto + 100,00 € USt = 600,00 € brutto)",
+      "bezeichnung": "Jahresservice Firmen-Pkw",
       "menge": 1,
       "einzelpreis": 500
      },
      {
-      "bezeichnung": "Reparatur Liefer-Lkw (1.000,00 € netto + 200,00 € USt = 1.200,00 € brutto)",
+      "bezeichnung": "Reparatur Bremsanlage Liefer-Lkw",
       "menge": 1,
       "einzelpreis": 1000
      }
@@ -10053,23 +10081,24 @@
     "netto": 1500,
     "ust": 300,
     "brutto": 1800,
-    "zahlungsbedingungen": "Per Banküberweisung bezahlt"
+    "zahlungsbedingungen": "Per Banküberweisung bezahlt",
+    "symbol": "ER"
    }
   },
   {
    "id": "E19-06",
    "einheit": 19,
    "wir": "Ohmreich Elektrofachhandel GmbH, Elektronikhandel",
-   "text": "Buche diese Eingangsrechnung über Verpackungsmaterial und Büromaterial, die beide auf Vorrat ins Lager gelegt werden (auf Ziel).",
+   "text": "Buche diese Eingangsrechnung über Versandkartons und Kopierpapier, die wir laufend im Betrieb verbrauchen (auf Ziel).",
    "loesung": [
     {
      "seite": "Soll",
-     "konto": "1340",
+     "konto": "5340",
      "betrag": 800
     },
     {
      "seite": "Soll",
-     "konto": "1390",
+     "konto": "7600",
      "betrag": 400
     },
     {
@@ -10083,14 +10112,14 @@
      "betrag": 1440
     }
    ],
-   "erklaerung": "Soll: Beide Materialien werden auf Vorrat gekauft – 800,00 € auf 1340 Vorrat Verpackungsmaterial, 400,00 € auf 1390 Vorrat Büromaterial und 240,00 € auf 2500 Vorsteuer. Haben: 1.440,00 € an 33050 Kammerstapel Großhandel GmbH.",
+   "erklaerung": "Soll: Versandkartons und Luftpolsterfolie werden verbraucht (5340 Verpackungsmaterialverbrauch, 800,00 €), Kopierpapier und Aktenordner ebenso (7600 Büromaterial, 400,00 €), dazu 240,00 € auf 2500 Vorsteuer. Haben: 1.440,00 € an 33050 Kammerstapel Großhandel GmbH.",
    "ablenker": [
-    "5340",
-    "7600",
     "5000",
-    "2700"
+    "5450",
+    "2700",
+    "2800"
    ],
-   "tipp": "Beide Materialien kommen ins Lager (auf Vorrat) und werden nicht sofort verbraucht. Trenne die beiden Nettobeträge auf die passenden Vorratskonten.",
+   "tipp": "Beide Artikel werden im Betrieb verbraucht, gehören aber auf verschiedene Aufwandskonten. Trenne die beiden Nettobeträge.",
    "beleg": {
     "typ": "Eingangsrechnung",
     "aussteller": {
@@ -10103,26 +10132,331 @@
      "adresse": "Wagramer Straße 188, 1220 Wien",
      "uid": "ATU90800019"
     },
-    "nummer": "KS-26-44891",
+    "nummer": "26-44891",
     "datum": "23.11.2026",
     "leistungsdatum": "23.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Verpackungsmaterial auf Vorrat (Lagerbestand)",
-      "menge": 1,
-      "einzelpreis": 800
+      "bezeichnung": "Versandkartons & Luftpolsterfolie",
+      "menge": 400,
+      "einzelpreis": 2
      },
      {
-      "bezeichnung": "Büromaterial auf Vorrat (Lagerbestand)",
-      "menge": 1,
-      "einzelpreis": 400
+      "bezeichnung": "Kartons Kopierpapier A4 & Aktenordner",
+      "menge": 25,
+      "einzelpreis": 16
      }
     ],
     "ust_satz": 20,
     "netto": 1200,
     "ust": 240,
     "brutto": 1440,
-    "zahlungsbedingungen": "Zahlbar innerhalb von 30 Tagen netto"
+    "zahlungsbedingungen": "Zahlbar innerhalb von 30 Tagen netto",
+    "symbol": "ER"
+   }
+  },
+  {
+   "id": "E19-07",
+   "einheit": 19,
+   "wir": "Ohmreich Elektrofachhandel GmbH, Elektronikhandel",
+   "text": "Wir kaufen laut Eingangsrechnung einen Business-Laptop und einen Laserdrucker für unser Büro auf Ziel. Geringwertige Wirtschaftsgüter werden sofort voll abgeschrieben.",
+   "loesung": [
+    {
+     "seite": "Soll",
+     "konto": "0620",
+     "betrag": 1450
+    },
+    {
+     "seite": "Soll",
+     "konto": "7060",
+     "betrag": 350
+    },
+    {
+     "seite": "Soll",
+     "konto": "2500",
+     "betrag": 360
+    },
+    {
+     "seite": "Haben",
+     "konto": "33010",
+     "betrag": 2160
+    }
+   ],
+   "erklaerung": "Soll: Der Laptop kostet mehr als 1.000,00 € netto und ist Anlagevermögen (0620 Büromaschinen, EDV-Anlagen, 1.450,00 €). Der Drucker kostet höchstens 1.000,00 € netto, ist ein geringwertiges Wirtschaftsgut und wird sofort abgeschrieben (7060, 350,00 €). Dazu 360,00 € auf 2500 Vorsteuer. Haben: 2.160,00 € an 33010 Nadelstrom Elektronik Großhandel GmbH.",
+   "ablenker": [
+    "0660",
+    "7600",
+    "5000",
+    "2800"
+   ],
+   "tipp": "Prüfe bei jeder Position den Nettobetrag: Über 1.000,00 € ist es Anlagevermögen, bis 1.000,00 € ein geringwertiges Wirtschaftsgut.",
+   "beleg": {
+    "typ": "Eingangsrechnung",
+    "aussteller": {
+     "name": "Nadelstrom Elektronik Großhandel GmbH",
+     "adresse": "Gewerbepark Süd 7, 2351 Wiener Neudorf",
+     "uid": "ATU90800117"
+    },
+    "empfaenger": {
+     "name": "Ohmreich Elektrofachhandel GmbH",
+     "adresse": "Wagramer Straße 188, 1220 Wien",
+     "uid": "ATU90800019"
+    },
+    "nummer": "2026-4812",
+    "datum": "25.11.2026",
+    "leistungsdatum": "25.11.2026",
+    "positionen": [
+     {
+      "bezeichnung": "Business-Laptop ProBook 16\"",
+      "menge": 1,
+      "einzelpreis": 1450
+     },
+     {
+      "bezeichnung": "Laserdrucker Kompakt M404",
+      "menge": 1,
+      "einzelpreis": 350
+     }
+    ],
+    "ust_satz": 20,
+    "netto": 1800,
+    "ust": 360,
+    "brutto": 2160,
+    "zahlungsbedingungen": "Zahlbar innerhalb von 30 Tagen netto",
+    "symbol": "ER"
+   }
+  },
+  {
+   "id": "E19-08",
+   "einheit": 19,
+   "wir": "Ohmreich Elektrofachhandel GmbH, Elektronikhandel",
+   "text": "Wir kaufen laut Eingangsrechnung einen neuen Verkaufstresen für das Geschäftslokal und ein Kassenterminal auf Ziel.",
+   "loesung": [
+    {
+     "seite": "Soll",
+     "konto": "0660",
+     "betrag": 2200
+    },
+    {
+     "seite": "Soll",
+     "konto": "0620",
+     "betrag": 1300
+    },
+    {
+     "seite": "Soll",
+     "konto": "2500",
+     "betrag": 700
+    },
+    {
+     "seite": "Haben",
+     "konto": "33050",
+     "betrag": 4200
+    }
+   ],
+   "erklaerung": "Soll: Der Verkaufstresen ist Einrichtung und kommt auf 0660 Betriebs- und Geschäftsausstattung (2.200,00 €). Das Kassenterminal ist ein Computer und kommt auf 0620 Büromaschinen, EDV-Anlagen (1.300,00 €). Dazu 700,00 € auf 2500 Vorsteuer. Haben: 4.200,00 € an 33050 Kammerstapel Großhandel GmbH.",
+   "ablenker": [
+    "7060",
+    "7600",
+    "0630",
+    "2700"
+   ],
+   "tipp": "Beide Gegenstände bleiben lange im Betrieb und kosten mehr als 1.000,00 € netto. Welches Anlagekonto passt zur Einrichtung, welches zum Computer?",
+   "beleg": {
+    "typ": "Eingangsrechnung",
+    "aussteller": {
+     "name": "Kammerstapel Großhandel GmbH",
+     "adresse": "Großmarktstraße 6, 1230 Wien",
+     "uid": "ATU90800153"
+    },
+    "empfaenger": {
+     "name": "Ohmreich Elektrofachhandel GmbH",
+     "adresse": "Wagramer Straße 188, 1220 Wien",
+     "uid": "ATU90800019"
+    },
+    "nummer": "2026-5920",
+    "datum": "26.11.2026",
+    "leistungsdatum": "26.11.2026",
+    "positionen": [
+     {
+      "bezeichnung": "Empfangs- und Verkaufstresen „Alpin“",
+      "menge": 1,
+      "einzelpreis": 2200
+     },
+     {
+      "bezeichnung": "Kassenterminal Touch-PC",
+      "menge": 1,
+      "einzelpreis": 1300
+     }
+    ],
+    "ust_satz": 20,
+    "netto": 3500,
+    "ust": 700,
+    "brutto": 4200,
+    "zahlungsbedingungen": "Zahlbar innerhalb von 30 Tagen netto",
+    "symbol": "ER"
+   }
+  },
+  {
+   "id": "E19-09",
+   "einheit": 19,
+   "wir": "Ohmreich Elektrofachhandel GmbH, Elektronikhandel",
+   "text": "Wir kaufen im Fachmarkt Büromaterial für den sofortigen Verbrauch. Wir zahlen 100,00 € bar und den Rest mit der Firmen-Debitkarte.",
+   "loesung": [
+    {
+     "seite": "Soll",
+     "konto": "7600",
+     "betrag": 300
+    },
+    {
+     "seite": "Soll",
+     "konto": "2500",
+     "betrag": 60
+    },
+    {
+     "seite": "Haben",
+     "konto": "2700",
+     "betrag": 100
+    },
+    {
+     "seite": "Haben",
+     "konto": "3190",
+     "betrag": 260
+    }
+   ],
+   "erklaerung": "Soll: Das Büromaterial wird sofort verbraucht (7600 Büromaterial, 300,00 €) und 60,00 € auf 2500 Vorsteuer. Haben: 100,00 € kommen aus der Kassa (2700) und 260,00 € werden mit der Debitkarte bezahlt (3190 Verbindlichkeiten Debitkarten).",
+   "ablenker": [
+    "1390",
+    "2800",
+    "3180",
+    "5450"
+   ],
+   "tipp": "Schau auf den Zahlungsblock: Ein Teil ist bar bezahlt, der Rest mit der Karte. Jede Zahlungsart bekommt ihr eigenes Konto im Haben.",
+   "beleg": {
+    "typ": "Kassabeleg",
+    "aussteller": {
+     "name": "Bürowelt Floridsdorf GmbH",
+     "adresse": "Brünner Straße 57, 1210 Wien",
+     "uid": "ATU90800227"
+    },
+    "empfaenger": {},
+    "nummer": "2026-8415",
+    "datum": "27.11.2026",
+    "leistungsdatum": "27.11.2026",
+    "positionen": [
+     {
+      "bezeichnung": "Kopierpapier A4, Toner & Aktenordner",
+      "menge": 1,
+      "einzelpreis": 360
+     }
+    ],
+    "ust_satz": 20,
+    "netto": 300,
+    "ust": 60,
+    "brutto": 360,
+    "zahlungsbedingungen": "Bezahlt bar und mit Debitkarte",
+    "kasse": {
+     "id": "BF-W21-K01",
+     "zeit": "09:42",
+     "rksv": "RKSV-Muster"
+    },
+    "zahlung": [
+     {
+      "art": "BAR",
+      "betrag": 100
+     },
+     {
+      "art": "DEBITKARTE (Bankomat)",
+      "betrag": 260
+     },
+     {
+      "art": "RÜCKGELD",
+      "betrag": 0
+     }
+    ],
+    "symbol": "S"
+   }
+  },
+  {
+   "id": "E19-10",
+   "einheit": 19,
+   "wir": "Gipfelgriff Sport e.U., Outdoor-Sporthandel",
+   "text": "Wir kaufen laut Eingangsrechnung Energieriegel und Sport-Trinkflaschen für den Weiterverkauf in unserem Sportgeschäft auf Ziel.",
+   "loesung": [
+    {
+     "seite": "Soll",
+     "konto": "5000",
+     "betrag": 600
+    },
+    {
+     "seite": "Soll",
+     "konto": "5001",
+     "betrag": 400
+    },
+    {
+     "seite": "Soll",
+     "konto": "2500",
+     "betrag": 160
+    },
+    {
+     "seite": "Haben",
+     "konto": "33050",
+     "betrag": 1160
+    }
+   ],
+   "erklaerung": "Soll: Die Trinkflaschen haben 20 % USt und kommen auf 5000 Handelswareneinsatz 20 % (600,00 €). Die Energieriegel sind Lebensmittel mit 10 % USt und kommen auf 5001 Handelswareneinsatz 10 % (400,00 €). Die Vorsteuer beider Steuersätze kommt gemeinsam auf 2500 (40,00 € + 120,00 € = 160,00 €). Haben: 1.160,00 € an 33050 Kammerstapel Großhandel GmbH.",
+   "ablenker": [
+    "5340",
+    "7600",
+    "2700",
+    "2800"
+   ],
+   "tipp": "Schau, welcher Steuersatz bei welcher Position steht. Jeder Steuersatz hat sein eigenes Wareneinsatzkonto, die Vorsteuer wird zusammengezählt.",
+   "beleg": {
+    "typ": "Eingangsrechnung",
+    "aussteller": {
+     "name": "Kammerstapel Großhandel GmbH",
+     "adresse": "Großmarktstraße 6, 1230 Wien",
+     "uid": "ATU90800153"
+    },
+    "empfaenger": {
+     "name": "Gipfelgriff Sport e.U.",
+     "adresse": "Hernalser Hauptstraße 97, 1170 Wien",
+     "uid": "ATU90800028"
+    },
+    "nummer": "2026-6104",
+    "datum": "30.11.2026",
+    "leistungsdatum": "30.11.2026",
+    "positionen": [
+     {
+      "bezeichnung": "Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)",
+      "menge": 40,
+      "einzelpreis": 10,
+      "ust_satz": 10
+     },
+     {
+      "bezeichnung": "Sport-Trinkflasche 750 ml BPA-frei",
+      "menge": 50,
+      "einzelpreis": 12,
+      "ust_satz": 20
+     }
+    ],
+    "ust_satz": 20,
+    "netto": 1000,
+    "ust": 160,
+    "brutto": 1160,
+    "steuerzeilen": [
+     {
+      "satz": 10,
+      "netto": 400,
+      "ust": 40
+     },
+     {
+      "satz": 20,
+      "netto": 600,
+      "ust": 120
+     }
+    ],
+    "zahlungsbedingungen": "Zahlbar innerhalb von 30 Tagen netto",
+    "symbol": "ER"
    }
   }
  ]
