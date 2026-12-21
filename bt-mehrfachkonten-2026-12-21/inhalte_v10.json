@@ -9789,9 +9789,14 @@
       "einzelpreis": 100
      },
      {
-      "bezeichnung": "Versandkartons & Packband",
-      "menge": 1,
-      "einzelpreis": 200
+      "bezeichnung": "Versandkartons 60 × 40 × 40 cm",
+      "menge": 100,
+      "einzelpreis": 1.6
+     },
+     {
+      "bezeichnung": "Packband braun 50 m",
+      "menge": 20,
+      "einzelpreis": 2
      }
     ],
     "ust_satz": 20,
@@ -9854,14 +9859,34 @@
     "leistungsdatum": "14.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Kopierpapier A4, Toner & Aktenordner",
-      "menge": 1,
-      "einzelpreis": 180
+      "bezeichnung": "Kopierpapier A4 500 Bl.",
+      "menge": 10,
+      "einzelpreis": 6
      },
      {
-      "bezeichnung": "Allzweckreiniger, Glasreiniger & Wischtücher",
+      "bezeichnung": "Lasertoner schwarz",
       "menge": 1,
-      "einzelpreis": 120
+      "einzelpreis": 90
+     },
+     {
+      "bezeichnung": "Aktenordner A4 breit",
+      "menge": 10,
+      "einzelpreis": 3
+     },
+     {
+      "bezeichnung": "Allzweckreiniger 1 l",
+      "menge": 12,
+      "einzelpreis": 4.5
+     },
+     {
+      "bezeichnung": "Glasreiniger 750 ml",
+      "menge": 12,
+      "einzelpreis": 3.5
+     },
+     {
+      "bezeichnung": "Wischtücher 10er-Pack",
+      "menge": 8,
+      "einzelpreis": 3
      }
     ],
     "ust_satz": 20,
@@ -10137,14 +10162,24 @@
     "leistungsdatum": "23.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Versandkartons & Luftpolsterfolie",
+      "bezeichnung": "Versandkartons 60 × 40 × 40 cm",
       "menge": 400,
-      "einzelpreis": 2
+      "einzelpreis": 1.5
      },
      {
-      "bezeichnung": "Kartons Kopierpapier A4 & Aktenordner",
-      "menge": 25,
-      "einzelpreis": 16
+      "bezeichnung": "Luftpolsterfolie Rolle 100 m",
+      "menge": 10,
+      "einzelpreis": 20
+     },
+     {
+      "bezeichnung": "Karton Kopierpapier A4 (5 × 500 Bl.)",
+      "menge": 10,
+      "einzelpreis": 28
+     },
+     {
+      "bezeichnung": "Aktenordner A4 breit",
+      "menge": 40,
+      "einzelpreis": 3
      }
     ],
     "ust_satz": 20,
@@ -10343,9 +10378,19 @@
     "leistungsdatum": "27.11.2026",
     "positionen": [
      {
-      "bezeichnung": "Kopierpapier A4, Toner & Aktenordner",
-      "menge": 1,
-      "einzelpreis": 360
+      "bezeichnung": "Kopierpapier A4 500 Bl.",
+      "menge": 20,
+      "einzelpreis": 6
+     },
+     {
+      "bezeichnung": "Lasertoner schwarz",
+      "menge": 2,
+      "einzelpreis": 90
+     },
+     {
+      "bezeichnung": "Aktenordner A4 breit",
+      "menge": 20,
+      "einzelpreis": 3
      }
     ],
     "ust_satz": 20,

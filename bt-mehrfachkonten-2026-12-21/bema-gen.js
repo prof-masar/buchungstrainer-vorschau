@@ -2051,7 +2051,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
       positionen = [
         { bezeichnung: ["Wasserkocher Edelstahl 1,7 l", "Stabmixer 800 W", "Toaster 2-Schlitz"][Math.floor(rng() * 3)], menge: 1, einzelpreis: wNet },
-        { bezeichnung: "Versandkartons & Packband", menge: 1, einzelpreis: vNet }
+        { bezeichnung: "Versandkartons 60 × 40 × 40 cm", menge: Math.round(vNet * 0.8 / 1.6), einzelpreis: 1.6 },
+        { bezeichnung: "Packband braun 50 m", menge: Math.round(vNet * 0.2 / 2), einzelpreis: 2 }
       ];
       loesung = [z("Soll", "5000", wNet), z("Soll", "5340", vNet), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
@@ -2064,8 +2065,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       setSteuer(r2(bNet + rNet), 20);
       zahlungsweg = "bar"; beleggruppe = "K"; belegtyp = "Kassabeleg";
       positionen = [
-        { bezeichnung: "Kopierpapier A4, Toner & Aktenordner", menge: 1, einzelpreis: r2(bNet * 1.2) },
-        { bezeichnung: "Allzweckreiniger, Glasreiniger & Wischtücher", menge: 1, einzelpreis: r2(rNet * 1.2) }
+        { bezeichnung: "Kopierpapier A4 500 Bl.", menge: Math.round(bNet * 1.2 * 0.3 / 6), einzelpreis: 6 },
+        { bezeichnung: "Lasertoner schwarz", menge: 1, einzelpreis: r2(bNet * 1.2 * 0.5) },
+        { bezeichnung: "Aktenordner A4 breit", menge: Math.round(bNet * 1.2 * 0.2 / 3), einzelpreis: 3 },
+        { bezeichnung: "Allzweckreiniger 1 l", menge: Math.round(rNet * 1.2 * 0.45 / 4.5), einzelpreis: 4.5 },
+        { bezeichnung: "Glasreiniger 750 ml", menge: Math.round(rNet * 1.2 * 0.35 / 3.5), einzelpreis: 3.5 },
+        { bezeichnung: "Wischtücher 10er-Pack", menge: Math.round(rNet * 1.2 * 0.2 / 3), einzelpreis: 3 }
       ];
       loesung = [z("Soll", "7600", bNet), z("Soll", "5450", rNet), z("Soll", "2500", ust), z("Haben", "2700", brutto)];
       beleg = a4Beleg("Kassabeleg", partner, wir, { nummer: neueNummer("M", rng, opts, wir), datum: datum, leistungsdatum: datum, positionen: positionen, ust_satz: 20, netto: netto, ust: ust, brutto: brutto, zahlungsbedingungen: "Bar bezahlt" }); beleg.symbol = "K";
@@ -2162,7 +2167,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const bar = [50, 80, 100][Math.floor(rng() * 3)];
       const karte = r2(brutto - bar);
       zahlungsweg = "bar"; beleggruppe = "S"; belegtyp = "Kassabeleg";
-      positionen = [{ bezeichnung: "Kopierpapier A4, Toner & Aktenordner", menge: 1, einzelpreis: brutto }];
+      positionen = [{ bezeichnung: "Kopierpapier A4 500 Bl.", menge: Math.round(brutto / 3 / 4), einzelpreis: 4 }, { bezeichnung: "Lasertoner schwarz", menge: 1, einzelpreis: r2(brutto - Math.round(brutto / 3 / 4) * 4 - Math.round(brutto / 6 / 2.5) * 2.5) }, { bezeichnung: "Aktenordner A4 breit", menge: Math.round(brutto / 6 / 2.5), einzelpreis: 2.5 }];
       loesung = [z("Soll", "7600", netto), z("Soll", "2500", ust), z("Haben", "2700", bar), z("Haben", "3190", karte)];
       beleg = a4Beleg("Kassabeleg", partner, wir, { nummer: neueNummer("M", rng, opts, wir), datum: datum, leistungsdatum: datum, positionen: positionen, ust_satz: 20, netto: netto, ust: ust, brutto: brutto, zahlungsbedingungen: "Bezahlt bar und mit Debitkarte" });
       beleg.empfaenger = {}; beleg.kasse = { id: "BF-W21-K01", zeit: "09:42", rksv: "RKSV-Muster" }; beleg.symbol = "S";
@@ -2176,8 +2181,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       setSteuer(r2(vNet + bNet), 20);
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
       positionen = [
-        { bezeichnung: "Versandkartons & Luftpolsterfolie", menge: vNet / 2, einzelpreis: 2 },
-        { bezeichnung: "Kartons Kopierpapier A4 & Aktenordner", menge: bNet / 20, einzelpreis: 20 }
+        { bezeichnung: "Versandkartons 60 × 40 × 40 cm", menge: Math.round(vNet * 0.75 / 1.5), einzelpreis: 1.5 },
+        { bezeichnung: "Luftpolsterfolie Rolle 100 m", menge: Math.round(vNet * 0.25 / 25), einzelpreis: 25 },
+        { bezeichnung: "Karton Kopierpapier A4 (5 × 500 Bl.)", menge: Math.round(bNet * 0.7 / 35), einzelpreis: 35 },
+        { bezeichnung: "Aktenordner A4 breit", menge: Math.round(bNet * 0.3 / 3), einzelpreis: 3 }
       ];
       loesung = [z("Soll", "5340", vNet), z("Soll", "7600", bNet), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
