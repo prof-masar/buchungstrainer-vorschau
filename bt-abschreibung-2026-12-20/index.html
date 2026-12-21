@@ -1653,6 +1653,14 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 .bl.afakarte .ak-box-h{background:#fdebd8;color:#9a3f0e;font-size:11px;font-weight:700;text-align:center;padding:6px 5px;border-bottom:1px solid #f2c8a2;line-height:1.25}
 .bl.afakarte .ak-box-v{font-size:16.5px;font-weight:800;color:#1f2937;text-align:center;padding:12px 6px;font-variant-numeric:tabular-nums}
 .bl.afakarte .ak-box-v.leer{color:#9ca3af;font-weight:700}
+.bl.afakarte .ak-box-v.ein{padding:8px 6px}
+.bl.afakarte .ak-in{display:block;width:100%;box-sizing:border-box;font-size:16px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:#1f2937;background:#fff;border:1.5px dashed #e3a576;border-radius:6px;padding:6px 4px;min-width:0;font-family:inherit}
+.bl.afakarte .ak-in:focus{outline:3px solid rgba(200,90,23,.25);border-style:solid;border-color:#c85a17}
+.bl.afakarte .ak-in::placeholder{color:#b8a596;font-weight:600}
+.bl.afakarte .ak-box.ok{border-color:#2e9e6b;background:#effaf4}.bl.afakarte .ak-box.ok .ak-box-h{background:#d7f2e4;color:#1d6b47;border-color:#a6dcc0}.bl.afakarte .ak-box.ok .ak-in{border:1.5px solid #2e9e6b;background:#f6fdf9;color:#14532d}
+.bl.afakarte .ak-box.bad{border-color:#d9534f;background:#fff4f3}.bl.afakarte .ak-box.bad .ak-box-h{background:#fbe0de;color:#9b2c2c;border-color:#f0b7b3}.bl.afakarte .ak-box.bad .ak-in{border:1.5px solid #d9534f;background:#fff;color:#9b2c2c}
+.bl.afakarte .ak-richtig{font-size:12px;font-weight:700;color:#1d6b47;margin-top:5px}
+.msg.ak-fb{margin:0 0 10px}.msg.ak-fb ul{margin:6px 0 0;padding-left:18px}
 .bl.afakarte .ak-fuss{font-size:11.5px;color:#6b7280;padding-top:6px;border-top:1px solid #f3e4d7}
 
 /* 20.12.2026: XP-Rangsystem, +XP-Badge, Rang-Up-Banner & Gemeinsames Klassenziel / Faires Klassen-Highlight */
@@ -2938,7 +2946,49 @@ function ortAusAdresse(adr) {
   const teile = String(adr || "").split(",").map(s => s.trim()).filter(Boolean);
   return teile.length > 1 ? teile[teile.length - 1] : (teile[0] || "");
 }
+/* 21.12.2026: Anlagenkarte zum Ausfüllen – AfA 2026 und Buchwert 31.12.2026 (linear, Halbjahresregel, Erinnerungseuro 1,00 €) */
+function akSoll(b) {
+  const aw = Number(b.anschaffungswert) || 0, nd = Number(b.nutzungsdauer) || 1;
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(b.inbetriebnahme || "")) || [0, 1, 1, 2026];
+  const y0 = +m[3], halb = +m[2] >= 7, jahr = Math.round(aw / nd * 100) / 100;
+  let kum = 0, afa = 0;
+  for (let y = y0; y <= 2026; y++) {
+    const soll = (y === y0 && halb) ? Math.round(jahr / 2 * 100) / 100 : jahr;
+    const a = Math.max(0, Math.min(soll, Math.round((aw - 1 - kum) * 100) / 100));
+    kum = Math.round((kum + a) * 100) / 100; if (y === 2026) afa = a;
+  }
+  return { afa, bw: Math.round((aw - kum) * 100) / 100, jahr, halb, y0, aw };
+}
+function akZahl(v) {
+  let t = String(v == null ? "" : v).replace(/[\s\u00a0€]/g, "");
+  if (!t) return null;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  const n = Number(t); return isFinite(n) ? Math.round(n * 100) / 100 : null;
+}
+function akFeld(c, key, label) {
+  const r = c && c.akRes, wert = c && c.ak ? (c.ak[key] || "") : "";
+  const st = r ? (r[key] ? " ok" : " bad") : "";
+  const richtig = r && !r[key] && !(typeof KL === "object" && KL.versteckeLoesung && KL.versteckeLoesung(c)) ? `<div class="ak-richtig">Richtig: ${esc(eur(r.soll[key]).replace(/\s*€$/, ""))}</div>` : "";
+  return `<div class="ak-box${st}" data-ak-box="${key}"><div class="ak-box-h">${label}</div><div class="ak-box-v ein"><input class="ak-in" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" data-ak="${key}" aria-label="${esc(label)} eintragen" placeholder="?" value="${esc(wert)}"${c && c.geprueft ? " disabled" : ""}>${richtig}</div></div>`;
+}
+function akPruefen(c) {
+  const a = c.a; c.akRes = null;
+  if (!a || !a.beleg || a.beleg.typ !== "Abschreibungsbeleg" || !document.querySelector(".bl.afakarte .ak-in")) return true;   // „Ohne Belege“: Karte nicht da → nicht blockieren
+  const soll = akSoll(a.beleg), ak = c.ak || {};
+  const afaIn = akZahl(ak.afa), bwIn = akZahl(ak.bw);
+  const r = { soll, afa: afaIn != null && cents(afaIn) === cents(soll.afa), bw: bwIn != null && cents(bwIn) === cents(soll.bw), tipps: [] };
+  if (!r.afa) r.tipps.push(afaIn == null ? "Trag die AfA 2026 in die Anlagenkarte ein." : (soll.halb && soll.y0 === 2026 && cents(afaIn) === cents(soll.jahr)) ? "AfA 2026: Inbetriebnahme ab 1. Juli – im ersten Jahr gibt es nur die halbe Jahres-AfA." : "AfA 2026: Rechne Anschaffungswert ÷ Nutzungsdauer. Prüf, ob die Inbetriebnahme vor oder ab 1. Juli war.");
+  if (!r.bw) r.tipps.push(bwIn == null ? "Trag den Buchwert zum 31.12.2026 in die Anlagenkarte ein." : soll.y0 < 2026 ? "Buchwert: Das Anlagegut wird seit " + soll.y0 + " abgeschrieben. Zieh die AfA aller Jahre bis 2026 vom Anschaffungswert ab." : "Buchwert: Anschaffungswert − AfA 2026.");
+  c.akRes = r; return r.afa && r.bw;
+}
+function akFbHtml(c) {
+  const r = c && c.akRes; if (!r) return "";
+  if (r.afa && r.bw) return '<div class="msg ok ak-fb" id="ak-fb"><b>Anlagenkarte stimmt:</b> AfA 2026 und Buchwert sind richtig berechnet.</div>';
+  return '<div class="msg bad ak-fb" id="ak-fb" data-ok="false"><b>Anlagenkarte: noch nicht ganz.</b><ul>' + r.tipps.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>";
+}
 function abschreibungBelegHtml(b) {
+  const akC = (typeof S === "object" && S.cur && S.cur.a && S.cur.a.beleg === b) ? S.cur : null;
   const ort = ortAusAdresse(b.aussteller && b.aussteller.adresse);
   const nd = Number(b.nutzungsdauer) || 1;
   const firma = (b.aussteller && b.aussteller.name) || "Gipfelgriff Sport e.U.";
@@ -2959,8 +3009,8 @@ function abschreibungBelegHtml(b) {
 </table>
 <div class="ak-grid">
   <div class="ak-box"${btTipAttr("afa_anschaffungswert")}><div class="ak-box-h">Anschaffungswert €</div><div class="ak-box-v">${esc(awOhneEuro)}</div></div>
-  <div class="ak-box"><div class="ak-box-h">AfA 2026 €</div><div class="ak-box-v leer">?</div></div>
-  <div class="ak-box"><div class="ak-box-h">Buchwert ${esc(stichtag)} €</div><div class="ak-box-v leer">?</div></div>
+  ${akC ? akFeld(akC, "afa", "AfA 2026 €") : '<div class="ak-box"><div class="ak-box-h">AfA 2026 €</div><div class="ak-box-v leer">?</div></div>'}
+  ${akC ? akFeld(akC, "bw", "Buchwert " + esc(stichtag) + " €") : '<div class="ak-box"><div class="ak-box-h">Buchwert ' + esc(stichtag) + ' €</div><div class="ak-box-v leer">?</div></div>'}
 </div>
 <div class="ak-fuss">${esc(firma)}${ort ? " · " + esc(ort) : ""}</div>
 </div>`;
@@ -5539,7 +5589,7 @@ function drawAufgabe() {
   app().innerHTML = h;
   if (c.geprueft) {
     const lzkFb = typeof KL === "object" && KL.feedbackHtmlLzk ? KL.feedbackHtmlLzk(c) : "";
-    $("#fb").innerHTML = lzkFb || feedbackHtml();
+    $("#fb").innerHTML = akFbHtml(c) + (lzkFb || feedbackHtml());
   }
   bindAufgabe();
   stufenBinden();
@@ -5610,6 +5660,7 @@ function bindAufgabe() {
   if (rechenhilfeAktiv(S.cur)) { rhBind(); if (worterklaerungAktiv(S.cur)) weBind(); }
   if (belegErklaerungAktiv() && (S.cur.a.beleg || S.cur.a.zusatzbeleg)) belegTipBind();
   app().querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const s = b.dataset.add; S.cur.rows[s].push(neueZeile()); drawKeepScroll(); openSheet(s, S.cur.rows[s].length - 1, "konto"); });
+  app().querySelectorAll("[data-ak]").forEach(inp => { inp.addEventListener("input", () => { const c = S.cur; if (!c || c.geprueft) return; c.ak = c.ak || {}; c.ak[inp.dataset.ak] = inp.value; }); inp.addEventListener("keydown", e => e.stopPropagation()); });
   const p = $("#pruefen"); if (p) p.onclick = () => { if (bereit()) pruefen(); };
   if (S.cur.rz) bindRechenzeile();
   app().querySelectorAll("[data-tipp]").forEach(b => b.onclick = naechsterTipp);
@@ -6916,6 +6967,7 @@ function pruefen() {
     teilerfolg = !alles && betragOk && fehler.length === paare.length && !res.fehlt.Soll && !res.fehlt.Haben;
     if (teilerfolg) { res.art = "vorrat"; res.gesamt = "Guter Ansatz – ½ Punkt."; }
   }
+  if (!akPruefen(c)) { alles = false; teilerfolg = false; }
   c.res = res; c.geprueft = true; c.ok = alles; c.teilVorrat = teilerfolg;
   const tp = c.tipps + (c.rz && c.rz.hilfe ? 1 : 0); c.tippsWertung = tp;   // v10: aufgedeckte Rechenzeile zählt wie ein Tipp
   // Motivation: Serie zählt nur ohne Tipp hoch; richtig mit Tipp hält die Serie, falsch setzt sie auf 0
