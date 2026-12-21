@@ -1891,6 +1891,7 @@ html.bf-ruhig .tf-xp-pille.pop,html.bf-ruhig .tf-m-tag{animation:none}
 .bl .q-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:#555}
 .bl .q-linie{border-top:1px solid #777;padding-top:2px;min-width:140px;text-align:center}
 .bl .pos-ust,.bl td .pos-ust{border:0!important;outline:0!important;box-shadow:none!important;background:none!important;text-decoration:none!important;padding:0;color:#666;font-size:.9em;cursor:default}
+.bs-auftrag .wir.wir-aussen{margin:0 0 8px!important;width:100%}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -5493,7 +5494,7 @@ function drawAufgabe() {
   /* Aufgabenblock (Thema + Arbeitsauftrag) steht oben im weißen Buchungssatz-Kasten (Vorschau 18.12.2026); bei „Schritt 1: Zuerst rechnen“ in einer eigenen Karte darüber. */
   const istBoss = !!(L && L.boss);
   document.body.classList.toggle("boss-kampf", istBoss);
-  const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag">${istBoss ? "" : `<div class="einheit-tag"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>`}
+  const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag"><div class="wir wir-aussen" id="wir-aussen">${wirSchildHtml(a.wir)}</div>
       <div class="fall">${rechenhilfeAktiv(c) ? rhFallHtml(c) : nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>${rechenhilfeAktiv(c) ? rechenhilfeHtml(c) : ""}
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}</div>`;
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
@@ -5502,7 +5503,6 @@ function drawAufgabe() {
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
     <div class="progress"><i style="width:${((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : ""}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
-    <div class="wir wir-aussen" id="wir-aussen">${wirSchildHtml(a.wir)}</div>
     ${stufenWahlHtml("aufgabe")}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : ""}">
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
