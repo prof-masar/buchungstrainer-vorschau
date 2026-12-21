@@ -2316,7 +2316,7 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 .bl .q-linie{border-top:1px solid #777;padding-top:2px;min-width:140px;text-align:center}
 .bl .pos-ust,.bl td .pos-ust{border:0!important;outline:0!important;box-shadow:none!important;background:none!important;text-decoration:none!important;padding:0;color:#666;font-size:.9em;cursor:default}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026121521">
+<link rel="stylesheet" href="bf.css?v=2026122103">
 <style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
 <style>h1.ls-marke{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ls-logo{height:26px;width:auto}@media (max-width:480px){.ls-logo{height:21px}}</style>
 <style>
@@ -2419,7 +2419,7 @@ body.bvt-offen #bt-neu-hier,body.bvt-offen #bt-neu-blase,body:has(#bvt) #bt-neu-
 <script src="boss-monster.js?v=2026121904"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
 <script src="klassen-boss.js?v=2026121904"></script>
-<script src="bf.js?v=2026121521"></script>
+<script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
 <script src="startlektion.js?v=2026121704"></script>
@@ -16332,14 +16332,22 @@ function impressumKontaktFuss() {
         a.remove();
       });
     }
-    if (f.querySelector(".ik-fuss")) return;
+    const existing = f.querySelector(".ik-fuss");
+    const n2 = f.querySelector(".bf-rlinks");
+    if (existing) {
+      if (n2 && existing.parentElement !== n2) {
+        const oldWrap = existing.parentElement;
+        n2.insertBefore(existing, n2.firstChild);
+        if (oldWrap && oldWrap.classList && oldWrap.classList.contains("ik-fusszeile") && !oldWrap.children.length) oldWrap.remove();
+      }
+      return;
+    }
     const b = document.createElement("button");
     b.type = "button"; b.className = "ik-fuss"; b.textContent = "Impressum & Kontakt";
     b.setAttribute("aria-haspopup", "dialog");
     b.onclick = () => impressumKontaktOeffnen(b);
-    const zeile = document.createElement("div"); zeile.className = "ik-fusszeile"; zeile.appendChild(b);
-    const n2 = f.querySelector(".bf-rlinks");
-    if (n2) f.insertBefore(zeile, n2); else f.appendChild(zeile);
+    if (n2) n2.insertBefore(b, n2.firstChild);
+    else { const zeile = document.createElement("div"); zeile.className = "ik-fusszeile"; zeile.appendChild(b); f.appendChild(zeile); }
   });
 }
 new MutationObserver(() => impressumKontaktFuss()).observe(document.body, { childList: true, subtree: true });
