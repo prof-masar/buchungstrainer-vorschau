@@ -1924,10 +1924,11 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
     else if (typId === "E18_abschreibung") {
       const anlagen = [
-        { kto: "0400", inv: "ANL-M-", bez: "Produktionsmaschine Typ K-300", label: "Anschaffungswert (netto)", nd: [8, 10], aw: [12000, 16000, 20000, 24000, 30000] },
-        { kto: "0620", inv: "ANL-EDV-", bez: "Büro-Workstation und Server", label: "Anschaffungswert (netto)", nd: [3, 4], aw: [2400, 3600, 4800, 6000] },
-        { kto: "0660", inv: "ANL-BGA-", bez: "Verkaufsregale und Theke", label: "Anschaffungswert (netto)", nd: [8, 10], aw: [6400, 8000, 9600, 12000] },
-        { kto: "0630", inv: "ANL-KFZ-", bez: "Firmen-Kombi (Dienstfahrzeug)", label: "Anschaffungswert", nd: [8], aw: [24000, 32000, 40000] }
+        { kto: "0400", bez: "Skiservice-Maschine / Belagschleifmaschine", lief: "Alpenwerk Technik GmbH", nd: [8, 10], aw: [12000, 16000, 20000, 24000, 30000] },
+        { kto: "0400", bez: "Besaitungsmaschine Pro-String", lief: "Alpenwerk Technik GmbH", nd: [8, 10], aw: [8000, 12000, 15000] },
+        { kto: "0620", bez: "Kassensystem und Büro-Laptop", lief: "Nadelstrom Elektronik Großhandel GmbH", nd: [3, 4], aw: [2400, 3600, 4800, 6000] },
+        { kto: "0660", bez: "Verkaufsregale und Kassentheke", lief: "Innquell Möbelmanufaktur GmbH", nd: [8, 10], aw: [6400, 8000, 9600, 12000] },
+        { kto: "0630", bez: "Firmen-Kombi (Dienstfahrzeug)", lief: "Autohaus Spurweite GmbH", nd: [8], aw: [24000, 32000, 40000] }
       ];
       const anl = pick(rng, anlagen);
       const nd = pick(rng, anl.nd);
@@ -1938,18 +1939,21 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         : pick(rng, ["14.03.2024", "18.02.2026", "22.04.2026", "10.06.2026"]);
       const jahresAfa = r2(aw / nd);
       const bet = halb ? r2(jahresAfa / 2) : jahresAfa;
+      const lfd = String(1 + Math.floor(rng() * 9)).padStart(2, "0");
       brutto = bet; netto = bet; ust = 0; ustSatz = 0;
-      partner = { name: wir.name, adresse: wir.adresse, uid: wir.uid, konto: null };
-      beleggruppe = "S"; belegtyp = "Anlagenverzeichnis / Abschreibungsbeleg"; zahlungsweg = "ziel";
+      partner = { name: wir.name, adresse: wir.adresse, konto: null };
+      beleggruppe = "S"; belegtyp = "Anlagenverzeichnis"; zahlungsweg = "ziel";
       loesung = [z("Soll", "7010", bet), z("Haben", anl.kto, bet)];
       beleg = {
-        typ: "Abschreibungsbeleg", aussteller: party(wir), empfaenger: party(wir),
-        nummer: neueNummer("AFA", rng, opts, wir), symbol: "S " + (1 + Math.floor(rng() * 9)),
-        datum: "31.12.2026", inventarnr: anl.inv + (100 + Math.floor(rng() * 800)),
-        anlagegut: anl.bez, anschaffungswert: aw, wert_label: anl.label,
-        inbetriebnahme: inb, nutzungsdauer: nd, methode: "Linear (planmäßig)"
+        typ: "Abschreibungsbeleg",
+        aussteller: { name: wir.name, adresse: wir.adresse },
+        empfaenger: { name: wir.name, adresse: wir.adresse },
+        nummer: "2026-" + lfd, symbol: "S " + Number(lfd),
+        datum: "31.12.2026", inventarnr: "AN-2026-" + lfd,
+        anlagegut: anl.bez, lieferant: anl.lief, anschaffungswert: aw,
+        inbetriebnahme: inb, nutzungsdauer: nd
       };
-      text = "Buche die planmäßige Abschreibung für das Geschäftsjahr 2026 laut Anlagenverzeichnis.";
+      text = "Buche die planmäßige Abschreibung für das Geschäftsjahr 2026 (S " + Number(lfd) + ").";
       g = { was: "Planmäßige Abschreibung " + anl.bez + ": AW " + euro(aw) + " ÷ " + nd + " Jahre = " + euro(jahresAfa) + (halb ? " → Halbjahres-AfA " + euro(bet) : " → Ganzjahres-AfA " + euro(bet)) + ".",
         konten: "Soll 7010, Haben " + anl.kto + ".",
         art: "7010 Aufwand → Soll; " + anl.kto + " Aktiv (Abgang) → Haben.",
