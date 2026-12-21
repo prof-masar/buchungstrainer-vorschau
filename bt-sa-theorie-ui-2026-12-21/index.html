@@ -7939,9 +7939,8 @@ const FG = (() => {
     const was = !Array.isArray(st.themen) ? "Alle Themen freigegeben" : st.themen.length ? `Freigabe vom ${esc(zeit(st.stand))}` : "Noch kein Thema freigegeben";
     const z = typeof LZ === "object" && LZ.status ? LZ.status() : null;
     const bis = z && z.bis && typeof LZ.datumAT === "function" ? ` · bis ${esc(LZ.datumAT(z.bis))}` : "";
-    const platz = st.platz ? ` · Platz Nr. ${esc(String(st.platz))}` : "";
     const offline = status === "offline" ? ` <span class="thfwarn">Keine Verbindung.</span>` : "";
-    return `<div class="fg-unten" id="fg-unten"><p class="fg-freigabe" id="fg-freigabe">${was}${bis}${platz}${offline}</p></div>`;
+    return `<div class="fg-unten" id="fg-unten"><p class="fg-freigabe" id="fg-freigabe">${was}${bis}${offline}</p></div>`;
   }
   function nameLoeschen() { if (typeof KL === "object" && typeof KL.nameWeg === "function") KL.nameWeg(); }
   /* Einmal nach dem Beitreten: kleiner Hinweis mit Pfeil nach unten, wo man die Klasse verlassen kann. Weg nach 6 s oder beim Tippen. */
