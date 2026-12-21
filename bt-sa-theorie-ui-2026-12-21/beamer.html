@@ -1700,6 +1700,36 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .sa-tf-zuo-tbl td.sa-tf-zuo-feld{width:38%;color:#6e7e8f}
 #lehrerstart .sa-tf-zuo-tbl td.sa-tf-zuo-sol{width:38%;background:#eaf7ef;color:#164a2e;font-weight:700}
 #lehrerstart .sa-tf-erk{margin:10px 0 0;padding:8px 12px;border-left:3px solid #216b43;border-radius:0 6px 6px 0;background:#f2f9f5;font-size:13.5px;line-height:1.45;color:#1e4632}
+#lehrerstart .sa-ob-fieldset{border:0;padding:16px 18px;margin:14px 0 12px;border-radius:14px;background:#f6f9fc;border:1px solid rgba(31,78,121,.18);min-width:0}
+#lehrerstart .sa-ob-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin:0 0 10px}
+#lehrerstart .sa-ob-title{margin:0;font-size:17px;font-weight:700;color:#1F4E79}
+#lehrerstart .sa-ob-sub{margin:0;font-size:13.5px;color:#4f5f6d}
+#lehrerstart .sa-ob-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:6px 14px}
+#lehrerstart .sa-ob-zeile{border-left-color:#b8cbe0}
+#lehrerstart .sa-ob-zeile.sa-aktiv{background:#edf4fb;border-color:rgba(31,78,121,.35);border-left-color:#1F4E79;box-shadow:0 1px 4px rgba(31,78,121,.08)}
+#lehrerstart .sa-ob-zeile .sa-b{border-color:#89a7c6;color:#1F4E79}
+#lehrerstart .sa-ob-zeile .sa-n{color:#1F4E79}
+#lehrerstart .sa-ob-pkt-chip{font-size:12px;font-weight:600;color:#425b76;background:#eef3f8;padding:2px 7px;border-radius:999px;white-space:nowrap}
+#lehrerstart .sa-ob-preview{margin-top:14px;padding:16px 18px;border:1px solid rgba(31,78,121,.16);border-radius:12px;background:#fff;box-shadow:0 2px 10px rgba(31,46,64,.05)}
+#lehrerstart .sa-ob-preview[hidden]{display:none}
+#lehrerstart .sa-ob-linien{margin-top:8px}
+#lehrerstart .sa-ob-bs{margin-top:10px;border-top:1px solid #d4dde7;padding-top:8px;font-size:14px}
+#lehrerstart .sa-ob-bs-tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+#lehrerstart .sa-ob-bs-tbl th{text-align:left;padding:5px 8px;color:#1F4E79;font-weight:700;border-bottom:1.5px solid #1F4E79}
+#lehrerstart .sa-ob-bs-tbl td{padding:5px 8px;border-bottom:1px solid #e4eaf1;color:#164a2e;font-weight:600}
+#lehrerstart .sa-ob-bs-tbl td.num,#lehrerstart .sa-ob-bs-tbl th.num{text-align:right;white-space:nowrap}
+#lehrerstart .sa-ob-bs-tbl td.mid,#lehrerstart .sa-ob-bs-tbl th.mid{border-left:1.5px solid #9db1c5}
+#lehrerstart .sa-fill50-btn{min-height:42px;padding:7px 14px;border-radius:10px;border:1.5px solid #216b43;background:#fff;color:#184a2f;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+#lehrerstart .sa-fill50-btn:hover{background:#eaf7ef}
+#lehrerstart .sa-fill50-btn[aria-pressed="true"]{background:#216b43;color:#fff;box-shadow:0 2px 6px rgba(24,74,47,.22)}
+#lehrerstart .sa-fill50-btn:disabled{opacity:.5;cursor:not-allowed}
+#lehrerstart .sa-fill50-hint{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#eaf4ee;border:1px solid rgba(33,107,67,.22);color:#184a2f;font-size:13.5px;font-weight:600}
+#lehrerstart .sa-fill50-hint.is-warn{background:#fff8e6;border-color:rgba(180,120,0,.32);color:#6e4b00}
+#lehrerstart .sa-fill50-hint[hidden]{display:none}
+#lehrerstart .sa-opt-hint{margin:6px 0 0;font-size:13px;color:#4f5f6d}
+#lehrerstart .sa-summe-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:14px 0 10px;padding:12px 16px;border-radius:12px;background:#edf3f8;border:1px solid rgba(31,78,121,.18)}
+#lehrerstart .sa-summe-bar .sa-summe{margin:0;font-size:15px;font-weight:600;color:#1F2E40}
+#lehrerstart .sa-summe-pkt{font-size:16px;font-weight:800;color:#1F4E79;white-space:nowrap}
 @media (max-width:600px){
   #lehrerstart .sa-tf-panel{padding:14px 12px}
   #lehrerstart .sa-tf-preview{padding:14px 12px}
@@ -8233,12 +8263,15 @@ function lsSaThemen() {
     return { id: k.id, titel: k.titel, stufe: k.stufe, typIds: ids };
   });
 }
+const LS_SA_OB_MAX_JE = 5, LS_SA_OB_MAX_GESAMT = 10;
 function lsSchularbeitOeffnen() {
-  S.lsSA = S.lsSA || { n: {}, punkte: "jefall", je: 3, theorie: 0 };   // Standard: 3 Punkte je Beleg, optional Theoriefragen
+  S.lsSA = S.lsSA || { n: {}, ob: {}, punkte: "jefall", je: 3, theorie: 0, theorieFill50: false };
+  S.lsSA.ob = S.lsSA.ob || {};
   S.lehrerScreen = "schularbeit";
   renderSchularbeit();
 }
-function lsSaGesamt() { const se = S.lsSA; return Object.keys(se.n).reduce((a, id) => a + (se.n[id] || 0), 0); }
+function lsSaGesamt() { const se = S.lsSA; return Object.keys(se.n || {}).reduce((a, id) => a + (se.n[id] || 0), 0); }
+function lsSaObGesamt() { const se = S.lsSA; return Object.keys(se.ob || {}).reduce((a, id) => a + (se.ob[id] || 0), 0); }
 function renderSchularbeit() {
   const se = S.lsSA; if (!se) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
   lsSetHubClass(true);
@@ -8261,17 +8294,43 @@ function renderSchularbeit() {
     <section class="leb-karte sa-karte" id="sa-karte">
       <fieldset class="sa-themen"><legend>Themen und Anzahl der Belege</legend>${stufen}</fieldset>
       ${fehlt.length ? `<p class="ls-mini-hinweis">Nicht dabei: ${esc(fehlt.join(", "))}. Dafür gibt es keine erzeugten Belege.</p>` : ""}
+      <fieldset class="sa-ob-fieldset" id="sa-ob-fieldset">
+        <div class="sa-ob-head">
+          <h3 class="sa-ob-title">Aufgabenstellungen ohne Belege</h3>
+          <p class="sa-ob-sub">Textaufgaben mit Rechenanteil · 3 Punkte je Aufgabe (mehrstufige Rechnungen 4–5 Punkte)</p>
+        </div>
+        <div class="sa-ob-grid">${(window.BEMA && BEMA.OHNE_BELEG_THEMEN ? BEMA.OHNE_BELEG_THEMEN : []).map(t => `<div class="sa-zeile sa-ob-zeile" data-ob="${esc(t.id)}" role="button" tabindex="0" aria-pressed="false">
+          <span class="sa-name" id="sa-ob-n-${esc(t.id)}">${esc(t.titel)} <span class="sa-ob-pkt-chip">${esc(t.punkteHint)}</span></span>
+          <span class="sa-schritt" hidden><button type="button" class="sa-b sa-minus" data-ob-d="-1" aria-label="${esc(t.titel)}: eine Aufgabe weniger">−</button><output class="sa-n" aria-labelledby="sa-ob-n-${esc(t.id)}">0</output><button type="button" class="sa-b sa-plus" data-ob-d="1" aria-label="${esc(t.titel)}: eine Aufgabe mehr">+</button></span></div>`).join("")}</div>
+        <div class="sa-ob-preview" id="sa-ob-preview" hidden>
+          <div class="sa-tf-phead">
+            <div class="sa-tf-ptitel">
+              <h4 id="sa-ob-ptitel">Teil B – Aufgabenstellungen ohne Belege</h4>
+              <span class="sa-tf-pmeta" id="sa-ob-pmeta"></span>
+            </div>
+            <div class="sa-tf-pakt">
+              <div class="sa-seg" id="sa-ob-modus-seg" role="group" aria-label="Ansicht Aufgaben ohne Belege">
+                <button type="button" data-ob-m="angabe" aria-pressed="true">Angabe</button>
+                <button type="button" data-ob-m="loesung" aria-pressed="false">Lösung</button>
+              </div>
+              <button type="button" class="sa-tf-btn-mini" id="sa-ob-neu">Neue Aufgaben</button>
+            </div>
+          </div>
+          <div class="sa-tf-liste" id="sa-ob-liste"></div>
+        </div>
+      </fieldset>
       <div class="sa-opt-panel">
         <div class="sa-opt">
           <label for="sa-punkte">Punkte</label>
-          <select id="sa-punkte"><option value="jefall">Gleich viele je Beleg (Standard: 3)</option><option value="vorschlag">Nach Aufwand (Vorschlag)</option><option value="frei">Ohne Punkte</option></select>
-          <span class="sa-je" id="sa-je-wrap" hidden><label for="sa-je">Punkte je Beleg</label><input type="number" id="sa-je" min="1" max="10" step="1" value="${se.je}" inputmode="numeric"></span>
+          <select id="sa-punkte"><option value="jefall">Standard: 3 P. je Beleg · Zusammengesetzte: 1 P. je Konto</option><option value="vorschlag">Nach Aufwand (Vorschlag)</option><option value="frei">Ohne Punkte</option></select>
+          <span class="sa-je" id="sa-je-wrap" hidden><label for="sa-je">Punkte je Normalbeleg</label><input type="number" id="sa-je" min="1" max="10" step="1" value="${se.je}" inputmode="numeric"></span>
         </div>
+        <p class="sa-opt-hint">Zusammengesetzte Buchungssätze zählen automatisch 1 Punkt je Konto (z. B. 4 Konten = 4 Punkte). Theoriefragen zählen je 1 Punkt.</p>
       </div>
       <div class="sa-tf-panel" id="sa-tf-panel">
         <div class="sa-tf-head">
           <h3 class="sa-tf-title">Theoriefragen</h3>
-          <p class="sa-tf-sub">Passend zu den gewählten Themen · Richtig/Falsch, Auswahl, Lückentext &amp; Zuordnung</p>
+          <p class="sa-tf-sub">1 Punkt je Frage · Richtig/Falsch, Auswahl, Lückentext &amp; Zuordnung</p>
         </div>
         <div class="sa-tf-controls">
           <div class="sa-tf-grp">
@@ -8284,9 +8343,13 @@ function renderSchularbeit() {
               <button type="button" data-tf-n="4" aria-pressed="false">4</button>
               <button type="button" data-tf-n="5" aria-pressed="false">5</button>
               <button type="button" data-tf-n="6" aria-pressed="false">6</button>
+              <button type="button" data-tf-n="10" aria-pressed="false">10</button>
+              <button type="button" data-tf-n="15" aria-pressed="false">15</button>
+              <button type="button" data-tf-n="20" aria-pressed="false">20</button>
             </div>
-            <select id="sa-theorie" hidden aria-hidden="true"><option value="0">Keine</option><option value="1">1 Frage</option><option value="2">2 Fragen</option><option value="3">3 Fragen</option><option value="4">4 Fragen</option><option value="5">5 Fragen</option><option value="6">6 Fragen</option></select>
+            <select id="sa-theorie" hidden aria-hidden="true"><option value="0">Keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select>
           </div>
+          <button type="button" class="sa-fill50-btn" id="sa-tf-fill50" aria-pressed="false">Auf 50 Punkte auffüllen</button>
           <div class="sa-tf-grp" id="sa-sprache-wrap" hidden>
             <span class="sa-tf-lbl" id="sa-tf-spr-lbl">Sprache</span>
             <div class="sa-seg" id="sa-spr-seg" role="group" aria-labelledby="sa-tf-spr-lbl">
@@ -8296,10 +8359,11 @@ function renderSchularbeit() {
             <select id="sa-sprache" hidden aria-hidden="true"><option value="einfach">Einfache Sprache</option><option value="fach">Fachsprache</option></select>
           </div>
         </div>
+        <p class="sa-fill50-hint" id="sa-tf-fill50-hint" hidden aria-live="polite"></p>
         <div class="sa-tf-preview" id="sa-tf-preview" hidden>
           <div class="sa-tf-phead">
             <div class="sa-tf-ptitel">
-              <h4>Teil B – Theoriefragen</h4>
+              <h4 id="sa-tf-ptitel">Teil B – Theoriefragen</h4>
               <span class="sa-tf-pmeta" id="sa-tf-pmeta"></span>
             </div>
             <div class="sa-tf-pakt">
@@ -8313,39 +8377,117 @@ function renderSchularbeit() {
           <div class="sa-tf-liste" id="sa-tf-liste"></div>
         </div>
       </div>
-      <p class="sa-summe" id="sa-summe" aria-live="polite"></p>
+      <div class="sa-summe-bar">
+        <p class="sa-summe" id="sa-summe" aria-live="polite"></p>
+        <span class="sa-summe-pkt" id="sa-summe-pkt" aria-live="polite"></span>
+      </div>
       <p class="ls-fehler" id="sa-msg" role="alert" hidden></p>
       <div class="leb-aktionen"><button type="button" class="btn primary" id="sa-los">Word-Dokumente herunterladen</button></div>
       <p class="ls-mini-hinweis" id="sa-status" role="status" aria-live="polite"></p>
     </section>
   </div>`;
   const $i = id => document.getElementById(id);
-  se.tfSeed = se.tfSeed || (Date.now() % 1e9);
+  se.ob = se.ob || {};
+  se.belegSeed = se.belegSeed || (Date.now() % 1e9);
+  se.obSeed = se.obSeed || ((Date.now() + 4242) % 1e9);
+  se.tfSeed = se.tfSeed || ((Date.now() + 7919) % 1e9);
   se.tfAnsicht = se.tfAnsicht === "loesung" ? "loesung" : "angabe";
+  se.obAnsicht = se.obAnsicht === "loesung" ? "loesung" : "angabe";
   $i("sa-zurueck").onclick = () => { S.lehrerScreen = "hub"; renderLehrerHub(); };
   $i("sa-punkte").value = se.punkte;
   if ($i("sa-theorie")) $i("sa-theorie").value = String(se.theorie || 0);
   if ($i("sa-sprache")) $i("sa-sprache").value = se.sprache === "fach" ? "fach" : "einfach";
   const melden = t => { const m = $i("sa-msg"); m.hidden = !t; m.textContent = t || ""; };
   const tfTypLabel = t => ({ rf: "Richtig / Falsch", sc: "Auswahl", luecke: "Lückentext", zuordnung: "Zuordnung" }[t] || "Theoriefrage");
-  const renderTfVorschau = () => {
-    const anz = se.theorie || 0;
+  const gewaehlteBelegThemen = () => nutzbar.filter(t => se.n[t.id] > 0).map(t => ({ id: t.id, titel: t.titel, n: se.n[t.id], typIds: t.typIds }));
+  const gewaehlteObThemen = () => (window.BEMA && BEMA.OHNE_BELEG_THEMEN ? BEMA.OHNE_BELEG_THEMEN : []).filter(t => (se.ob[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: se.ob[t.id] }));
+  const berechneBelegPunkte = () => {
+    if (se.punkte === "frei") return 0;
+    const th = gewaehlteBelegThemen();
+    if (!th.length || !window.BEMA || !BEMA.schularbeitErzeugen) return 0;
+    const je = Math.max(1, Math.min(10, parseInt(se.je, 10) || 3));
+    const p = BEMA.schularbeitErzeugen({ themen: th, seed: se.belegSeed, punkteModus: se.punkte, punkteJeFall: je, theorieAnzahl: 0 });
+    return p && p.ok ? (p.punkteBelege || 0) : 0;
+  };
+  const renderObVorschau = () => {
+    const prev = $i("sa-ob-preview");
+    document.querySelectorAll("#sa-ob-modus-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.obM === se.obAnsicht ? "true" : "false"));
+    const obTh = gewaehlteObThemen();
+    if (!prev || !obTh.length || !window.BEMA || !BEMA.ohneBelegErzeugen) { if (prev) prev.hidden = true; return 0; }
+    const aufg = BEMA.ohneBelegErzeugen({ themen: obTh, seed: se.obSeed, punkteModus: se.punkte });
+    prev.hidden = false;
+    const nBelege = lsSaGesamt();
+    $i("sa-ob-ptitel").textContent = nBelege > 0 ? "Teil B – Aufgabenstellungen ohne Belege" : "Aufgabenstellungen ohne Belege";
+    const pktSum = se.punkte === "frei" ? null : aufg.reduce((a, x) => a + (x.punkteVergeben || 0), 0);
+    $i("sa-ob-pmeta").textContent = aufg.length + (aufg.length === 1 ? " Aufgabe" : " Aufgaben") + (pktSum != null ? (" · " + pktSum + (pktSum === 1 ? " Punkt" : " Punkte")) : "");
+    const istLoes = se.obAnsicht === "loesung";
+    $i("sa-ob-liste").innerHTML = aufg.map((a, idx) => {
+      const pktHtml = a.punkteVergeben != null ? ("<span class=\"sa-tf-ipkt\">" + a.punkteVergeben + (a.punkteVergeben === 1 ? " Punkt" : " Punkte") + "</span>") : "";
+      let unten = "";
+      if (istLoes) {
+        const soll = (a.loesung || []).filter(l => l.seite !== "Haben");
+        const haben = (a.loesung || []).filter(l => l.seite === "Haben");
+        const rowsN = Math.max(soll.length, haben.length);
+        let trs = "";
+        for (let r = 0; r < rowsN; r++) {
+          const sl = soll[r], hl = haben[r];
+          trs += "<tr><td>" + (sl ? esc(sl.konto + " " + sl.bezeichnung) : "") + "</td><td class=\"num\">" + (sl ? esc(BEMA.euro(sl.betrag)) : "") + "</td><td class=\"mid\">" + (hl ? esc(hl.konto + " " + hl.bezeichnung) : "") + "</td><td class=\"num\">" + (hl ? esc(BEMA.euro(hl.betrag)) : "") + "</td></tr>";
+        }
+        unten = "<p class=\"sa-tf-erk\"><b>Rechenweg:</b> " + esc(a.rechenweg || "") + "</p>" +
+          "<div class=\"sa-ob-bs\"><table class=\"sa-ob-bs-tbl\"><thead><tr><th>Soll</th><th class=\"num\">Betrag</th><th class=\"mid\">Haben</th><th class=\"num\">Betrag</th></tr></thead><tbody>" + trs + "</tbody></table></div>";
+      } else {
+        unten = "<div class=\"sa-ob-linien\"><div class=\"sa-tf-linie\"></div><div class=\"sa-tf-linie\"></div><div class=\"sa-tf-linie\"></div></div>";
+      }
+      return "<article class=\"sa-tf-item\"><div class=\"sa-tf-ikopf\"><div class=\"sa-tf-ikopf-l\"><span class=\"sa-tf-inr\">Aufgabe " + (idx + 1) + "</span><span class=\"sa-tf-itag\">" + esc(a.titel || "Rechenaufgabe") + "</span></div>" + pktHtml + "</div><p class=\"sa-tf-frage\">" + esc(a.text || "") + "</p>" + unten + "</article>";
+    }).join("");
+    return pktSum || 0;
+  };
+  const renderTfVorschau = (basisPunkte) => {
+    const fillBtn = $i("sa-tf-fill50");
+    const hintEl = $i("sa-tf-fill50-hint");
+    const istFrei = se.punkte === "frei";
+    if (fillBtn) { fillBtn.disabled = istFrei; fillBtn.setAttribute("aria-pressed", (!istFrei && se.theorieFill50) ? "true" : "false"); }
+    let anz = se.theorie || 0;
+    if (!istFrei && se.theorieFill50 && window.BEMA && BEMA.theoriePoolGroesse) {
+      const poolN = BEMA.theoriePoolGroesse({ themen: gewaehlteBelegThemen() });
+      const benoetigt = Math.max(0, 50 - basisPunkte);
+      anz = Math.min(benoetigt, 20, poolN);
+      se.theorie = anz;
+      if (hintEl) {
+        hintEl.hidden = false;
+        if (basisPunkte >= 50) {
+          hintEl.className = "sa-fill50-hint";
+          hintEl.textContent = "50 Punkte bereits erreicht (aktuell " + basisPunkte + " Punkte – 0 Theoriefragen ergänzt).";
+        } else if (basisPunkte + anz < 50) {
+          hintEl.className = "sa-fill50-hint is-warn";
+          hintEl.textContent = "Max. " + anz + " Theoriefragen – aktuell " + (basisPunkte + anz) + " / 50 Punkte, noch " + (50 - (basisPunkte + anz)) + " Punkte über Belege/Aufgaben ergänzen.";
+        } else {
+          hintEl.className = "sa-fill50-hint";
+          hintEl.textContent = "Auf genau 50 Punkte aufgefüllt (+" + anz + (anz === 1 ? " Theoriefrage" : " Theoriefragen") + " à 1 Punkt).";
+        }
+      }
+    } else if (hintEl) {
+      hintEl.hidden = true;
+      hintEl.textContent = "";
+    }
     const prev = $i("sa-tf-preview");
     const sprWrap = $i("sa-sprache-wrap");
     if (sprWrap) sprWrap.hidden = anz <= 0;
-    document.querySelectorAll("#sa-tf-seg button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.tfN) === anz ? "true" : "false"));
+    document.querySelectorAll("#sa-tf-seg button").forEach(b => b.setAttribute("aria-pressed", (!se.theorieFill50 && Number(b.dataset.tfN) === anz) ? "true" : "false"));
     const spr = se.sprache === "fach" ? "fach" : "einfach";
     document.querySelectorAll("#sa-spr-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tfSpr === spr ? "true" : "false"));
     document.querySelectorAll("#sa-tf-modus-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tfM === se.tfAnsicht ? "true" : "false"));
-    if (!prev) return;
-    if (anz <= 0 || !window.BEMA || !BEMA.theorieFragenAuswaehlen) { prev.hidden = true; return; }
-    const gewThemen = nutzbar.filter(t => se.n[t.id] > 0).map(t => ({ id: t.id, titel: t.titel, n: se.n[t.id] }));
+    if (!prev) return 0;
+    if (anz <= 0 || !window.BEMA || !BEMA.theorieFragenAuswaehlen) { prev.hidden = true; return 0; }
+    const gewThemen = gewaehlteBelegThemen();
     const fragen = BEMA.theorieFragenAuswaehlen({ themen: gewThemen, anzahl: anz, sprache: spr, seed: se.tfSeed, punkteModus: se.punkte });
-    if (!fragen.length) { prev.hidden = true; return; }
+    if (!fragen.length) { prev.hidden = true; return 0; }
     prev.hidden = false;
+    const nBelege = lsSaGesamt(), nOb = lsSaObGesamt();
+    $i("sa-tf-ptitel").textContent = (nBelege > 0 && nOb > 0) ? "Teil C – Theoriefragen" : "Teil B – Theoriefragen";
     const istLoes = se.tfAnsicht === "loesung";
     const pktSum = se.punkte === "frei" ? null : fragen.reduce((a, f) => a + (f.punkteVergeben || 0), 0);
-    $i("sa-tf-pmeta").textContent = (spr === "fach" ? "Fachsprache" : "Einfache Sprache") + (pktSum != null ? (" · " + pktSum + (pktSum === 1 ? " Punkt" : " Punkte")) : "");
+    $i("sa-tf-pmeta").textContent = fragen.length + (fragen.length === 1 ? " Frage" : " Fragen") + " · " + (spr === "fach" ? "Fachsprache" : "Einfache Sprache") + (pktSum != null ? (" · " + pktSum + (pktSum === 1 ? " Punkt" : " Punkte")) : "");
     $i("sa-tf-liste").innerHTML = fragen.map((f, idx) => {
       const pktHtml = f.punkteVergeben != null ? ("<span class=\"sa-tf-ipkt\">" + f.punkteVergeben + (f.punkteVergeben === 1 ? " Punkt" : " Punkte") + "</span>") : "";
       let body = "";
@@ -8389,9 +8531,10 @@ function renderSchularbeit() {
       }
       return "<article class=\"sa-tf-item\"><div class=\"sa-tf-ikopf\"><div class=\"sa-tf-ikopf-l\"><span class=\"sa-tf-inr\">Frage " + (idx + 1) + "</span><span class=\"sa-tf-itag\">" + esc(tfTypLabel(f.typ)) + "</span></div>" + pktHtml + "</div>" + body + "</article>";
     }).join("");
+    return pktSum || 0;
   };
   const zeigen = () => {
-    document.querySelectorAll(".sa-zeile").forEach(z => {
+    document.querySelectorAll(".sa-zeile[data-sa]").forEach(z => {
       const n = se.n[z.dataset.sa] || 0;
       z.querySelector(".sa-n").textContent = String(n);
       z.classList.toggle("sa-aktiv", n > 0);
@@ -8399,48 +8542,88 @@ function renderSchularbeit() {
       const sch = z.querySelector(".sa-schritt");
       if (sch) sch.hidden = !(n > 0);
     });
-    const g = lsSaGesamt();
-    const tfN = se.theorie || 0;
-    const tfTxt = tfN ? (" + " + tfN + (tfN === 1 ? " Theoriefrage" : " Theoriefragen")) : "";
-    $i("sa-summe").textContent = g ? ("Gesamt: " + g + (g === 1 ? " Beleg" : " Belege") + tfTxt + " (höchstens " + LS_SA_MAX_GESAMT + " Belege, je Thema höchstens " + LS_SA_MAX_JE + ")") : ("Noch kein Beleg gewählt – tippe ein Thema an" + (tfTxt ? (" (" + tfN + (tfN === 1 ? " Theoriefrage" : " Theoriefragen") + " vorgemerkt)") : "") + " (höchstens " + LS_SA_MAX_GESAMT + " Belege insgesamt, je Thema höchstens " + LS_SA_MAX_JE + ").");
+    document.querySelectorAll(".sa-ob-zeile[data-ob]").forEach(z => {
+      const n = se.ob[z.dataset.ob] || 0;
+      z.querySelector(".sa-n").textContent = String(n);
+      z.classList.toggle("sa-aktiv", n > 0);
+      z.setAttribute("aria-pressed", n > 0 ? "true" : "false");
+      const sch = z.querySelector(".sa-schritt");
+      if (sch) sch.hidden = !(n > 0);
+    });
     $i("sa-je-wrap").hidden = se.punkte !== "jefall";
-    renderTfVorschau();
+    const pktBelege = berechneBelegPunkte();
+    const pktOb = renderObVorschau();
+    const pktTf = renderTfVorschau(pktBelege + pktOb);
+    const g = lsSaGesamt(), obG = lsSaObGesamt(), tfN = se.theorie || 0;
+    const teile = [];
+    if (g) teile.push(g + (g === 1 ? " Beleg" : " Belege") + (se.punkte !== "frei" ? (" (" + pktBelege + " P.)") : ""));
+    if (obG) teile.push(obG + (obG === 1 ? " Aufgabe ohne Beleg" : " Aufgaben ohne Belege") + (se.punkte !== "frei" ? (" (" + pktOb + " P.)") : ""));
+    if (tfN) teile.push(tfN + (tfN === 1 ? " Theoriefrage" : " Theoriefragen") + (se.punkte !== "frei" ? (" (" + pktTf + " P.)") : ""));
+    $i("sa-summe").textContent = teile.length ? ("Auswahl: " + teile.join(" + ")) : "Noch keine Aufgabe gewählt – tippe ein Thema oder eine Aufgabe ohne Beleg an.";
+    const gesamtPkt = pktBelege + pktOb + pktTf;
+    $i("sa-summe-pkt").textContent = se.punkte === "frei" ? "Ohne Punkte" : ("Gesamt: " + gesamtPkt + (gesamtPkt === 1 ? " Punkt" : " Punkte"));
   };
   const toggleZeile = z => {
     const id = z.dataset.sa, alt = se.n[id] || 0;
     melden("");
     if (alt > 0) { se.n[id] = 0; zeigen(); return; }
-    if (lsSaGesamt() + 1 > LS_SA_MAX_GESAMT) { melden(`Insgesamt sind höchstens ${LS_SA_MAX_GESAMT} Belege möglich.`); return; }
+    if (lsSaGesamt() + 1 > LS_SA_MAX_GESAMT) { melden("Insgesamt sind höchstens " + LS_SA_MAX_GESAMT + " Belege möglich."); return; }
     se.n[id] = 1; zeigen();
   };
-  document.querySelectorAll(".sa-zeile").forEach(z => {
+  document.querySelectorAll(".sa-zeile[data-sa]").forEach(z => {
     z.onclick = () => toggleZeile(z);
-    z.onkeydown = ev => {
-      if (ev.target !== z) return;
-      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleZeile(z); }
-    };
+    z.onkeydown = ev => { if (ev.target !== z) return; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleZeile(z); } };
   });
-  document.querySelectorAll(".sa-zeile .sa-b").forEach(b => {
+  document.querySelectorAll(".sa-zeile[data-sa] .sa-b").forEach(b => {
     b.onclick = ev => {
       ev.stopPropagation();
       const id = b.closest(".sa-zeile").dataset.sa, d = +b.dataset.saD, alt = se.n[id] || 0;
       let neu = Math.max(0, alt + d);
       melden("");
-      if (neu > LS_SA_MAX_JE) { neu = LS_SA_MAX_JE; melden(`Je Thema sind höchstens ${LS_SA_MAX_JE} Belege möglich.`); }
-      else if (d > 0 && lsSaGesamt() - alt + neu > LS_SA_MAX_GESAMT) { neu = alt; melden(`Insgesamt sind höchstens ${LS_SA_MAX_GESAMT} Belege möglich.`); }
+      if (neu > LS_SA_MAX_JE) { neu = LS_SA_MAX_JE; melden("Je Thema sind höchstens " + LS_SA_MAX_JE + " Belege möglich."); }
+      else if (d > 0 && lsSaGesamt() - alt + neu > LS_SA_MAX_GESAMT) { neu = alt; melden("Insgesamt sind höchstens " + LS_SA_MAX_GESAMT + " Belege möglich."); }
       se.n[id] = neu; zeigen();
+    };
+  });
+  const toggleObZeile = z => {
+    const id = z.dataset.ob, alt = se.ob[id] || 0;
+    melden("");
+    if (alt > 0) { se.ob[id] = 0; zeigen(); return; }
+    if (lsSaObGesamt() + 1 > LS_SA_OB_MAX_GESAMT) { melden("Insgesamt sind höchstens " + LS_SA_OB_MAX_GESAMT + " Aufgaben ohne Belege möglich."); return; }
+    se.ob[id] = 1; zeigen();
+  };
+  document.querySelectorAll(".sa-ob-zeile[data-ob]").forEach(z => {
+    z.onclick = () => toggleObZeile(z);
+    z.onkeydown = ev => { if (ev.target !== z) return; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleObZeile(z); } };
+  });
+  document.querySelectorAll(".sa-ob-zeile[data-ob] .sa-b").forEach(b => {
+    b.onclick = ev => {
+      ev.stopPropagation();
+      const id = b.closest(".sa-ob-zeile").dataset.ob, d = +b.dataset.obD, alt = se.ob[id] || 0;
+      let neu = Math.max(0, alt + d);
+      melden("");
+      if (neu > LS_SA_OB_MAX_JE) { neu = LS_SA_OB_MAX_JE; melden("Je Rubrik sind höchstens " + LS_SA_OB_MAX_JE + " Aufgaben ohne Belege möglich."); }
+      else if (d > 0 && lsSaObGesamt() - alt + neu > LS_SA_OB_MAX_GESAMT) { neu = alt; melden("Insgesamt sind höchstens " + LS_SA_OB_MAX_GESAMT + " Aufgaben ohne Belege möglich."); }
+      se.ob[id] = neu; zeigen();
     };
   });
   $i("sa-punkte").onchange = () => { se.punkte = $i("sa-punkte").value; zeigen(); };
   if ($i("sa-sprache")) $i("sa-sprache").onchange = () => { se.sprache = $i("sa-sprache").value === "fach" ? "fach" : "einfach"; zeigen(); };
-  if ($i("sa-theorie")) $i("sa-theorie").onchange = () => { se.theorie = parseInt($i("sa-theorie").value, 10) || 0; zeigen(); };
+  if ($i("sa-theorie")) $i("sa-theorie").onchange = () => { se.theorieFill50 = false; se.theorie = parseInt($i("sa-theorie").value, 10) || 0; zeigen(); };
   document.querySelectorAll("#sa-tf-seg button").forEach(b => {
     b.onclick = () => {
+      se.theorieFill50 = false;
       se.theorie = parseInt(b.dataset.tfN, 10) || 0;
       if ($i("sa-theorie")) $i("sa-theorie").value = String(se.theorie);
       zeigen();
     };
   });
+  if ($i("sa-tf-fill50")) $i("sa-tf-fill50").onclick = () => {
+    if (se.punkte === "frei") return;
+    se.theorieFill50 = !se.theorieFill50;
+    if (!se.theorieFill50) se.theorie = 0;
+    zeigen();
+  };
   document.querySelectorAll("#sa-spr-seg button").forEach(b => {
     b.onclick = () => {
       se.sprache = b.dataset.tfSpr === "fach" ? "fach" : "einfach";
@@ -8449,29 +8632,34 @@ function renderSchularbeit() {
     };
   });
   document.querySelectorAll("#sa-tf-modus-seg button").forEach(b => {
-    b.onclick = () => {
-      se.tfAnsicht = b.dataset.tfM === "loesung" ? "loesung" : "angabe";
-      renderTfVorschau();
-    };
+    b.onclick = () => { se.tfAnsicht = b.dataset.tfM === "loesung" ? "loesung" : "angabe"; zeigen(); };
   });
-  if ($i("sa-tf-neu")) $i("sa-tf-neu").onclick = () => { se.tfSeed = ((se.tfSeed || 1) + 7919) % 1e9; renderTfVorschau(); };
-  $i("sa-je").oninput = () => { const v = parseInt($i("sa-je").value, 10); if (v >= 1 && v <= 10) se.je = v; };
+  document.querySelectorAll("#sa-ob-modus-seg button").forEach(b => {
+    b.onclick = () => { se.obAnsicht = b.dataset.obM === "loesung" ? "loesung" : "angabe"; zeigen(); };
+  });
+  if ($i("sa-tf-neu")) $i("sa-tf-neu").onclick = () => { se.tfSeed = ((se.tfSeed || 1) + 7919) % 1e9; zeigen(); };
+  if ($i("sa-ob-neu")) $i("sa-ob-neu").onclick = () => { se.obSeed = ((se.obSeed || 1) + 5113) % 1e9; zeigen(); };
+  $i("sa-je").oninput = () => { const v = parseInt($i("sa-je").value, 10); if (v >= 1 && v <= 10) { se.je = v; zeigen(); } };
   $i("sa-los").onclick = () => {
     melden(""); $i("sa-status").textContent = "";
-    const themen = nutzbar.filter(t => se.n[t.id] > 0).map(t => ({ id: t.id, titel: t.titel, n: se.n[t.id], typIds: t.typIds }));
-    if (!themen.length) return melden("Bitte wähle mindestens ein Thema mit mindestens einem Beleg.");
+    const themen = gewaehlteBelegThemen();
+    const obTh = gewaehlteObThemen();
+    if (!themen.length && !obTh.length) return melden("Bitte wähle mindestens einen Beleg oder eine Aufgabe ohne Beleg.");
     if (!window.BEMA || !window.BEMA_DOCX || !BEMA.schularbeitErzeugen) return melden("Das Word-Werkzeug ist nicht geladen. Bitte lade die Seite neu.");
     const je = parseInt($i("sa-je").value, 10);
-    if (se.punkte === "jefall" && !(je >= 1 && je <= 10)) return melden("Punkte je Beleg: bitte eine ganze Zahl von 1 bis 10.");
-    const titel = themen.map(t => t.titel).join(", ");
+    if (se.punkte === "jefall" && !(je >= 1 && je <= 10)) return melden("Punkte je Normalbeleg: bitte eine ganze Zahl von 1 bis 10.");
+    const titelTeile = themen.map(t => t.titel).concat(obTh.length ? ["Aufgaben ohne Belege"] : []);
+    const titel = titelTeile.join(", ");
     const d = new Date(), p2 = x => String(x).padStart(2, "0");
     const pack = BEMA.schularbeitErzeugen({
-      themen, seed: Date.now() % 1e9, theorieSeed: se.tfSeed, punkteModus: se.punkte, punkteJeFall: je, theorieAnzahl: se.theorie || 0, theorieSprache: se.sprache === "fach" ? "fach" : "einfach",
+      themen, ohneBeleg: obTh, seed: se.belegSeed, ohneBelegSeed: se.obSeed, theorieSeed: se.tfSeed,
+      punkteModus: se.punkte, punkteJeFall: je, theorieAnzahl: se.theorie || 0, theorieFill50: !!se.theorieFill50,
+      theorieSprache: se.sprache === "fach" ? "fach" : "einfach",
       themaText: titel.length > 80 ? titel.slice(0, 77).replace(/[,\s]+\S*$/, "") + " u. a." : titel,
-      dateiname: `Schularbeit_${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`
+      dateiname: "Schularbeit_" + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate())
     });
-    if (!pack.ok) return melden(pack.fehler);
-    $i("sa-status").textContent = "Belege werden erstellt …";
+    if (!pack || !pack.ok) return melden((pack && pack.fehler) || "Die Schularbeit konnte nicht erzeugt werden.");
+    $i("sa-los").disabled = true; $i("sa-status").textContent = "Word-Dokumente werden erstellt …";
     BEMA_DOCX.whDocsAsync(pack).then(docs => {
       const x = docs[0];
       BEMA_DOCX.downloadQueue([
@@ -11537,7 +11725,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const bar = [300, 400, 500, 600][Math.floor(rng() * 4)];
       const rest = r2(brutto - bar);
       zahlungsweg = "teilzahlung"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [{ bezeichnung: ["Bluetooth-Lautsprecher BT-200", "Kopfhörer Over-Ear", "Powerbank 20.000 mAh"][Math.floor(rng() * 3)], menge: 1, einzelpreis: wNet }];
+      positionen = [{ bezeichnung: ["Bluetooth-Lautsprecher BT-200", "Kopfhörer Over-Ear", "Powerbank 20.000 mAh"][Math.floor(rng() * 3)], menge: Math.round(wNet / 100), einzelpreis: 100 }];
       loesung = [z("Soll", "5000", wNet), z("Soll", "2500", ust), z("Haben", "2700", bar), z("Haben", "33010", rest)];
       beleg = erBeleg(partner, positionen, "Offener Restbetrag zahlbar innerhalb von 30 Tagen ohne Abzug."); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER"; beleg.teilzahlung = { bar: bar, rest: rest };
       g = { was: "Wareneinkauf mit Teilzahlung (bar und auf Ziel).",
@@ -12325,13 +12513,296 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
   /* Schularbeiten-Generator: Themen mit je n Belegen; die Belege kommen aus den Geschäftstypen der Themen (derselbe Pool wie bei Hausübung und Schriftlicher Wiederholung) */
   const SA_MAX_JE_THEMA = 10, SA_MAX_GESAMT = 20;
+
+  const OHNE_BELEG_THEMEN = [
+    { id: "ob_netto_brutto", titel: "Netto / Brutto / USt rückrechnen", punkteHint: "3 P." },
+    { id: "ob_rabatt", titel: "Rabatt (Sofort- & nachträglich)", punkteHint: "3–4 P." },
+    { id: "ob_skonto", titel: "Skonto inkl. USt-Korrektur", punkteHint: "4–5 P." },
+    { id: "ob_transport", titel: "Bezugskosten & Ausgangsfracht", punkteHint: "3 P." },
+    { id: "ob_verzug", titel: "Verzugszinsen & Mahnspesen", punkteHint: "4 P." },
+    { id: "ob_privat", titel: "Privatanteil & Eigenverbrauch", punkteHint: "3 P." },
+    { id: "ob_afa", titel: "Jahres- & Halbjahres-AfA", punkteHint: "3–4 P." },
+    { id: "ob_bestand", titel: "Bestandsveränderung (Inventur)", punkteHint: "3 P." }
+  ];
+
+  function ohneBelegFallErzeugen(typId, rng) {
+    const z = function (seite, konto, betrag) {
+      return { seite: seite, konto: String(konto), bezeichnung: kontoName(konto), betrag: r2(betrag) };
+    };
+    const p = function (arr) { return arr[Math.floor(rng() * arr.length)]; };
+    if (typId === "ob_netto_brutto") {
+      const brutto = p([720, 960, 1200, 1440, 1680, 1800, 2160, 2400, 2880, 3600]);
+      const netto = r2(brutto / 1.2);
+      const ust = r2(brutto - netto);
+      const verkauf = rng() < 0.5;
+      if (verkauf) {
+        return {
+          typId: typId, titel: "Netto / Brutto / USt rückrechnen",
+          text: "Wir verkaufen im Geschäftslokal Handelswaren gegen Barzahlung um insgesamt " + euro(brutto) + " inkl. 20 % USt. Berechnen Sie den Nettobetrag sowie die Umsatzsteuer und verbuchen Sie den Geschäftsfall.",
+          rechenweg: "Netto = " + euro(brutto) + " ÷ 1,2 = " + euro(netto) + " · 20 % USt = " + euro(brutto) + " − " + euro(netto) + " = " + euro(ust) + ".",
+          loesung: [z("Soll", "2700", brutto), z("Haben", "4000", netto), z("Haben", "3500", ust)],
+          punkteStandard: 3
+        };
+      }
+      return {
+        typId: typId, titel: "Netto / Brutto / USt rückrechnen",
+        text: "Wir kaufen Handelswaren gegen Barzahlung um insgesamt " + euro(brutto) + " inkl. 20 % USt. Berechnen Sie den Nettobetrag sowie die Vorsteuer und verbuchen Sie den Einkauf.",
+        rechenweg: "Netto = " + euro(brutto) + " ÷ 1,2 = " + euro(netto) + " · 20 % Vorsteuer = " + euro(brutto) + " − " + euro(netto) + " = " + euro(ust) + ".",
+        loesung: [z("Soll", "5000", netto), z("Soll", "2500", ust), z("Haben", "2700", brutto)],
+        punkteStandard: 3
+      };
+    }
+    if (typId === "ob_rabatt") {
+      const nachtraeglich = rng() < 0.5;
+      if (!nachtraeglich) {
+        const liste = p([1200, 1600, 2000, 2400, 3000, 4000]);
+        const proz = p([10, 15, 20]);
+        const rab = r2(liste * proz / 100);
+        const netto = r2(liste - rab);
+        const ust = r2(netto * 0.2);
+        const brutto = r2(netto + ust);
+        const einkauf = rng() < 0.5;
+        if (einkauf) {
+          return {
+            typId: typId, titel: "Sofortrabatt berechnen",
+            text: "Wir kaufen Handelswaren auf Ziel beim Lieferanten Nadelstrom Elektronik Großhandel GmbH (33010). Der Listenpreis beträgt " + euro(liste) + " netto; wir erhalten " + proz + " % Sofortrabatt (zuzüglich 20 % USt). Berechnen Sie den Rechnungsbetrag und verbuchen Sie den Einkauf.",
+            rechenweg: "Rabatt (" + proz + " %) = " + euro(rab) + " · Netto nach Rabatt = " + euro(netto) + " · + 20 % VSt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+            loesung: [z("Soll", "5000", netto), z("Soll", "2500", ust), z("Haben", "33010", brutto)],
+            punkteStandard: 3
+          };
+        }
+        return {
+          typId: typId, titel: "Sofortrabatt berechnen",
+          text: "Wir verkaufen Handelswaren auf Ziel an unseren Kunden Kammfeder Fitness e.U. (20010). Der Listenpreis beträgt " + euro(liste) + " netto abzüglich " + proz + " % Sofortrabatt (zuzüglich 20 % USt). Berechnen Sie den Rechnungsbetrag und verbuchen Sie den Verkauf.",
+          rechenweg: "Rabatt (" + proz + " %) = " + euro(rab) + " · Netto nach Rabatt = " + euro(netto) + " · + 20 % USt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+          loesung: [z("Soll", "20010", brutto), z("Haben", "4000", netto), z("Haben", "3500", ust)],
+          punkteStandard: 3
+        };
+      }
+      const origBrutto = p([1800, 2400, 3000, 3600, 4800]);
+      const proz = p([10, 15, 20]);
+      const rabBrutto = r2(origBrutto * proz / 100);
+      const rabNetto = r2(rabBrutto / 1.2);
+      const rabUst = r2(rabBrutto - rabNetto);
+      const kunde = rng() < 0.5;
+      if (kunde) {
+        return {
+          typId: typId, titel: "Nachträglicher Rabatt (USt-Korrektur)",
+          text: "Unser Kunde Kammfeder Fitness e.U. (20010) reklamiert leichte Verpackungsmängel bei einer bereits verbuchten Ausgangsrechnung über " + euro(origBrutto) + " inkl. 20 % USt. Wir gewähren nachträglich " + proz + " % Preisnachlass. Berechnen Sie die Gutschrift (Netto + USt-Korrektur) und verbuchen Sie den Nachlass.",
+          rechenweg: "Nachlass brutto = " + euro(origBrutto) + " × " + proz + " % = " + euro(rabBrutto) + " · Netto = " + euro(rabBrutto) + " ÷ 1,2 = " + euro(rabNetto) + " · USt-Korrektur = " + euro(rabUst) + ".",
+          loesung: [z("Soll", "4400", rabNetto), z("Soll", "3500", rabUst), z("Haben", "20010", rabBrutto)],
+          punkteStandard: 4
+        };
+      }
+      return {
+        typId: typId, titel: "Nachträglicher Rabatt (VSt-Korrektur)",
+        text: "Nach unserer Mängelrüge gewährt uns der Lieferant Schallkern Audio GmbH (33020) auf eine bereits verbuchte Eingangsrechnung über " + euro(origBrutto) + " inkl. 20 % USt nachträglich " + proz + " % Preisnachlass. Berechnen Sie Netto und Vorsteuerkorrektur und verbuchen Sie die Gutschrift.",
+        rechenweg: "Nachlass brutto = " + euro(origBrutto) + " × " + proz + " % = " + euro(rabBrutto) + " · Netto = " + euro(rabBrutto) + " ÷ 1,2 = " + euro(rabNetto) + " · VSt-Korrektur = " + euro(rabUst) + ".",
+        loesung: [z("Soll", "33020", rabBrutto), z("Haben", "5000", rabNetto), z("Haben", "2500", rabUst)],
+        punkteStandard: 4
+      };
+    }
+    if (typId === "ob_skonto") {
+      const mehrstufig = rng() < 0.45;
+      const sp = p([2, 3]);
+      const lieferant = rng() < 0.5;
+      if (!mehrstufig) {
+        const brutto = p([1200, 1800, 2400, 3000, 3600, 4800, 6000]);
+        const skBrutto = r2(brutto * sp / 100);
+        const skNetto = r2(skBrutto / 1.2);
+        const skUst = r2(skBrutto - skNetto);
+        const ueberw = r2(brutto - skBrutto);
+        if (lieferant) {
+          return {
+            typId: typId, titel: "Lieferantenskonto inkl. VSt-Korrektur",
+            text: "Wir begleichen eine offene Eingangsrechnung über " + euro(brutto) + " (inkl. 20 % USt) an Nadelstrom Elektronik Großhandel GmbH (33010) per Banküberweisung unter Abzug von " + sp + " % Skonto. Berechnen Sie Überweisungsbetrag, Skonto netto sowie die Vorsteuerkorrektur und verbuchen Sie die Zahlung.",
+            rechenweg: "Skonto brutto (" + sp + " %) = " + euro(skBrutto) + " · Überweisung = " + euro(ueberw) + " · Skonto netto = " + euro(skBrutto) + " ÷ 1,2 = " + euro(skNetto) + " · VSt-Korrektur = " + euro(skUst) + ".",
+            loesung: [z("Soll", "33010", brutto), z("Haben", "2800", ueberw), z("Haben", "5880", skNetto), z("Haben", "2500", skUst)],
+            punkteStandard: 4
+          };
+        }
+        return {
+          typId: typId, titel: "Kundenskonto inkl. USt-Korrektur",
+          text: "Unser Kunde Kammfeder Fitness e.U. (20010) begleicht eine offene Ausgangsrechnung über " + euro(brutto) + " (inkl. 20 % USt) per Banküberweisung abzüglich " + sp + " % Skonto. Berechnen Sie Bankeingang, Skonto netto sowie die Umsatzsteuerkorrektur und verbuchen Sie den Zahlungseingang.",
+          rechenweg: "Skonto brutto (" + sp + " %) = " + euro(skBrutto) + " · Bankeingang = " + euro(ueberw) + " · Skonto netto = " + euro(skBrutto) + " ÷ 1,2 = " + euro(skNetto) + " · USt-Korrektur = " + euro(skUst) + ".",
+          loesung: [z("Soll", "2800", ueberw), z("Soll", "4410", skNetto), z("Soll", "3500", skUst), z("Haben", "20010", brutto)],
+          punkteStandard: 4
+        };
+      }
+      const origBrutto = p([2400, 3600, 4800, 6000]);
+      const gutschrift = origBrutto >= 3600 ? 1200 : 600;
+      const offen = r2(origBrutto - gutschrift);
+      const skBrutto = r2(offen * sp / 100);
+      const skNetto = r2(skBrutto / 1.2);
+      const skUst = r2(skBrutto - skNetto);
+      const ueberw = r2(offen - skBrutto);
+      if (lieferant) {
+        return {
+          typId: typId, titel: "Skonto nach Rücksendung (mehrstufig)",
+          text: "Eine Eingangsrechnung von Schallkern Audio GmbH (33020) lautete ursprünglich auf " + euro(origBrutto) + " (inkl. 20 % USt). Eine Rücksendung über " + euro(gutschrift) + " brutto wurde bereits verbucht. Wir überweisen nun den offenen Restbetrag per Bank unter Abzug von " + sp + " % Skonto. Berechnen Sie Restschuld, Skonto (netto + VSt-Korrektur) und Überweisungsbetrag und verbuchen Sie die Zahlung.",
+          rechenweg: "Offener Rest = " + euro(origBrutto) + " − " + euro(gutschrift) + " = " + euro(offen) + " · Skonto brutto (" + sp + " %) = " + euro(skBrutto) + " · Überweisung = " + euro(ueberw) + " · Skonto netto = " + euro(skNetto) + " · VSt-Korrektur = " + euro(skUst) + ".",
+          loesung: [z("Soll", "33020", offen), z("Haben", "2800", ueberw), z("Haben", "5880", skNetto), z("Haben", "2500", skUst)],
+          punkteStandard: 5
+        };
+      }
+      return {
+        typId: typId, titel: "Skonto nach Gutschrift (mehrstufig)",
+        text: "Eine Ausgangsrechnung an Innquell Möbelmanufaktur GmbH (20030) lautete ursprünglich auf " + euro(origBrutto) + " (inkl. 20 % USt); eine Gutschrift über " + euro(gutschrift) + " brutto wurde bereits verbucht. Der Kunde überweist nun den offenen Restbetrag per Bank abzüglich " + sp + " % Skonto. Berechnen Sie Restforderung, Skonto (netto + USt-Korrektur) und Bankeingang und verbuchen Sie den Zahlungseingang.",
+        rechenweg: "Offener Rest = " + euro(origBrutto) + " − " + euro(gutschrift) + " = " + euro(offen) + " · Skonto brutto (" + sp + " %) = " + euro(skBrutto) + " · Bankeingang = " + euro(ueberw) + " · Skonto netto = " + euro(skNetto) + " · USt-Korrektur = " + euro(skUst) + ".",
+        loesung: [z("Soll", "2800", ueberw), z("Soll", "4410", skNetto), z("Soll", "3500", skUst), z("Haben", "20030", offen)],
+        punkteStandard: 5
+      };
+    }
+    if (typId === "ob_transport") {
+      const anz = p([4, 5, 6, 8, 10]);
+      const satz = p([25, 30, 35, 40, 45]);
+      const grund = p([40, 50, 60, 80]);
+      const netto = r2(anz * satz + grund);
+      const ust = r2(netto * 0.2);
+      const brutto = r2(netto + ust);
+      const bezug = rng() < 0.5;
+      if (bezug) {
+        return {
+          typId: typId, titel: "Bezugskosten berechnen",
+          text: "Die Spedition Tauernlogistik Spedition GmbH (33030) verrechnet uns auf Ziel die Zustellung eingekaufter Handelswaren: " + anz + " Paletten à " + euro(satz) + " netto plus " + euro(grund) + " Grundpauschale netto, zuzüglich 20 % USt. Berechnen Sie Netto, Vorsteuer und Rechnungsbetrag und verbuchen Sie die Bezugskosten.",
+          rechenweg: "Netto = " + anz + " × " + euro(satz) + " + " + euro(grund) + " = " + euro(netto) + " · + 20 % VSt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+          loesung: [z("Soll", "5000", netto), z("Soll", "2500", ust), z("Haben", "33030", brutto)],
+          punkteStandard: 3
+        };
+      }
+      return {
+        typId: typId, titel: "Ausgangsfracht berechnen",
+        text: "Die Spedition Wachaustern Transport AG (33040) verrechnet uns auf Ziel den Versand von Handelswaren an einen Kunden: " + anz + " Paletten à " + euro(satz) + " netto plus " + euro(grund) + " Abholpauschale netto, zuzüglich 20 % USt. Berechnen Sie Netto, Vorsteuer und Rechnungsbetrag und verbuchen Sie die Ausgangsfracht.",
+        rechenweg: "Netto = " + anz + " × " + euro(satz) + " + " + euro(grund) + " = " + euro(netto) + " · + 20 % VSt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+        loesung: [z("Soll", "7300", netto), z("Soll", "2500", ust), z("Haben", "33040", brutto)],
+        punkteStandard: 3
+      };
+    }
+    if (typId === "ob_verzug") {
+      const kap = p([2400, 3600, 4800, 6000, 7200, 9000]);
+      const zs = p([6, 8, 9]);
+      const tage = p([30, 45, 60, 90]);
+      const mahn = p([15, 20, 25, 30]);
+      const zinsen = r2(kap * zs * tage / 36000);
+      const ges = r2(zinsen + mahn);
+      const wirMahnen = rng() < 0.5;
+      if (wirMahnen) {
+        return {
+          typId: typId, titel: "Verzugszinsen & Mahnspesen",
+          text: "Unser Kunde Atemweide Yoga & Pilates e.U. (20020) ist mit einer Rechnung über " + euro(kap) + " seit " + tage + " Tagen im Zahlungsverzug. Wir senden eine Mahnung und verrechnen " + zs + " % p. a. Verzugszinsen (360-Tage-Methode) sowie " + euro(mahn) + " Mahnspesen. Berechnen Sie die Verzugszinsen und den gesamten Mahnbetrag und verbuchen Sie die Mahnung.",
+          rechenweg: "Zinsen = " + euro(kap) + " × " + zs + " % × " + tage + " / 360 = " + euro(zinsen) + " · + Mahnspesen " + euro(mahn) + " = " + euro(ges) + " (keine USt).",
+          loesung: [z("Soll", "20020", ges), z("Haben", "8055", zinsen), z("Haben", "4890", mahn)],
+          punkteStandard: 4
+        };
+      }
+      return {
+        typId: typId, titel: "Verzugszinsen & Mahnspesen",
+        text: "Der Lieferant Nadelstrom Elektronik Großhandel GmbH (33010) mahnt eine seit " + tage + " Tagen überfällige Rechnung über " + euro(kap) + " und verrechnet " + zs + " % p. a. Verzugszinsen (360-Tage-Methode) sowie " + euro(mahn) + " Mahnspesen. Berechnen Sie Verzugszinsen und Gesamtbetrag und verbuchen Sie die Mahnung.",
+        rechenweg: "Zinsen = " + euro(kap) + " × " + zs + " % × " + tage + " / 360 = " + euro(zinsen) + " · + Mahnspesen " + euro(mahn) + " = " + euro(ges) + " (keine USt).",
+        loesung: [z("Soll", "8320", zinsen), z("Soll", "8321", mahn), z("Haben", "33010", ges)],
+        punkteStandard: 4
+      };
+    }
+    if (typId === "ob_privat") {
+      const pkw = rng() < 0.5;
+      if (pkw) {
+        const kosten = p([3600, 4200, 4800, 5400, 6000]);
+        const proz = p([20, 25, 30]);
+        const anteil = r2(kosten * proz / 100);
+        return {
+          typId: typId, titel: "Pkw-Privatanteil berechnen",
+          text: "Im Geschäftsjahr fielen für den betrieblichen Firmen-Pkw insgesamt " + euro(kosten) + " an Pkw-Betriebsaufwand an. Laut Fahrtenbuch beträgt der Privatanteil des Unternehmers " + proz + " %. Berechnen Sie den Privatanteil und verbuchen Sie die Privatentnahme am Jahresende (ohne USt).",
+          rechenweg: "Privatanteil = " + euro(kosten) + " × " + proz + " % = " + euro(anteil) + " (kein USt-Ausweis beim Pkw).",
+          loesung: [z("Soll", "9600", anteil), z("Haben", "7320", anteil)],
+          punkteStandard: 3
+        };
+      }
+      const stk = p([3, 4, 5, 6, 8]);
+      const ep = p([40, 50, 60, 75, 80]);
+      const netto = r2(stk * ep);
+      const ust = r2(netto * 0.2);
+      const brutto = r2(netto + ust);
+      return {
+        typId: typId, titel: "Waren-Eigenverbrauch berechnen",
+        text: "Die Unternehmerin entnimmt für private Zwecke " + stk + " Stück Handelswaren aus dem Lager (Einstandspreis " + euro(ep) + " netto je Stück, 20 % USt). Berechnen Sie Netto, Umsatzsteuer und Bruttoentnahme und verbuchen Sie den Eigenverbrauch.",
+        rechenweg: "Netto = " + stk + " × " + euro(ep) + " = " + euro(netto) + " · + 20 % USt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+        loesung: [z("Soll", "9600", brutto), z("Haben", "4900", netto), z("Haben", "3500", ust)],
+        punkteStandard: 3
+      };
+    }
+    if (typId === "ob_afa") {
+      const anl = p([
+        { kto: "0400", name: "eine Produktionsmaschine", aw: [12000, 16000, 20000, 24000], nd: 8 },
+        { kto: "0620", name: "ein neues EDV-Kassensystem", aw: [2400, 3600, 4800, 6000], nd: 4 },
+        { kto: "0660", name: "eine neue Laden- und Büroeinrichtung", aw: [8000, 10000, 12000, 16000], nd: 10 },
+        { kto: "0630", name: "einen Firmen-Kombi", aw: [24000, 32000, 40000], nd: 8 }
+      ]);
+      const aw = p(anl.aw);
+      const nd = anl.nd;
+      const halb = rng() < 0.5;
+      const inb = halb ? p(["18.07.2026", "14.09.2026", "06.10.2026"]) : p(["12.02.2026", "20.04.2026", "15.05.2025"]);
+      const jahresAfa = r2(aw / nd);
+      const afa = halb ? r2(jahresAfa / 2) : jahresAfa;
+      const bw = r2(aw - afa);
+      return {
+        typId: typId, titel: halb ? "Halbjahres-AfA berechnen" : "Jahres-AfA berechnen",
+        text: "Unser Betrieb hat " + anl.name + " um " + euro(aw) + " netto angeschafft und am " + inb + " in Betrieb genommen (betriebsgewöhnliche Nutzungsdauer: " + nd + " Jahre, lineare Abschreibung). Berechnen Sie die planmäßige Abschreibung für das Geschäftsjahr 2026 und verbuchen Sie die AfA am 31.12.2026.",
+        rechenweg: "Jahres-AfA = " + euro(aw) + " ÷ " + nd + " Jahre = " + euro(jahresAfa) + (halb ? (" · Inbetriebnahme im 2. Halbjahr → Halbjahres-AfA = " + euro(afa) + " · Buchwert 31.12.2026 = " + euro(bw) + ".") : (" · Ganzjahres-AfA = " + euro(afa) + ".")),
+        loesung: [z("Soll", "7010", afa), z("Haben", anl.kto, afa)],
+        punkteStandard: halb ? 4 : 3
+      };
+    }
+    // ob_bestand
+    const mat = p([
+      { name: "Verpackungsmaterial", vorrat: "1340", aufw: "5340" },
+      { name: "Büromaterial", vorrat: "1390", aufw: "7600" },
+      { name: "Heizöl", vorrat: "1360", aufw: "7240" },
+      { name: "Reinigungsmaterial", vorrat: "1370", aufw: "5450" }
+    ]);
+    const ab = p([800, 1200, 1500, 1800, 2200, 2500]);
+    const diff = p([150, 240, 320, 400, 480, 600]);
+    const mehrung = rng() < 0.5;
+    const eb = mehrung ? r2(ab + diff) : r2(ab - diff);
+    return {
+      typId: typId, titel: "Bestandsveränderung (Inventur)",
+      text: "Laut Buchhaltung beträgt der Anfangsbestand an " + mat.name + " " + euro(ab) + ". Die Inventur am 31.12. ergibt einen Endbestand von " + euro(eb) + ". Berechnen Sie die Bestandsveränderung und verbuchen Sie die Abschlussbuchung.",
+      rechenweg: "Endbestand " + euro(eb) + " − Anfangsbestand " + euro(ab) + " = " + (mehrung ? "+" : "−") + euro(diff) + " (" + (mehrung ? "Bestandsmehrung → Vorrat im Soll" : "Bestandsminderung → Aufwand im Soll") + ").",
+      loesung: mehrung
+        ? [z("Soll", mat.vorrat, diff), z("Haben", mat.aufw, diff)]
+        : [z("Soll", mat.aufw, diff), z("Haben", mat.vorrat, diff)],
+      punkteStandard: 3
+    };
+  }
+
+  function ohneBelegErzeugen(opts) {
+    opts = opts || {};
+    const auswahl = (opts.themen || []).filter(function (t) { return t && t.n > 0; });
+    if (!auswahl.length) return [];
+    const rng = mulberry(Number(opts.seed) || 4242);
+    const modus = opts.punkteModus === "frei" ? "frei" : "punkte";
+    const out = [];
+    auswahl.forEach(function (t) {
+      for (let i = 0; i < t.n; i++) {
+        const f = ohneBelegFallErzeugen(t.id, rng);
+        f.punkteVergeben = modus === "frei" ? null : f.punkteStandard;
+        out.push(f);
+      }
+    });
+    return out;
+  }
+
   function cleanRfErklaerung(text) {
     return String(text || "").replace(/^(Richtig|Falsch)[.:–—\-\s]+/i, "").trim();
   }
 
+  function theoriePoolGroesse(opts) {
+    if (typeof window === "undefined" || !Array.isArray(window.BT_THEORIEFRAGEN)) return 0;
+    return window.BT_THEORIEFRAGEN.filter(function (q) { return q && q.aktiv !== false; }).length;
+  }
+
   function theorieFragenAuswaehlen(opts) {
     opts = opts || {};
-    const anzahl = Math.max(0, Math.min(6, Math.round(Number(opts.anzahl) || 0)));
+    const anzahl = Math.max(0, Math.min(20, Math.round(Number(opts.anzahl) || 0)));
     if (anzahl <= 0 || typeof window === "undefined" || !Array.isArray(window.BT_THEORIEFRAGEN)) return [];
     const spr = opts.sprache === "fach" ? "fach" : "einfach";
     if (window.BT_THEORIE_META && window.BT_THEORIE_META.sprache) window.BT_THEORIE_META.sprache(spr);
@@ -12350,7 +12821,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const modus = opts.punkteModus === "frei" ? "frei" : "punkte";
     const out = [];
     gewaehlt.forEach(function (q) {
-      const pktTf = modus === "frei" ? null : (q.punkte || 2);
+      const pktTf = modus === "frei" ? null : 1;
       if (q.typ === "rf") {
         const er = cleanRfErklaerung(q.erklaerung);
         out.push({
@@ -12409,7 +12880,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   function schularbeitErzeugen(opts) {
     opts = opts || {};
     const themen = (opts.themen || []).filter(function (t) { return t && t.n > 0 && t.typIds && t.typIds.length; });
-    if (!themen.length) return { ok: false, fehler: "Bitte wähle mindestens ein Thema mit mindestens einem Beleg." };
+    const ohneBelegAuswahl = (opts.ohneBeleg || []).filter(function (t) { return t && t.n > 0; });
+    if (!themen.length && !ohneBelegAuswahl.length) return { ok: false, fehler: "Bitte wähle mindestens einen Beleg oder eine Aufgabe ohne Beleg." };
     let gesamt = 0;
     for (let i = 0; i < themen.length; i++) {
       if (themen[i].n > SA_MAX_JE_THEMA) return { ok: false, fehler: "Je Thema sind höchstens " + SA_MAX_JE_THEMA + " Belege möglich." };
@@ -12462,9 +12934,28 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const je = Math.round(Number(opts.punkteJeFall));
     if (modus === "jefall" && !(je >= 1 && je <= 10)) return { ok: false, fehler: "Punkte je Beleg müssen eine ganze Zahl von 1 bis 10 sein." };
     faelle.forEach(function (f) {
-      f.punkteVergeben = modus === "jefall" ? je : (modus === "vorschlag" ? f.punkte.summe : null);
+      if (modus === "frei") { f.punkteVergeben = null; return; }
+      const istE19 = f.fall && (/^E19_/.test(f.fall.geschaeftstyp_id || "") || f.fall.einheit === 19);
+      if (istE19) {
+        const kontenAnz = Array.isArray(f.fall.loesung) ? f.fall.loesung.length : 4;
+        f.punkteVergeben = kontenAnz;
+      } else {
+        f.punkteVergeben = modus === "jefall" ? je : f.punkte.summe;
+      }
     });
-    const theorieAnzahl = Math.max(0, Math.min(6, Math.round(Number(opts.theorieAnzahl) || 0)));
+    const saOhneBeleg = ohneBelegErzeugen({
+      themen: ohneBelegAuswahl,
+      seed: opts.ohneBelegSeed != null ? opts.ohneBelegSeed : (seed0 + 4242),
+      punkteModus: modus
+    });
+    const summeBelege = modus === "frei" ? 0 : faelle.reduce(function (a, f) { return a + (f.punkteVergeben || 0); }, 0);
+    const summeOhneBeleg = modus === "frei" ? 0 : saOhneBeleg.reduce(function (a, f) { return a + (f.punkteVergeben || 0); }, 0);
+    let theorieAnzahl = Math.max(0, Math.min(20, Math.round(Number(opts.theorieAnzahl) || 0)));
+    if (opts.theorieFill50 && modus !== "frei") {
+      const poolN = theoriePoolGroesse({ themen: themen });
+      const benoetigt = Math.max(0, 50 - (summeBelege + summeOhneBeleg));
+      theorieAnzahl = Math.min(benoetigt, 20, poolN);
+    }
     const saFragen = theorieFragenAuswaehlen({
       themen: themen,
       anzahl: theorieAnzahl,
@@ -12472,14 +12963,14 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       seed: opts.theorieSeed != null ? opts.theorieSeed : (opts.seed || 1337),
       punkteModus: modus
     });
-    const summeBelege = modus === "frei" ? 0 : faelle.reduce(function (a, f) { return a + f.punkteVergeben; }, 0);
     const summeTf = modus === "frei" ? 0 : saFragen.reduce(function (a, f) { return a + (f.punkteVergeben || 0); }, 0);
-    const summe = modus === "frei" ? null : (summeBelege + summeTf);
+    const summe = modus === "frei" ? null : (summeBelege + summeOhneBeleg + summeTf);
     const einheiten = Array.from(new Set(faelle.map(function (f) { return f.fall.einheit; }))).sort(function (a, b) { return a - b; });
     return {
       ok: true, profil: "SA", einheiten: einheiten, thema: opts.themaText || "Buchhaltung",
-      gruppen: [{ name: "A", faelle: faelle, fragen: saFragen, punkte: summe, punkteModus: modus, punkteSumme: summe, wir: wir, wirSatz: faelle[0] && faelle[0].fall.wirSatz }],
+      gruppen: [{ name: "A", faelle: faelle, ohneBeleg: saOhneBeleg, fragen: saFragen, punkte: summe, punkteModus: modus, punkteSumme: summe, wir: wir, wirSatz: faelle[0] && faelle[0].fall.wirSatz }],
       punkteModus: modus, mitDauer: false, notenschluessel: null, faelleN: faelle.length,
+      punkteBelege: summeBelege, punkteOhneBeleg: summeOhneBeleg, punkteTheorie: summeTf,
       titel: "Schularbeit", anweisung: "Verbuchen Sie die Geschäftsfälle mit Kontonummer und Kontenbezeichnung sowie korrekter Vorsteuer bzw. Umsatzsteuer.", generator: true,
       ohnePunkte: modus === "frei", dateiname: opts.dateiname || "Schularbeit",
       buchungen: faelle.map(function (f) { return { id: f.fall.geschaeftstyp_id, einheit: f.fall.einheit }; }),
@@ -12491,7 +12982,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     r2: r2, cents: cents, euro: euro, kontoName: kontoName,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
-    hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH, schularbeitErzeugen: schularbeitErzeugen, theorieFragenAuswaehlen: theorieFragenAuswaehlen,
+    hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH, schularbeitErzeugen: schularbeitErzeugen, theorieFragenAuswaehlen: theorieFragenAuswaehlen, theoriePoolGroesse: theoriePoolGroesse, OHNE_BELEG_THEMEN: OHNE_BELEG_THEMEN, ohneBelegErzeugen: ohneBelegErzeugen,
     punkteDesFalls: punkteDesFalls, fragenDerEinheit: fragenDerEinheit,
     denkfragenFuerAufgabe: denkfragenFuerAufgabe, belegtypDerAufgabe: belegtypDerAufgabe,
     typenOhneDenkfragen: typenOhneDenkfragen, aufgabenOhneDenkfragen: aufgabenOhneDenkfragen, aufgabenMitLeererStufe: aufgabenMitLeererStufe, hatDenkfragenBlock: hatDenkfragenBlock, denkfragePasst: denkfragePasst, typIdFuerDenkfragen: typIdFuerDenkfragen,
@@ -13363,10 +13854,35 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return s;
   }
 
-  function theorieAbschnittKopf() {
+  function abschnittKopf(titel) {
     return "<w:p><w:pPr><w:pBdr><w:bottom w:val=\"single\" w:sz=\"10\" w:space=\"4\" w:color=\"" + C_ACC + "\"/></w:pBdr>" +
       "<w:spacing w:before=\"360\" w:after=\"160\" w:line=\"259\" w:lineRule=\"auto\"/><w:keepNext/><w:keepLines/></w:pPr>" +
-      R("Teil B – Theoriefragen", { size: 12.5, bold: true, color: C_ACC }) + "</w:p>";
+      R(titel, { size: 12.5, bold: true, color: C_ACC }) + "</w:p>";
+  }
+  function theorieAbschnittKopf(titel) {
+    return abschnittKopf(titel || "Teil B – Theoriefragen");
+  }
+  function ohneBelegFallDocx(ob, i, loesung, pack, first) {
+    const pkt = punkteDes(ob, i, pack);
+    const label = "Aufgabe " + (i + 1) + (ob.titel ? ("  ·  " + ob.titel) : "");
+    let s = aufgabeKopf(label, pkt, first, { before: first ? 80 : 280 });
+    s += P(ob.text || "", { size: 10.5, after: 100, keepNext: true, keepLines: true });
+    if (loesung && ob.rechenweg) {
+      s += Pparts([["Rechenweg: ", { bold: true, color: C_SOL }], [ob.rechenweg, { italic: true, color: C_SOL }]], { size: 9.5, before: 20, after: 90, keepNext: true, keepLines: true });
+    }
+    s += bookingTable(ob.loesung || [], {
+      fuellen: loesung,
+      nr: "1.",
+      voll: true,
+      leerzeilen: true,
+      padTo: Math.max(zeilenDerLoesung(ob.loesung || []) + 1, 3),
+      rowH: 440,
+      rowExakt: true,
+      paraPad: 30,
+      keinSpacer: false
+    });
+    s += leerzeile();
+    return s;
   }
 
   function theorieHinweisBox(titel, inhalt) {
@@ -13604,12 +14120,23 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         wirSatz: wirSatz,
         gleicheKopfhoehe: !!packW.generator
       });
+      const ohneBelegListe = packW.ohneBeleg || [];
       loesungFaelle.forEach(function (a, i) {
         s += buchungsFall(a, i, istLoesung, packW, i === 0, !!belegDesFalls(a), labels[i], (bilder || [])[i], images);
       });
-      if (fragen.length && nBuch > 0 && packW.generator) s += theorieAbschnittKopf();
+      if (ohneBelegListe.length && packW.generator) {
+        const obTitel = nBuch > 0 ? "Teil B – Aufgabenstellungen ohne Belege" : "Aufgabenstellungen ohne Belege";
+        s += abschnittKopf(obTitel);
+      }
+      ohneBelegListe.forEach(function (ob, i) {
+        s += ohneBelegFallDocx(ob, i, istLoesung, packW, i === 0);
+      });
+      if (fragen.length && (nBuch > 0 || ohneBelegListe.length > 0) && packW.generator) {
+        const tfTitel = (nBuch > 0 && ohneBelegListe.length > 0) ? "Teil C – Theoriefragen" : "Teil B – Theoriefragen";
+        s += theorieAbschnittKopf(tfTitel);
+      }
       fragen.forEach(function (f, i) {
-        s += frageFall(f, nBuch + i, istLoesung, packW, (nBuch === 0 || packW.generator) && i === 0, "Frage " + (i + 1));
+        s += frageFall(f, nBuch + ohneBelegListe.length + i, istLoesung, packW, (nBuch === 0 && ohneBelegListe.length === 0 || packW.generator) && i === 0, "Frage " + (i + 1));
       });
       if (!istLoesung && ns) s += notenschluesselBlock(ns);
       return { xml: s, images: images };

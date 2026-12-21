@@ -2163,7 +2163,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const bar = [300, 400, 500, 600][Math.floor(rng() * 4)];
       const rest = r2(brutto - bar);
       zahlungsweg = "teilzahlung"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [{ bezeichnung: ["Bluetooth-Lautsprecher BT-200", "Kopfhörer Over-Ear", "Powerbank 20.000 mAh"][Math.floor(rng() * 3)], menge: 1, einzelpreis: wNet }];
+      positionen = [{ bezeichnung: ["Bluetooth-Lautsprecher BT-200", "Kopfhörer Over-Ear", "Powerbank 20.000 mAh"][Math.floor(rng() * 3)], menge: Math.round(wNet / 100), einzelpreis: 100 }];
       loesung = [z("Soll", "5000", wNet), z("Soll", "2500", ust), z("Haben", "2700", bar), z("Haben", "33010", rest)];
       beleg = erBeleg(partner, positionen, "Offener Restbetrag zahlbar innerhalb von 30 Tagen ohne Abzug."); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER"; beleg.teilzahlung = { bar: bar, rest: rest };
       g = { was: "Wareneinkauf mit Teilzahlung (bar und auf Ziel).",
@@ -2949,12 +2949,291 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return Object.keys(typen).sort().map(function (k) { return typen[k]; });
   }
 
+
+  const OHNE_BELEG_THEMEN = [
+    { id: "ob_netto_brutto", titel: "Netto / Brutto / USt rückrechnen", punkteHint: "3 P." },
+    { id: "ob_rabatt", titel: "Rabatt (Sofort- & nachträglich)", punkteHint: "3–4 P." },
+    { id: "ob_skonto", titel: "Skonto inkl. USt-Korrektur", punkteHint: "4–5 P." },
+    { id: "ob_transport", titel: "Bezugskosten & Ausgangsfracht", punkteHint: "3 P." },
+    { id: "ob_verzug", titel: "Verzugszinsen & Mahnspesen", punkteHint: "4 P." },
+    { id: "ob_privat", titel: "Privatanteil & Eigenverbrauch", punkteHint: "3 P." },
+    { id: "ob_afa", titel: "Jahres- & Halbjahres-AfA", punkteHint: "3–4 P." },
+    { id: "ob_bestand", titel: "Bestandsveränderung (Inventur)", punkteHint: "3 P." }
+  ];
+
+  function ohneBelegFallErzeugen(typId, rng) {
+    const z = function (seite, konto, betrag) {
+      return { seite: seite, konto: String(konto), bezeichnung: kontoName(konto), betrag: r2(betrag) };
+    };
+    const p = function (arr) { return arr[Math.floor(rng() * arr.length)]; };
+    if (typId === "ob_netto_brutto") {
+      const brutto = p([720, 960, 1200, 1440, 1680, 1800, 2160, 2400, 2880, 3600]);
+      const netto = r2(brutto / 1.2);
+      const ust = r2(brutto - netto);
+      const verkauf = rng() < 0.5;
+      if (verkauf) {
+        return {
+          typId: typId, titel: "Netto / Brutto / USt rückrechnen",
+          text: "Wir verkaufen im Geschäftslokal Handelswaren gegen Barzahlung um insgesamt " + euro(brutto) + " inkl. 20 % USt. Berechnen Sie den Nettobetrag sowie die Umsatzsteuer und verbuchen Sie den Geschäftsfall.",
+          rechenweg: "Netto = " + euro(brutto) + " ÷ 1,2 = " + euro(netto) + " · 20 % USt = " + euro(brutto) + " − " + euro(netto) + " = " + euro(ust) + ".",
+          loesung: [z("Soll", "2700", brutto), z("Haben", "4000", netto), z("Haben", "3500", ust)],
+          punkteStandard: 3
+        };
+      }
+      return {
+        typId: typId, titel: "Netto / Brutto / USt rückrechnen",
+        text: "Wir kaufen Handelswaren gegen Barzahlung um insgesamt " + euro(brutto) + " inkl. 20 % USt. Berechnen Sie den Nettobetrag sowie die Vorsteuer und verbuchen Sie den Einkauf.",
+        rechenweg: "Netto = " + euro(brutto) + " ÷ 1,2 = " + euro(netto) + " · 20 % Vorsteuer = " + euro(brutto) + " − " + euro(netto) + " = " + euro(ust) + ".",
+        loesung: [z("Soll", "5000", netto), z("Soll", "2500", ust), z("Haben", "2700", brutto)],
+        punkteStandard: 3
+      };
+    }
+    if (typId === "ob_rabatt") {
+      const nachtraeglich = rng() < 0.5;
+      if (!nachtraeglich) {
+        const liste = p([1200, 1600, 2000, 2400, 3000, 4000]);
+        const proz = p([10, 15, 20]);
+        const rab = r2(liste * proz / 100);
+        const netto = r2(liste - rab);
+        const ust = r2(netto * 0.2);
+        const brutto = r2(netto + ust);
+        const einkauf = rng() < 0.5;
+        if (einkauf) {
+          return {
+            typId: typId, titel: "Sofortrabatt berechnen",
+            text: "Wir kaufen Handelswaren auf Ziel beim Lieferanten Nadelstrom Elektronik Großhandel GmbH (33010). Der Listenpreis beträgt " + euro(liste) + " netto; wir erhalten " + proz + " % Sofortrabatt (zuzüglich 20 % USt). Berechnen Sie den Rechnungsbetrag und verbuchen Sie den Einkauf.",
+            rechenweg: "Rabatt (" + proz + " %) = " + euro(rab) + " · Netto nach Rabatt = " + euro(netto) + " · + 20 % VSt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+            loesung: [z("Soll", "5000", netto), z("Soll", "2500", ust), z("Haben", "33010", brutto)],
+            punkteStandard: 3
+          };
+        }
+        return {
+          typId: typId, titel: "Sofortrabatt berechnen",
+          text: "Wir verkaufen Handelswaren auf Ziel an unseren Kunden Kammfeder Fitness e.U. (20010). Der Listenpreis beträgt " + euro(liste) + " netto abzüglich " + proz + " % Sofortrabatt (zuzüglich 20 % USt). Berechnen Sie den Rechnungsbetrag und verbuchen Sie den Verkauf.",
+          rechenweg: "Rabatt (" + proz + " %) = " + euro(rab) + " · Netto nach Rabatt = " + euro(netto) + " · + 20 % USt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+          loesung: [z("Soll", "20010", brutto), z("Haben", "4000", netto), z("Haben", "3500", ust)],
+          punkteStandard: 3
+        };
+      }
+      const origBrutto = p([1800, 2400, 3000, 3600, 4800]);
+      const proz = p([10, 15, 20]);
+      const rabBrutto = r2(origBrutto * proz / 100);
+      const rabNetto = r2(rabBrutto / 1.2);
+      const rabUst = r2(rabBrutto - rabNetto);
+      const kunde = rng() < 0.5;
+      if (kunde) {
+        return {
+          typId: typId, titel: "Nachträglicher Rabatt (USt-Korrektur)",
+          text: "Unser Kunde Kammfeder Fitness e.U. (20010) reklamiert leichte Verpackungsmängel bei einer bereits verbuchten Ausgangsrechnung über " + euro(origBrutto) + " inkl. 20 % USt. Wir gewähren nachträglich " + proz + " % Preisnachlass. Berechnen Sie die Gutschrift (Netto + USt-Korrektur) und verbuchen Sie den Nachlass.",
+          rechenweg: "Nachlass brutto = " + euro(origBrutto) + " × " + proz + " % = " + euro(rabBrutto) + " · Netto = " + euro(rabBrutto) + " ÷ 1,2 = " + euro(rabNetto) + " · USt-Korrektur = " + euro(rabUst) + ".",
+          loesung: [z("Soll", "4400", rabNetto), z("Soll", "3500", rabUst), z("Haben", "20010", rabBrutto)],
+          punkteStandard: 4
+        };
+      }
+      return {
+        typId: typId, titel: "Nachträglicher Rabatt (VSt-Korrektur)",
+        text: "Nach unserer Mängelrüge gewährt uns der Lieferant Schallkern Audio GmbH (33020) auf eine bereits verbuchte Eingangsrechnung über " + euro(origBrutto) + " inkl. 20 % USt nachträglich " + proz + " % Preisnachlass. Berechnen Sie Netto und Vorsteuerkorrektur und verbuchen Sie die Gutschrift.",
+        rechenweg: "Nachlass brutto = " + euro(origBrutto) + " × " + proz + " % = " + euro(rabBrutto) + " · Netto = " + euro(rabBrutto) + " ÷ 1,2 = " + euro(rabNetto) + " · VSt-Korrektur = " + euro(rabUst) + ".",
+        loesung: [z("Soll", "33020", rabBrutto), z("Haben", "5000", rabNetto), z("Haben", "2500", rabUst)],
+        punkteStandard: 4
+      };
+    }
+    if (typId === "ob_skonto") {
+      const mehrstufig = rng() < 0.45;
+      const sp = p([2, 3]);
+      const lieferant = rng() < 0.5;
+      if (!mehrstufig) {
+        const brutto = p([1200, 1800, 2400, 3000, 3600, 4800, 6000]);
+        const skBrutto = r2(brutto * sp / 100);
+        const skNetto = r2(skBrutto / 1.2);
+        const skUst = r2(skBrutto - skNetto);
+        const ueberw = r2(brutto - skBrutto);
+        if (lieferant) {
+          return {
+            typId: typId, titel: "Lieferantenskonto inkl. VSt-Korrektur",
+            text: "Wir begleichen eine offene Eingangsrechnung über " + euro(brutto) + " (inkl. 20 % USt) an Nadelstrom Elektronik Großhandel GmbH (33010) per Banküberweisung unter Abzug von " + sp + " % Skonto. Berechnen Sie Überweisungsbetrag, Skonto netto sowie die Vorsteuerkorrektur und verbuchen Sie die Zahlung.",
+            rechenweg: "Skonto brutto (" + sp + " %) = " + euro(skBrutto) + " · Überweisung = " + euro(ueberw) + " · Skonto netto = " + euro(skBrutto) + " ÷ 1,2 = " + euro(skNetto) + " · VSt-Korrektur = " + euro(skUst) + ".",
+            loesung: [z("Soll", "33010", brutto), z("Haben", "2800", ueberw), z("Haben", "5880", skNetto), z("Haben", "2500", skUst)],
+            punkteStandard: 4
+          };
+        }
+        return {
+          typId: typId, titel: "Kundenskonto inkl. USt-Korrektur",
+          text: "Unser Kunde Kammfeder Fitness e.U. (20010) begleicht eine offene Ausgangsrechnung über " + euro(brutto) + " (inkl. 20 % USt) per Banküberweisung abzüglich " + sp + " % Skonto. Berechnen Sie Bankeingang, Skonto netto sowie die Umsatzsteuerkorrektur und verbuchen Sie den Zahlungseingang.",
+          rechenweg: "Skonto brutto (" + sp + " %) = " + euro(skBrutto) + " · Bankeingang = " + euro(ueberw) + " · Skonto netto = " + euro(skBrutto) + " ÷ 1,2 = " + euro(skNetto) + " · USt-Korrektur = " + euro(skUst) + ".",
+          loesung: [z("Soll", "2800", ueberw), z("Soll", "4410", skNetto), z("Soll", "3500", skUst), z("Haben", "20010", brutto)],
+          punkteStandard: 4
+        };
+      }
+      const origBrutto = p([2400, 3600, 4800, 6000]);
+      const gutschrift = origBrutto >= 3600 ? 1200 : 600;
+      const offen = r2(origBrutto - gutschrift);
+      const skBrutto = r2(offen * sp / 100);
+      const skNetto = r2(skBrutto / 1.2);
+      const skUst = r2(skBrutto - skNetto);
+      const ueberw = r2(offen - skBrutto);
+      if (lieferant) {
+        return {
+          typId: typId, titel: "Skonto nach Rücksendung (mehrstufig)",
+          text: "Eine Eingangsrechnung von Schallkern Audio GmbH (33020) lautete ursprünglich auf " + euro(origBrutto) + " (inkl. 20 % USt). Eine Rücksendung über " + euro(gutschrift) + " brutto wurde bereits verbucht. Wir überweisen nun den offenen Restbetrag per Bank unter Abzug von " + sp + " % Skonto. Berechnen Sie Restschuld, Skonto (netto + VSt-Korrektur) und Überweisungsbetrag und verbuchen Sie die Zahlung.",
+          rechenweg: "Offener Rest = " + euro(origBrutto) + " − " + euro(gutschrift) + " = " + euro(offen) + " · Skonto brutto (" + sp + " %) = " + euro(skBrutto) + " · Überweisung = " + euro(ueberw) + " · Skonto netto = " + euro(skNetto) + " · VSt-Korrektur = " + euro(skUst) + ".",
+          loesung: [z("Soll", "33020", offen), z("Haben", "2800", ueberw), z("Haben", "5880", skNetto), z("Haben", "2500", skUst)],
+          punkteStandard: 5
+        };
+      }
+      return {
+        typId: typId, titel: "Skonto nach Gutschrift (mehrstufig)",
+        text: "Eine Ausgangsrechnung an Innquell Möbelmanufaktur GmbH (20030) lautete ursprünglich auf " + euro(origBrutto) + " (inkl. 20 % USt); eine Gutschrift über " + euro(gutschrift) + " brutto wurde bereits verbucht. Der Kunde überweist nun den offenen Restbetrag per Bank abzüglich " + sp + " % Skonto. Berechnen Sie Restforderung, Skonto (netto + USt-Korrektur) und Bankeingang und verbuchen Sie den Zahlungseingang.",
+        rechenweg: "Offener Rest = " + euro(origBrutto) + " − " + euro(gutschrift) + " = " + euro(offen) + " · Skonto brutto (" + sp + " %) = " + euro(skBrutto) + " · Bankeingang = " + euro(ueberw) + " · Skonto netto = " + euro(skNetto) + " · USt-Korrektur = " + euro(skUst) + ".",
+        loesung: [z("Soll", "2800", ueberw), z("Soll", "4410", skNetto), z("Soll", "3500", skUst), z("Haben", "20030", offen)],
+        punkteStandard: 5
+      };
+    }
+    if (typId === "ob_transport") {
+      const anz = p([4, 5, 6, 8, 10]);
+      const satz = p([25, 30, 35, 40, 45]);
+      const grund = p([40, 50, 60, 80]);
+      const netto = r2(anz * satz + grund);
+      const ust = r2(netto * 0.2);
+      const brutto = r2(netto + ust);
+      const bezug = rng() < 0.5;
+      if (bezug) {
+        return {
+          typId: typId, titel: "Bezugskosten berechnen",
+          text: "Die Spedition Tauernlogistik Spedition GmbH (33030) verrechnet uns auf Ziel die Zustellung eingekaufter Handelswaren: " + anz + " Paletten à " + euro(satz) + " netto plus " + euro(grund) + " Grundpauschale netto, zuzüglich 20 % USt. Berechnen Sie Netto, Vorsteuer und Rechnungsbetrag und verbuchen Sie die Bezugskosten.",
+          rechenweg: "Netto = " + anz + " × " + euro(satz) + " + " + euro(grund) + " = " + euro(netto) + " · + 20 % VSt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+          loesung: [z("Soll", "5000", netto), z("Soll", "2500", ust), z("Haben", "33030", brutto)],
+          punkteStandard: 3
+        };
+      }
+      return {
+        typId: typId, titel: "Ausgangsfracht berechnen",
+        text: "Die Spedition Wachaustern Transport AG (33040) verrechnet uns auf Ziel den Versand von Handelswaren an einen Kunden: " + anz + " Paletten à " + euro(satz) + " netto plus " + euro(grund) + " Abholpauschale netto, zuzüglich 20 % USt. Berechnen Sie Netto, Vorsteuer und Rechnungsbetrag und verbuchen Sie die Ausgangsfracht.",
+        rechenweg: "Netto = " + anz + " × " + euro(satz) + " + " + euro(grund) + " = " + euro(netto) + " · + 20 % VSt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+        loesung: [z("Soll", "7300", netto), z("Soll", "2500", ust), z("Haben", "33040", brutto)],
+        punkteStandard: 3
+      };
+    }
+    if (typId === "ob_verzug") {
+      const kap = p([2400, 3600, 4800, 6000, 7200, 9000]);
+      const zs = p([6, 8, 9]);
+      const tage = p([30, 45, 60, 90]);
+      const mahn = p([15, 20, 25, 30]);
+      const zinsen = r2(kap * zs * tage / 36000);
+      const ges = r2(zinsen + mahn);
+      const wirMahnen = rng() < 0.5;
+      if (wirMahnen) {
+        return {
+          typId: typId, titel: "Verzugszinsen & Mahnspesen",
+          text: "Unser Kunde Atemweide Yoga & Pilates e.U. (20020) ist mit einer Rechnung über " + euro(kap) + " seit " + tage + " Tagen im Zahlungsverzug. Wir senden eine Mahnung und verrechnen " + zs + " % p. a. Verzugszinsen (360-Tage-Methode) sowie " + euro(mahn) + " Mahnspesen. Berechnen Sie die Verzugszinsen und den gesamten Mahnbetrag und verbuchen Sie die Mahnung.",
+          rechenweg: "Zinsen = " + euro(kap) + " × " + zs + " % × " + tage + " / 360 = " + euro(zinsen) + " · + Mahnspesen " + euro(mahn) + " = " + euro(ges) + " (keine USt).",
+          loesung: [z("Soll", "20020", ges), z("Haben", "8055", zinsen), z("Haben", "4890", mahn)],
+          punkteStandard: 4
+        };
+      }
+      return {
+        typId: typId, titel: "Verzugszinsen & Mahnspesen",
+        text: "Der Lieferant Nadelstrom Elektronik Großhandel GmbH (33010) mahnt eine seit " + tage + " Tagen überfällige Rechnung über " + euro(kap) + " und verrechnet " + zs + " % p. a. Verzugszinsen (360-Tage-Methode) sowie " + euro(mahn) + " Mahnspesen. Berechnen Sie Verzugszinsen und Gesamtbetrag und verbuchen Sie die Mahnung.",
+        rechenweg: "Zinsen = " + euro(kap) + " × " + zs + " % × " + tage + " / 360 = " + euro(zinsen) + " · + Mahnspesen " + euro(mahn) + " = " + euro(ges) + " (keine USt).",
+        loesung: [z("Soll", "8320", zinsen), z("Soll", "8321", mahn), z("Haben", "33010", ges)],
+        punkteStandard: 4
+      };
+    }
+    if (typId === "ob_privat") {
+      const pkw = rng() < 0.5;
+      if (pkw) {
+        const kosten = p([3600, 4200, 4800, 5400, 6000]);
+        const proz = p([20, 25, 30]);
+        const anteil = r2(kosten * proz / 100);
+        return {
+          typId: typId, titel: "Pkw-Privatanteil berechnen",
+          text: "Im Geschäftsjahr fielen für den betrieblichen Firmen-Pkw insgesamt " + euro(kosten) + " an Pkw-Betriebsaufwand an. Laut Fahrtenbuch beträgt der Privatanteil des Unternehmers " + proz + " %. Berechnen Sie den Privatanteil und verbuchen Sie die Privatentnahme am Jahresende (ohne USt).",
+          rechenweg: "Privatanteil = " + euro(kosten) + " × " + proz + " % = " + euro(anteil) + " (kein USt-Ausweis beim Pkw).",
+          loesung: [z("Soll", "9600", anteil), z("Haben", "7320", anteil)],
+          punkteStandard: 3
+        };
+      }
+      const stk = p([3, 4, 5, 6, 8]);
+      const ep = p([40, 50, 60, 75, 80]);
+      const netto = r2(stk * ep);
+      const ust = r2(netto * 0.2);
+      const brutto = r2(netto + ust);
+      return {
+        typId: typId, titel: "Waren-Eigenverbrauch berechnen",
+        text: "Die Unternehmerin entnimmt für private Zwecke " + stk + " Stück Handelswaren aus dem Lager (Einstandspreis " + euro(ep) + " netto je Stück, 20 % USt). Berechnen Sie Netto, Umsatzsteuer und Bruttoentnahme und verbuchen Sie den Eigenverbrauch.",
+        rechenweg: "Netto = " + stk + " × " + euro(ep) + " = " + euro(netto) + " · + 20 % USt = " + euro(ust) + " · Brutto = " + euro(brutto) + ".",
+        loesung: [z("Soll", "9600", brutto), z("Haben", "4900", netto), z("Haben", "3500", ust)],
+        punkteStandard: 3
+      };
+    }
+    if (typId === "ob_afa") {
+      const anl = p([
+        { kto: "0400", name: "eine Produktionsmaschine", aw: [12000, 16000, 20000, 24000], nd: 8 },
+        { kto: "0620", name: "ein neues EDV-Kassensystem", aw: [2400, 3600, 4800, 6000], nd: 4 },
+        { kto: "0660", name: "eine neue Laden- und Büroeinrichtung", aw: [8000, 10000, 12000, 16000], nd: 10 },
+        { kto: "0630", name: "einen Firmen-Kombi", aw: [24000, 32000, 40000], nd: 8 }
+      ]);
+      const aw = p(anl.aw);
+      const nd = anl.nd;
+      const halb = rng() < 0.5;
+      const inb = halb ? p(["18.07.2026", "14.09.2026", "06.10.2026"]) : p(["12.02.2026", "20.04.2026", "15.05.2025"]);
+      const jahresAfa = r2(aw / nd);
+      const afa = halb ? r2(jahresAfa / 2) : jahresAfa;
+      const bw = r2(aw - afa);
+      return {
+        typId: typId, titel: halb ? "Halbjahres-AfA berechnen" : "Jahres-AfA berechnen",
+        text: "Unser Betrieb hat " + anl.name + " um " + euro(aw) + " netto angeschafft und am " + inb + " in Betrieb genommen (betriebsgewöhnliche Nutzungsdauer: " + nd + " Jahre, lineare Abschreibung). Berechnen Sie die planmäßige Abschreibung für das Geschäftsjahr 2026 und verbuchen Sie die AfA am 31.12.2026.",
+        rechenweg: "Jahres-AfA = " + euro(aw) + " ÷ " + nd + " Jahre = " + euro(jahresAfa) + (halb ? (" · Inbetriebnahme im 2. Halbjahr → Halbjahres-AfA = " + euro(afa) + " · Buchwert 31.12.2026 = " + euro(bw) + ".") : (" · Ganzjahres-AfA = " + euro(afa) + ".")),
+        loesung: [z("Soll", "7010", afa), z("Haben", anl.kto, afa)],
+        punkteStandard: halb ? 4 : 3
+      };
+    }
+    // ob_bestand
+    const mat = p([
+      { name: "Verpackungsmaterial", vorrat: "1340", aufw: "5340" },
+      { name: "Büromaterial", vorrat: "1390", aufw: "7600" },
+      { name: "Heizöl", vorrat: "1360", aufw: "7240" },
+      { name: "Reinigungsmaterial", vorrat: "1370", aufw: "5450" }
+    ]);
+    const ab = p([800, 1200, 1500, 1800, 2200, 2500]);
+    const diff = p([150, 240, 320, 400, 480, 600]);
+    const mehrung = rng() < 0.5;
+    const eb = mehrung ? r2(ab + diff) : r2(ab - diff);
+    return {
+      typId: typId, titel: "Bestandsveränderung (Inventur)",
+      text: "Laut Buchhaltung beträgt der Anfangsbestand an " + mat.name + " " + euro(ab) + ". Die Inventur am 31.12. ergibt einen Endbestand von " + euro(eb) + ". Berechnen Sie die Bestandsveränderung und verbuchen Sie die Abschlussbuchung.",
+      rechenweg: "Endbestand " + euro(eb) + " − Anfangsbestand " + euro(ab) + " = " + (mehrung ? "+" : "−") + euro(diff) + " (" + (mehrung ? "Bestandsmehrung → Vorrat im Soll" : "Bestandsminderung → Aufwand im Soll") + ").",
+      loesung: mehrung
+        ? [z("Soll", mat.vorrat, diff), z("Haben", mat.aufw, diff)]
+        : [z("Soll", mat.aufw, diff), z("Haben", mat.vorrat, diff)],
+      punkteStandard: 3
+    };
+  }
+
+  function ohneBelegErzeugen(opts) {
+    opts = opts || {};
+    const auswahl = (opts.themen || []).filter(function (t) { return t && t.n > 0; });
+    if (!auswahl.length) return [];
+    const rng = mulberry(Number(opts.seed) || 4242);
+    const modus = opts.punkteModus === "frei" ? "frei" : "punkte";
+    const out = [];
+    auswahl.forEach(function (t) {
+      for (let i = 0; i < t.n; i++) {
+        const f = ohneBelegFallErzeugen(t.id, rng);
+        f.punkteVergeben = modus === "frei" ? null : f.punkteStandard;
+        out.push(f);
+      }
+    });
+    return out;
+  }
+
   global.BEMA = {
     r2: r2, cents: cents, euro: euro, kontoName: kontoName,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
     hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH,
     punkteDesFalls: punkteDesFalls, fragenDerEinheit: fragenDerEinheit,
+    OHNE_BELEG_THEMEN: OHNE_BELEG_THEMEN, ohneBelegErzeugen: ohneBelegErzeugen,
     denkfragenFuerAufgabe: denkfragenFuerAufgabe, belegtypDerAufgabe: belegtypDerAufgabe,
     typenOhneDenkfragen: typenOhneDenkfragen, aufgabenOhneDenkfragen: aufgabenOhneDenkfragen, aufgabenMitLeererStufe: aufgabenMitLeererStufe, hatDenkfragenBlock: hatDenkfragenBlock, denkfragePasst: denkfragePasst, typIdFuerDenkfragen: typIdFuerDenkfragen,
     lueckenListe: lueckenListe, registriereQr: registriereQr,
