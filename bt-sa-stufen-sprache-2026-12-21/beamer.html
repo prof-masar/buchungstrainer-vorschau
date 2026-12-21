@@ -8615,7 +8615,7 @@ function renderDigitalePruefung() {
     if (!l.length) return "";
     return '<div class="sa-stufe"><h3>' + esc(st.titel) + '</h3>' + l.map(t => {
       const cnt = cfg.n[t.id] || 0;
-      return '<div class="sa-zeile' + (cnt > 0 ? ' an' : '') + '" data-dp-t="' + esc(t.id) + '" role="button" tabindex="0" aria-pressed="' + (cnt > 0 ? 'true' : 'false') + '">' +
+      return '<div class="sa-zeile' + (cnt > 0 ? ' sa-aktiv' : '') + '" data-dp-t="' + esc(t.id) + '" role="button" tabindex="0" aria-pressed="' + (cnt > 0 ? 'true' : 'false') + '">' +
         '<span class="sa-name">' + esc(t.titel) + '</span>' +
         '<span class="sa-schritt"' + (cnt > 0 ? '' : ' hidden') + '><button type="button" class="sa-b sa-minus" data-dp-d="-1" aria-label="Weniger">−</button><output class="sa-n">' + cnt + '</output><button type="button" class="sa-b sa-plus" data-dp-d="1" aria-label="Mehr">+</button></span></div>';
     }).join("") + '</div>';
@@ -8708,7 +8708,7 @@ function renderDigitalePruefung() {
       : (belegN + " Belege · " + (cfg.obCount || 0) + " ohne Beleg · " + (cfg.theorie || 0) + " Theorie (" + total + " Aufgaben)");
     document.querySelectorAll("#dp-karte .sa-zeile[data-dp-t]").forEach(row => {
       const id = row.dataset.dpT, c = cfg.n[id] || 0;
-      row.classList.toggle("an", c > 0);
+      row.classList.toggle("sa-aktiv", c > 0);
       row.setAttribute("aria-pressed", c > 0 ? "true" : "false");
       const sc = row.querySelector(".sa-schritt");
       if (sc) sc.hidden = c === 0;
@@ -8746,6 +8746,9 @@ function renderDigitalePruefung() {
         if (neu === 0) delete cfg.n[id]; else cfg.n[id] = neu;
       } else if ((cfg.n[id] || 0) === 0) {
         cfg.n[id] = 1;
+      } else {
+        delete cfg.n[id];
+        if (row.blur) row.blur();
       }
       dpSync();
     };
