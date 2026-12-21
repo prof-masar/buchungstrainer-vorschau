@@ -189,6 +189,75 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
   function typBrauchtHandel(id) { return typIstHandelsware(id); }
   var WIR_HANDEL = "Ohmreich Elektrofachhandel GmbH, Elektronikhandel";
+
+  const UNTERNEHMEN_PROFILE = {
+    "Ohmreich Elektrofachhandel GmbH": {
+      wir: "Ohmreich Elektrofachhandel GmbH, Elektronikhandel",
+      name: "Ohmreich Elektrofachhandel GmbH",
+      ort: "Wien",
+      branche: "Elektronikhandel",
+      einzelunternehmen: false,
+      farbe: "#0f5c63",
+      einfach: "Sie arbeiten in der Buchhaltung der Ohmreich Elektrofachhandel GmbH in Wien. Das Unternehmen handelt mit Elektronik- und Haushaltsgeräten.",
+      fach: "Sie führen die laufende Buchhaltung der Ohmreich Elektrofachhandel GmbH (Wien), einem Fachhandelsunternehmen für Elektronik- und Haushaltsgeräte."
+    },
+    "Gipfelgriff Sport e.U.": {
+      wir: "Gipfelgriff Sport e.U., Outdoor-Sporthandel",
+      name: "Gipfelgriff Sport e.U.",
+      ort: "Wien",
+      branche: "Outdoor-Sporthandel",
+      einzelunternehmen: true,
+      farbe: "#1b5e20",
+      einfach: "Sie arbeiten in der Buchhaltung der Gipfelgriff Sport e.U. in Wien. Das Unternehmen handelt mit Outdoor- und Fitnessausrüstung.",
+      fach: "Sie führen die laufende Buchhaltung der Gipfelgriff Sport e.U. (Wien), einem Einzelunternehmen im Outdoor- und Sportfachhandel."
+    },
+    "Innquell Möbelmanufaktur GmbH": {
+      wir: "Innquell Möbelmanufaktur GmbH, Möbel (Massivholzmöbel)",
+      name: "Innquell Möbelmanufaktur GmbH",
+      ort: "Ried im Innkreis",
+      branche: "Möbel (Massivholzmöbel)",
+      einzelunternehmen: false,
+      farbe: "#7b4b2a",
+      einfach: "Sie arbeiten in der Buchhaltung der Innquell Möbelmanufaktur GmbH in Ried im Innkreis. Das Unternehmen erzeugt und verkauft Massivholzmöbel.",
+      fach: "Sie führen die laufende Buchhaltung der Innquell Möbelmanufaktur GmbH (Ried im Innkreis), einem Produktions- und Handelsbetrieb für Massivholzmöbel."
+    }
+  };
+  function unternehmenInfo(wirStr, sprache) {
+    const s = String(wirStr || "");
+    const key = Object.keys(UNTERNEHMEN_PROFILE).find(function (k) { return s.indexOf(k) >= 0; }) || "Ohmreich Elektrofachhandel GmbH";
+    const p = UNTERNEHMEN_PROFILE[key];
+    return {
+      wir: p.wir, name: p.name, ort: p.ort, branche: p.branche,
+      einzelunternehmen: p.einzelunternehmen, farbe: p.farbe,
+      beschreibung: sprache === "fach" ? p.fach : p.einfach
+    };
+  }
+  function waehlePassendesUnternehmen(typIds, obIds, bevorzugt, rng) {
+    const ids = typIds || [];
+    const oids = obIds || [];
+    const brauchtElektronik = ids.some(typIstHandelsware);
+    const brauchtEU = ids.indexOf("E2_eigenverbrauch") >= 0 || oids.indexOf("ob_privat") >= 0;
+    if (brauchtElektronik && brauchtEU) {
+      return { wir: UNTERNEHMEN_PROFILE["Ohmreich Elektrofachhandel GmbH"].wir, zweitesWir: UNTERNEHMEN_PROFILE["Gipfelgriff Sport e.U."].wir };
+    }
+    if (brauchtEU) {
+      return { wir: UNTERNEHMEN_PROFILE["Gipfelgriff Sport e.U."].wir, zweitesWir: null };
+    }
+    if (brauchtElektronik) {
+      return { wir: UNTERNEHMEN_PROFILE["Ohmreich Elektrofachhandel GmbH"].wir, zweitesWir: null };
+    }
+    if (bevorzugt && UNTERNEHMEN_PROFILE[bevorzugt]) {
+      return { wir: UNTERNEHMEN_PROFILE[bevorzugt].wir, zweitesWir: null };
+    }
+    if (bevorzugt) {
+      const k = Object.keys(UNTERNEHMEN_PROFILE).find(function (n) { return String(bevorzugt).indexOf(n) >= 0; });
+      if (k) return { wir: UNTERNEHMEN_PROFILE[k].wir, zweitesWir: null };
+    }
+    const keys = Object.keys(UNTERNEHMEN_PROFILE);
+    const k = rng ? pick(rng, keys) : keys[0];
+    return { wir: UNTERNEHMEN_PROFILE[k].wir, zweitesWir: null };
+  }
+
   function wirAnpassenAnTyp(typId, wirStr) {
     if (typIstHandelsware(typId)) return WIR_HANDEL;
     const b = brancheKey(wirStr);
@@ -212,7 +281,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const erlaubte = {
       elektronik: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
       outdoor: ["33030", "33040", "33080", "33090", "20010", "20020", "20030"],
-      moebel: ["33030", "33040", "33080", "33090", "20010", "20020", "20030"],
+      moebel: ["33030", "33040", "33080", "33090", "20010", "20020"],
       gastro: ["33050"]
     }[b] || ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"];
     const set = new Set(erlaubte);
@@ -3018,8 +3087,19 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     function row(seite, konto, betrag) {
       return { seite: seite, konto: String(konto), bezeichnung: kontoName(konto), betrag: r2(betrag) };
     }
-    const kunde = pick(rng, [{ k: "20010", n: "Kammfeder Fitness e.U." }, { k: "20020", n: "Atemweide Yoga & Pilates e.U." }, { k: "20030", n: "Donau-Bistro GmbH" }]);
-    const lief = pick(rng, [{ k: "33010", n: "Alpenblick Großhandel GmbH" }, { k: "33020", n: "Wienerwald Import KG" }, { k: "33030", n: "TechnoSüd Handels GmbH" }]);
+    const eigenName = String((opts.wir && (opts.wir.name || opts.wir)) || "");
+    const kundenPool = [
+      { k: "20010", n: kontoName("20010") || "Kammfeder Fitness e.U." },
+      { k: "20020", n: kontoName("20020") || "Atemweide Yoga & Pilates e.U." },
+      { k: "20030", n: kontoName("20030") || "Innquell Möbelmanufaktur GmbH" }
+    ].filter(function (x) { return !eigenName || eigenName.indexOf(x.n) < 0; });
+    const liefPool = [
+      { k: "33010", n: kontoName("33010") || "Nadelstrom Elektronik Großhandel GmbH" },
+      { k: "33020", n: kontoName("33020") || "Schallkern Audio GmbH" },
+      { k: "33030", n: kontoName("33030") || "Tauernlogistik Spedition GmbH" }
+    ].filter(function (x) { return !eigenName || eigenName.indexOf(x.n) < 0; });
+    const kunde = pick(rng, kundenPool.length ? kundenPool : [{ k: "20010", n: "Kammfeder Fitness e.U." }]);
+    const lief = pick(rng, liefPool.length ? liefPool : [{ k: "33010", n: "Nadelstrom Elektronik Großhandel GmbH" }]);
 
     if (typId === "ob_netto_brutto") {
       const brutto = stufe === "leicht"
@@ -3371,7 +3451,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const out = [];
     auswahl.forEach(function (t) {
       for (let i = 0; i < t.n; i++) {
-        const f = ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr });
+        const f = ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr, wir: opts.wir });
         f.punkteVergeben = modus === "frei" ? null : f.punkteStandard;
         f.punkte = f.punkteVergeben;
         f.schwierigkeit = stufe;
@@ -3388,7 +3468,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
     hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH,
     punkteDesFalls: punkteDesFalls, fragenDerEinheit: fragenDerEinheit,
-    OHNE_BELEG_THEMEN: OHNE_BELEG_THEMEN, ohneBelegErzeugen: ohneBelegErzeugen,
+    OHNE_BELEG_THEMEN: OHNE_BELEG_THEMEN, ohneBelegErzeugen: ohneBelegErzeugen, UNTERNEHMEN_PROFILE: UNTERNEHMEN_PROFILE, unternehmenInfo: unternehmenInfo, waehlePassendesUnternehmen: waehlePassendesUnternehmen,
     denkfragenFuerAufgabe: denkfragenFuerAufgabe, belegtypDerAufgabe: belegtypDerAufgabe,
     typenOhneDenkfragen: typenOhneDenkfragen, aufgabenOhneDenkfragen: aufgabenOhneDenkfragen, aufgabenMitLeererStufe: aufgabenMitLeererStufe, hatDenkfragenBlock: hatDenkfragenBlock, denkfragePasst: denkfragePasst, typIdFuerDenkfragen: typIdFuerDenkfragen,
     lueckenListe: lueckenListe, registriereQr: registriereQr,
