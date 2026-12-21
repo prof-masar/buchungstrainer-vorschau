@@ -42,6 +42,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (/Elektronik|Ohmreich/i.test(s)) return "elektronik";
     if (/Outdoor|Sport|Gipfelgriff/i.test(s)) return "outdoor";
     if (/Möbel|Innquell|Wohnen/i.test(s)) return "moebel";
+    if (/Büro|Papier|Federwerk/i.test(s)) return "buero";
+    if (/Feinkost|Lebensmittel|Kornblatt/i.test(s)) return "feinkost";
     if (/Kaffee|Café|Restaurant|Konditorei/i.test(s)) return "gastro";
     return "elektronik";
   }
@@ -66,7 +68,16 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       "7600": ["Kassenrollen Thermopapier 80 mm", "Kopierpapier A4, 500 Blatt", "Ordner A4, breit", "Kugelschreiber blau"],
       "33050": ["Kassenrollen Thermopapier 80 mm", "Kopierpapier A4, 500 Blatt", "Produktkartons 25 × 25 cm", "Papiertragtaschen"]
     },
-    buero: ["Kopierpapier A4, 500 Blatt", "Ordner A4, breit", "Kugelschreiber blau", "Kassenrollen Thermopapier 80 mm"]
+    buero: {
+      verkauf: ["Kopierpapier A4, 500 Blatt", "Ordner A4, breit", "Tischrechner Solar 12-stellig", "Aktenvernichter P-4", "Etikettendrucker Kompakt"],
+      "33010": ["Tischrechner Solar 12-stellig", "Aktenvernichter P-4", "Etikettendrucker Kompakt", "Kopierpapier A4, 500 Blatt"],
+      "33020": ["Ordner A4, breit", "Kugelschreiber blau", "Kopierpapier A4, 500 Blatt"]
+    },
+    feinkost: {
+      verkauf: ["Olivenöl nativ extra 500 ml", "Bergkäse gereift 1 kg", "Honig Blütenlese 500 g", "Kaffeebohnen Röstung Wien 1 kg", "Karaffe Kristallglas 1 l"],
+      "33010": ["Olivenöl nativ extra 500 ml", "Kaffeebohnen Röstung Wien 1 kg", "Karaffe Kristallglas 1 l"],
+      "33020": ["Bergkäse gereift 1 kg", "Honig Blütenlese 500 g", "Olivenöl nativ extra 500 ml"]
+    }
   };
 
   const PREIS_ART_FALLBACK = {
@@ -87,6 +98,14 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     "Glasreiniger 1 l": [1, 8],
     "Heizöl extra leicht im Tank, Liter": [0.8, 1.8],
     "Buchenholz-Scheiter für die Betriebslokal-Heizung, Raummeter": [40, 120],
+    "Tischrechner Solar 12-stellig": [12, 45],
+    "Aktenvernichter P-4": [65, 220],
+    "Etikettendrucker Kompakt": [45, 160],
+    "Olivenöl nativ extra 500 ml": [8, 28],
+    "Bergkäse gereift 1 kg": [14, 38],
+    "Honig Blütenlese 500 g": [6, 22],
+    "Kaffeebohnen Röstung Wien 1 kg": [16, 42],
+    "Karaffe Kristallglas 1 l": [18, 65],
     "Esstisch Massivholz": [400, 2500],
     "Stuhl Eiche": [80, 400],
     "Sideboard Wildeiche": [300, 2000],
@@ -190,75 +209,133 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   function typBrauchtHandel(id) { return typIstHandelsware(id); }
   var WIR_HANDEL = "Ohmreich Elektrofachhandel GmbH, Elektronikhandel";
 
+
   const UNTERNEHMEN_PROFILE = {
     "Ohmreich Elektrofachhandel GmbH": {
       wir: "Ohmreich Elektrofachhandel GmbH, Elektronikhandel",
       name: "Ohmreich Elektrofachhandel GmbH",
+      euName: "Ohmreich Elektrofachhandel e.U.",
       ort: "Wien",
+      adresse: "Wagramer Straße 188, 1220 Wien",
+      uid: "ATU90800019",
       branche: "Elektronikhandel",
       einzelunternehmen: false,
       farbe: "#0f5c63",
-      einfach: "Sie arbeiten in der Buchhaltung der Ohmreich Elektrofachhandel GmbH in Wien. Das Unternehmen handelt mit Elektronik- und Haushaltsgeräten.",
-      fach: "Sie führen die laufende Buchhaltung der Ohmreich Elektrofachhandel GmbH (Wien), einem Fachhandelsunternehmen für Elektronik- und Haushaltsgeräte."
+      einfach: "Sie arbeiten in der Buchhaltung der {NAME} in Wien. Das Unternehmen handelt mit Elektronik- und Haushaltsgeräten.",
+      fach: "Sie führen die laufende Buchhaltung der {NAME} (Wien), einem Fachhandelsunternehmen für Elektronik- und Haushaltsgeräte."
     },
     "Gipfelgriff Sport e.U.": {
       wir: "Gipfelgriff Sport e.U., Outdoor-Sporthandel",
       name: "Gipfelgriff Sport e.U.",
+      euName: "Gipfelgriff Sport e.U.",
       ort: "Wien",
+      adresse: "Hernalser Hauptstraße 97, 1170 Wien",
+      uid: "ATU90800028",
       branche: "Outdoor-Sporthandel",
       einzelunternehmen: true,
       farbe: "#1b5e20",
-      einfach: "Sie arbeiten in der Buchhaltung der Gipfelgriff Sport e.U. in Wien. Das Unternehmen handelt mit Outdoor- und Fitnessausrüstung.",
-      fach: "Sie führen die laufende Buchhaltung der Gipfelgriff Sport e.U. (Wien), einem Einzelunternehmen im Outdoor- und Sportfachhandel."
+      einfach: "Sie arbeiten in der Buchhaltung der {NAME} in Wien. Das Unternehmen handelt mit Outdoor- und Fitnessausrüstung.",
+      fach: "Sie führen die laufende Buchhaltung der {NAME} (Wien), einem Einzelunternehmen im Outdoor- und Sportfachhandel."
     },
     "Innquell Möbelmanufaktur GmbH": {
       wir: "Innquell Möbelmanufaktur GmbH, Möbel (Massivholzmöbel)",
       name: "Innquell Möbelmanufaktur GmbH",
+      euName: "Innquell Wohnstudio e.U.",
       ort: "Ried im Innkreis",
+      adresse: "Innstraße 27, 4910 Ried im Innkreis",
+      uid: "ATU90800037",
       branche: "Möbel (Massivholzmöbel)",
       einzelunternehmen: false,
       farbe: "#7b4b2a",
-      einfach: "Sie arbeiten in der Buchhaltung der Innquell Möbelmanufaktur GmbH in Ried im Innkreis. Das Unternehmen erzeugt und verkauft Massivholzmöbel.",
-      fach: "Sie führen die laufende Buchhaltung der Innquell Möbelmanufaktur GmbH (Ried im Innkreis), einem Produktions- und Handelsbetrieb für Massivholzmöbel."
+      einfach: "Sie arbeiten in der Buchhaltung der {NAME} in Ried im Innkreis. Das Unternehmen erzeugt und verkauft Massivholzmöbel.",
+      fach: "Sie führen die laufende Buchhaltung der {NAME} (Ried im Innkreis), einem Produktions- und Handelsbetrieb für Massivholzmöbel."
+    },
+    "Federwerk Büro & Papier e.U.": {
+      wir: "Federwerk Büro & Papier e.U., Büro- und Papierhandel",
+      name: "Federwerk Büro & Papier e.U.",
+      euName: "Federwerk Büro & Papier e.U.",
+      ort: "Linz",
+      adresse: "Landstraße 42, 4020 Linz",
+      uid: "ATU90800046",
+      branche: "Büro- & Papierhandel",
+      einzelunternehmen: true,
+      farbe: "#1d4e89",
+      einfach: "Sie arbeiten in der Buchhaltung der {NAME} in Linz. Das Unternehmen handelt mit Schreibwaren, Papier und Bürotechnik.",
+      fach: "Sie führen die laufende Buchhaltung der {NAME} (Linz), einem Einzelunternehmen im Büro- und Papierfachhandel."
+    },
+    "Kornblatt Feinkost e.U.": {
+      wir: "Kornblatt Feinkost e.U., Feinkost- und Lebensmittelhandel",
+      name: "Kornblatt Feinkost e.U.",
+      euName: "Kornblatt Feinkost e.U.",
+      ort: "Salzburg",
+      adresse: "Getreidegasse 38, 5020 Salzburg",
+      uid: "ATU90800055",
+      branche: "Feinkost- & Lebensmittelhandel",
+      einzelunternehmen: true,
+      farbe: "#8c4a1c",
+      einfach: "Sie arbeiten in der Buchhaltung der {NAME} in Salzburg. Das Unternehmen handelt mit regionalen Lebensmitteln und Feinkost.",
+      fach: "Sie führen die laufende Buchhaltung der {NAME} (Salzburg), einem Einzelunternehmen im Feinkost- und Lebensmittelhandel."
     }
   };
-  function unternehmenInfo(wirStr, sprache) {
+  function unternehmenInfo(wirStr, sprache, opts) {
+    opts = opts || {};
     const s = String(wirStr || "");
-    const key = Object.keys(UNTERNEHMEN_PROFILE).find(function (k) { return s.indexOf(k) >= 0; }) || "Ohmreich Elektrofachhandel GmbH";
+    const key = Object.keys(UNTERNEHMEN_PROFILE).find(function (k) {
+      const p = UNTERNEHMEN_PROFILE[k];
+      return s.indexOf(k) >= 0 || (p.euName && s.indexOf(p.euName) >= 0);
+    }) || "Ohmreich Elektrofachhandel GmbH";
     const p = UNTERNEHMEN_PROFILE[key];
+    const alsEU = !!(opts.alsEU || /e.U./.test(s));
+    const aktName = alsEU ? (p.euName || p.name) : p.name;
+    const vorlage = sprache === "fach" ? p.fach : p.einfach;
     return {
-      wir: p.wir, name: p.name, ort: p.ort, branche: p.branche,
-      einzelunternehmen: p.einzelunternehmen, farbe: p.farbe,
-      beschreibung: sprache === "fach" ? p.fach : p.einfach
+      basisName: p.name,
+      wir: aktName + ", " + p.branche,
+      name: aktName,
+      ort: p.ort,
+      adresse: p.adresse,
+      uid: p.uid,
+      branche: p.branche,
+      einzelunternehmen: alsEU || p.einzelunternehmen,
+      umgestelltAufEU: alsEU && !p.einzelunternehmen,
+      farbe: p.farbe,
+      beschreibung: vorlage.replace("{NAME}", aktName)
     };
   }
   function waehlePassendesUnternehmen(typIds, obIds, bevorzugt, rng) {
     const ids = typIds || [];
     const oids = obIds || [];
-    const brauchtElektronik = ids.some(typIstHandelsware);
-    const brauchtEU = ids.indexOf("E2_eigenverbrauch") >= 0 || oids.indexOf("ob_privat") >= 0;
-    if (brauchtElektronik && brauchtEU) {
-      return { wir: UNTERNEHMEN_PROFILE["Ohmreich Elektrofachhandel GmbH"].wir, zweitesWir: UNTERNEHMEN_PROFILE["Gipfelgriff Sport e.U."].wir };
-    }
-    if (brauchtEU) {
-      return { wir: UNTERNEHMEN_PROFILE["Gipfelgriff Sport e.U."].wir, zweitesWir: null };
-    }
-    if (brauchtElektronik) {
-      return { wir: UNTERNEHMEN_PROFILE["Ohmreich Elektrofachhandel GmbH"].wir, zweitesWir: null };
-    }
-    if (bevorzugt && UNTERNEHMEN_PROFILE[bevorzugt]) {
-      return { wir: UNTERNEHMEN_PROFILE[bevorzugt].wir, zweitesWir: null };
-    }
-    if (bevorzugt) {
-      const k = Object.keys(UNTERNEHMEN_PROFILE).find(function (n) { return String(bevorzugt).indexOf(n) >= 0; });
-      if (k) return { wir: UNTERNEHMEN_PROFILE[k].wir, zweitesWir: null };
-    }
+    const brauchtEU = ids.some(function (id) { return /eigenverbrauch|privatsteuer/i.test(String(id)); }) || oids.indexOf("ob_privat") >= 0;
     const keys = Object.keys(UNTERNEHMEN_PROFILE);
-    const k = rng ? pick(rng, keys) : keys[0];
-    return { wir: UNTERNEHMEN_PROFILE[k].wir, zweitesWir: null };
+    let basisKey = null;
+    if (bevorzugt && bevorzugt !== "auto") {
+      basisKey = keys.find(function (k) {
+        const p = UNTERNEHMEN_PROFILE[k];
+        return String(bevorzugt).indexOf(k) >= 0 || (p.euName && String(bevorzugt).indexOf(p.euName) >= 0);
+      }) || null;
+    }
+    if (!basisKey) {
+      if (brauchtEU) {
+        const euKeys = keys.filter(function (k) { return UNTERNEHMEN_PROFILE[k].einzelunternehmen; });
+        basisKey = rng ? pick(rng, euKeys) : euKeys[0];
+      } else {
+        basisKey = "Ohmreich Elektrofachhandel GmbH";
+      }
+    }
+    const p = UNTERNEHMEN_PROFILE[basisKey];
+    const alsEU = brauchtEU && !p.einzelunternehmen;
+    const aktName = alsEU ? (p.euName || p.name) : p.name;
+    return {
+      basisName: p.name,
+      wir: aktName + ", " + p.branche,
+      name: aktName,
+      umgestelltAufEU: alsEU,
+      zweitesWir: null
+    };
   }
 
-  function wirAnpassenAnTyp(typId, wirStr) {
+  function wirAnpassenAnTyp(typId, wirStr, fixWir) {
+    if (fixWir && wirStr) return wirStr;
     if (typIstHandelsware(typId)) return WIR_HANDEL;
     const b = brancheKey(wirStr);
     if (/E16_/.test(typId) && (b === "gastro" || /Café|Kaffee/i.test(String(wirStr || ""))))
@@ -280,8 +357,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const b = brancheKey(wirStr);
     const erlaubte = {
       elektronik: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
-      outdoor: ["33030", "33040", "33080", "33090", "20010", "20020", "20030"],
-      moebel: ["33030", "33040", "33080", "33090", "20010", "20020"],
+      outdoor: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
+      moebel: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020"],
+      buero: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
+      feinkost: ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"],
       gastro: ["33050"]
     }[b] || ["33010", "33020", "33030", "33040", "33080", "33090", "20010", "20020", "20030"];
     const set = new Set(erlaubte);
@@ -331,7 +410,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const b = brancheKey((fall.wir && (fall.wir.wir || (fall.wir.name + ", " + (fall.wir.branche || "")))) || "");
     if (b === "gastro" && typBrauchtHandel(fall.geschaeftstyp_id) && fall.geschaeftstyp_id !== "E16_material_weiterverkauf")
       errs.push("Kaffeehaus mit Handelsware-Elektronik");
-    if (b !== "elektronik" && typBrauchtLieferantElektronik(fall.geschaeftstyp_id) && (kto === "33010" || kto === "33020"))
+    if (b === "gastro" && typBrauchtLieferantElektronik(fall.geschaeftstyp_id) && (kto === "33010" || kto === "33020"))
       errs.push("Elektronik-Lieferant passt nicht zur Branche");
     return errs;
   }
@@ -484,20 +563,43 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
   const DATUM_VON = new Date(2026, 8, 1);
   const DATUM_BIS = new Date(2026, 10, 30);
+  let AKT_DATUM_VON = DATUM_VON;
+  let AKT_DATUM_BIS = DATUM_BIS;
+  let AKT_JAHR = 2026;
+  const MONATE_AT = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  function berechneZeitraum(monat, dauer, jahr) {
+    const m = Math.max(1, Math.min(12, parseInt(monat, 10) || 11));
+    const d = (parseInt(dauer, 10) === 2) ? 2 : 1;
+    const y = Math.max(2024, Math.min(2032, parseInt(jahr, 10) || 2026));
+    const von = new Date(y, m - 1, 1);
+    const bis = new Date(y, m - 1 + d, 0);
+    const m2 = bis.getMonth() + 1, y2 = bis.getFullYear();
+    const label = d === 1
+      ? (MONATE_AT[m - 1] + " " + y)
+      : (y === y2 ? (MONATE_AT[m - 1] + " – " + MONATE_AT[m2 - 1] + " " + y) : (MONATE_AT[m - 1] + " " + y + " – " + MONATE_AT[m2 - 1] + " " + y2));
+    return { von: von, bis: bis, jahr: y, monat: m, dauer: d, label: label };
+  }
   function istWerktag(d) { const w = d.getDay(); return w >= 1 && w <= 5; }
   function werktagImFenster(rng, vermeideDat) {
     const avoid = new Set(vermeideDat || []);
-    for (let i = 0; i < 120; i++) {
-      const d = new Date(2026, 8, 1 + randInt(rng, 0, 90));
-      if (d > DATUM_BIS || d < DATUM_VON) continue;
+    const spanTage = Math.max(1, Math.round((AKT_DATUM_BIS.getTime() - AKT_DATUM_VON.getTime()) / 86400000));
+    for (let i = 0; i < 160; i++) {
+      const d = new Date(AKT_DATUM_VON.getFullYear(), AKT_DATUM_VON.getMonth(), AKT_DATUM_VON.getDate() + randInt(rng, 0, spanTage));
+      if (d > AKT_DATUM_BIS || d < AKT_DATUM_VON) continue;
       if (!istWerktag(d)) continue;
       const f = fmtDatum(d);
       if (avoid.has(f)) continue;
       return f;
     }
-    return "15.09.2026";
+    for (let t = 0; t <= spanTage; t++) {
+      const d = new Date(AKT_DATUM_VON.getFullYear(), AKT_DATUM_VON.getMonth(), AKT_DATUM_VON.getDate() + t);
+      if (istWerktag(d)) return fmtDatum(d);
+    }
+    return fmtDatum(AKT_DATUM_VON);
   }
-  function quartalsultimoImFenster() { return "30.09.2026"; }
+  function quartalsultimoImFenster() {
+    return fmtDatum(AKT_DATUM_BIS);
+  }
 
   function wirKuerzel(wirObj) {
     const n = (wirObj && (wirObj.name || wirObj.wir)) || "";
@@ -506,6 +608,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (/Gipfelgriff/i.test(n)) return "GG";
     if (/Gipfelgriff/i.test(n)) return "GG";
     if (/Innquell/i.test(n)) return "IQ";
+    if (/Federwerk/i.test(n)) return "FW";
+    if (/Kornblatt/i.test(n)) return "KB";
     const letters = String(n).replace(/[^A-Za-z]/g, "").slice(0, 6).toUpperCase();
     return letters || "WIR";
   }
@@ -514,17 +618,18 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const used = opts.nummern || (opts.nummern = new Set());
     for (let i = 0; i < 80; i++) {
       let n;
-      if (art === "ER") n = "AT-26-" + String(randInt(rng, 10000, 99999));
-      else if (art === "AR") n = wirKuerzel(wirObj) + "-2026-" + String(randInt(rng, 10000, 99999));
-      else if (art === "GS") n = "GS-2026-" + String(randInt(rng, 10000, 99999));
-      else if (art === "K") n = "K" + String(randInt(rng, 1, 99)).padStart(2, "0") + "-2026-" + String(randInt(rng, 100000, 999999));
-      else if (art === "KA") n = "KA-2026-Q3-" + String(randInt(rng, 1000, 9999));
-      else if (art === "M") n = "2026-" + String(randInt(rng, 1000, 9999));
-      else if (art === "AUS") n = String(randInt(rng, 10, 99)) + "/2026";
-      else if (art === "INV") n = "INV-2026-" + String(randInt(rng, 10, 99));
-      else if (art === "INV25") n = "INV-2025-" + String(randInt(rng, 10, 99));
-      else if (art === "GRST") n = "GRST-2026-" + String(randInt(rng, 100000, 999999));
-      else if (art === "EB") n = "2026-" + String(randInt(rng, 10, 999)).padStart(3, "0");
+      const y4 = String(AKT_JAHR || 2026), y2 = y4.slice(-2), yPrev = String((AKT_JAHR || 2026) - 1);
+      if (art === "ER") n = "AT-" + y2 + "-" + String(randInt(rng, 10000, 99999));
+      else if (art === "AR") n = wirKuerzel(wirObj) + "-" + y4 + "-" + String(randInt(rng, 10000, 99999));
+      else if (art === "GS") n = "GS-" + y4 + "-" + String(randInt(rng, 10000, 99999));
+      else if (art === "K") n = "K" + String(randInt(rng, 1, 99)).padStart(2, "0") + "-" + y4 + "-" + String(randInt(rng, 100000, 999999));
+      else if (art === "KA") n = "KA-" + y4 + "-" + String(randInt(rng, 1000, 9999));
+      else if (art === "M") n = y4 + "-" + String(randInt(rng, 1000, 9999));
+      else if (art === "AUS") n = String(randInt(rng, 10, 99)) + "/" + y4;
+      else if (art === "INV") n = "INV-" + y4 + "-" + String(randInt(rng, 10, 99));
+      else if (art === "INV25") n = "INV-" + yPrev + "-" + String(randInt(rng, 10, 99));
+      else if (art === "GRST") n = "GRST-" + y4 + "-" + String(randInt(rng, 100000, 999999));
+      else if (art === "EB") n = y4 + "-" + String(randInt(rng, 10, 999)).padStart(3, "0");
       else n = art + "-" + randInt(rng, 10000, 99999);
       if (!used.has(n)) { used.add(n); return n; }
     }
@@ -750,11 +855,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
   function datumImFenster(dat, typId) {
     if (typId === "E17_inventur" || typId === "E18_abschreibung") return true;
-    if (/E12_habenzinsen|E12_kest|E12_soll|E12_bank/.test(typId || "")) {
-      return /^(31\.03\.|30\.06\.|30\.09\.|31\.12\.)2026$/.test(String(dat)) || /^(31\.03\.|30\.06\.|30\.09\.|31\.12\.)/.test(String(dat));
-    }
     const d = parseDatum(dat);
-    return d >= DATUM_VON && d <= DATUM_BIS;
+    return d >= AKT_DATUM_VON && d <= AKT_DATUM_BIS;
   }
 
 
@@ -855,8 +957,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const d = new Date(d0.getTime());
       const t = randInt(rng, 1, 18);
       d.setDate(d.getDate() + (rng() < 0.5 ? t : -t));
-      if (d < DATUM_VON) d.setTime(DATUM_VON.getTime());
-      if (d > DATUM_BIS) d.setTime(DATUM_BIS.getTime());
+      if (d < AKT_DATUM_VON) d.setTime(AKT_DATUM_VON.getTime());
+      if (d > AKT_DATUM_BIS) d.setTime(AKT_DATUM_BIS.getTime());
       if (istWerktag(d)) return fmtDatum(d);
     }
     return werktagImFenster(rng, []);
@@ -870,6 +972,16 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   function wirObjekt(wirStr) {
     const st = stamm() || {};
     const raw = String(wirStr || "");
+    const pKey = Object.keys(UNTERNEHMEN_PROFILE).find(function (k) {
+      const p = UNTERNEHMEN_PROFILE[k];
+      return raw.indexOf(k) >= 0 || (p.euName && raw.indexOf(p.euName) >= 0);
+    });
+    if (pKey) {
+      const p = UNTERNEHMEN_PROFILE[pKey];
+      const alsEU = /e\.U\./.test(raw) || p.einzelunternehmen;
+      const aktName = alsEU ? (p.euName || p.name) : p.name;
+      return { name: aktName, adresse: p.adresse, uid: p.uid, branche: p.branche, wir: aktName + ", " + p.branche, einzelunternehmen: alsEU };
+    }
     const w = (st.wir || []).find(x => x.wir === raw || x.name === raw.split(",")[0].trim());
     if (w) return { name: w.name, adresse: w.adresse, uid: w.uid, branche: w.branche, wir: w.wir, einzelunternehmen: !!w.einzelunternehmen };
     const kurz = raw.split(",")[0].trim();
@@ -1158,8 +1270,17 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
   function generate(typId, opts) {
     const prevStufe = AKT_SCHWIERIGKEIT;
+    const prevVon = AKT_DATUM_VON, prevBis = AKT_DATUM_BIS, prevJahr = AKT_JAHR;
     AKT_SCHWIERIGKEIT = (opts && (opts.schwierigkeit === "leicht" || opts.schwierigkeit === "schwer")) ? opts.schwierigkeit : "mittel";
-    try { return generateCore(typId, opts); } finally { AKT_SCHWIERIGKEIT = prevStufe; }
+    if (opts && opts.zeitraum && opts.zeitraum.von && opts.zeitraum.bis) {
+      AKT_DATUM_VON = opts.zeitraum.von;
+      AKT_DATUM_BIS = opts.zeitraum.bis;
+      AKT_JAHR = opts.zeitraum.jahr || opts.zeitraum.von.getFullYear();
+    }
+    try { return generateCore(typId, opts); } finally {
+      AKT_SCHWIERIGKEIT = prevStufe;
+      AKT_DATUM_VON = prevVon; AKT_DATUM_BIS = prevBis; AKT_JAHR = prevJahr;
+    }
   }
   function generateCore(typId, opts) {
     opts = opts || {};
@@ -1171,8 +1292,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const einheit = typ.einheit;
     const v = Object.assign({}, typ.variierbar || {}, opts.variierbar || {});
     if (opts.art != null) v.art = Array.isArray(opts.art) ? opts.art.slice() : [opts.art];
-    let wirStr = wirAnpassenAnTyp(typId, opts.wir || defaultWir(rng, typId === "E2_eigenverbrauch"));
-    if (typId === "E2_eigenverbrauch") {
+    let wirStr = wirAnpassenAnTyp(typId, opts.wir || defaultWir(rng, typId === "E2_eigenverbrauch"), !!opts.fixWir);
+    if (typId === "E2_eigenverbrauch" && !opts.fixWir) {
       const eu = wirObjekt(wirStr);
       if (!eu.einzelunternehmen) wirStr = defaultWir(rng, true);
     }
@@ -1688,7 +1809,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const reFaellig = plusTage(datum, -30);
       const reNr = neueNummer("AR", rng, opts, wir);
       let faelligAm = plusTage(datum, 7);
-      if (parseDatum(faelligAm) > parseDatum("30.11.2026")) faelligAm = "30.11.2026";
+      if (parseDatum(faelligAm) > AKT_DATUM_BIS) faelligAm = fmtDatum(AKT_DATUM_BIS);
       opts._mahnung_art = art;
       if (art === "beide") {
         const spesen = betragMitAbstand(rng, basis, 5, 40, 0, vermeide);
@@ -1744,7 +1865,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const reFaellig = plusTage(datum, -30);
       const reNr = neueNummer("ER", rng, opts, partner || wir);
       let faelligAm = plusTage(datum, 7);
-      if (parseDatum(faelligAm) > parseDatum("30.11.2026")) faelligAm = "30.11.2026";
+      if (parseDatum(faelligAm) > AKT_DATUM_BIS) faelligAm = fmtDatum(AKT_DATUM_BIS);
       opts._mahnung_art = art;
       if (art === "beide") {
         const spesen = betragMitAbstand(rng, basis, 5, 40, 0, vermeide);
@@ -2057,8 +2178,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
           endbestand: kenn === "ENDBESTAND" ? { datum: dat, betrag: summe } : undefined
         };
       }
-      beleg = invListe(neueNummer("INV", rng, opts, wir), "31.12.2026", "ENDBESTAND", "I", ende, "Endbestand 31.12.2026");
-      zusatzbeleg = invListe(neueNummer("INV25", rng, opts, wir), "31.12.2025", "ANFANGSBESTAND", "V", anfang, "Endbestand 31.12.2025 = Anfangsbestand 1.1.2026");
+      const yInv = AKT_JAHR || 2026, yInvPrev = yInv - 1;
+      beleg = invListe(neueNummer("INV", rng, opts, wir), "31.12." + yInv, "ENDBESTAND", "I", ende, "Endbestand 31.12." + yInv);
+      zusatzbeleg = invListe(neueNummer("INV25", rng, opts, wir), "31.12." + yInvPrev, "ANFANGSBESTAND", "V", anfang, "Endbestand 31.12." + yInvPrev + " = Anfangsbestand 1.1." + yInv);
       rechenzeile = { endbestand: ende, anfangsbestand: anfang, differenz: diff, art: vermehrung ? "Vermehrung" : "Verminderung" };
       text = "Buche die Bestandsveränderung. Anfangsbestand: Inventurliste Vorjahr (V), Endbestand: Inventurliste heuer (I).";
       g = { was: "Inventur " + pa.mat + ": Anfang " + euro(anfang) + ", Ende " + euro(ende) + " → " + (vermehrung ? "Vermehrung" : "Verminderung") + " " + euro(bet) + ".",
@@ -2081,9 +2203,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const nd = pick(rng, anl.nd);
       const aw = pick(rng, anl.aw);
       const halb = rng() < 0.5;
+      const yAfa = AKT_JAHR || 2026;
       const inb = halb
-        ? pick(rng, ["15.07.2026", "12.09.2026", "05.10.2026", "18.11.2026"])
-        : pick(rng, ["14.03.2024", "18.02.2026", "22.04.2026", "10.06.2026"]);
+        ? pick(rng, ["15.07." + yAfa, "12.09." + yAfa, "05.10." + yAfa, "18.11." + yAfa])
+        : pick(rng, ["14.03." + (yAfa - 2), "18.02." + yAfa, "22.04." + yAfa, "10.06." + yAfa]);
       const jahresAfa = r2(aw / nd);
       const bet = halb ? r2(jahresAfa / 2) : jahresAfa;
       const lfd = String(1 + Math.floor(rng() * 9)).padStart(2, "0");
@@ -2095,12 +2218,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         typ: "Abschreibungsbeleg",
         aussteller: { name: wir.name, adresse: wir.adresse },
         empfaenger: { name: wir.name, adresse: wir.adresse },
-        nummer: "2026-" + lfd, symbol: "S " + Number(lfd),
-        datum: "31.12.2026", inventarnr: "AN-2026-" + lfd,
+        nummer: yAfa + "-" + lfd, symbol: "S " + Number(lfd),
+        datum: "31.12." + yAfa, inventarnr: "AN-" + yAfa + "-" + lfd,
         anlagegut: anl.bez, lieferant: anl.lief, anschaffungswert: aw,
         inbetriebnahme: inb, nutzungsdauer: nd
       };
-      text = "Buche die planmäßige Abschreibung für das Geschäftsjahr 2026 (S " + Number(lfd) + ").";
+      text = "Buche die planmäßige Abschreibung für das Geschäftsjahr " + yAfa + " (S " + Number(lfd) + ").";
       g = { was: "Planmäßige Abschreibung " + anl.bez + ": AW " + euro(aw) + " ÷ " + nd + " Jahre = " + euro(jahresAfa) + (halb ? " → Halbjahres-AfA " + euro(bet) : " → Ganzjahres-AfA " + euro(bet)) + ".",
         konten: "Soll 7010, Haben " + anl.kto + ".",
         art: "7010 Aufwand → Soll; " + anl.kto + " Aktiv (Abgang) → Haben.",
@@ -2308,9 +2431,17 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       setSteuer(r2(n10 + n20), 20);
       ust = r2(n10 * 0.1 + n20 * 0.2); brutto = r2(netto + ust);
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
+      const b19 = brancheKey(wir.wir || wir.name);
+      const paar19 = ({
+        elektronik: ["Fachbuch „Smart Home & Netzwerktechnik“", "USB-C-Hub 7-in-1 Aluminium"],
+        outdoor: ["Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", "Sport-Trinkflasche 750 ml BPA-frei"],
+        moebel: ["Bildband „Wohnen mit Massivholz“", "Tischleuchte Eiche/Leinen"],
+        buero: ["Fachbuch „Praxis-Ratgeber Buchhaltung“", "Tischrechner Solar 12-stellig"],
+        feinkost: ["Olivenöl nativ extra 500 ml", "Karaffe Kristallglas 1 l"]
+      })[b19] || ["Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", "Sport-Trinkflasche 750 ml BPA-frei"];
       positionen = [
-        { bezeichnung: "Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", menge: n10 / 10, einzelpreis: 10, ust_satz: 10 },
-        { bezeichnung: "Sport-Trinkflasche 750 ml BPA-frei", menge: n20 / 12 === Math.round(n20 / 12) ? n20 / 12 : n20 / 10, einzelpreis: n20 / 12 === Math.round(n20 / 12) ? 12 : 10, ust_satz: 20 }
+        { bezeichnung: paar19[0], menge: n10 / 10, einzelpreis: 10, ust_satz: 10 },
+        { bezeichnung: paar19[1], menge: n20 / 20, einzelpreis: 20, ust_satz: 20 }
       ];
       loesung = [z("Soll", "5000", n20), z("Soll", "5001", n10), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
@@ -2498,7 +2629,16 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     };
   }
 
-  function pruefeFall(fall) {
+  function pruefeFall(fall, opts) {
+    const prevVon = AKT_DATUM_VON, prevBis = AKT_DATUM_BIS, prevJahr = AKT_JAHR;
+    if (opts && opts.zeitraum && opts.zeitraum.von && opts.zeitraum.bis) {
+      AKT_DATUM_VON = opts.zeitraum.von;
+      AKT_DATUM_BIS = opts.zeitraum.bis;
+      AKT_JAHR = opts.zeitraum.jahr || opts.zeitraum.von.getFullYear();
+    }
+    try { return pruefeFallCore(fall); } finally { AKT_DATUM_VON = prevVon; AKT_DATUM_BIS = prevBis; AKT_JAHR = prevJahr; }
+  }
+  function pruefeFallCore(fall) {
     const errs = [];
     if (!fall || !fall.loesung) return ["kein Fall"];
     const s = r2(fall.loesung.filter(l => l.seite === "Soll").reduce((a, b) => a + b.betrag, 0));
@@ -3084,6 +3224,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     opts = opts || {};
     const stufe = (opts.schwierigkeit === "leicht" || opts.schwierigkeit === "schwer") ? opts.schwierigkeit : "mittel";
     const fach = opts.sprache === "fach";
+    const yOb = parseInt(opts.jahr, 10) || 2026;
     function row(seite, konto, betrag) {
       return { seite: seite, konto: String(konto), bezeichnung: kontoName(konto), betrag: r2(betrag) };
     }
@@ -3395,18 +3536,18 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
           ? r2(nd * pick(rng, [1840, 2360, 2950, 3420]))
           : nd * pick(rng, [1500, 2000, 2500, 3000]));
       const halb = stufe === "leicht" ? false : (stufe === "schwer" ? true : (rng() < 0.5));
-      const datum = halb ? pick(rng, ["15.08.2026", "10.09.2026", "18.10.2026"]) : pick(rng, ["12.02.2026", "05.03.2026", "20.04.2026"]);
+      const datum = halb ? pick(rng, ["15.08." + yOb, "10.09." + yOb, "18.10." + yOb]) : pick(rng, ["12.02." + yOb, "05.03." + yOb, "20.04." + yOb]);
       const jahresAfa = r2(aw / nd);
       const afa = halb ? r2(jahresAfa / 2) : jahresAfa;
       const bw = r2(aw - afa);
       const text = fach
-        ? ("Unser Betrieb hat " + anlage.name + " um " + euro(aw) + " netto angeschafft und am " + datum + " in Betrieb genommen (betriebsgewöhnliche Nutzungsdauer: " + nd + " Jahre, planmäßige lineare Abschreibung). Ermitteln Sie die Abschreibung für das Geschäftsjahr 2026" + (halb ? " sowie den Restbuchwert zum Bilanzstichtag 31.12.2026" : "") + " und verbuchen Sie die AfA.")
-        : ("Unser Betrieb hat " + anlage.name + " um " + euro(aw) + " netto gekauft und am " + datum + " in Betrieb genommen. Die Nutzungsdauer beträgt " + nd + " Jahre (lineare Abschreibung). " + (stufe === "leicht" ? "Berechnen Sie die Jahres-Abschreibung (Anschaffungswert ÷ Nutzungsdauer) und buchen Sie die Abschreibung am 31.12.2026." : ("Berechnen Sie die Abschreibung für 2026" + (halb ? " (Achtung: 2. Halbjahr) sowie den Buchwert am 31.12.2026" : "") + " und buchen Sie die Abschreibung am 31.12.2026.")));
+        ? ("Unser Betrieb hat " + anlage.name + " um " + euro(aw) + " netto angeschafft und am " + datum + " in Betrieb genommen (betriebsgewöhnliche Nutzungsdauer: " + nd + " Jahre, planmäßige lineare Abschreibung). Ermitteln Sie die Abschreibung für das Geschäftsjahr " + yOb + "" + (halb ? " sowie den Restbuchwert zum Bilanzstichtag 31.12." + yOb + "" : "") + " und verbuchen Sie die AfA.")
+        : ("Unser Betrieb hat " + anlage.name + " um " + euro(aw) + " netto gekauft und am " + datum + " in Betrieb genommen. Die Nutzungsdauer beträgt " + nd + " Jahre (lineare Abschreibung). " + (stufe === "leicht" ? "Berechnen Sie die Jahres-Abschreibung (Anschaffungswert ÷ Nutzungsdauer) und buchen Sie die Abschreibung am 31.12." + yOb + "." : ("Berechnen Sie die Abschreibung für " + yOb + "" + (halb ? " (Achtung: 2. Halbjahr) sowie den Buchwert am 31.12." + yOb + "" : "") + " und buchen Sie die Abschreibung am 31.12." + yOb + ".")));
       return {
         typId: typId,
         titel: halb ? (fach ? "Planmäßige Halbjahres-AfA & Restbuchwert" : "Halbjahres-AfA berechnen") : (fach ? "Planmäßige Jahres-AfA" : "Jahres-AfA berechnen"),
         text: text,
-        rechenweg: "Jahres-AfA = " + euro(aw) + " ÷ " + nd + " Jahre = " + euro(jahresAfa) + (halb ? (" · Inbetriebnahme im 2. Halbjahr → Halbjahres-AfA = " + euro(afa) + " · Buchwert 31.12.2026 = " + euro(bw) + ".") : (" · Ganzjahres-AfA = " + euro(afa) + ".")),
+        rechenweg: "Jahres-AfA = " + euro(aw) + " ÷ " + nd + " Jahre = " + euro(jahresAfa) + (halb ? (" · Inbetriebnahme im 2. Halbjahr → Halbjahres-AfA = " + euro(afa) + " · Buchwert 31.12." + yOb + " = " + euro(bw) + ".") : (" · Ganzjahres-AfA = " + euro(afa) + ".")),
         loesung: [row("Soll", "7010", afa), row("Haben", anlage.kto, afa)],
         punkteStandard: halb ? 4 : 3
       };
@@ -3426,8 +3567,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         : pick(rng, [1500, 2200, 2800, 3500]));
     const eb = r2(mehrung ? (ab + diff) : (ab - diff));
     const text = fach
-      ? ("Der Anfangsbestand auf dem Konto 1600 Handelswarenvorrat beträgt am 01.01.2026 " + euro(ab) + ". Laut Inventur zum Bilanzstichtag 31.12.2026 beläuft sich der Endbestand auf " + euro(eb) + ". Ermitteln Sie die Bestandsveränderung und verbuchen Sie die Abschlussbuchung.")
-      : ("Am 01.01.2026 hatten wir Handelswaren im Wert von " + euro(ab) + " im Lager (Anfangsbestand). Bei der Inventur am 31.12.2026 beträgt der Lagerbestand " + euro(eb) + " (Endbestand). " + (stufe === "leicht" ? "Berechnen Sie den Unterschied (Endbestand − Anfangsbestand) und buchen Sie die Bestandsveränderung am 31.12.2026." : "Berechnen Sie die Bestandsveränderung und buchen Sie sie am 31.12.2026."));
+      ? ("Der Anfangsbestand auf dem Konto 1600 Handelswarenvorrat beträgt am 01.01." + yOb + " " + euro(ab) + ". Laut Inventur zum Bilanzstichtag 31.12." + yOb + " beläuft sich der Endbestand auf " + euro(eb) + ". Ermitteln Sie die Bestandsveränderung und verbuchen Sie die Abschlussbuchung.")
+      : ("Am 01.01." + yOb + " hatten wir Handelswaren im Wert von " + euro(ab) + " im Lager (Anfangsbestand). Bei der Inventur am 31.12." + yOb + " beträgt der Lagerbestand " + euro(eb) + " (Endbestand). " + (stufe === "leicht" ? "Berechnen Sie den Unterschied (Endbestand − Anfangsbestand) und buchen Sie die Bestandsveränderung am 31.12." + yOb + "." : "Berechnen Sie die Bestandsveränderung und buchen Sie sie am 31.12." + yOb + "."));
     return {
       typId: typId,
       titel: fach ? "Bestandsveränderung laut Inventur" : "Lagerbestand am Jahresende (Inventur)",
@@ -3451,7 +3592,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const out = [];
     auswahl.forEach(function (t) {
       for (let i = 0; i < t.n; i++) {
-        const f = ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr, wir: opts.wir });
+        const f = ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr, wir: opts.wir, jahr: opts.jahr });
         f.punkteVergeben = modus === "frei" ? null : f.punkteStandard;
         f.punkte = f.punkteVergeben;
         f.schwierigkeit = stufe;
@@ -3468,7 +3609,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
     hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH,
     punkteDesFalls: punkteDesFalls, fragenDerEinheit: fragenDerEinheit,
-    OHNE_BELEG_THEMEN: OHNE_BELEG_THEMEN, ohneBelegErzeugen: ohneBelegErzeugen, UNTERNEHMEN_PROFILE: UNTERNEHMEN_PROFILE, unternehmenInfo: unternehmenInfo, waehlePassendesUnternehmen: waehlePassendesUnternehmen,
+    OHNE_BELEG_THEMEN: OHNE_BELEG_THEMEN, ohneBelegErzeugen: ohneBelegErzeugen, UNTERNEHMEN_PROFILE: UNTERNEHMEN_PROFILE, unternehmenInfo: unternehmenInfo, waehlePassendesUnternehmen: waehlePassendesUnternehmen, berechneZeitraum: berechneZeitraum,
     denkfragenFuerAufgabe: denkfragenFuerAufgabe, belegtypDerAufgabe: belegtypDerAufgabe,
     typenOhneDenkfragen: typenOhneDenkfragen, aufgabenOhneDenkfragen: aufgabenOhneDenkfragen, aufgabenMitLeererStufe: aufgabenMitLeererStufe, hatDenkfragenBlock: hatDenkfragenBlock, denkfragePasst: denkfragePasst, typIdFuerDenkfragen: typIdFuerDenkfragen,
     lueckenListe: lueckenListe, registriereQr: registriereQr,
