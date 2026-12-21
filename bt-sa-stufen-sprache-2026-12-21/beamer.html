@@ -2440,6 +2440,27 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 .bl .q-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:#555}
 .bl .q-linie{border-top:1px solid #777;padding-top:2px;min-width:140px;text-align:center}
 .bl .pos-ust,.bl td .pos-ust{border:0!important;outline:0!important;box-shadow:none!important;background:none!important;text-decoration:none!important;padding:0;color:#666;font-size:.9em;cursor:default}
+
+/* Digitale Prüfung (Selbsttest + Auswertung) am Handy/Tablet: Seite scrollt frei wie die Lehrer-Startseite (iOS Safari) */
+@media (max-height: 500px), (max-width: 1100px), (pointer: coarse) {
+  html.beamer:has(.dp-bar), html.beamer:has(.dp-res-tbl) { height: auto !important; overflow-y: auto !important; overflow-x: hidden !important; -webkit-overflow-scrolling: touch; }
+  body:is(:has(.dp-bar),:has(.dp-res-tbl)).beamer { height: auto !important; min-height: 100dvh; overflow: visible !important; touch-action: pan-x pan-y; }
+  body:is(:has(.dp-bar),:has(.dp-res-tbl)).beamer { display: flex; flex-direction: column; }
+  body:is(:has(.dp-bar),:has(.dp-res-tbl)) #bmchrome { position: static; flex: 0 0 auto; }
+  body:is(:has(.dp-bar),:has(.dp-res-tbl)) #bmspacer { display: none; height: 0 !important; }
+  body:is(:has(.dp-bar),:has(.dp-res-tbl)) #bmport { overflow: visible !important; height: auto !important; flex: 1 0 auto; min-height: 0; }
+  body:is(:has(.dp-bar),:has(.dp-res-tbl)) #bmstage { position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; transform: none !important; margin: 0 !important; overflow: visible !important; }
+  body:is(:has(.dp-bar),:has(.dp-res-tbl)) #bmstage main.wrap, body:is(:has(.dp-bar),:has(.dp-res-tbl)).beamer main.wrap { height: auto !important; overflow: visible !important; }
+}
+
+/* Live-Panel (Im eigenen Tempo / Live) am Handy: echtes Vollbild-Overlay, scrollt in sich, Schließen oben sichtbar */
+@media (max-width: 768px) {
+  #lkov { top: 0 !important; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-x pan-y; }
+  html:has(#lkov:not([hidden])), body:has(#lkov:not([hidden])) { overflow: hidden !important; }
+}
+
+/* „Neu hier?“ nur am Startbildschirm (Hub) – in allen Unteransichten aus */
+body:not(.bm-am-start) #bt-neu-hier,body:not(.bm-am-start) #bt-neu-blase{display:none!important}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026122103">
 <style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
@@ -8840,7 +8861,7 @@ function renderDigitalePruefung() {
     if (modus === "klasse" && k) {
       const klId = k.id;
       const klName = k.name;
-      const klCode = k.code ? String(k.code).toUpperCase() : ("KL" + klId);
+      const klCode = String((typeof lsKlassenCode === "function" && lsKlassenCode(k)) || k.code || ("KL" + klId)).toUpperCase().replace(/[^A-Z0-9]/g, "");
       const titel = "Digitale Prüfung · " + klName;
       dpKlasseStarten({ klasseId: klId, klasseName: klName, code: klCode, titel, items, firmaInfo: grp.firmaInfo || null });
       return;
@@ -16591,15 +16612,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
 
   function toolButtonsHtml() {
-    const n = journal().length;
+    /* Schlanke Leiste (21.12.2026): Mitschrift, Kontoblätter, Hausübung und Schriftliche Wiederholung entfernt – der Hub bleibt unverändert */
     return (hatAktuelleDenkfragen() ? "<button type=\"button\" data-dock=\"denk\">Denkfragen</button>" : "") +
-      "<button type=\"button\" data-dock=\"verlauf\">Mitschrift ansehen (" + n + ")</button>" +
-      "<button type=\"button\" data-dock=\"blaetter\">Kontoblätter</button>" +
-      (stufeBaktiv()
-        ? "<button type=\"button\" class=\"bema-b\" data-bema=\"aehnlich\">Ähnlichen Beleg generieren</button>" +
-          "<button type=\"button\" class=\"bema-b\" data-bema=\"haus\">Hausübung</button>" +
-          "<button type=\"button\" class=\"bema-b\" data-bema=\"wh\">Schriftliche Wiederholung</button>"
-        : "");
+      (stufeBaktiv() ? "<button type=\"button\" class=\"bema-b\" data-bema=\"aehnlich\">Ähnlichen Beleg generieren</button>" : "");
   }
 
   function onToolClick(ev) {
@@ -18066,6 +18081,14 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       if (sitz.modus === "tempo" || sitz.modus === "lzk") { reiheBody.stufe = bossStufeFuer(sitz.modus); reiheBody.boss = (window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && BT_KLASSENBOSS.setupFuer(sitz.modus).aktiv) ? 1 : 0; }
       const { r, j } = await post(reiheBody, true);
       if (r && r.ok && j && j.ok) return true;
+      /* Eigenes Tempo/LZK: Nach den ersten Abgaben lehnt der Live-Server eine neue Reihe ab (409 schon_begonnen).
+         Dann still die alte Einheit beenden und mit der neuen Auswahl eine frische Einheit für dieselbe Klasse starten. */
+      if (r && r.status === 409 && j && j.grund === "schon_begonnen" && !planSetzen.neuVersucht) {
+        planSetzen.neuVersucht = true;
+        try { await post({ aktion: "ende", code: sitz.code }, true); } catch (x) {}
+        stopp(); sitz = null; daten = null; bekannt = null; merken();
+        try { return await planSetzen(liste); } finally { planSetzen.neuVersucht = false; }
+      }
       if (r && nichtMehrDa(r.status)) { stopp(); sitz = null; daten = null; bekannt = null; merken(); setzeLeisteSichtbar(false); lobbyStartFehler = MSG_NICHT_OFFEN; }   // alter Code ist tot: weg damit, „Nochmal versuchen“ öffnet eine neue Stunde
       else lobbyStartFehler = (r && r.status === 429) ? MSG_ZU_VIELE : MSG_SONST;
       return false;
