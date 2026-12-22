@@ -529,7 +529,7 @@ body.beamer .brow{gap:8px;margin:5px 0;}
 .bm-ausw{max-width:820px;margin:6vh auto 0;padding:28px 32px;text-align:center;}
 
 button.bm-hit{display:inline-flex;align-items:center;gap:5px;margin:0;border:0;background:#e6f1f1;color:inherit;font:inherit;font-weight:700;padding:1px 5px 1px 4px;border-radius:4px;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--accent);line-height:1.2;text-align:inherit;white-space:nowrap;}
-button.bm-hit:hover, button.bm-hit:focus{background:var(--accent);color:#fff;outline:none;}
+button.bm-hit:hover, button.bm-hit:focus-visible{background:var(--accent);color:#fff;outline:3px solid #1d5f63;outline-offset:2px;}
 button.bm-hit .bm-i{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--accent);color:#fff;font-size:.75em;font-weight:800;line-height:1;}
 button.bm-hit:hover .bm-i, button.bm-hit:focus .bm-i{background:#fff;color:var(--accent);}
 
@@ -686,13 +686,13 @@ body.beamer main.wrap{height:100%;overflow:hidden;}
 .bm-arm.vermoegen .bm-kliste{left:0;bottom:100%;padding-bottom:6px;}
 .bm-arm.kapital .bm-kliste{right:0;bottom:100%;padding-bottom:6px;}
 .bm-kliste button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:1.02rem;line-height:1.3;}
-.bm-kliste button:hover, .bm-kliste button:focus{background:var(--accent-soft);outline:none;}
+.bm-kliste button:hover, .bm-kliste button:focus-visible{background:var(--accent-soft);outline:3px solid #1d5f63;outline-offset:1px;}
 .bm-kliste .nr{font-weight:800;min-width:58px;font-variant-numeric:tabular-nums;color:var(--accent);}
 .bm-arm.leer{display:none;}
 
 /* Beleg-Popover und klickbare Belegteile */
 .bm-bhit{display:inline;margin:0;padding:0 1px;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;cursor:pointer;box-shadow:none;border-radius:2px;text-align:inherit;text-decoration:none;}
-.bm-bhit:hover, .bm-bhit:focus{background:#fff6c2;box-shadow:none;outline:none;}
+.bm-bhit:hover, .bm-bhit:focus-visible{background:#fff6c2;box-shadow:none;outline:2px solid #1d5f63;outline-offset:1px;}
 .bm-bhit:hover::after, .bm-bhit:focus::after{content:"💡";font-size:.85em;margin-left:.15em;line-height:1;}
 #bmpop{position:fixed;z-index:95;max-width:min(440px,92vw);background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,24,40,.28);padding:14px 16px 16px;border:2px solid var(--accent);}
 #bmpop[hidden]{display:none;}
@@ -818,7 +818,7 @@ body.beamer .rm { font-size: max(18px, 1.25rem) !important; }.bm-fall-gross { fo
 .bl button.bm-hit .bm-i{display:none;}
 .bl button.bm-hit:hover, .bl button.bm-hit:focus,
 .bl button.bm-bhit:hover, .bl button.bm-bhit:focus{
-  background:#fff6c2;box-shadow:none;outline:none;color:inherit;text-decoration:none;
+  background:#fff6c2;box-shadow:none;outline:2px solid #1d5f63;outline-offset:1px;color:inherit;text-decoration:none;
 }
 .bl button.bm-hit:hover .bm-i,
 .bl button.bm-hit:focus .bm-i{
@@ -924,7 +924,7 @@ body.beamer .rm { font-size: max(18px, 1.25rem) !important; }.bm-fall-gross { fo
 #bmklapp-filter{width:100%;font-size:18px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;}
 .bm-klapp-list h4{margin:8px 0 4px;font-size:18px;color:var(--accent);}
 .bm-kitem{display:flex;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;font-size:18px;cursor:pointer;line-height:1.3;}
-.bm-kitem:hover, .bm-kitem:focus{background:var(--accent-soft);outline:none;}
+.bm-kitem:hover, .bm-kitem:focus-visible{background:var(--accent-soft);outline:3px solid #1d5f63;outline-offset:1px;}
 .bm-kitem .nr{font-weight:800;font-variant-numeric:tabular-nums;min-width:64px;color:var(--accent);}
 .bm-kleer{margin:8px;color:var(--muted);font-size:18px;}
 
@@ -961,7 +961,7 @@ body.beamer .rm { font-size: max(18px, 1.25rem) !important; }.bm-fall-gross { fo
 }
 .bm-neben-beleg,
 .bm-neben-satz{
-  background:transparent;border:0;box-shadow:none;outline:none;
+  background:transparent;border:0;box-shadow:none;
 }
 .bm-neben-beleg{
   flex:0 0 auto;min-width:0;min-height:0;height:100%;
@@ -1340,15 +1340,14 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart #ls-los{appearance:none;width:100%;min-height:88px;border:0;border-radius:18px;background:#1f9d8f;color:#fff;font:inherit;font-size:32px;font-weight:800;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 22px rgba(31,157,143,.35);padding:16px 18px;line-height:1.1}
 #lehrerstart #ls-los:hover,#lehrerstart #ls-los:focus-visible{background:#178277;outline:3px solid #0e5c55;outline-offset:2px}
 #lehrerstart #ls-los:disabled{opacity:.45;cursor:default;box-shadow:none}
-#lehrerstart #ls-los:disabled:hover,#lehrerstart #ls-los:disabled:focus-visible{background:#1f9d8f;outline:none}
+#lehrerstart #ls-los:disabled:hover,#lehrerstart #ls-los:disabled:focus-visible{background:#1f9d8f;outline:3px solid #1d5f63;outline-offset:2px}
 #lehrerstart .ls-los-hinweis{margin:0;font-size:16px;font-weight:700;color:#a33a2b;line-height:1.3}#lehrerstart .ls-themen-seite{overflow:visible}#lehrerstart #ls-los-hinweis:not([hidden]){display:block}
 #lehrerstart .ls-thema{appearance:none;border:2px solid #dfe4ea;background:#fff;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
 @media (hover: hover){
   #lehrerstart .ls-thema:hover{border-color:var(--accent)}
   #lehrerstart .ls-video:hover{background:#e8f6ee}
 }
-#lehrerstart .ls-thema-wahl:focus,#lehrerstart .ls-video:focus{outline:none}
-#lehrerstart .ls-thema:focus-visible{outline:none}
+#lehrerstart .ls-thema:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-thema-wahl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-video:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-thema.an{border-color:#2f6f73;background:#e8f6ee;box-shadow:inset 0 0 0 1px #2f6f73}
@@ -1462,7 +1461,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-kl-info a{color:var(--accent);font-weight:700}
 #lehrerstart .ls-kl-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #lehrerstart .ls-kl-form input{min-height:44px;padding:6px 12px;border:2px solid #c9d1db;border-radius:10px;font:inherit;font-size:16px;font-weight:600;width:14ch;box-sizing:border-box}
-#lehrerstart .ls-kl-form input:focus{border-color:var(--accent);outline:none}
+#lehrerstart .ls-kl-form input:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:1px}
 #lehrerstart .ls-kl-form .btn{min-height:44px;padding:8px 14px}
 #lehrerstart .ls-kl-frei{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:6px 12px}
 #lehrerstart .ls-kl-frei p{margin:0;font-size:16px;font-weight:600;color:#1d2430;flex:1 1 18rem;min-width:0}
@@ -1642,7 +1641,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .sa-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 10px 6px 14px;border:1px solid rgba(31,46,64,.12);border-left:6px solid #d5dbe2;border-radius:12px;background:#fff;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,box-shadow .15s}
 @media (hover:hover) and (pointer:fine){#lehrerstart .sa-zeile:not(.sa-aktiv):hover{background:#f7faf8;border-color:rgba(33,107,67,.28);border-left-color:#d5dbe2}}
 #lehrerstart .sa-zeile,#lehrerstart .sa-zeile .sa-b,#lehrerstart .sa-seg button,#lehrerstart .sa-fill50-btn,#lehrerstart .sa-tf-btn-mini{-webkit-tap-highlight-color:transparent}
-#lehrerstart .sa-zeile:focus:not(:focus-visible){outline:none}
+#lehrerstart .sa-zeile:focus-visible{outline:3px solid #1d5f63;outline-offset:2px}
 #lehrerstart .sa-zeile:focus-visible{outline:2px solid #216b43;outline-offset:2px}
 #lehrerstart .sa-zeile.sa-aktiv{background:#eaf7ef;border-color:rgba(33,107,67,.35);border-left-color:#216b43;box-shadow:0 1px 4px rgba(33,107,67,.08)}
 #lehrerstart .sa-zeile:not(.sa-aktiv) .sa-schritt{display:none}
@@ -1794,6 +1793,63 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-lw-preview>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .12s}
 #lehrerstart .ls-lw-preview[open]>summary::before{transform:rotate(90deg)}
 #lehrerstart .ls-lw-meta{font-size:12px;font-weight:600;color:#4a5e63;margin-left:auto}
+
+/* ===== Barrierefreiheit für ruhige Lehrer-Startseite, Themenauswahl & Unteransichten (22.12.2026) ===== */
+html.bf-kontrast body.ls-hub.bm-am-start{background:#fff!important;color:#000!important}
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf{border-bottom:2px solid #000!important}
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf #bt-neu-hier.im-kopf:not([hidden]),
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf .hf-knopf:not([hidden]),
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf .bf-ls:not([hidden]),
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf .kb-knopf:not([hidden]){background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none!important}
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf .bf-ls.an:not([hidden]){background:#0b4f53!important;color:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart.ls-start-hub .ls-karte.ls-ka-k,
+html.bf-kontrast #lehrerstart.ls-start-hub .ls-ka-code,
+html.bf-kontrast #lehrerstart .ls-karte,
+html.bf-kontrast #lehrerstart .ls-ka-k,
+html.bf-kontrast #lehrerstart .ls-th-karte,
+html.bf-kontrast #lehrerstart .ls-code-leiste,
+html.bf-kontrast #lehrerstart .ls-zahl,
+html.bf-kontrast #lehrerstart .leb-karte,
+html.bf-kontrast #lehrerstart .dp-card,
+html.bf-kontrast #lkqrov .lkqr-box{background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none!important}
+html.bf-kontrast #lehrerstart .ls-th-zeile,
+html.bf-kontrast #lehrerstart .ls-cl-code,
+html.bf-kontrast #lehrerstart .ls-lw-preview,
+html.bf-kontrast #lehrerstart .ls-kb-wahl,
+html.bf-kontrast #lehrerstart .sa-zeile{border:2px solid #222!important;background:#fff!important;color:#000!important}
+html.bf-kontrast #lehrerstart .ls-th-zeile.an,
+html.bf-kontrast #lehrerstart .ls-th-zeile:has(input:checked){background:#dcefef!important;border-color:#0b4f53!important}
+html.bf-kontrast #lehrerstart .ls-kb-opt.an,
+html.bf-kontrast #lehrerstart .ls-th-ord-btn.an,
+html.bf-kontrast #lehrerstart .ls-kl-chip[aria-pressed="true"]{background:#0b4f53!important;color:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-lead,
+html.bf-kontrast #lehrerstart .ls-erkl,
+html.bf-kontrast #lehrerstart .ls-ka-gr-titel,
+html.bf-kontrast #lehrerstart .ls-mini-hinweis,
+html.bf-kontrast #lehrerstart .ls-zahl-max,
+html.bf-kontrast #lehrerstart .ls-th-ord-hinweis,
+html.bf-kontrast #lehrerstart .ls-lw-meta{color:#1a1a1a!important}
+html.bf-kontrast #lehrerstart .ls-lw-station{border:2px solid #000!important;background:#fff!important;color:#000!important}
+html.bf-kontrast #lehrerstart .ls-lw-station.gesperrt{border-style:dashed!important;color:#333!important;opacity:1!important}
+html.bf-gross #lehrerstart.ls-start-hub>.ls-kopf .ls-marke{font-size:25px!important}
+html.bf-gross #lehrerstart .ls-karte h2,
+html.bf-gross #lehrerstart .ls-th-lab,
+html.bf-gross #lehrerstart .ls-lead,
+html.bf-gross #lehrerstart .ls-erkl{overflow-wrap:anywhere}
+html.bf-gross #lehrerstart .ls-th-lab{font-size:18px}
+html.bf-gross #lehrerstart .ls-code-leiste{font-size:17px}
+html.bf-gross #lehrerstart .ls-lw-station{font-size:15px;max-width:100%}
+html.bf-ruhig #lehrerstart *,html.bf-ruhig #lehrerstart *::before,html.bf-ruhig #lehrerstart *::after{animation:none!important;transition:none!important}
+.top-h1{font-size:1.45rem;line-height:1.25;margin:0;letter-spacing:-.01em;font-weight:700;font-synthesis:none}
+@media (min-width:900px){.top-h1{font-size:1.7rem}}
+#lehrerstart .ls-h1{margin:0;font-size:34px;line-height:1.15;font-weight:700;font-synthesis:none;letter-spacing:0;-webkit-text-stroke:0}
+#bmstage #lehrerstart .ls-h1{font-size:34px!important;line-height:1.15;font-weight:700;font-synthesis:none;letter-spacing:0;-webkit-text-stroke:0}
+#ls-tab-weg .ls-h1{margin:0 0 12px;font-size:36px;line-height:1.2}
+#lehrerstart.kh .kh-kopf .ls-h1{text-align:left!important;margin-left:0!important;margin-right:0!important;margin-bottom:2px}
+.hld-kopf .ls-h1{margin:0 0 6px;font-size:1.35rem;line-height:1.25;color:#163136}
+@media (max-width:1100px){#bmstage #lehrerstart .ls-h1{font-size:30px!important}}
+@media (max-width:760px){#lehrerstart .ls-h1,#bmstage #lehrerstart .ls-h1{font-size:22px!important;line-height:1.2}}
+
 #lehrerstart .ls-lw-bahn{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow-y:auto;padding-right:2px}
 #lehrerstart .ls-lw-station{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:999px;background:#fff;border:1.5px solid #2f6f73;color:#1d2430;font-size:13px;font-weight:600;line-height:1.2;max-width:100%;box-sizing:border-box}
 #lehrerstart .ls-lw-nr{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#2f6f73;color:#fff;font-size:11px;font-weight:800;flex:none}
@@ -1868,7 +1924,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-konto p{margin:0;font-size:16px;color:#5d6778;flex:1 1 220px}
 #lehrerstart .ls-konto form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 280px}
 #lehrerstart .ls-konto #ls-konto-email{flex:1 1 200px;min-width:16ch;font-size:18px;font-weight:600;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-height:48px;box-sizing:border-box}
-#lehrerstart .ls-konto #ls-konto-email:focus{border-color:var(--accent);outline:none}
+#lehrerstart .ls-konto #ls-konto-email:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:1px}
 #lehrerstart .ls-konto #ls-konto-link{min-height:48px;padding:8px 16px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 #lehrerstart .ls-konto #ls-konto-aus{min-height:44px}
 #lehrerstart .ls-konto #ls-konto-msg{width:100%;margin:0;font-size:16px;font-weight:600;color:#1d2430}
@@ -1876,7 +1932,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-konto b{color:#1d2430}
 #lehrerstart .ls-karten{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-content:stretch;overflow:auto;padding:2px 2px 6px}
 #lehrerstart .ls-karte{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:0;height:100%;padding:18px 18px 16px;border-radius:22px;border:3px solid transparent;background:#fff;box-shadow:0 4px 16px rgba(31,46,64,.08);cursor:pointer;color:inherit;font:inherit;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
-#lehrerstart .ls-karte:hover,#lehrerstart .ls-karte:focus-visible,#lehrerstart .ls-karte:focus-within{border-color:var(--accent);box-shadow:0 10px 28px rgba(31,46,64,.15);outline:none}
+#lehrerstart .ls-karte:hover,#lehrerstart .ls-karte:focus-visible,#lehrerstart .ls-karte:focus-within{border-color:var(--accent);box-shadow:0 10px 28px rgba(31,46,64,.15);outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart button.ls-karte:hover,#lehrerstart button.ls-karte:focus-visible,#lehrerstart .ls-karte.ls-klasse:hover,#lehrerstart .ls-karte.ls-klasse:focus-visible{transform:translateY(-4px);background:#f3fafa}
 #lehrerstart .ls-karte.ls-betont{border-color:var(--accent);background:#f3fafa}
 #lehrerstart .ls-karte.ls-quick{background:#fffaf0}
@@ -1891,14 +1947,14 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:100%;margin-top:8px}
 #lehrerstart .ls-name{width:min(16ch,100%);max-width:100%;font-size:24px;font-weight:700;padding:10px 14px;border:2px solid var(--line);border-radius:14px;min-height:56px;box-sizing:border-box;text-align:center;background:#fff}
 #lehrerstart .ls-name::placeholder{color:#8a93a0;font-weight:600}
-#lehrerstart .ls-name:focus{border-color:var(--accent);outline:none}
+#lehrerstart .ls-name:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:1px}
 #lehrerstart .ls-fehler{min-height:1.2em;font-size:16px;font-weight:600;color:#a33a2b;margin:4px 0 0;width:100%;text-align:center}
 #lehrerstart .ls-leer{font-size:20px;color:var(--muted);margin:8px 0}
 #lehrerstart .ls-kmeta{font-size:18px;color:var(--muted)}
 #lehrerstart .ls-kmeta b{color:#1d2430;font-weight:800}
 #lehrerstart .ls-kacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 #lehrerstart .ls-neben{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:700;cursor:pointer}
-#lehrerstart .ls-neben:hover,#lehrerstart .ls-neben:focus-visible{border-color:var(--accent);outline:none}
+#lehrerstart .ls-neben:hover,#lehrerstart .ls-neben:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-neben.ls-gefahr{color:#a33a2b;border-color:#ead0cc}
 #lehrerstart .ls-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #lehrerstart .ls-anlegen-ok{min-height:56px;padding:10px 18px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:20px;font-weight:800;cursor:pointer}
@@ -2063,7 +2119,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 }
 /* Klassenwahl (Gemeinsam üben, Eigenes Tempo, Lernzielkontrolle): eigene Klasse wählen oder anlegen */
 #lehrerstart.ls-kw-schirm{max-width:860px;margin:0 auto;padding:12px 18px 28px}
-#lehrerstart .ls-kw-h1:focus{outline:none}
+#lehrerstart .ls-kw-h1:focus-visible{outline:3px solid #1d5f63;outline-offset:2px}
 #lehrerstart .ls-kw-liste{border:0;margin:14px 0 0;padding:0;display:grid;gap:10px}
 #lehrerstart .ls-kw-liste legend{font-size:20px;font-weight:700;margin-bottom:8px;padding:0}
 #lehrerstart .ls-kw-option{display:flex;align-items:center;gap:14px;padding:14px 18px;border:3px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font-size:20px}
@@ -2402,7 +2458,7 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 .bm-rh-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .bm-rh-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .bm-rh-in{flex:1 1 88px;min-width:74px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;font-family:inherit;color:#0f172a;background:#fff;box-sizing:border-box}
-.bm-rh-in:focus{outline:none;border-color:#2f6f73;box-shadow:0 0 0 3px rgba(47,111,115,.16)}
+.bm-rh-in:focus-visible{outline:2px solid #1d5f63;outline-offset:1px;border-color:#2f6f73;box-shadow:0 0 0 3px rgba(47,111,115,.16)}
 .bm-rh-ops{display:flex;gap:4px;flex-wrap:wrap}
 .bm-rh-op{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;min-width:34px}
 .bm-rh-op.on{background:#2f6f73;border-color:#2f6f73;color:#fff}
@@ -2506,7 +2562,7 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 .bl .quittung{margin:10px 0 8px;padding:8px 10px;border:1.5px dashed #8a9bb0;border-radius:6px;font-size:13px;line-height:1.4;box-sizing:border-box;max-width:100%}
 .bl .q-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:#555}
 .bl .q-linie{border-top:1px solid #777;padding-top:2px;min-width:140px;text-align:center}
-.bl .pos-ust,.bl td .pos-ust{border:0!important;outline:0!important;box-shadow:none!important;background:none!important;text-decoration:none!important;padding:0;color:#666;font-size:.9em;cursor:default}
+.bl .pos-ust,.bl td .pos-ust{border:0!important;box-shadow:none!important;background:none!important;text-decoration:none!important;padding:0;color:#666;font-size:.9em;cursor:default}
 
 /* Digitale Prüfung (Selbsttest + Auswertung) am Handy/Tablet: Seite scrollt frei wie die Lehrer-Startseite (iOS Safari) */
 @media (max-height: 500px), (max-width: 1100px), (pointer: coarse) {
@@ -3007,7 +3063,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
   <button type="button" id="bmzfit">Einpassen</button>
 </div>
 <div id="bmport"><div id="bmspacer" aria-hidden="true"></div><div id="bmstage">
-<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><img class="top-logo" src="profmasar_logo.svg" alt="profmasar.at" width="104" height="26"><h1 id="titel">Buchungstrainer Rechnungswesen</h1><div class="sub" id="untertitel"></div></div></div></div></header>
+<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><img class="top-logo" src="profmasar_logo.svg" alt="profmasar.at" width="104" height="26"><p class="top-h1" id="titel">Buchungstrainer Rechnungswesen</p><div class="sub" id="untertitel"></div></div></div></div></header>
 <main class="wrap" id="app"><noscript>Bitte JavaScript aktivieren.</noscript></main>
 </div></div>
 <div class="sheet-bg" id="sheetbg"></div>
@@ -5266,7 +5322,7 @@ function bmRechenhilfeHtml(c) {
   if (!c || !bmBrauchtRechenhilfe(c.a)) return "";
   const rh = c.bmRh || (c.bmRh = { open: false, a: "", b: "", op: "/", hist: [] });
   const istAfa = !!(c.a && c.a.beleg && c.a.beleg.typ === "Abschreibungsbeleg");
-  const ops = [["+", "+"], ["-", "−"], ["*", "×"], ["/", "÷"], ["%", "% von"], ["d12", "÷ 1,2"], ["m12", "× 1,2"], ["d11", "÷ 1,1"], ["m11", "× 1,1"]];
+  const ops = [["+", "+", "Plus"], ["-", "−", "Minus"], ["*", "×", "Mal"], ["/", "÷", "Geteilt durch"], ["%", "% von", "Prozent von"], ["d12", "÷ 1,2", "Durch 1,2 teilen"], ["m12", "× 1,2", "Mal 1,2 rechnen"], ["d11", "÷ 1,1", "Durch 1,1 teilen"], ["m11", "× 1,1", "Mal 1,1 rechnen"]];
   return `<details class="bm-rh-box" id="bm-rh"${rh.open ? " open" : ""}>
     <summary><span>Rechenhilfe</span><span class="bm-rh-chev">▼</span></summary>
     <div class="bm-rh-body">
@@ -5274,13 +5330,13 @@ function bmRechenhilfeHtml(c) {
         <input class="bm-rh-in" id="bm-rh-a" type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl 1" value="${esc(rh.a)}">
         <input class="bm-rh-in" id="bm-rh-b" type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl 2" value="${esc(rh.b)}"${/^[dm]1[12]$/.test(rh.op) ? " hidden" : ""}>
       </div>
-      <div class="bm-rh-ops" id="bm-rh-ops">${ops.map(([k, lbl]) => `<button type="button" class="bm-rh-op${rh.op === k ? " on" : ""}" data-op="${k}">${lbl}</button>`).join("")}</div>
+      <div class="bm-rh-ops" id="bm-rh-ops">${ops.map(([k, lbl, al]) => `<button type="button" class="bm-rh-op${rh.op === k ? " on" : ""}" data-op="${k}" aria-label="${al}">${lbl}</button>`).join("")}</div>
       <div class="bm-rh-res">
         <span class="bm-rh-val" id="bm-rh-val">–</span>
         <div class="bm-rh-acts">
           <button type="button" class="bm-rh-btn" id="bm-rh-weiter" title="Ergebnis als Zahl 1 weiterrechnen">Weiterrechnen</button>
           ${istAfa ? `<button type="button" class="bm-rh-btn prim" id="bm-rh-to-afa">→ AfA</button><button type="button" class="bm-rh-btn prim" id="bm-rh-to-bw">→ Buchwert</button>` : ""}
-          <button type="button" class="bm-rh-btn" id="bm-rh-clr">C</button>
+          <button type="button" class="bm-rh-btn" id="bm-rh-clr" aria-label="Rechner zurücksetzen">C</button>
         </div>
       </div>
       <div class="bm-rh-hist" id="bm-rh-hist">${(rh.hist || []).map(x => `<div>${esc(x)}</div>`).join("")}</div>
@@ -6966,7 +7022,7 @@ function lsTabWaechter() {
     if (abgegeben) return;
     abgegeben = true;
     try { if (window.LIVE && typeof LIVE.stoppen === "function") LIVE.stoppen(); } catch (e) {}
-    document.body.innerHTML = `<div id="ls-tab-weg" role="status"><h1>Der Buchungstrainer läuft in einem neuen Tab weiter.</h1><p>Dieses Fenster kannst du schließen.</p></div>`;
+    document.body.innerHTML = `<div id="ls-tab-weg" role="status"><h2 class="ls-h1">Der Buchungstrainer läuft in einem neuen Tab weiter.</h2><p>Dieses Fenster kannst du schließen.</p></div>`;
   }
   function nimmStand(msg) {
     if (!msg || abgegeben) return;
@@ -7080,7 +7136,7 @@ function renderThemenwahl() {
     <div id="startkarte">
     ${codeHtml}
     <div class="ls-kopf">
-      <h1>${esc(lsModusTitel())}</h1>
+      <h2 class="ls-h1">${esc(lsModusTitel())}</h2>
       <p class="ls-lead">${hinweis}</p>
       ${kbWahlHtml}${kbWahl ? '<p class="ls-kb-erkl">' + (S.lehrerModus === "lzk" ? (kbAn ? "Die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." : "Fixe Anzahl Belege – jede und jeder sieht den eigenen Stand (z. B. 3/9).") : (kbAn ? "Alle üben im eigenen Tempo – und treffen dabei gemeinsam das Monster am Beamer." : "Alle arbeiten in ihrem eigenen Tempo.")) + '</p>' : ""}
     </div>
@@ -8100,9 +8156,9 @@ function lsKaModiHtml(k) {
     { cls: "pruefen", titel: "Prüfen & Generator", n: ["lzk", "sa"] },
     { cls: "verwalten", titel: "Fortschritt", n: ["fort"] }
   ];
-  return `<div class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
+  return `<nav class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" aria-label="Modi für die Klasse ${esc(k.name)}">
       ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel}"><p class="ls-ka-gr-titel">${g.titel}</p><div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
-    </div>`;
+    </nav>`;
 }
 function lsKlassenansichtHtml() {
   const h = LS_HUB;
@@ -8118,7 +8174,7 @@ function lsKlassenansichtHtml() {
   if (h.status === "laden" || h.status === "") return "";
   // Ohne Anmeldung oder ohne Verbindung gibt es keine Klassen: nur das Lehrergerät allein (keine Schülergeräte)
   return `<p class="ls-lead" id="ls-hub-lead">Ohne Anmeldung direkt startklar:</p>
-    <div class="ls-modi-start ls-modi-solo-start" id="ls-modi"><button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-solo" id="ls-quick">
+    <nav class="ls-modi-start ls-modi-solo-start" id="ls-modi" aria-label="Lehrerbereich ohne Anmeldung"><button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-solo" id="ls-quick">
       <span id="ls-modus-solo" hidden></span><span class="ls-ka-ico">${lsKaSym("solo")}</span>
       <span class="ls-ka-txt"><h2>Am Beamer erklären</h2>
       <p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></span></button>
@@ -8127,7 +8183,7 @@ function lsKlassenansichtHtml() {
       <p class="ls-erkl">Prüfung zusammenstellen – ohne Musterlösung.</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-sa" id="ls-sa"><span class="ls-ka-ico">${lsKaSym("sa")}</span>
       <span class="ls-ka-txt"><h2>Schularbeiten- &amp; Test-Generator</h2>
-      <p class="ls-erkl">Fertige Word-Angabe und Lösung erstellen.</p></span></button></div>`;
+      <p class="ls-erkl">Fertige Word-Angabe und Lösung erstellen.</p></span></button></nav>`;
 }
 /* ===== Band „Läuft gerade“ auf der Startansicht (Entwurf 15.12.2026) =====
    Zeigt, dass eine Stunde (Im eigenen Tempo, Lernzielkontrolle) offen ist: Modus, Klasse, Startzeit. „Zurückkehren“ öffnet die Live-Übersicht,
@@ -8325,7 +8381,7 @@ function renderFreigabe() {
   }).join("");
   app().innerHTML = `<div id="lehrerstart" class="ls-fg-schirm">
     ${lsEinstiegKopfHtml(k)}
-    <div class="ls-kopf"><h1 id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h1>
+    <div class="ls-kopf"><h2 class="ls-h1" id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h2>
       <p class="ls-lead">Die Klasse sieht diese Themen unter „Von deiner Lehrkraft freigegeben“. Frei lernen bleibt möglich.</p></div>
     <form class="lsfg-seite" id="lsfg-form" novalidate>
       <div class="ls-th-werkzeug lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button>${lsThemenSortKnopfeHtml()}</div>
@@ -8655,7 +8711,7 @@ function renderEinheitBauen() {
   }).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm">
     ${lsEinstiegKopfHtml(eb.klasse)}
-    <div class="ls-kopf"><h1>Einheit bauen</h1><p class="ls-lead">Klasse ${esc(eb.klasse.name)} · Reihe von Themen. Je Thema: 1 Lehrvideo, 2 gemeinsamer Beleg, 3 eigenes Tempo.</p></div>
+    <div class="ls-kopf"><h2 class="ls-h1">Einheit bauen</h2><p class="ls-lead">Klasse ${esc(eb.klasse.name)} · Reihe von Themen. Je Thema: 1 Lehrvideo, 2 gemeinsamer Beleg, 3 eigenes Tempo.</p></div>
     <div class="leb-layout">
       <section class="leb-karte" aria-labelledby="leb-name-l">
         <label id="leb-name-l" for="leb-name">Name der Einheit</label>
@@ -8785,7 +8841,7 @@ function renderEinheit() {
     </section>`;
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf">
     ${lsEinstiegKopfHtml(se.klasse)}
-    <div class="ls-kopf"><h1>${esc(e.name)}</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)} · ${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"} · je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo</p>
+    <div class="ls-kopf"><h2 class="ls-h1">${esc(e.name)}</h2><p class="ls-lead">Klasse ${esc(se.klasse.name)} · ${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"} · je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="leb-bearbeiten">Einheit bearbeiten</button><button type="button" class="linkbtn" id="leb-zur-start">Zur Startseite</button></div></div>
     ${lzk}
     <section class="leb-karte" id="leb-ablauf" aria-label="Ablauf der Einheit">${zeilen}
@@ -9046,7 +9102,7 @@ function renderKlasseHue() {
     const bLink = bCfg.link || "";
     app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
       ${lsEinstiegKopfHtml(se.klasse)}
-      <div class="ls-kopf kh-kopf"><div><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
+      <div class="ls-kopf kh-kopf"><div><h2 class="ls-h1">Hausübung</h2><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
         <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
       <section class="leb-karte leb-hue kh-neu" id="leb-hue">
         <h2>Neue Hausübung</h2>
@@ -9097,7 +9153,7 @@ function renderKlasseHue() {
   const schnell = [2, 3, 5, 8, 10, 15, 20].map(z => `<button type="button" class="kh-schnell${se.n === z ? " an" : ""}" data-kh-n="${z}" aria-pressed="${se.n === z}">${z}</button>`).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
     ${lsEinstiegKopfHtml(se.klasse)}
-    <div class="ls-kopf kh-kopf"><div><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
+    <div class="ls-kopf kh-kopf"><div><h2 class="ls-h1">Hausübung</h2><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
       <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
     <section class="leb-karte leb-hue kh-neu" id="leb-hue">
       <h2>Neue Hausübung</h2>
@@ -9291,7 +9347,7 @@ function renderDigitalePruefung() {
   }).join("");
   const k = lsHubKlasse();
   app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
-    '<div class="ls-kopf"><h1>Digitale Prüfung</h1>' +
+    '<div class="ls-kopf"><h2 class="ls-h1">Digitale Prüfung</h2>' +
       '<p class="ls-lead">Belege, Aufgaben ohne Beleg &amp; Theorie selbst zusammenstellen – direkt im Buchungstrainer, ohne Musterlösung.</p>' +
       '<div class="leb-aktionen"><button type="button" class="btn" id="dp-zurueck">' + (k ? "Zurück zur Klasse" : "Zurück") + '</button></div></div>' +
     '<section class="leb-karte sa-karte" id="dp-karte">' +
@@ -9593,7 +9649,7 @@ function renderDpKlasseLive() {
     "</tr>";
   }).join("");
   app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
-    '<div class="ls-kopf"><h1>' + esc(pl.titel) + '</h1>' +
+    '<div class="ls-kopf"><h2 class="ls-h1">' + esc(pl.titel) + '</h2>' +
       '<p class="ls-lead">Anonyme Klassen-Auswertung – live nach jeder Schüler-Abgabe.</p>' +
       '<div class="leb-aktionen">' +
         '<button type="button" class="btn" id="dp-kl-refresh">Aktualisieren</button>' +
@@ -9727,10 +9783,10 @@ function renderDpAufgabe() {
       '<summary><span>Rechenhilfe</span><span class="bm-rh-chev">▼</span></summary>' +
       '<div class="bm-rh-body">' +
         '<div class="bm-rh-row"><input class="bm-rh-in" id="dp-rh-a" type="text" inputmode="decimal" placeholder="Zahl 1"><input class="bm-rh-in" id="dp-rh-b" type="text" inputmode="decimal" placeholder="Zahl 2"></div>' +
-        '<div class="bm-rh-ops">' + [['+','+'],['-','−'],['*','×'],['/','÷'],['%','% von'],['d12','÷ 1,2'],['m12','× 1,2']].map(([k, l], ix) => '<button type="button" class="bm-rh-op' + (ix === 3 ? ' on' : '') + '" data-op="' + k + '">' + l + '</button>').join("") + '</div>' +
+        '<div class="bm-rh-ops">' + [['+','+','Plus'],['-','−','Minus'],['*','×','Mal'],['/','÷','Geteilt durch'],['%','% von','Prozent von'],['d12','÷ 1,2','Durch 1,2 teilen'],['m12','× 1,2','Mal 1,2 rechnen']].map(([k, l, al], ix) => '<button type="button" class="bm-rh-op' + (ix === 3 ? ' on' : '') + '" data-op="' + k + '" aria-label="' + al + '">' + l + '</button>').join("") + '</div>' +
         '<div class="bm-rh-res"><span class="bm-rh-val" id="dp-rh-val">–</span><div class="bm-rh-acts">' +
           (istAfa ? '<button type="button" class="bm-rh-btn prim" id="dp-rh-afa">→ AfA</button><button type="button" class="bm-rh-btn prim" id="dp-rh-bw">→ Buchwert</button>' : '') +
-          '<button type="button" class="bm-rh-btn" id="dp-rh-clr">C</button>' +
+          '<button type="button" class="bm-rh-btn" id="dp-rh-clr" aria-label="Rechner zurücksetzen">C</button>' +
         '</div></div>' +
       '</div></details>';
   }
@@ -9740,7 +9796,7 @@ function renderDpAufgabe() {
       it.ans[seite].map((r, i) => '<div class="dp-bs-row">' +
         '<select class="dp-bs-sel" data-dp-s="' + seite + '" data-dp-i="' + i + '" data-dp-f="konto">' + dpKontoOptionenHtml(r.konto, it.konten) + '</select>' +
         '<input class="dp-bs-in" type="text" inputmode="decimal" placeholder="Betrag €" data-dp-s="' + seite + '" data-dp-i="' + i + '" data-dp-f="betrag" value="' + esc(r.betrag) + '">' +
-        (it.ans[seite].length > 1 ? '<button type="button" class="dp-bs-rm" data-dp-rm="' + seite + '" data-dp-i="' + i + '">×</button>' : '<span></span>') +
+        (it.ans[seite].length > 1 ? '<button type="button" class="dp-bs-rm" data-dp-rm="' + seite + '" data-dp-i="' + i + '" aria-label="Zeile im ' + seite + ' löschen">×</button>' : '<span></span>') +
       '</div>').join("") +
       '<button type="button" class="add" data-dp-add="' + seite + '">+ Zeile im ' + seite + '</button></div>';
     bodyHtml += '<div class="dp-card"><div class="buchung-kopf" style="margin-bottom:10px"><div style="font-weight:700">Buchungssatz (' + it.punkte + ' P.)</div><button type="button" class="linkbtn kpnaben" id="dp-kp">Kontenplan</button></div>' +
@@ -9934,7 +9990,7 @@ function renderSchularbeit() {
   }).join("");
   const k = lsHubKlasse();
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">
-    <div class="ls-kopf"><h1>Schularbeiten- &amp; Test-Generator</h1>
+    <div class="ls-kopf"><h2 class="ls-h1">Schularbeiten- &amp; Test-Generator</h2>
       <p class="ls-lead">Wähle die Themen und wie viele Belege je Thema. Du bekommst die <b>Angabe</b> und die <b>Lösung</b> als zwei Word-Dokumente mit gleichem Aufbau; die Aufträge stehen in der Sie-Form. Bei jedem Klick entstehen neue Belege.</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="sa-zurueck">${k ? "Zurück zur Klasse" : "Zurück"}</button></div></div>
     <section class="leb-karte sa-karte" id="sa-karte">
@@ -10040,15 +10096,15 @@ function renderSchularbeit() {
             <span class="sa-tf-lbl" id="sa-tf-anz-lbl">Anzahl</span>
             <div class="sa-seg" id="sa-tf-seg" role="group" aria-labelledby="sa-tf-anz-lbl">
               <button type="button" data-tf-n="0" aria-pressed="true">Keine</button>
-              <button type="button" data-tf-n="1" aria-pressed="false">1</button>
-              <button type="button" data-tf-n="2" aria-pressed="false">2</button>
-              <button type="button" data-tf-n="3" aria-pressed="false">3</button>
-              <button type="button" data-tf-n="4" aria-pressed="false">4</button>
-              <button type="button" data-tf-n="5" aria-pressed="false">5</button>
-              <button type="button" data-tf-n="6" aria-pressed="false">6</button>
-              <button type="button" data-tf-n="10" aria-pressed="false">10</button>
-              <button type="button" data-tf-n="15" aria-pressed="false">15</button>
-              <button type="button" data-tf-n="20" aria-pressed="false">20</button>
+              <button type="button" data-tf-n="1" aria-pressed="false" aria-label="1 Theoriefrage">1</button>
+              <button type="button" data-tf-n="2" aria-pressed="false" aria-label="2 Theoriefragen">2</button>
+              <button type="button" data-tf-n="3" aria-pressed="false" aria-label="3 Theoriefragen">3</button>
+              <button type="button" data-tf-n="4" aria-pressed="false" aria-label="4 Theoriefragen">4</button>
+              <button type="button" data-tf-n="5" aria-pressed="false" aria-label="5 Theoriefragen">5</button>
+              <button type="button" data-tf-n="6" aria-pressed="false" aria-label="6 Theoriefragen">6</button>
+              <button type="button" data-tf-n="10" aria-pressed="false" aria-label="10 Theoriefragen">10</button>
+              <button type="button" data-tf-n="15" aria-pressed="false" aria-label="15 Theoriefragen">15</button>
+              <button type="button" data-tf-n="20" aria-pressed="false" aria-label="20 Theoriefragen">20</button>
             </div>
             <select id="sa-theorie" hidden aria-hidden="true"><option value="0">Keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select>
           </div>
@@ -10781,7 +10837,7 @@ function renderFortschritt() {
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-kf-schirm">
     ${lsEinstiegKopfHtml(se.klasse)}
-    <div class="ls-kopf"><h1>Fortschritt</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
+    <div class="ls-kopf"><h2 class="ls-h1">Fortschritt</h2><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="ls-kf-zurueck">Zurück zur Klasse</button></div></div>
     <section class="lsf-karte lsf-av-karte" id="lsf-avatar-karte" aria-live="polite"></section>
     <section class="lsf-karte" id="lsf-karte" aria-live="polite"></section>
@@ -10888,9 +10944,9 @@ function renderKlassenwahl(fokusKopf) {
   const msg = `<p class="ls-kw-msg${kw.bad ? " bad" : ""}" id="ls-kw-msg" role="${kw.bad ? "alert" : "status"}">${esc(kw.msg || "")}</p>`;
   let inhalt;
   if (kw.status === "laden") {
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h1><p class="ls-lead" role="status" id="ls-kw-laden">Deine Klassen werden geladen …</p>`;
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h2><p class="ls-lead" role="status" id="ls-kw-laden">Deine Klassen werden geladen …</p>`;
   } else if (kw.form) {
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">Klasse anlegen</h1>
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">Klasse anlegen</h2>
       <p class="ls-lead">Danach geht es weiter mit „${esc(titel)}“ und dieser Klasse.</p>
       <form class="ls-kw-form" id="ls-kw-form" novalidate autocomplete="off">
         <label for="ls-kw-name">Name der Klasse</label>
@@ -10903,14 +10959,14 @@ function renderKlassenwahl(fokusKopf) {
   } else if (kw.status === "ok" && kw.klassen.length) {
     const opts = kw.klassen.map(k => `<label class="ls-kw-option"><input type="radio" name="ls-kw-klasse" value="${k.id}"${kw.wahl === k.id ? " checked" : ""}>
         <span class="ls-kw-name">${esc(k.name)}</span><span class="ls-kw-meta">${k.belegt === 1 ? "1 Gerät" : `${k.belegt} Geräte`}</span></label>`).join("");
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h1>
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h2>
       <p class="ls-lead">Es machen nur die Schülergeräte der gewählten Klasse mit.</p>
       <fieldset class="ls-kw-liste" id="ls-kw-liste"><legend>Welche Klasse macht mit?</legend>${opts}</fieldset>
       ${msg}
       <div class="ls-kw-zeile"><button type="button" class="btn primary" id="ls-kw-weiter">Weiter</button>
         <button type="button" class="btn" id="ls-kw-neu">Neue Klasse anlegen</button></div>`;
   } else if (kw.status === "offline") {
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h1>
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h2>
       <p class="ls-lead" id="ls-kw-offline" role="alert">Die Klassen konnten nicht geladen werden. Vielleicht ist das Internet weg oder der Lizenzserver antwortet gerade nicht.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
         <button type="button" class="ls-karte" id="ls-kw-nochmal"><h2>Neu laden</h2><p class="ls-erkl">Die Klassen noch einmal laden.</p></button>
@@ -10922,7 +10978,7 @@ function renderKlassenwahl(fokusKopf) {
     const anlegen = ab
       ? `<a class="ls-karte" id="ls-kw-anlegen" href="lehrkraft.html?zurueck=${zurueck}"><h2>Klasse anlegen</h2><p class="ls-erkl">Auf der Lizenzseite mit deinem Lehrkraft-Code anmelden und eine Klasse anlegen. Danach geht es hier weiter.</p></a>`
       : `<button type="button" class="ls-karte" id="ls-kw-anlegen"><h2>Klasse anlegen</h2><p class="ls-erkl">Klasse anlegen und danach mit „${esc(titel)}“ weitermachen.</p></button>`;
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">Du hast noch keine Klasse</h1>
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">Du hast noch keine Klasse</h2>
       <p class="ls-lead" id="ls-kw-leer">${ab ? "Auf diesem Gerät bist du noch nicht mit deinem Lehrkraft-Zugang angemeldet. " : ""}Bei „${esc(titel)}“ machen nur die Schülergeräte einer Klasse mit.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
         ${anlegen}
@@ -11027,7 +11083,7 @@ function renderKlassenScreen() {
     <div class="ls-kopf">
       <div class="ls-kopf-zeile">
         <div><span class="ls-kicker">Klasse</span>
-          <h1>${esc(klasse.name)}</h1>
+          <h2 class="ls-h1">${esc(klasse.name)}</h2>
           <p class="ls-hinweis">Schüler werden nicht der Klasse zugeordnet. Sie sind über Klassencode oder QR-Code ohne Namen dabei. Du siehst nur Summen.</p></div>
         <button type="button" class="linkbtn" id="ls-zur-uebersicht">Zur Übersicht</button>
       </div>
@@ -19905,7 +19961,7 @@ const BVT = (() => {
 
     root.innerHTML = '<div class="hld-wrap" id="hld-cockpit">'
       + '<header class="hld-kopf"><span class="hld-kicker">Lehrer-Vorschau · Direkt testbar ohne Anmeldung</span>'
-      + '<h1>Boss-Kämpfe für Hausübung, Übungsstunde &amp; LZK</h1>'
+      + '<h2 class="ls-h1">Boss-Kämpfe für Hausübung, Übungsstunde &amp; LZK</h2>'
       + '<p>Alle drei Bereiche nutzen dieselbe Boss-Auswahl (6 Bosse mit Themen-Überblick + „Eigener Boss“) und die neue Schwierigkeits-Steuerung.</p></header>'
       + tabsHtml + inhalt + '</div>';
 
