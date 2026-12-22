@@ -8191,7 +8191,7 @@ function init() {
    Live-Stunden laufen nur über die Klasse: Der Lizenzserver liefert die laufende Stunde beim Check-in (siehe KL). Ohne Code: kein einziger Request. */
 const FG = (() => {
   const C = (CONFIG.klassencode && CONFIG.klassencode.aktiv && typeof LZ === "object" && LZ.aktiv) ? CONFIG.klassencode : null;
-  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 30000, NACHFRAGEN_WARTEN_MS = 10000;   // auf der Startseite ohne laufende Live-Stunde alle 10 s (die Stunde erscheint nach höchstens 10 s), sonst alle 30 s
+  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 30000, NACHFRAGEN_WARTEN_MS = 4500;   // auf der Startseite ohne laufende Live-Stunde alle 10 s (die Stunde erscheint nach höchstens 10 s), sonst alle 30 s
   const ZEICHEN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]+$/;
   const norm = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const istKlasse = c => c.length === 8 && ZEICHEN.test(c);
@@ -8332,11 +8332,20 @@ const FG = (() => {
   }
   // true: Gerät ist in einer Klasse, sitzt auf der Startseite und hat noch keine Live-Stunde (wartet auf die Lehrkraft)
   const wartet = () => { try { return !!(typeof KL === "object" && KL.aktiv && !KL.aktiv()); } catch (e) { return false; } };
+  function inDigitalerPruefung() {
+    try {
+      if (typeof KL === "object" && KL.imLzk && KL.imLzk()) return true;
+      const dp = document.getElementById("bt-dp-root") || document.getElementById("bt-dp-overlay");
+      if (dp && !dp.hidden && dp.innerHTML.trim()) return true;
+      if (document.body.classList.contains("bt-dp-aktiv") || document.body.classList.contains("dp-aktiv")) return true;
+    } catch (e) { }
+    return false;
+  }
   function nachfragen() {
     if (klasseDemo) return;
-    if (!C || !st || document.hidden || holt || !document.getElementById("fg")) return;
+    if (!C || !st || document.hidden || holt || inDigitalerPruefung()) return;
     const vorher = zustand();
-    LZ.klasseAktualisieren(wartet() ? 8000 : 20000).then(ok => { if (ok === null || !st) return; status = ok ? "ok" : "offline"; neuZeichnen(vorher); });
+    LZ.klasseAktualisieren(wartet() ? 4000 : 20000).then(ok => { if (ok === null || !st) return; status = ok ? "ok" : "offline"; neuZeichnen(vorher); });
   }
   function start() {
     if (!C || klasseDemo) return;
@@ -8484,6 +8493,56 @@ const KL = (() => {
   const OPT = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
   const aktiv = () => !!(C && st && !st.status);
   function stundeWeg() { st = null; clearTimeout(timer); timer = null; speichern(); }
+  function inDp() {
+    try {
+      if (imLzk()) return true;
+      const dp = document.getElementById("bt-dp-root") || document.getElementById("bt-dp-overlay");
+      if (dp && !dp.hidden && dp.innerHTML.trim()) return true;
+      if (document.body.classList.contains("bt-dp-aktiv") || document.body.classList.contains("dp-aktiv")) return true;
+    } catch (e) { }
+    return false;
+  }
+  function uebungPausieren() {
+    if (inDp()) return false;
+    if (!(S && S.cur && $("#aufgabe"))) return false;
+    if (aktiv() && S.cur.a && imFall(S.cur.a.id)) return false;
+    S.klPausiert = {
+      lauf: S.lauf,
+      queue: Array.isArray(S.queue) ? S.queue.slice() : [],
+      idx: S.idx || 0,
+      ergebnisse: Array.isArray(S.ergebnisse) ? S.ergebnisse.slice() : [],
+      serie: S.serie || 0,
+      besteSerie: S.besteSerie || 0,
+      vorher: S.vorher,
+      cur: S.cur
+    };
+    try { if (typeof closeSheet === "function") closeSheet(); } catch (e) { }
+    try { if (typeof kpOffen !== "undefined" && kpOffen && typeof schliesseKontenplan === "function") schliesseKontenplan(); } catch (e) { }
+    document.body.classList.remove("boss-kampf");
+    return true;
+  }
+  function uebungFortsetzen() {
+    const p = S && S.klPausiert;
+    if (!p) return false;
+    S.klPausiert = null;
+    endeMsg = ""; endeTimerWeg();
+    S.lauf = p.lauf;
+    S.queue = p.queue;
+    S.idx = p.idx;
+    S.ergebnisse = p.ergebnisse;
+    S.serie = p.serie;
+    S.besteSerie = p.besteSerie;
+    S.vorher = p.vorher;
+    S.cur = p.cur;
+    if (typeof stufeAnwenden === "function") stufeAnwenden();
+    if (S.cur) {
+      if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
+      drawAufgabe();
+    } else if (typeof renderStart === "function") {
+      renderStart({ oben: true });
+    }
+    return true;
+  }
   /* Stunde ist am Server zu Ende (beendet oder abgelaufen): klarer Hinweis und zurück zum Start, auch mitten in einer Aufgabe der Stunde */
   function stundeVorbei(meldung) {
     const alt = st;
@@ -8540,14 +8599,15 @@ const KL = (() => {
     if (endeMsg) {
       const kn = typeof FG === "object" && FG.klassenName ? FG.klassenName() : "";
       return `<div class="card kl kl-ende" id="kl-ende" tabindex="-1" role="alert"><div class="klkopf"><span>Live-Stunde</span>${kn ? `<span class="kl-klasse">Klasse ${esc(kn)}</span>` : ""}</div>
-        <div class="klhinweis" id="klende-text"><b>${esc(endeMsg)}</b> Du kannst normal weiterüben.</div></div>`;
+        <div class="klhinweis" id="klende-text"><b>${esc(endeMsg)}</b> ${S && S.klPausiert ? "Deine vorige Übung wartet genau dort, wo du aufgehört hast." : "Du kannst normal weiterüben."}</div>
+        ${S && S.klPausiert ? '<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="kl-fortsetzen">Vorige Übung fortsetzen</button></div>' : ''}</div>`;
     }
     if (!msg) return "";
     return `<div class="card kl an" id="kl"><div class="klkopf">Live-Stunde</div><div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
   }
   /* Angebot der Live-Stunde: kommt nur über die Klasse (Check-in beim Lizenzserver). Einen Live-Code zum Eintippen gibt es nicht. */
   function setzeAngebot(code) {
-    if (!C) return;
+    if (!C || inDp()) return;
     angebot = ALPH.test(code || "") ? code : "";
     if (angebot && st && st.code !== angebot) { st = null; clearTimeout(timer); speichern(); }   // neue Stunde: automatisch beitreten (ohne Namen)
     if (!angebot) msg = "";
@@ -8564,9 +8624,16 @@ const KL = (() => {
         const stufeOk = w => (w === "leicht" || w === "mittel" || w === "schwer") ? w : "";
         st = { code, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live", stufe: stufeOk(j.stufe), boss: !!j.boss };
         if (st.modus === "tempo" || st.modus === "lzk") { st.versuche = j.versuche === 1 ? 1 : 0; st.reihe = Array.isArray(j.reihe) ? j.reihe.filter(f => typeof f === "string") : []; tempoRechnen(); }
+        const warPausiert = uebungPausieren();
         angebot = ""; msg = ""; endeMsg = ""; endeTimerWeg(); pause = false; speichern(); if (typeof stufeAnwenden === "function") stufeAnwenden(); busy = false;
-        if (st.fall && hatFall(st.fall) && (st.phase === "fall" || st.phase === "tempo" || st.modus === "tempo" || st.modus === "lzk")) { renderStart(); starte([st.fall]); poll(); return; }
-        renderStart(); poll(); return;
+        if (st.fall && hatFall(st.fall) && (st.phase === "fall" || st.phase === "tempo" || st.modus === "tempo" || st.modus === "lzk")) {
+          renderStart(); starte([st.fall]); poll();
+          if (warPausiert) endeToast("Übungsstunde gestartet – deine vorige Übung ist pausiert und geht danach weiter.");
+          return;
+        }
+        renderStart(); poll();
+        if (warPausiert) endeToast("Übungsstunde gestartet – deine vorige Übung ist pausiert und geht danach weiter.");
+        return;
       }
       msgBad = true;
       msg = r.status === 404 ? "Diese Live-Stunde gibt es nicht mehr." : r.status === 410 ? "Diese Stunde ist schon beendet." : r.status === 429 ? "Diese Live-Stunde ist voll." : "Das hat nicht geklappt. Du kannst trotzdem normal üben.";
@@ -8668,8 +8735,9 @@ const KL = (() => {
   function pausieren() { if (aktiv()) pause = true; }
   function bind() {
     if (!C) return;
-    const w = $("#klweg"); if (w) w.onclick = () => { verlassen = st ? st.code : ""; try { verlassen ? localStorage.setItem(AUS_KEY, verlassen) : localStorage.removeItem(AUS_KEY); } catch (e) { } st = null; clearTimeout(timer); speichern(); renderStart(); };
+    const w = $("#klweg"); if (w) w.onclick = () => { verlassen = st ? st.code : ""; try { verlassen ? localStorage.setItem(AUS_KEY, verlassen) : localStorage.removeItem(AUS_KEY); } catch (e) { } st = null; clearTimeout(timer); speichern(); if (!uebungFortsetzen()) renderStart(); };
     const zf = $("#klzumfall"); if (zf) zf.onclick = () => { pause = false; if (st && hatFall(st.fall)) starte([st.fall]); };
+    const fs = $("#kl-fortsetzen"); if (fs) fs.onclick = () => { uebungFortsetzen(); };
     if (aktiv() && !timer) poll();
   }
   /* Senden nach jedem Prüfen (nur im aktuellen Klassenfall): klein, ohne Preflight (text/plain), Fehler still */
@@ -8926,7 +8994,7 @@ const KL = (() => {
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
   const stufe = () => (aktiv() && (st.stufe === "leicht" || st.stufe === "mittel" || st.stufe === "schwer")) ? st.stufe : "";
   const bossLive = id => !!(st && st.boss && imFall(id));
-  return { bossLive, wartet, pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, stufe, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
+  return { bossLive, wartet, pausieren, uebungFortsetzen, stundeVorbei, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, stufe, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, keine Werbe- oder Analyse-Tracker) ---------- */
