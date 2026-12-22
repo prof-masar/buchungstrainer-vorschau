@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="de-AT">
 <head>
+<meta name="theme-color" content="#f4f7f6">
+<style>html,body{background:#f4f7f6;}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <!-- cache-buster ?v=2026121521 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
@@ -2845,37 +2846,6 @@ body.ls-hub.bm-am-start {
   #lehrerstart.ls-start-hub .ls-ka-qr {
     width: 72px;
     height: 72px;
-  }
-}
-/* Ultrakurz-Startanimation (nur einmal pro Session, respektiert prefers-reduced-motion) */
-@keyframes btHubEin {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-#lehrerstart.ls-start-hub.bt-einblend > .ls-kopf,
-#lehrerstart.ls-start-hub.bt-einblend .ls-klassen,
-#lehrerstart.ls-start-hub.bt-einblend .ls-ka-code,
-#lehrerstart.ls-start-hub.bt-einblend .ls-ka-gr,
-#lehrerstart.ls-start-hub.bt-einblend .ls-modi-solo-start .ls-karte,
-#lehrerstart.ls-start-hub.bt-einblend #bvt-leiste {
-  animation: btHubEin 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-#lehrerstart.ls-start-hub.bt-einblend > .ls-kopf { animation-delay: 0ms; }
-#lehrerstart.ls-start-hub.bt-einblend .ls-klassen { animation-delay: 40ms; }
-#lehrerstart.ls-start-hub.bt-einblend .ls-ka-code { animation-delay: 80ms; }
-#lehrerstart.ls-start-hub.bt-einblend .ls-ka-gr:nth-child(1),
-#lehrerstart.ls-start-hub.bt-einblend .ls-modi-solo-start .ls-karte:nth-child(1) { animation-delay: 110ms; }
-#lehrerstart.ls-start-hub.bt-einblend .ls-ka-gr:nth-child(2),
-#lehrerstart.ls-start-hub.bt-einblend .ls-modi-solo-start .ls-karte:nth-child(2) { animation-delay: 155ms; }
-#lehrerstart.ls-start-hub.bt-einblend .ls-ka-gr:nth-child(3),
-#lehrerstart.ls-start-hub.bt-einblend .ls-modi-solo-start .ls-karte:nth-child(3) { animation-delay: 200ms; }
-#lehrerstart.ls-start-hub.bt-einblend .ls-ka-gr:nth-child(4) { animation-delay: 245ms; }
-#lehrerstart.ls-start-hub.bt-einblend #bvt-leiste { animation-delay: 260ms; }
-@media (prefers-reduced-motion: reduce) {
-  #lehrerstart.ls-start-hub.bt-einblend,
-  #lehrerstart.ls-start-hub.bt-einblend * {
-    animation: none !important;
-    transition: none !important;
   }
 }
 </style>
@@ -8244,16 +8214,6 @@ function renderLehrerHub() {
   if (zeigeGrat) lsKonfetti(document.getElementById("ls-gratulation"));
   if (window.LS_KONTO && typeof LS_KONTO.bind === "function") LS_KONTO.bind();
   if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
-  try {
-    if (!sessionStorage.getItem("bt_intro_lehrer_2026")) {
-      sessionStorage.setItem("bt_intro_lehrer_2026", "1");
-      const lsEl = document.getElementById("lehrerstart");
-      if (lsEl) {
-        lsEl.classList.add("bt-einblend");
-        setTimeout(() => { try { lsEl.classList.remove("bt-einblend"); } catch (e) {} }, 900);
-      }
-    }
-  } catch (x) {}
 }
 
 function lsKatBereit(kat, einheit) {
