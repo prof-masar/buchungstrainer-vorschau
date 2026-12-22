@@ -1424,6 +1424,18 @@ html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(7
 .bi-pop{position:fixed;z-index:9000;max-width:min(280px,calc(100vw - 16px));box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid #0B5ED7;color:#1d2430;font-size:.92rem;line-height:1.35;box-shadow:0 8px 24px rgba(20,30,50,.18)}
 .bi-pop::before{content:"";position:absolute;top:-7px;left:calc(var(--pfeil,50%) - 6px);width:10px;height:10px;background:#fff;border-left:1.5px solid #0B5ED7;border-top:1.5px solid #0B5ED7;transform:rotate(45deg)}
 body.boss-kampf .bi-knopf,body[data-stufe="schwer"] .bi-knopf{display:none!important}
+/* Schwierigkeit im Lernweg neben der Belegwahl, in der Übung nur als Badge (Vorschau 22.12.2026) */
+.bw-zeile{display:flex;flex-direction:column;gap:6px;flex:1 1 100%;min-width:0}
+.bw-zeile .bw-wahl{margin:6px 0 0}
+.bw-zeile .stufen-wahl{margin:0;flex-wrap:wrap}
+.bw-zeile .stufen-knoepfe{flex:0 1 auto}
+.bw-zeile .stufen-btn{flex:0 0 auto;padding:4px 14px;min-height:36px}
+@media (min-width:720px){.bw-zeile{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 22px}.bw-zeile .bw-wahl{flex:0 1 auto;margin:6px 0}}
+.lw-av-name:has(.lw-av-n){display:flex;align-items:center;min-width:0}
+.lw-av-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lw-stufe-badge{flex:0 0 auto;display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.7rem;font-weight:700;vertical-align:1px;background:#eef2f7;color:#425166;border:1px solid #d5dde8;cursor:default;user-select:none}
+.lw-stufe-badge[data-stufe-badge="leicht"]{background:#e8f5ec;color:#256b3a;border-color:#c4e3cd}
+.lw-stufe-badge[data-stufe-badge="schwer"]{background:#fdecec;color:#9b2c2c;border-color:#f3c9c9}
 /* Schwierigkeitsgrade (Vorschau 17.12.2026) */
 .lw-kopf{margin:8px 0 10px}
 .lw-kopf .lw-bar{margin:0 0 8px}
@@ -3940,8 +3952,7 @@ function belegWahlRegel(w) {
 function belegWahlHtml() {
   const w = belegArtLesen();
   const opt = (v, t) => `<label class="bw-opt"><input type="radio" name="belegart" value="${v}"${w === v ? " checked" : ""}><span>${t}</span></label>`;
-  return `<div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-labelledby="bw-label"><span class="bw-label" id="bw-label">So übst du:</span><div class="bw-opts">${opt("mit", "Mit Belegen")}${opt("ohne", "Ohne Belege")}${opt("gemischt", "Gemischt")}</div></div>
-      <p class="bw-info" id="bw-info" aria-live="polite">${belegWahlInfo(w)}</p>`;
+  return `<div class="bw-zeile"><div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-labelledby="bw-label"><span class="bw-label" id="bw-label">So übst du:</span><div class="bw-opts">${opt("mit", "Mit Belegen")}${opt("ohne", "Ohne Belege")}${opt("gemischt", "Gemischt")}</div></div>${stufenWahlHtml("start")}</div>`;
 }
 function belegWahlBinden() {
   app().querySelectorAll('input[name="belegart"]').forEach(r => {
@@ -5668,7 +5679,7 @@ const LW = (() => {
     }
     return '<div class="lw-bar" id="lw-avatar-bar" data-viertel="' + v + '" data-sterne="' + st + '" data-grund="' + esc(grund) + '">'
       + '<div class="lw-av-gruppe"><span class="lw-av-ico" aria-hidden="true">' + av.svg(38) + '</span>'
-      + '<span class="lw-av-txt"><span class="lw-av-name" id="lw-av-name">' + esc(av.name) + '</span>'
+      + '<span class="lw-av-txt"><span class="lw-av-name" id="lw-av-name"><span class="lw-av-n">' + esc(av.name) + '</span><span class="lw-stufe-badge" data-stufe-badge="' + stufeLesen() + '" title="Schwierigkeit">' + stufenName() + '</span></span>'
       + (k ? '<span class="lw-av-sub">' + esc(k.titel) + '</span>' : '') + '</span></div>'
       + '<div class="lw-mitte" id="lw-mitte"></div>'
       + '<div class="lw-herzen-wrap"><span class="lw-herzen" id="lw-herzen" role="img" aria-label="Herzen: ' + esc(herzenText(v)) + '">' + herzen + '</span>' + delta + '</div>'
@@ -6200,7 +6211,7 @@ function drawAufgabe() {
         : istLw ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1}</span>`
         : L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
-    <div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : (istLw ? (LW.barHtml(L, c) ? `<div class="lw-kopf">${LW.barHtml(L, c)}${stufenWahlHtml("aufgabe")}</div>` : "") : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
+    <div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : (istLw ? (LW.barHtml(L, c) ? `<div class="lw-kopf">${LW.barHtml(L, c)}</div>` : "") : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     ${istLw && LW.barHtml(L, c) ? "" : stufenWahlHtml("aufgabe")}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : (c.rz ? "" : " ohne-beleg")}">
