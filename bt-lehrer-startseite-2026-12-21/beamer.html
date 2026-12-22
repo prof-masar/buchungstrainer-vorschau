@@ -1365,6 +1365,19 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-code-karte .lk-code,#lehrerstart #ls-live-code .lk-code{font-size:36px;letter-spacing:.12em;font-weight:800;color:#1F4E79}
 #lehrerstart #ls-live-code .lk-code#ls-klasse-code{font-size:28px;letter-spacing:.08em;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
 #lehrerstart .ls-klasse-qr{display:block;width:96px;height:96px;margin:4px auto;image-rendering:pixelated}
+#lehrerstart .ls-code-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:6px 12px;margin:0 0 10px;font-size:15px;line-height:1.25}
+#lehrerstart .ls-code-leiste .lk-klein{font-size:12px;color:#5d6778;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#lehrerstart .ls-code-leiste .ls-klasse-name{font-size:16px;color:#1d2430;margin:0}
+#lehrerstart .ls-code-leiste .ls-cl-code{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:3px 6px 3px 10px;border:1.5px solid #c9d6e2;border-radius:10px;background:#f6f9fc;font:inherit;cursor:pointer;color:#1d2430}
+#lehrerstart .ls-code-leiste .ls-cl-code:hover{border-color:#1F4E79}
+#lehrerstart .ls-code-leiste .ls-cl-code:focus-visible{outline:3px solid #2f6f73;outline-offset:2px}
+#lehrerstart #ls-live-code.ls-code-leiste .lk-code#ls-klasse-code{font-size:20px;letter-spacing:.08em;font-weight:800;color:#1F4E79}
+#lehrerstart .ls-code-leiste .ls-klasse-qr{width:32px;height:32px;margin:0;border-radius:3px}
+#lehrerstart .ls-code-leiste .ls-cl-gross{font-size:13px;font-weight:700;color:#1F4E79}
+#lehrerstart .ls-code-leiste .ls-einstieg-dabei{margin:0;font-size:14px;color:#3b4554;font-weight:600}
+#lehrerstart .ls-code-leiste .ls-cl-status{margin:0;font-size:14px}
+#lehrerstart .ls-code-leiste .ls-cl-status[hidden]{display:none}
+@media (max-width:420px){#lehrerstart .ls-code-leiste{gap:4px 10px;padding:6px 10px}#lehrerstart .ls-code-leiste .ls-cl-gross{display:none}}
 #lehrerstart #ls-live-code .ls-mini-hinweis{margin:4px 0}
 #lehrerstart .ls-grat{display:flex;align-items:center;justify-content:center}
 #lehrerstart .ls-grat-box{background:#fff;border-radius:18px;padding:36px 40px;text-align:center;box-shadow:0 8px 28px rgba(31,46,64,.12);max-width:560px}
@@ -1972,7 +1985,8 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
   #lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:minmax(0,1fr) 260px}
 }
 @media (max-width: 800px){
-  #lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:1fr;overflow:auto}
+  #lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:1fr;overflow:visible;overflow-x:clip}/* 22.12.2026: kein Scroll-Container mehr, sonst bleibt „Starten“ nicht unten kleben */
+  body:has(#lehrerstart.ls-themen-schirm),#bmstage:has(#lehrerstart.ls-themen-schirm),#lehrerstart.ls-themen-schirm,#lehrerstart.ls-themen-schirm #startkarte{overflow:visible!important;overflow-x:clip!important}
   #lehrerstart.ls-themen-schirm .ls-themen-seite{position:sticky;bottom:0;top:auto;background:linear-gradient(180deg,rgba(244,247,247,0),#eef1f4 12px);padding:12px 0 8px;z-index:5}
 }
 
@@ -2952,7 +2966,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <script src="avatar-liste.js?v=2026121804"></script>
 <script src="boss-monster.js?v=2026121904"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
-<script src="klassen-boss.js?v=2026121904"></script>
+<script src="klassen-boss.js?v=2026122201"></script>
 <script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -6895,7 +6909,6 @@ function renderThemenwahl() {
     ? `<p class="ls-zahl-max" id="ls-zahl-max">Du kannst 1 bis ${LS_ZAHL_MAX} Fälle wählen. Wenn du mehr wählst, als in den Themen stehen, werden ähnliche Fälle dazu gemischt.</p>`
     : `<p class="ls-zahl-max" id="ls-zahl-max">Zuerst ein Thema wählen. Wenn du mehr Fälle willst, als im Thema stehen, werden ähnliche Fälle dazu gemischt.</p>`;
   const seite = `<aside class="ls-themen-seite" id="ls-themen-seite">
-      ${codeHtml}
       <div class="ls-zahl" role="group" aria-labelledby="ls-zahl-label">
         <p class="ls-zahl-label" id="ls-zahl-label">Wie viele Geschäftsfälle?</p>
         <div class="ls-zahl-steuer" id="ls-zahl-steuer">
@@ -6911,6 +6924,7 @@ function renderThemenwahl() {
     </aside>`;
   app().innerHTML = `<div id="lehrerstart" class="ls-themen-schirm${solo ? " ls-solo-wahl" : ""}${kbAn ? " kb-boss-an" : (kbWahl ? " kb-klassisch" : "")}">
     <div id="startkarte">
+    ${codeHtml}
     <div class="ls-kopf">
       <h1>${esc(lsModusTitel())}</h1>
       <p class="ls-lead">${hinweis}</p>
@@ -6975,6 +6989,8 @@ function renderThemenwahl() {
   });
   const losB = document.getElementById("ls-los");
   if (losB) losB.onclick = () => lsStarteMitThemen();
+  const qrG = document.getElementById("ls-klasse-gross");
+  if (qrG) qrG.onclick = lsKlasseQrGross;
   const nbB = document.getElementById("ls-klasse-nochmal");
   if (nbB) nbB.onclick = () => {
     if (window.LIVE && typeof LIVE.lobbyFehlerLoeschen === "function") LIVE.lobbyFehlerLoeschen();
@@ -10590,12 +10606,30 @@ function lsKlassenKarteHtml(kl) {
   const kaputt = bindFehler || lobbyKaputt;
   const voll = (LS_HUB.klassen || []).find(x => x.id === kl.id) || k;
   const statusTxt = lobbyKaputt ? lobbyMsg : (kl.status === "gebunden" ? "Die Klasse ist offen." : bindFehler ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : "Die Klasse wird geöffnet …");
-  return `<aside class="ls-code-karte" id="ls-live-code"><div class="lk-klein">Klasse</div><p class="ls-klasse-name" id="ls-klasse-name">${esc(kl.name)}</p>
-    ${code ? `<div class="lk-klein">Klassencode</div><div class="lk-code" id="ls-klasse-code">${esc(code)}</div>${qr ? `<img class="ls-klasse-qr" id="ls-klasse-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(kl.name)}" src="${qr}">` : ""}` : ""}
-    <p class="ls-mini-hinweis" id="ls-klasse-hinweis">${lsEinstiegSatz()}</p>
-    <p class="ls-einstieg-dabei" id="ls-klasse-dabei">${esc(lsGeraeteText(voll))}</p>
-    <p class="ls-mini-hinweis" role="${kaputt ? "alert" : "status"}" id="ls-klasse-status">${esc(statusTxt)}</p>
-    ${kaputt ? `<button type="button" class="ls-person-knopf" id="ls-klasse-nochmal">Nochmal versuchen</button>` : ""}</aside>`;
+  /* 22.12.2026: kompakte Leiste ganz oben statt großer QR-Karte; QR-Code geht beim Antippen groß auf */
+  return `<div class="ls-code-leiste" id="ls-live-code" role="group" aria-label="Klasse einsteigen lassen">
+    <span class="ls-cl-klasse"><span class="lk-klein">Klasse</span> <b class="ls-klasse-name" id="ls-klasse-name">${esc(kl.name)}</b></span>
+    ${code ? `<button type="button" class="ls-cl-code" id="ls-klasse-gross" aria-label="Klassencode ${esc(code)} und QR-Code groß zeigen"><span class="lk-klein">Code</span> <b class="lk-code" id="ls-klasse-code">${esc(code)}</b>${qr ? `<img class="ls-klasse-qr" id="ls-klasse-qr" alt="" src="${qr}">` : ""}<span class="ls-cl-gross">Groß zeigen</span></button>` : ""}
+    <span class="ls-einstieg-dabei" id="ls-klasse-dabei">${esc(lsGeraeteText(voll))}</span>
+    <span class="ls-mini-hinweis ls-cl-status" role="${kaputt ? "alert" : "status"}" id="ls-klasse-status"${!kaputt && kl.status === "gebunden" ? " hidden" : ""}>${esc(statusTxt)}</span>
+    ${kaputt ? `<button type="button" class="ls-person-knopf" id="ls-klasse-nochmal">Nochmal versuchen</button>` : ""}</div>`;
+}
+/* Großer Klassencode + QR-Code im bestehenden QR-Fenster (#lkqrov) mit Schließen */
+function lsKlasseQrGross() {
+  const kl = S.lsKlasse; const code = kl ? lsKlassenCode(kl) : "";
+  if (!code) return;
+  const qr = lsEinstiegQr(code);
+  let o = document.getElementById("lkqrov");
+  if (!o) { o = document.createElement("div"); o.id = "lkqrov"; o.setAttribute("role", "dialog"); document.body.appendChild(o); }
+  o.setAttribute("aria-label", "Klassencode und QR-Code zum Einsteigen");
+  o.hidden = false;
+  o.innerHTML = `<div class="lkqr-box"><p class="lk-code-label">Klasse ${esc(kl.name)} · Klassencode</p><div class="lk-code-wert">${esc(code)}</div>${qr ? `<img alt="QR-Code zum Einsteigen in die Klasse ${esc(kl.name)}" src="${qr}">` : ""}<p class="lk-klein">${lsEinstiegSatz()}</p><button type="button" class="lk-b" id="lkqrzu">Schließen</button></div>`;
+  const taste = ev => { if (ev.key === "Escape") zu(); };
+  const zu = () => { o.hidden = true; o.innerHTML = ""; document.removeEventListener("keydown", taste); };
+  document.addEventListener("keydown", taste);
+  o.querySelector("#lkqrzu").onclick = zu;
+  o.onclick = ev => { if (ev.target === o) zu(); };
+  o.querySelector("#lkqrzu").focus();
 }
 function lsKlassenwahlStart(modus, wechseln, danach) {
   S.lehrerModus = modus;
@@ -17938,7 +17972,11 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     return `<button type="button" class="lk-b prim ${gross ? "gross" : ""}" id="lkverteilen" data-verteilen="${e(n)}">${erster ? "Fall vorgeben" : "Nächster Fall"}: ${e(n)}</button>`;
   }
   function render() {
-    const o = ov();
+    /* 22.12.2026: Neuaufbau behält die Scrollposition (Klassen-Boss baut bei jedem Treffer und jeder Abfrage neu auf) */
+    const o = ov(); const altTop = o.scrollTop;
+    try { return renderInnen(o); } finally { if (altTop && o.scrollTop !== altTop) o.scrollTop = altTop; }
+  }
+  function renderInnen(o) {
     if (!sitz) {
       o.innerHTML = `<div class="lk-kopf"><h2>Live-Stunde</h2><span class="sp"></span><button type="button" class="lk-b" id="lkzu">Schließen</button></div>
         <div class="lk-setup lk-karte" id="lksetup"><h3 style="margin-top:0">Live-Stunden starten in der Klasse</h3>
@@ -18839,7 +18877,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
 #lehrerstart.kb-boss-an .ls-themen-stufen,#lehrerstart.kb-boss-an .ls-zahl{display:none!important}
 #lehrerstart.kb-klassisch .kb-setup-box{display:none!important}
 #lehrerstart .kb-setup-box .kb-toggle{display:none!important}
-#lehrerstart.kb-boss-an .ls-themen-layout{display:block!important}
+#lehrerstart.kb-boss-an .ls-themen-layout{display:block!important}@media (min-width:801px){#lehrerstart.kb-boss-an .ls-themen-layout{overflow-y:auto;overflow-x:hidden;padding-bottom:12px}}/* 22.12.2026: Klassen-Boss am Beamer – vorher overflow:hidden, „Starten“ war am Desktop nicht erreichbar */
 #lehrerstart.kb-boss-an .ls-themen-seite{max-width:760px;width:100%;margin:0 auto;position:static}
 @media (max-width:420px){.ls-kb-wahl{display:flex;width:100%}.ls-kb-opt{flex:1 1 0;padding:9px 6px;font-size:14px;white-space:normal;line-height:1.2}}
 /* „Neu hier?“ im Setup nicht schwebend über „Starten“ */
@@ -19134,13 +19172,13 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ geht es los. Die Belege erscheinen groß an der Wand, und du führst die Klasse Schritt für Schritt durch." }];
       case "themen-tempo": return [
         { ziele: [".ls-kb-wahl"], titel: "Übungsstunde", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
-        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
+        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Oben stehen Klasse und Klassencode. Tippe auf den Code, dann geht der QR-Code groß auf. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die in der Übungsstunde geübt werden sollen." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Übung. Danach arbeitet jede Schülerin und jeder Schüler auf dem eigenen Gerät." },
         { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Geschäftsfälle kommen. Direkt darunter startest du die Übung für die Klasse." }];
       case "themen-lzk": return [
         { ziele: [".ls-kb-wahl"], titel: "Zwei Arten Lernzielkontrolle", text: "Klassisch: eine fixe Anzahl Belege, jede und jeder sieht den eigenen Stand (z. B. 3/9). Klassen-Boss: die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." },
-        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
+        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Oben stehen Klasse und Klassencode. Tippe auf den Code, dann geht der QR-Code groß auf. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen für die Lernzielkontrolle. Die Schülerinnen und Schüler buchen ohne Musterlösung und sammeln Sterne." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Lernzielkontrolle. Du siehst danach nur Summen der Klasse, keine Namen." },
         { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Belege kommen. Direkt darunter startest du die Lernzielkontrolle." }];
