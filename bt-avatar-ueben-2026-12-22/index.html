@@ -1436,6 +1436,8 @@ body.boss-kampf .bi-knopf,body[data-stufe="schwer"] .bi-knopf{display:none!impor
 .lw-stufe-badge{flex:0 0 auto;display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.7rem;font-weight:700;vertical-align:1px;background:#eef2f7;color:#425166;border:1px solid #d5dde8;cursor:default;user-select:none}
 .lw-stufe-badge[data-stufe-badge="leicht"]{background:#e8f5ec;color:#256b3a;border-color:#c4e3cd}
 .lw-stufe-badge[data-stufe-badge="schwer"]{background:#fdecec;color:#9b2c2c;border-color:#f3c9c9}
+/* Normales Lernweg-Üben: kein Tagesziel und kein grauer Balken (Vorschau 22.12.2026) */
+body:has(#lw-avatar-bar) #zielpill,#app .progress:has(+ .lw-kopf){display:none!important}
 /* Schwierigkeitsgrade (Vorschau 17.12.2026) */
 .lw-kopf{margin:8px 0 10px}
 .lw-kopf .lw-bar{margin:0 0 8px}
