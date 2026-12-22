@@ -5275,7 +5275,7 @@ drawAufgabe = function () {
     <div class="bm-bar">
       <span class="bm-entwurf">Beamer</span>
       <span class="bm-titel">${esc(bmThemaTitel(a))}</span>
-      <span class="pill">Aufgabe ${S.idx + 1} von ${S.queue.length} · ${esc(a.id)}</span>
+      <span class="pill">Aufgabe ${S.idx + 1} von ${S.queue.length}</span>
       <span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>
       <span class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</span>
       ${videoBtns}
@@ -11580,7 +11580,7 @@ drawAufgabe = function () {
   const neben = !!(mit && (kompakt ? !bmSchmal() : satzLage() === "rechts"));
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
       <span class="bm-titel" title="${esc(bmThemaTitel(a))}">${esc(bmThemaTitel(a))}</span>
-      <span class="pill"><span class="lang">Aufgabe ${S.idx + 1} von ${S.queue.length} · ${esc(a.id)}</span><span class="kurz">${S.idx + 1}/${S.queue.length} · ${esc(a.id)}</span></span>
+      <span class="pill"><span class="lang">Aufgabe ${S.idx + 1} von ${S.queue.length}</span><span class="kurz">${S.idx + 1}/${S.queue.length}</span></span>
       ${(window.LIVE && LIVE.sitzung && LIVE.sitzung.code && S.lehrerModus && S.lehrerModus !== "solo") ? "" : `<span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>`}
       <span class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</span>
       ${videoBtns}
