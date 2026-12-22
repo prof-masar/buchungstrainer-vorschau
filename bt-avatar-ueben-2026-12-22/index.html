@@ -5736,7 +5736,10 @@ const LW = (() => {
   }
   function tippAbzug() {
     const L = S.lauf, c = S.cur;
-    if (!aktiv(L) || !c || c.tippAbgezogen) return false;
+    if (!aktiv(L) || !c) return false;
+    const stufe = (c.tipps || 0) + 1;   // jede neu aufgedeckte Tipp-Stufe kostet ¼ Herz, Wiederaufklappen nicht
+    if ((c.tippBezahlt || 0) >= stufe) return false;
+    c.tippBezahlt = stufe;
     c.tippAbgezogen = true;
     L.ohneTipp = false;
     L.viertelHerzen = Math.max(0, L.viertelHerzen - 1);
