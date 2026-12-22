@@ -9579,9 +9579,18 @@ function renderKlasseHue() {
     const nf = $i("leb-hue-n"); if (nf) se.n = Math.max(1, Math.min(35, parseInt(nf.value, 10) || 1));
     se.themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
   };
-  app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { c.onchange = () => { merken(); se.freiMsg = ""; renderKlasseHue(); }; });
-  if ($i("kh-th-alle")) $i("kh-th-alle").onclick = () => { merken(); se.themen = frei.map(t => t.id); se.freiMsg = ""; renderKlasseHue(); };
-  if ($i("kh-th-keine")) $i("kh-th-keine").onclick = () => { merken(); se.themen = []; se.freiMsg = ""; renderKlasseHue(); };
+  /* 22.12.2026 (iPhone „hüpft“): Themen an/ab nur an Ort und Stelle aktualisieren statt die ganze Seite neu aufzubauen */
+  const khThemenSync = () => {
+    merken(); se.freiMsg = "";
+    const fm = $i("kh-frei-msg"); if (fm) fm.textContent = "";
+    app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { const z = c.closest(".ls-th-zeile"); if (z) z.classList.toggle("an", c.checked); });
+    const n = se.themen.length;
+    const tz = $i("kh-themen-zahl"); if (tz) tz.textContent = n ? n + " gewählt" : "Freigegebene Themen";
+    const jz = $i("kh-je-zahl"); if (jz) jz.textContent = n ? n + " " + (n === 1 ? "Beleg" : "Belege") + " · je 1 aus jedem gewählten Thema" : "Wähle oben die Themen. Je Thema kommt 1 Beleg.";
+  };
+  app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { c.onchange = khThemenSync; });
+  if ($i("kh-th-alle")) $i("kh-th-alle").onclick = () => { app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { c.checked = true; }); khThemenSync(); };
+  if ($i("kh-th-keine")) $i("kh-th-keine").onclick = () => { app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { c.checked = false; }); khThemenSync(); };
   lsThemenSortBinden($i("kh-themen-block"), frei, renderKlasseHue, merken);
   app().querySelectorAll('input[name="kh-art"]').forEach(r => { r.onchange = () => { merken(); se.art = r.value; renderKlasseHue(); }; });
   app().querySelectorAll('input[name="kh-bart"]').forEach(r => { r.onchange = () => { merken(); se.bart = r.value; renderKlasseHue(); }; });
