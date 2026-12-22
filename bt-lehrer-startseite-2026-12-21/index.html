@@ -4401,17 +4401,25 @@ const BOSS = (() => {
       const stufe = (stufeRaw === "leicht" || stufeRaw === "mittel" || stufeRaw === "schwer") ? stufeRaw : "selbst";
       const bnRaw = parseInt(p.get("bn") || "", 10);
       const belege = (isFinite(bnRaw) && bnRaw >= 2 && bnRaw <= 10) ? bnRaw : 0;
+      const gueltig = new Set((typeof QS_KACHELN !== "undefined" ? QS_KACHELN : []).map(k => k.id).filter(x => x !== "qs-00"));
+      const bt = (p.get("bt") || "").split(".").map(s => s.trim()).filter(s => s && (!gueltig.size || gueltig.has(s)));
+      const bm = (p.get("bm") || "").trim();
+      const bname = (p.get("bname") || "").trim().slice(0, 40);
+      const figObj = bm ? window.BT_BOSS.nachId(bm) : null;
       if (id === "eigen" || id === "eigen-chamaeleon") {
-        const gueltig = new Set((typeof QS_KACHELN !== "undefined" ? QS_KACHELN : []).map(k => k.id).filter(x => x !== "qs-00"));
-        const bt = (p.get("bt") || "").split(".").map(s => s.trim()).filter(s => s && (!gueltig.size || gueltig.has(s)));
         const themen = bt.length ? bt : ["qs-01", "qs-03", "qs-17", "qs-18"];
         const e = window.BT_BOSS.erstelleEigenenBoss(themen, belege || 4);
+        if (figObj && figObj.monster) e.monster = Object.assign({}, figObj.monster);
+        if (bname) e.monster = Object.assign({}, e.monster, { name: bname });
         return { id: "eigen", etappe: e, stufe, belege: e.belege, themen };
       }
       const basis = window.BT_BOSS.nachId(id);
       if (!basis) return null;
-      const e = belege ? Object.assign({}, basis, { belege }) : basis;
-      return { id: basis.id, etappe: e, stufe, belege: e.belege, themen: e.themen.slice() };
+      const themen = bt.length ? bt : basis.themen.slice();
+      let monster = (figObj && figObj.monster) ? Object.assign({}, figObj.monster) : Object.assign({}, basis.monster);
+      if (bname) monster = Object.assign({}, monster, { name: bname });
+      const e = Object.assign({}, basis, { belege: belege || basis.belege || 4, themen, monster, themenKurz: bt.length && window.BT_BOSS.themenKurzText ? window.BT_BOSS.themenKurzText({ themen }) : basis.themenKurz, eigen: bt.length > 0 });
+      return { id: basis.id, etappe: e, stufe, belege: e.belege, themen };
     } catch (x) { return null; }
   }
   function zeigeHueBoss(cfg) {
