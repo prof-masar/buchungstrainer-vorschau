@@ -1438,6 +1438,35 @@ body.boss-kampf .bi-knopf,body[data-stufe="schwer"] .bi-knopf{display:none!impor
 .lw-stufe-badge[data-stufe-badge="schwer"]{background:#fdecec;color:#9b2c2c;border-color:#f3c9c9}
 /* Normales Lernweg-Üben: kein Tagesziel und kein grauer Balken (Vorschau 22.12.2026) */
 body:has(#lw-avatar-bar) #zielpill,#app .progress:has(+ .lw-kopf){display:none!important}
+
+/* Wissens-Duell bei den Theoriefragen (Vorschau 22.12.2026) */
+.tf-duell{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:8px 10px;border-radius:14px;background:#f6f9fc;border:1.5px solid #dbe5ef;min-width:0}
+.tf-d-seite{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 0}
+.tf-d-mon{justify-content:flex-end}
+.tf-d-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tf-d-tx b{font-size:.85rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tf-d-tx-r{align-items:flex-end;text-align:right}
+.tf-d-herzen{display:inline-flex;gap:2px}
+.tf-d-herz.weg svg{animation:tfHerzWeg .6s ease-out}
+.tf-d-hp{display:inline-flex;gap:3px}
+.tf-d-hp i{display:block;width:14px;height:8px;border-radius:4px;background:#e5e7eb}
+.tf-d-hp i.an{background:#f59e0b}
+.tf-d-hp i.weg{animation:tfPipWeg .6s ease-out}
+.tf-d-vs{flex:0 0 auto;font-weight:900;font-size:.8rem;color:#94a3b8;letter-spacing:.06em}
+.tf-mon{position:relative;flex:0 0 auto;display:inline-flex}
+.tf-mon svg,.tf-mon svg *{animation:none!important}
+.tf-mon.treffer > svg{animation:tfTreffer .55s ease-out!important}
+.tf-d-spruch{position:absolute;right:0;top:-30px;white-space:nowrap;padding:3px 9px;border-radius:999px;background:#fff7e0;border:1.5px solid #f2b134;color:#7a4a00;font-size:.78rem;font-weight:800;animation:tfSpruch 1.8s ease-out forwards;pointer-events:none}
+@keyframes tfTreffer{0%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-6deg)}45%{transform:translateX(5px) rotate(4deg)}70%{transform:translateX(-3px)}100%{transform:none}}
+@keyframes tfPipWeg{0%{background:#f59e0b;transform:scale(1.3)}100%{background:#e5e7eb;transform:none}}
+@keyframes tfHerzWeg{0%{transform:scale(1.35)}100%{transform:none}}
+@keyframes tfSpruch{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tf-mon.treffer > svg,.tf-d-hp i.weg,.tf-d-herz.weg svg{animation:none!important}.tf-d-spruch{animation:none}}
+html.bf-ruhig .tf-mon.treffer > svg,html.bf-ruhig .tf-d-spruch{animation:none!important}
+.tf-sterne{display:flex;justify-content:center;gap:6px;margin:6px 0 4px;font-size:1.9rem;line-height:1}
+.tf-sterne span{color:#e5e7eb}.tf-sterne span.an{color:#f5b82e}
+.tf-erg-mon{display:flex;justify-content:center;margin-bottom:4px}
+@media (max-width:420px){.tf-duell{padding:6px 8px;gap:4px}.tf-d-av svg{width:36px;height:36px}.tf-mon svg{width:44px;height:44px}.tf-d-tx b{font-size:.78rem}.tf-d-hp i{width:10px}}
 /* Schwierigkeitsgrade (Vorschau 17.12.2026) */
 .lw-kopf{margin:8px 0 10px}
 .lw-kopf .lw-bar{margin:0 0 8px}
@@ -4977,12 +5006,47 @@ const TF = (() => {
     const b = document.getElementById("tf-auf");
     if (b) b.onclick = oeffnen;
   }
+
+  /* Wissens-Duell (Vorschau 22.12.2026): Avatar mit 3 Herzen gegen ein Theorie-Monster mit 5 Energiepunkten */
+  const TF_MONSTER = [
+    { name: "Paragrafen-Kobold", svg: "etappe-1" },
+    { name: "Begriffs-Rabe", svg: "etappe-2" },
+    { name: "Konten-Krake", svg: "etappe-3" },
+    { name: "Fachwort-Drache", svg: "etappe-4" },
+    { name: "Bilanz-Golem", svg: "etappe-5" },
+    { name: "Theorie-Titan", svg: "etappe-6" }
+  ];
+  const TF_SPRUECHE = ["Volltreffer!", "Autsch, das sitzt!", "Wissen ist Macht!", "Das hat gesessen!", "Sauber erklärt – zack!", "Der Monster-Bauch grummelt!", "Kopf schlägt Monster!"];
+  let tfMonsterNr = 0;
+  const TF_HP = 5, TF_HERZEN = 3;
+  function duellListe(pool) {
+    const n = TF_HP + TF_HERZEN;   // so viele Fragen kann ein Duell höchstens brauchen
+    const out = [];
+    while (out.length < n && pool.length) out.push(...mischen(pool));
+    return out.slice(0, n);
+  }
+  function herzSvgTf(voll) {
+    return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="' + (voll ? "#e11d48" : "#e5e7eb") + '" stroke="' + (voll ? "#be123c" : "#cbd5e1") + '" stroke-width="1.35"/></svg>';
+  }
+  function duellHtml() {
+    const r = runde, m = TF_MONSTER[r.monsterNr % TF_MONSTER.length];
+    let av = null; try { av = (typeof LW === "object" && LW.avatar) ? LW.avatar() : null; } catch (e) { av = null; }
+    let herzen = ""; for (let i = 0; i < TF_HERZEN; i++) herzen += '<span class="tf-d-herz' + (i >= r.herzen ? " leer" : "") + (r.herzWeg && i === r.herzen ? " weg" : "") + '">' + herzSvgTf(i < r.herzen) + '</span>';
+    let pips = ""; for (let i = 0; i < TF_HP; i++) pips += '<i class="' + (i < r.hp ? "an" : "") + (r.treffer && i === r.hp ? " weg" : "") + '"></i>';
+    const mSvg = (window.BT_BOSS && window.BT_BOSS.svg) ? window.BT_BOSS.svg(m.svg, 54, r.hp <= 0) : "";
+    return '<div class="tf-duell" id="tf-duell" data-hp="' + r.hp + '" data-herzen="' + r.herzen + '">'
+      + '<div class="tf-d-seite tf-d-ich"><span class="tf-d-av" aria-hidden="true">' + (av ? av.svg(44) : "") + '</span><span class="tf-d-tx"><b>' + esc(av ? av.name : "Du") + '</b><span class="tf-d-herzen" role="img" aria-label="' + r.herzen + ' von 3 Herzen">' + herzen + '</span></span></div>'
+      + '<span class="tf-d-vs" aria-hidden="true">VS</span>'
+      + '<div class="tf-d-seite tf-d-mon"><span class="tf-d-tx tf-d-tx-r"><b>' + esc(m.name) + '</b><span class="tf-d-hp" role="img" aria-label="Energie: ' + r.hp + ' von 5">' + pips + '</span></span><span class="tf-mon' + (r.treffer ? " treffer" : "") + '" aria-hidden="true">' + mSvg + (r.treffer ? '<span class="tf-d-spruch">' + esc(r.spruch) + '</span>' : '') + '</span></div>'
+      + '</div>';
+  }
+  function duellSterne() { return runde.fehler === 0 ? 3 : runde.fehler === 1 ? 2 : 1; }
   function rundeStarten() {
     const pool = mischen(gefilterteFragen());
     if (!pool.length) return;
-    const n = Math.min(5, pool.length);
     runde = {
-      liste: pool.slice(0, n),
+      liste: duellListe(pool),
+      monsterNr: tfMonsterNr, hp: TF_HP, herzen: TF_HERZEN, fehler: 0, treffer: false, herzWeg: false, spruch: "", ende: "",
       idx: 0,
       richtig: 0,
       xp: 0,
@@ -5026,6 +5090,9 @@ const TF = (() => {
     const q = runde.liste[runde.idx];
     runde.aktGeprueft = true;
     runde.aktOk = !!ok;
+    if (ok) { runde.hp = Math.max(0, runde.hp - 1); runde.treffer = true; runde.spruch = TF_SPRUECHE[Math.floor(Math.random() * TF_SPRUECHE.length)]; }
+    else { runde.herzen = Math.max(0, runde.herzen - 1); runde.fehler++; runde.herzWeg = true; }
+    if (runde.hp <= 0) runde.ende = "sieg"; else if (runde.herzen <= 0) runde.ende = "niederlage";
     if (ok && !runde.beantwortet.has(q.id)) {
       runde.beantwortet.add(q.id);
       runde.richtig++;
@@ -5044,7 +5111,7 @@ const TF = (() => {
     const klAktiv = Array.isArray(klassenFreiListe());
     if (klAktiv && !alleErlaubt.length) {
       return '<div class="tf-wrap" id="tf-view">'
-        + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-zurueck">← Zurück zum Lernweg</button>'
+        + '<div class="tf-kopf">'
         + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2>'
         + '<p>Fragen passend zu den freigeschalteten Themen deiner Klasse.</p></div></div>'
         + '<section class="tf-karte"><div class="tf-leer-box" id="tf-leer-hinweis" role="status">Deine Lehrkraft hat noch keine Themen für Theoriefragen freigegeben. Sobald ein Thema freigeschaltet wird, erscheinen hier die passenden Fragen.</div></section></div>';
@@ -5053,14 +5120,14 @@ const TF = (() => {
     const etChips = '<button type="button" class="tf-chip' + (etappeFilter === "alle" ? " an" : "") + '" data-tf-et="alle">Alle Themen (' + alleErlaubt.length + ')</button>'
       + et.map(e => '<button type="button" class="tf-chip' + (String(etappeFilter) === String(e.nr) ? " an" : "") + '" data-tf-et="' + e.nr + '">Etappe ' + e.nr + ': ' + esc(e.titel) + ' (' + e.anzahl + ')</button>').join("");
     return '<div class="tf-wrap" id="tf-view">'
-      + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-zurueck">← Zurück zum Lernweg</button>'
+      + '<div class="tf-kopf">'
       + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2>'
       + '<p>' + (klAktiv ? "Fragen passend zu den freigeschalteten Themen deiner Klasse." : "Teste dein Buchhaltungswissen mit kurzen, klaren Fragen.") + '</p></div></div>'
       + '<section class="tf-karte">'
       + '<div class="tf-filter-lbl">Themenbereich wählen</div>'
       + '<div class="tf-chips">' + etChips + '</div>'
-      + '<div class="tf-start-zeile"><span class="tf-meta-info" id="tf-pool-info">' + rundenN + (rundenN === 1 ? " Frage pro Runde" : " Fragen pro Runde") + ' (' + gef.length + ' im Pool) · +10 XP pro richtiger Antwort</span>'
-      + '<button type="button" class="tf-start-btn" id="tf-start"' + (gef.length ? "" : " disabled") + '>Runde starten</button></div>'
+      + '<div class="tf-start-zeile"><span class="tf-meta-info" id="tf-pool-info">Wissens-Duell: 5 richtige Antworten besiegen das Monster, jede falsche kostet 1 Herz (' + gef.length + ' Fragen im Pool)</span>'
+      + '<button type="button" class="tf-start-btn" id="tf-start"' + (gef.length ? "" : " disabled") + '>Duell starten</button></div>'
       + '</section></div>';
   }
   function renderFrage() {
@@ -5137,39 +5204,40 @@ const TF = (() => {
     }
     let fb = "";
     if (runde.aktGeprueft) {
-      const kopf = runde.aktOk ? "Richtig! +10 XP" : "Nicht ganz – schau kurz auf die Erklärung:";
+      const kopf = runde.aktOk ? (runde.spruch + " Das Monster verliert 1 Energie. +10 XP") : "Nicht ganz – das kostet 1 Herz. Darum stimmt die richtige Antwort:";
       const solZeile = (!runde.aktOk && (q.typ === "luecke" || q.typ === "rf"))
         ? '<p><b>Richtige Lösung:</b> ' + esc(loesungText(q)) + '</p>' : "";
       fb = '<div class="tf-fb ' + (runde.aktOk ? "ok" : "bad") + '" id="tf-fb" role="status">'
         + '<b>' + esc(kopf) + '</b>' + solZeile
         + '<p>' + esc(q.erklaerung || "") + '</p></div>'
         + '<div class="tf-aktionen"><button type="button" class="tf-start-btn" id="tf-weiter">'
-        + (nr < ges ? "Nächste Frage →" : "Ergebnis ansehen") + '</button></div>';
+        + (runde.ende === "sieg" ? "Monster besiegt – weiter →" : runde.ende === "niederlage" ? "Ergebnis ansehen" : "Nächste Frage →") + '</button></div>';
     }
     return '<div class="tf-wrap" id="tf-view">'
-      + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-abbrechen">← Themenwahl</button>'
+      + '<div class="tf-kopf">'
       + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2></div></div>'
       + '<section class="tf-karte tf-fkarte">'
-      + '<div class="tf-fort"><span>Frage ' + nr + ' von ' + ges + '</span>' + (runde.xp > 0 ? '<span class="tf-xp-pille' + (runde.xpPop ? ' pop' : '') + '">⚡ +' + runde.xp + ' XP</span>' : '') + '</div>'
-      + '<div class="tf-fort-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
+      + duellHtml()
       + '<div class="tf-tag">Etappe ' + esc(String(q.etappe)) + ' · ' + esc(q.thema || q.einheit) + '</div>'
       + (q.typ !== "luecke" ? '<p class="tf-frage" id="tf-frage-txt">' + esc(q.frage) + '</p>' : '<p class="tf-frage" id="tf-frage-txt">Tippe die passenden Begriffe in die Lücken:</p>')
       + body + fb
       + '</section></div>';
   }
   function renderErgebnis() {
-    const ges = runde.liste.length, ok = runde.richtig;
-    const satz = ok === ges ? "Alles richtig – stark gemacht!" : ok >= Math.ceil(ges * 0.7) ? "Sehr gut – das sitzt schon richtig fest." : "Gute Runde – mit jedem Durchgang wird es sicherer.";
-    const pille = ok + "/" + ges + " richtig" + (runde.xp > 0 ? " · +" + runde.xp + " XP" : "");
+    const sieg = runde.ende === "sieg", m = TF_MONSTER[runde.monsterNr % TF_MONSTER.length];
+    const st = sieg ? duellSterne() : 0;
+    const mSvg = (window.BT_BOSS && window.BT_BOSS.svg) ? window.BT_BOSS.svg(m.svg, 84, sieg) : "";
+    const satz = sieg ? (st === 3 ? "Ohne einen Kratzer – meisterhaft!" : st === 2 ? "Stark gekämpft – nur ein Herz verloren." : "Geschafft! Mit jedem Duell wird es sicherer.")
+      : "Diesmal war " + m.name + " stärker. Die Erklärungen helfen dir beim nächsten Versuch.";
+    const sterne = sieg ? '<div class="tf-sterne" role="img" aria-label="' + st + ' von 3 Sternen">' + [0, 1, 2].map(i => '<span class="' + (i < st ? "an" : "") + '">★</span>').join("") + '</div>' : "";
     return '<div class="tf-wrap" id="tf-view">'
-      + '<section class="tf-karte tf-ergebnis">'
-      + '<div class="tf-pokal' + (ok === ges ? " gold" : "") + '" aria-hidden="true">' + (ok === ges ? "🏆" : "⭐") + '</div>'
-      + '<h3 id="tf-h" tabindex="-1">Runde geschafft!</h3>'
-      + '<p>' + esc(satz) + '</p>'
-      + '<div class="tf-ergebnis-pille">' + esc(pille) + '</div>'
+      + '<section class="tf-karte tf-ergebnis" id="tf-ergebnis" data-ende="' + (sieg ? "sieg" : "niederlage") + '" data-sterne="' + st + '">'
+      + '<div class="tf-erg-mon" aria-hidden="true">' + mSvg + '</div>'
+      + '<h3 id="tf-h" tabindex="-1">' + (sieg ? esc(m.name) + " besiegt!" : "Keine Herzen mehr") + '</h3>'
+      + sterne + '<p>' + esc(satz) + '</p>'
+      + '<div class="tf-ergebnis-pille">' + runde.richtig + ' richtig' + (runde.xp > 0 ? " · +" + runde.xp + " XP" : "") + '</div>'
       + '<div class="tf-ergebnis-btns">'
-      + '<button type="button" class="tf-start-btn" id="tf-nochmal">Neue Runde</button>'
-      + '<button type="button" class="tf-link-btn" id="tf-zurueck">Zurück zum Lernweg</button>'
+      + (sieg ? '<button type="button" class="tf-start-btn" id="tf-naechstes">Nächstes Monster</button>' : '<button type="button" class="tf-start-btn" id="tf-nochmal">Nochmal versuchen</button>')
       + '</div></section></div>';
   }
   function fokus(sel) { try { const el = app().querySelector(sel); if (el) el.focus({ preventScroll: true }); } catch (e) { } }
@@ -5202,6 +5270,7 @@ const TF = (() => {
     const ab = document.getElementById("tf-abbrechen"); if (ab) ab.onclick = () => { runde = null; render(); };
     const tw = document.getElementById("tf-themenwahl"); if (tw) tw.onclick = () => { runde = null; render(); };
     const nm = document.getElementById("tf-nochmal"); if (nm) nm.onclick = rundeStarten;
+    const nx = document.getElementById("tf-naechstes"); if (nx) nx.onclick = () => { tfMonsterNr = (tfMonsterNr + 1) % TF_MONSTER.length; rundeStarten(); };
     const st = document.getElementById("tf-start"); if (st) st.onclick = rundeStarten;
     app().querySelectorAll("[data-tf-et]").forEach(b => {
       b.onclick = () => { etappeFilter = b.dataset.tfEt; render(); };
@@ -5280,8 +5349,11 @@ const TF = (() => {
     const w = document.getElementById("tf-weiter");
     if (w) w.onclick = () => {
       if (!runde) return;
+      runde.treffer = false; runde.herzWeg = false;
+      if (runde.ende) { runde.idx = runde.liste.length; render(); return; }
       runde.idx++;
-      if (runde.idx < runde.liste.length) initFrageState();
+      if (runde.idx >= runde.liste.length) runde.liste = runde.liste.concat(duellListe(gefilterteFragen()));
+      initFrageState();
       render();
     };
   }
@@ -6270,6 +6342,7 @@ function seiteHtml(seite) {
 }
 /* „Beenden“ rechts oben (kopf.js): immer zum Schüler-Start. Eine laufende Live-Stunde und die Klasse bleiben; „Zurück zur Stunde“ steht dann am Start. */
 function btBeenden() {
+  if (typeof TF === "object" && TF.istOffen && TF.istOffen()) { TF.schliessen(); return; }
   try { closeSheet(); } catch (e) { }
   try { if (kpOffen) schliesseKontenplan(); } catch (e) { }
   try { schliesseVideo(); } catch (e) { }
@@ -6283,7 +6356,7 @@ function btBeenden() {
   window.scrollTo(0, 0);
 }
 /* Startansicht (Klassencode, Rang, Lernweg): kopf.js blendet dort „Beenden“ aus */
-function btAmStart() { return !!(app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung")); }
+function btAmStart() { if (typeof TF === "object" && TF.istOffen && TF.istOffen()) return false; return !!(app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung")); }
 /* Esc ohne offenes Fenster: einen Schritt zurück (am Start passiert nichts) */
 function btEscZurueck() {
   const amStart = app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung");
