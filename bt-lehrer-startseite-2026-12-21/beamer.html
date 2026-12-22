@@ -6716,7 +6716,7 @@ function lsThemenTitel() {
 }
 function lsModusTitel(modus) {
   const m = modus || S.lehrerModus;
-  return ({ solo: "Lehrergerät solo", live: "Gemeinsam üben", tempo: "Im eigenen Tempo üben", lzk: "Lernzielkontrolle" })[m] || "Übung";
+  return ({ solo: "Am Beamer erklären", live: "Gemeinsam üben", tempo: "Übungsstunde", lzk: "Lernzielkontrolle" })[m] || "Übung";
 }
 function lsFaelleWort(n) {
   n = +n || 0;
@@ -7909,8 +7909,8 @@ function lsKaModiHtml(k) {
         <span class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></span></span>
       </div>`,
     gemein: kachel("ls-gemein", "gemein", "Gemeinsam üben", "Ein Beleg für alle, am Beamer und auf den Schülergeräten.").replace("ls-ka-gemein", "ls-gemein"),
-    solo: kachel("ls-quick", "solo", "Lehrergerät solo", "Direkt am Beamer, ohne Schülergeräte."),
-    tempo: kachel("ls-tempo", "tempo", "Im eigenen Tempo üben", "Themen wählen, Klasse übt selbstständig."),
+    solo: kachel("ls-quick", "solo", "Am Beamer erklären", "Belege vorzeigen, ohne Schülergeräte."),
+    tempo: kachel("ls-tempo", "tempo", "Übungsstunde starten", "Themen wählen, Klasse übt am eigenen Gerät."),
     hue: kachel("ls-ka-hue", "hue", "Hausübung", "Aufgaben vergeben und Rückmeldungen sehen."),
     lzk: kachel("ls-lzk", "lzk", "Digitale Prüfung", "Prüfung zusammenstellen – ohne Musterlösung."),
     sa: kachel("ls-sa", "sa", "Schularbeiten- & Test-Generator", "Fertige Word-Angabe und Lösung erstellen."),
@@ -7944,8 +7944,8 @@ function lsKlassenansichtHtml() {
   return `<p class="ls-lead" id="ls-hub-lead">Ohne Anmeldung direkt startklar:</p>
     <div class="ls-modi-start ls-modi-solo-start" id="ls-modi"><button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-solo" id="ls-quick">
       <span id="ls-modus-solo" hidden></span><span class="ls-ka-ico">${lsKaSym("solo")}</span>
-      <span class="ls-ka-txt"><h2>Lehrergerät solo</h2>
-      <p class="ls-erkl">Direkt am Beamer, ohne Schülergeräte.</p></span></button>
+      <span class="ls-ka-txt"><h2>Am Beamer erklären</h2>
+      <p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-lzk" id="ls-lzk"><span class="ls-ka-ico">${lsKaSym("lzk")}</span>
       <span class="ls-ka-txt"><h2>Digitale Prüfung</h2>
       <p class="ls-erkl">Prüfung zusammenstellen – ohne Musterlösung.</p></span></button>
@@ -7987,7 +7987,7 @@ function lsLaeuftBandHtml() {
     kopf = i.begonnen ? "Lernzielkontrolle läuft:" : "Lernzielkontrolle geöffnet:";
     rest = teile([kl, seit, i.begonnen ? "" : "noch ohne Belege"]);
   } else {
-    const name = i.modus === "tempo" ? "Im eigenen Tempo" : "Gemeinsam üben";
+    const name = i.modus === "tempo" ? "Übungsstunde" : "Gemeinsam üben";
     kopf = i.begonnen ? "Läuft gerade:" : "Offen:";
     rest = teile([name, kl, seit, i.begonnen ? "" : "noch ohne Themen"]);
   }
@@ -10464,7 +10464,7 @@ function lsAvZeichnen(se) {
   } else if (av.aktiv) {
     const tab = av.tab === "hausuebung" ? "hausuebung" : "tempo";
     const liste = lsAvSort(tab === "hausuebung" ? av.hausuebung : av.tempo);
-    body += '<div class="lsf-av-leiste"><div class="lsf-av-tabs" id="lsf-av-tabs" role="tablist" aria-label="Übungsbereich"><button type="button" class="lsf-av-tab' + (tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "tempo") + '" data-av-tab="tempo">Im eigenen Tempo üben <span class="lsf-av-cnt">' + av.tempo.length + '</span></button><button type="button" class="lsf-av-tab' + (tab === "hausuebung" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "hausuebung") + '" data-av-tab="hausuebung">Hausübung <span class="lsf-av-cnt">' + av.hausuebung.length + '</span></button></div><div class="lsf-av-aktionen"><button type="button" class="btn" id="lsf-av-neu"' + (av.laeuft ? ' disabled' : '') + '>Aktualisieren</button><button type="button" class="btn" id="lsf-av-leeren"' + (av.laeuft ? ' disabled' : '') + '>Daten jetzt leeren</button></div></div>';
+    body += '<div class="lsf-av-leiste"><div class="lsf-av-tabs" id="lsf-av-tabs" role="tablist" aria-label="Übungsbereich"><button type="button" class="lsf-av-tab' + (tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "tempo") + '" data-av-tab="tempo">Übungsstunde <span class="lsf-av-cnt">' + av.tempo.length + '</span></button><button type="button" class="lsf-av-tab' + (tab === "hausuebung" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "hausuebung") + '" data-av-tab="hausuebung">Hausübung <span class="lsf-av-cnt">' + av.hausuebung.length + '</span></button></div><div class="lsf-av-aktionen"><button type="button" class="btn" id="lsf-av-neu"' + (av.laeuft ? ' disabled' : '') + '>Aktualisieren</button><button type="button" class="btn" id="lsf-av-leeren"' + (av.laeuft ? ' disabled' : '') + '>Daten jetzt leeren</button></div></div>';
     if (!liste.length) {
       body += '<p class="ls-mini-hinweis" id="lsf-av-leer">Noch keine Meldungen in diesem Bereich. Sobald Schülerinnen und Schüler einen Avatar wählen und üben, erscheint ihr Stand hier.</p>';
     } else {
@@ -10671,7 +10671,7 @@ function renderKlassenwahl(fokusKopf) {
       <p class="ls-lead" id="ls-kw-offline" role="alert">Die Klassen konnten nicht geladen werden. Vielleicht ist das Internet weg oder der Lizenzserver antwortet gerade nicht.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
         <button type="button" class="ls-karte" id="ls-kw-nochmal"><h2>Neu laden</h2><p class="ls-erkl">Die Klassen noch einmal laden.</p></button>
-        <button type="button" class="ls-karte ls-quick" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrergerät solo: nur dieses Gerät, ohne Schülergeräte.</p></button>
+        <button type="button" class="ls-karte ls-quick" id="ls-kw-solo"><h2>Am Beamer erklären</h2><p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></button>
       </div>`;
   } else {
     // keine Klasse (oder auf diesem Gerät nicht mit dem Lehrkraft-Zugang angemeldet): zwei gleichwertige Wege
@@ -10683,7 +10683,7 @@ function renderKlassenwahl(fokusKopf) {
       <p class="ls-lead" id="ls-kw-leer">${ab ? "Auf diesem Gerät bist du noch nicht mit deinem Lehrkraft-Zugang angemeldet. " : ""}Bei „${esc(titel)}“ machen nur die Schülergeräte einer Klasse mit.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
         ${anlegen}
-        <button type="button" class="ls-karte" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrergerät solo: nur dieses Gerät, Tafel oder Beamer, ohne Schülergeräte.</p></button>
+        <button type="button" class="ls-karte" id="ls-kw-solo"><h2>Am Beamer erklären</h2><p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></button>
       </div>`;
   }
   app().innerHTML = `<div id="lehrerstart" class="ls-kw-schirm"><div id="startkarte" class="ls-kw" data-kw-status="${esc(kw.status)}">${inhalt}</div></div>`;
@@ -10755,7 +10755,7 @@ function renderKlassenScreen() {
       </button>` : ""}
       <button type="button" class="ls-karte ls-modus ls-tempo" id="ls-tempo">
         ${lsSvgTempo()}
-        <h2>Im eigenen Tempo</h2>
+        <h2>Übungsstunde starten</h2>
         <p class="ls-erkl">${erklT}</p>
       </button>
       <button type="button" class="ls-karte ls-modus ls-lzk" id="ls-lzk">
@@ -17600,7 +17600,7 @@ lsMischPlan = function (themenIds, n) {
 const _lsStarteMitThemenQs0 = lsStarteMitThemen;
 lsStarteMitThemen = function (zahl) {
   if (lsThemenGewaehlt().indexOf("qs-00") >= 0 && S.lehrerModus && S.lehrerModus !== "solo") {
-    S.lsLosHinweis = "Die Startlektion läuft vorerst nur im Modus „Lehrergerät solo“. Wähle sie dort oder nimm das Thema ab.";
+    S.lsLosHinweis = "Die Startlektion läuft vorerst nur im Modus „Am Beamer erklären“. Wähle sie dort oder nimm das Thema ab.";
     const h = document.getElementById("ls-los-hinweis");
     if (h) { h.hidden = false; h.textContent = S.lsLosHinweis; }
     return;
@@ -17908,7 +17908,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const codeHtml = !codeImKopf || !(sitz && sitz.klasse) ? "" : `<div class="lk-kopf-code"><span class="lk-code-label">Klasse</span><strong class="lk-kopf-codewert">${e(sitz.klasse.name)}</strong></div>`;
     const hinweis = opt.hinweis ? `<span class="lk-hint">${e(opt.hinweis)}</span>` : "";
     const zusatzRoh = String(opt.titelZusatz || "").trim(), titelRoh = String(titel || "").trim();
-    const modusNamen = ["gemeinsam üben", "lernzielkontrolle", "im eigenen tempo", "im eigenen tempo üben", "lehrergerät solo", "übung"];
+    const modusNamen = ["gemeinsam üben", "lernzielkontrolle", "im eigenen tempo", "im eigenen tempo üben", "lehrergerät solo", "übungsstunde", "am beamer erklären", "übung"];
     const zusatzGleich = !zusatzRoh || modusNamen.includes(zusatzRoh.toLowerCase()) || zusatzRoh.toLowerCase() === titelRoh.toLowerCase() || zusatzRoh.toLowerCase().startsWith(titelRoh.toLowerCase()) || titelRoh.toLowerCase().startsWith(zusatzRoh.toLowerCase());
     const zusatz = zusatzGleich ? "" : `<p class="lk-kopf-zusatz">${e(zusatzRoh)}</p>`;
     return `<div class="lk-kopf lk-stapel"><div class="lk-kopf-oben"><div class="lk-kopf-ident"><h2 class="lk-kopf-titel${codeImKopf ? " lk-kopf-label" : ""}">${e(titel)}</h2>${zusatz}${codeHtml}</div><button type="button" class="lk-b" id="lkzu">Schließen</button></div>
@@ -17942,7 +17942,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     if (!sitz) {
       o.innerHTML = `<div class="lk-kopf"><h2>Live-Stunde</h2><span class="sp"></span><button type="button" class="lk-b" id="lkzu">Schließen</button></div>
         <div class="lk-setup lk-karte" id="lksetup"><h3 style="margin-top:0">Live-Stunden starten in der Klasse</h3>
-          <p class="lk-klein">Tippe auf der Startseite oben auf deine Klasse und wähle dort „Im eigenen Tempo üben“ oder „Lernzielkontrolle“.</p>
+          <p class="lk-klein">Tippe auf der Startseite oben auf deine Klasse und wähle dort „Übungsstunde starten“ oder „Lernzielkontrolle“.</p>
           <button type="button" class="lk-b prim" id="lkzurstart">Zur Startseite</button>
           <div class="lk-msg" id="lkmsg">${msgHtml()}</div></div>`;
       o.querySelector("#lkzu").onclick = schliessen;
@@ -18316,7 +18316,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         return;
       }
     }
-    o.innerHTML = kopf("Im eigenen Tempo", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
+    o.innerHTML = kopf("Übungsstunde", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
       <div class="lk-tempo lk-tempo-neu" id="lktempo">
         <div class="lk-spalte">${klassenKarte()}
           <p class="lk-klein lk-tempo-info">Alle beginnen mit demselben ersten Beleg, danach zufällige Reihenfolge auf dem Gerät. Du siehst nur Summen der Klasse, keine Namen und keinen Stand je Gerät. Am Server wird nichts je Person gespeichert.</p>
@@ -19133,9 +19133,9 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
       case "themen-solo": return [themen, anzahl,
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ geht es los. Die Belege erscheinen groß an der Wand, und du führst die Klasse Schritt für Schritt durch." }];
       case "themen-tempo": return [
-        { ziele: [".ls-kb-wahl"], titel: "Im eigenen Tempo üben", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
+        { ziele: [".ls-kb-wahl"], titel: "Übungsstunde", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
         { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
-        { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die im eigenen Tempo geübt werden sollen." },
+        { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die in der Übungsstunde geübt werden sollen." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Übung. Danach arbeitet jede Schülerin und jeder Schüler auf dem eigenen Gerät." },
         { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Geschäftsfälle kommen. Direkt darunter startest du die Übung für die Klasse." }];
       case "themen-lzk": return [
@@ -19610,7 +19610,7 @@ const BVT = (() => {
 
     const tabsHtml = '<div class="hld-tabs" role="tablist" aria-label="Boss-Bereiche in der Lehreransicht">'
       + '<button type="button" class="hld-tab' + (state.tab === "hue" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "hue") + '" data-hld-tab="hue"><strong>1. Hausübung (HÜ)</strong><small>Solo-Boss für Schülerinnen &amp; Schüler</small></button>'
-      + '<button type="button" class="hld-tab' + (state.tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "tempo") + '" data-hld-tab="tempo"><strong>2. Im eigenen Tempo</strong><small>Gemeinsamer Klassen-Boss am Beamer</small></button>'
+      + '<button type="button" class="hld-tab' + (state.tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "tempo") + '" data-hld-tab="tempo"><strong>2. Übungsstunde</strong><small>Gemeinsamer Klassen-Boss am Beamer</small></button>'
       + '<button type="button" class="hld-tab' + (state.tab === "lzk" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "lzk") + '" data-hld-tab="lzk"><strong>3. Lernzielkontrolle (LZK)</strong><small>Gemeinsamer Klassen-Boss am Beamer</small></button>'
       + '</div>';
 
@@ -19643,10 +19643,10 @@ const BVT = (() => {
       const modus = state.tab === "lzk" ? "lzk" : "tempo";
       const st = kb.setupFuer(modus);
       st.aktiv = true;
-      const titel = modus === "lzk" ? "Lernzielkontrolle (LZK) · Gemeinsamer Klassen-Boss" : "Im eigenen Tempo · Gemeinsamer Klassen-Boss";
+      const titel = modus === "lzk" ? "Lernzielkontrolle (LZK) · Gemeinsamer Klassen-Boss" : "Übungsstunde · Gemeinsamer Klassen-Boss";
       const lead = modus === "lzk"
         ? "In der Lernzielkontrolle kämpft die ganze Klasse gemeinsam gegen den Boss vorne am Beamer. Jeder richtige Beleg zieht dem Monster 1 Herz ab – ohne Klarnamen."
-        : "Beim Üben im eigenen Tempo kämpft die Klasse als Team gegen den Boss vorne am Beamer. Jeder richtige Beleg zieht dem Monster 1 Herz ab – ohne Klarnamen.";
+        : "In der Übungsstunde kämpft die Klasse als Team gegen den Boss vorne am Beamer. Jeder richtige Beleg zieht dem Monster 1 Herz ab – ohne Klarnamen.";
       inhalt = '<section class="hld-karte" id="hld-panel-' + modus + '">'
         + '<h2>' + escH(titel) + '</h2>'
         + '<p class="hld-lead">' + escH(lead) + '</p>'
@@ -19658,7 +19658,7 @@ const BVT = (() => {
 
     root.innerHTML = '<div class="hld-wrap" id="hld-cockpit">'
       + '<header class="hld-kopf"><span class="hld-kicker">Lehrer-Vorschau · Direkt testbar ohne Anmeldung</span>'
-      + '<h1>Boss-Kämpfe für Hausübung, Eigenes Tempo &amp; LZK</h1>'
+      + '<h1>Boss-Kämpfe für Hausübung, Übungsstunde &amp; LZK</h1>'
       + '<p>Alle drei Bereiche nutzen dieselbe Boss-Auswahl (6 Bosse mit Themen-Überblick + „Eigener Boss“) und die neue Schwierigkeits-Steuerung.</p></header>'
       + tabsHtml + inhalt + '</div>';
 
