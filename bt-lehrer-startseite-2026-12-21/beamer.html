@@ -25,8 +25,8 @@ html.bf-kontrast #bmstage #lehrerstart.ls-start-hub .ls-gr-basis .ls-karte.ls-ka
 #lehrerstart .ls-th-zeile.drop-nach::after{bottom:-5px}
 #lehrerstart .lsfg-raster{display:block}
 #lehrerstart .lsfg-pv-spalte{margin-top:16px}
-@media (min-width:980px){
-  #lehrerstart .lsfg-raster{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+@media (min-width:760px){
+  #lehrerstart .lsfg-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:20px;align-items:start}
   #lehrerstart .lsfg-pv-spalte{margin-top:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
 }
 #lehrerstart .ls-lw-preview{margin:0;padding:12px 14px;border:1px solid #d5e2e0;border-radius:14px;background:#f5faf9}
@@ -1580,6 +1580,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lsfg .lsfg-schnell{display:flex;gap:8px;margin-top:8px}
 #lsfg .lsfg-schnell .btn{min-height:40px;padding:6px 12px;font-size:15px}
 #lsfg .lsfg-liste{overflow:auto;padding:4px 20px;display:flex;flex-direction:column;gap:4px;margin:0;border:0;min-height:0}
+#lehrerstart .ls-th-bosszeile{background:#fdf6e3;border:1px dashed #d8b45a;border-radius:10px}#lehrerstart .ls-th-boss-lab small{color:#7a6a3a;font-weight:400}
 #lsfg .lsfg-liste legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 #lsfg .lsfg-opt{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:2px solid #e3e6eb;border-radius:10px;cursor:pointer}
 #lsfg .lsfg-opt:has(input:checked){border-color:var(--accent);background:#f3fafa}
@@ -3183,7 +3184,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
-<script src="boss-monster.js?v=2026121904"></script>
+<script src="boss-monster.js?v=2026122202"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
 <script src="klassen-boss.js?v=2026122201"></script>
 <script src="bf.js?v=2026122103"></script>
@@ -6796,31 +6797,39 @@ const LS_THEMEN_ORD = (() => {
       .sort((a, b) => a.p - b.p)
       .map(x => x.item);
   };
+  const MK = /^qs-9\d$/;
+  const istBoss = id => MK.test(String(id || ""));
+  /* 22.12.2026: Themen + verschiebbare Boss-Marker (qs-91 ...). Ohne Marker in der Reihenfolge: Boss nach dem letzten Thema jeder Standard-Etappe. */
+  const mitBossen = liste => {
+    const ord = holen(), E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : [];
+    const sort = sortieren(liste);
+    const bz = n => ({ id: "qs-" + (91 + n), boss: true, titel: "Boss " + (n + 1) });
+    if (ord.some(istBoss)) {
+      const byId = new Map(sort.map(x => [x.id, x])), aus = [], ges = new Set();
+      ord.forEach(id => { if (istBoss(id)) { if (!ges.has(id)) { ges.add(id); aus.push(bz(+id.slice(3) - 91)); } } else if (byId.has(id) && !ges.has(id)) { ges.add(id); aus.push(byId.get(id)); } });
+      sort.forEach(x => { if (!ges.has(x.id)) aus.push(x); });
+      let n = 0; return aus.map(x => x.boss ? bz(n++) : x);
+    }
+    const aus = sort.slice();
+    E.map((e, n) => ({ n, p: Math.max(-1, ...e.themen.map(id => aus.findIndex(x => x.id === id))) })).filter(o => o.p >= 0)
+      .sort((a, c) => c.p - a.p).forEach(o => aus.splice(o.p + 1, 0, bz(o.n)));
+    let n = 0; aus.forEach((x, i) => { if (x.boss) aus[i] = bz(n++); });
+    return aus;
+  };
+  const vollSpeichern = (vis) => {
+    const basis = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.filter(x => x.typ !== "auswahl") : []).map(x => x.id);
+    const s = new Set(vis); speichern(vis.concat(basis.filter(x => !s.has(x))));
+  };
   const verschieben = (sichtbareListe, id, dir) => {
-    const visIds = sichtbareListe.map(x => x.id);
-    const vi = visIds.indexOf(id);
-    const vj = vi + dir;
-    if (vi < 0 || vj < 0 || vj >= visIds.length) return false;
-    const basis = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.filter(x => x.typ !== "auswahl") : sichtbareListe);
-    const voll = sortieren(basis).map(x => x.id);
-    const ai = voll.indexOf(visIds[vi]);
-    const aj = voll.indexOf(visIds[vj]);
-    if (ai < 0 || aj < 0) return false;
-    const tmp = voll[ai]; voll[ai] = voll[aj]; voll[aj] = tmp;
-    speichern(voll);
-    return true;
+    const vis = sichtbareListe.map(x => x.id), vi = vis.indexOf(id), vj = vi + dir;
+    if (vi < 0 || vj < 0 || vj >= vis.length) return false;
+    const t = vis[vi]; vis[vi] = vis[vj]; vis[vj] = t; vollSpeichern(vis); return true;
   };
   const verschiebenNach = (sichtbareListe, id, ziel) => {
-    const vis = sichtbareListe.map(x => x.id);
-    const vi = vis.indexOf(id); if (vi < 0) return false;
-    const neu = vis.slice(); neu.splice(vi, 1); neu.splice(Math.max(0, Math.min(ziel, neu.length)), 0, id);
-    const basis = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.filter(x => x.typ !== "auswahl") : sichtbareListe);
-    const voll = sortieren(basis).map(x => x.id);
-    const visSet = new Set(vis); let j = 0;
-    speichern(voll.map(x => visSet.has(x) ? neu[j++] : x));
-    return true;
+    const vis = sichtbareListe.map(x => x.id), vi = vis.indexOf(id); if (vi < 0) return false;
+    vis.splice(vi, 1); vis.splice(Math.max(0, Math.min(ziel, vis.length)), 0, id); vollSpeichern(vis); return true;
   };
-  return { aktiveKlasse, holen, holenFuer, speichern, aufKlasseSetzen, zuruecksetzen, istGeaendert, sortieren, verschieben, verschiebenNach };
+  return { aktiveKlasse, holen, holenFuer, speichern, aufKlasseSetzen, zuruecksetzen, istGeaendert, sortieren, verschieben, verschiebenNach, mitBossen, istBoss };
 })();
 
 /* 22.12.2026: Lernweg-Vorschau im Stil des Schüler-Lernwegs (index.html) inkl. Bosse.
@@ -6841,7 +6850,16 @@ function lsLwPfadHtml(freiIds, opt) {
   const ordAn = LS_THEMEN_ORD.holen().length > 0;
   const sortiert = LS_THEMEN_ORD.sortieren(frei.map(id => byId.get(id))).map(x => x.id);
   let gruppen;
-  if (!ordAn && frei.length >= reihe.length && E.length) {
+  const ordM = LS_THEMEN_ORD.holen().some(LS_THEMEN_ORD.istBoss);
+  if (ordM && !wahl && E.length) {
+    gruppen = []; let cur = [];
+    const fs = new Set(frei);
+    LS_THEMEN_ORD.mitBossen(kach.filter(x => x.typ !== "auswahl")).forEach(x => {
+      if (x.boss) { if (cur.length) { const n = gruppen.filter(g => g.boss).length; gruppen.push({ nr: 0, titel: "", themen: cur, boss: Object.assign({}, E[n % E.length], { nr: n + 1, monster: BT_BOSS.neutral ? BT_BOSS.neutral(E[n % E.length].monster, n) : E[n % E.length].monster }) }); } cur = []; }
+      else if (fs.has(x.id)) cur.push(x.id);
+    });
+    if (cur.length) gruppen.push({ nr: 0, titel: "", themen: cur, boss: null });
+  } else if (!ordAn && frei.length >= reihe.length && E.length) {
     const inR = new Set(reihe);
     gruppen = E.map(e => ({ nr: e.nr, titel: e.titel, themen: e.themen.filter(id => byId.has(id) && inR.has(id)), boss: e })).filter(g => g.themen.length);
     if (wahl) { const inE = new Set(E.reduce((r, e) => r.concat(e.themen), [])); const rest = reihe.filter(id => !inE.has(id)); if (rest.length) gruppen.push({ nr: 0, titel: "", themen: rest, boss: null }); }
@@ -6849,7 +6867,7 @@ function lsLwPfadHtml(freiIds, opt) {
     gruppen = [];
     for (let i = 0; i < sortiert.length; i += 4) {
       const t = sortiert.slice(i, i + 4), n = gruppen.length;
-      gruppen.push({ nr: 0, titel: "", themen: t, boss: (t.length >= 4 && E.length) ? Object.assign({}, E[n % E.length], { nr: n + 1 }) : null });
+      gruppen.push({ nr: 0, titel: "", themen: t, boss: (t.length >= 4 && E.length) ? Object.assign({}, E[n % E.length], { nr: n + 1, monster: (window.BT_BOSS && BT_BOSS.neutral) ? BT_BOSS.neutral(E[n % E.length].monster, n) : E[n % E.length].monster }) : null });
     }
   }
   let i = 0, h = "", nBoss = 0;
@@ -6896,7 +6914,7 @@ const LS_GRIFF = '<svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="t
 function lsSortNeuZeichnen(fn) { const sc = document.getElementById("ls-themen"); const st = sc ? sc.scrollTop : 0; const y = window.scrollY || document.documentElement.scrollTop || 0; fn(); const sc2 = document.getElementById("ls-themen"); if (sc2 && st) sc2.scrollTop = st; if (y) window.scrollTo(0, y); }
 function lsThemenSortKnopfeHtml() {
   if (S.lehrerScreen !== "freigabe") return "";
-  return '<button type="button" class="btn ls-th-std-btn" data-th-sort-reset="1">Standard</button>';
+  return '<button type="button" class="btn ls-th-std-btn" data-th-sort-reset="1">Zurücksetzen</button><button type="submit" class="btn primary ls-th-save-oben" id="lsfg-ok-oben">Speichern</button>';
   const an = !!S.lsSortModus;
   const geaendert = LS_THEMEN_ORD.istGeaendert();
   return `<button type="button" class="btn ls-th-ord-btn${an ? " an" : ""}" data-th-sort-toggle="1" aria-pressed="${an ? "true" : "false"}">${an ? "Reihenfolge fertig" : "Reihenfolge"}</button>`
@@ -8648,11 +8666,13 @@ function renderFreigabe() {
   const gewSet = S.lsFG && Array.isArray(S.lsFG.gew) ? new Set(S.lsFG.gew) : null;
   const istAn = id => gewSet ? gewSet.has(id) : (k.themen === null || k.themen.indexOf(id) >= 0);
   const fgFreiIds = lekt.filter(x => istAn(x.id)).map(x => x.id);
-  const opts = lekt.map((x, idx) => {
+  const liste = LS_THEMEN_ORD.mitBossen(QS_KACHELN.filter(x => x.typ !== "auswahl"));
+  const opts = liste.map((x, idx) => {
+    if (x.boss) return '<div class="ls-th-zeile ls-th-bosszeile" data-boss-zeile="' + esc(x.id) + '"><span class="ls-th-lab ls-th-boss-lab">⚔️ <b>Boss-Challenge</b> <small>prüft die Themen darüber</small></span>' + lsThemenOrdPfeileHtml(x.id, "Boss " + (idx + 1), idx, liste.length) + '</div>';
     const an = istAn(x.id);
     return `<div class="ls-th-zeile${an ? " an" : ""}">
       <label class="ls-th-lab"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${an ? " checked" : ""}><span>${esc(x.titel)}</span></label>
-      ${lsThemenOrdPfeileHtml(x.id, x.titel, idx, lekt.length)}
+      ${lsThemenOrdPfeileHtml(x.id, x.titel, idx, liste.length)}
     </div>`;
   }).join("");
   app().innerHTML = `<div id="lehrerstart" class="ls-fg-schirm">
@@ -8686,7 +8706,7 @@ function renderFreigabe() {
   boxen().forEach(c => { c.onchange = fgSync; });
   document.getElementById("lsfg-alle").onclick = () => { boxen().forEach(c => { c.checked = true; }); fgSync(); };
   document.getElementById("lsfg-keine").onclick = () => { boxen().forEach(c => { c.checked = false; }); fgSync(); };
-  lsThemenSortBinden(document.getElementById("lsfg-form"), lekt, renderFreigabe, fgSync);
+  lsThemenSortBinden(document.getElementById("lsfg-form"), liste, renderFreigabe, fgSync);
   document.getElementById("lsfg-ab").onclick = lsFreigabeSchliessen;
   if (typeof lsModiBinden === "function") lsModiBinden();
   lsEinstiegBeobachten(true);

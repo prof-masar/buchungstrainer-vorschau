@@ -1965,7 +1965,7 @@ html.bf-ruhig .tf-xp-pille.pop,html.bf-ruhig .tf-m-tag{animation:none}
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
-<script src="boss-monster.js?v=2026121904"></script>
+<script src="boss-monster.js?v=2026122202"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
 <script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
@@ -3875,9 +3875,20 @@ function btDynEtappen() {
   const sicht = qsSortiereKlassenReihe(reihe.filter(id => frei.indexOf(id) >= 0 && qsKachel(id)));
   if (!sicht.length || (sicht.length >= reihe.length && !hatOrd)) return null;
   const bl = [];
+  const MK = /^qs-9\d$/;
+  if (hatOrd && ordK.some(x => MK.test(x))) {   /* 22.12.2026: Boss-Marker der Lehrkraft: Boss prüft die freigegebenen Themen seines Abschnitts davor, leere Abschnitte ohne Boss */
+    const inS = new Set(sicht), ges = new Set(), ab = []; let cur = [];
+    ordK.forEach(x => { if (MK.test(x)) { if (cur.length) ab.push({ t: cur, boss: true }); cur = []; } else if (inS.has(x) && !ges.has(x)) { ges.add(x); cur.push(x); } });
+    sicht.forEach(x => { if (!ges.has(x)) cur.push(x); });
+    if (cur.length) ab.push({ t: cur, boss: false });
+    let n = 0;
+    ab.forEach(a => { const k = a.boss ? n++ : n, m = E[k % E.length];
+      bl.push(Object.assign({}, m, { id: "dyn:" + a.t.join("."), nr: bl.length + 1, titel: "", themenKurz: "", themen: a.t, belege: 4, dyn: true, abschnitt: true, ohneBoss: !a.boss, monster: window.BT_BOSS.neutral ? window.BT_BOSS.neutral(m.monster, k) : m.monster })); });
+    return bl;
+  }
   for (let i = 0; i < sicht.length; i += 4) {
     const t = sicht.slice(i, i + 4), n = bl.length, m = E[n % E.length];
-    bl.push(Object.assign({}, m, { id: "dyn:" + t.join("."), nr: n + 1, titel: "", themen: t, belege: 4, dyn: true }));
+    bl.push(Object.assign({}, m, { id: "dyn:" + t.join("."), nr: n + 1, titel: "", themenKurz: "", themen: t, belege: 4, dyn: true, monster: window.BT_BOSS.neutral ? window.BT_BOSS.neutral(m.monster, n) : m.monster }));
   }
   return bl;
 }
@@ -4123,7 +4134,7 @@ const SDV = (() => {
         dirR = !dirR;
       });
       /* 20.12.2026: im Klassen-Lernweg Boss nur, wenn mindestens so viele Themen freigegeben sind, wie der Boss Belege hat */
-      const hatBoss = g.etappe && typeof BOSS === "object" && (!g.klasse || g.themen.length >= (g.etappe.belege || 4));
+      const hatBoss = g.etappe && !g.etappe.ohneBoss && typeof BOSS === "object" && (!g.klasse || g.etappe.abschnitt || g.themen.length >= (g.etappe.belege || 4));
       if (hatBoss) { h += BOSS.karteHtml(g.etappe); dirR = !dirR; }
     });
     { const sb = (typeof BOSS === "object" && gr.some(g => g.etappe)) ? btSuperboss() : null; if (sb) h += BOSS.karteHtml(sb); }
