@@ -1413,6 +1413,17 @@ html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(7
   .lw-mitte .sg-neu-wrap .neu-hier::after,.lw-mitte .sg-neu-wrap .neu-hier::before{display:none}
   body.hilfe-mitte #aufgabe .ul-angabe:not(:has(*)){display:none}
 }
+
+/* Blaues i neben „So geht’s“ (Vorschau 22.12.2026) */
+.bi-knopf{flex:0 0 auto;align-self:center;width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;border:0;background:#0B5ED7;color:#fff;font:700 16px/30px Georgia,"Times New Roman",serif;font-style:italic;text-align:center;cursor:pointer;box-shadow:0 1px 3px rgba(11,94,215,.35)}
+.bi-knopf:hover{background:#0a53be}
+.hilfzeile > .bi-knopf{align-self:flex-end;margin-bottom:calc((var(--bi-h,40px) - 30px) / 2)}
+.lw-mitte .hilfzeile > .bi-knopf{align-self:center;margin-bottom:0}
+.bi-knopf:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+.bi-knopf[aria-expanded="true"]{background:#08408f}
+.bi-pop{position:fixed;z-index:9000;max-width:min(280px,calc(100vw - 16px));box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid #0B5ED7;color:#1d2430;font-size:.92rem;line-height:1.35;box-shadow:0 8px 24px rgba(20,30,50,.18)}
+.bi-pop::before{content:"";position:absolute;top:-7px;left:calc(var(--pfeil,50%) - 6px);width:10px;height:10px;background:#fff;border-left:1.5px solid #0B5ED7;border-top:1.5px solid #0B5ED7;transform:rotate(45deg)}
+body.boss-kampf .bi-knopf,body[data-stufe="schwer"] .bi-knopf{display:none!important}
 /* Schwierigkeitsgrade (Vorschau 17.12.2026) */
 .lw-kopf{margin:8px 0 10px}
 .lw-kopf .lw-bar{margin:0 0 8px}
@@ -6196,7 +6207,6 @@ function drawAufgabe() {
     </div>
       <div class="ul-belege">
       <div class="bz" id="belegzoom" role="group" aria-label="Beleg-Zoom"><button type="button" class="bz-btn" id="bz-minus" aria-label="Beleg verkleinern">−</button><button type="button" class="bz-btn bz-ganz" id="bz-ganz" aria-label="Ganzen Beleg zeigen">Ganz zeigen</button><button type="button" class="bz-btn" id="bz-plus" aria-label="Beleg vergrößern">+</button></div>
-      ${belegErklaerungAktiv() && (a.beleg || a.zusatzbeleg) ? '<div class="bt-tip-hinweis" id="bt-tip-hinweis" role="note"><i class="bt-tip-ico" aria-hidden="true">i</i><span>Tippe auf einen Belegteil für eine Erklärung</span></div>' : ""}
       ${a.zusatzbeleg ? (istLw ? `<div class="lw-beleg-wrap" id="lw-beleg-wrap">${LW.bossRandHtml(L, "kopf")}<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>${LW.bossRandHtml(L, "haende")}</div>` : `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>`) : ""}
       ${a.beleg ? ((istLw && !a.zusatzbeleg) ? `<div class="lw-beleg-wrap" id="lw-beleg-wrap">${LW.bossRandHtml(L, "kopf")}<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>${LW.bossRandHtml(L, "haende")}</div>` : `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>`) : ""}
       </div>
@@ -6312,6 +6322,7 @@ function bindAufgabe() {
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   const lh = $("#lauf-hilfe-btn"); if (lh) lh.onclick = starteHilfeLektion;
   const bkp = $("#buchungkp"); if (bkp) bkp.onclick = () => { kpVonLink = bkp; oeffneKontenplan(); };
+  belegInfoSchliessen();
   hilfeMitteVerschieben();
   soGehtsBinden();
   if (typeof KL === "object") KL.bindAufgabe();
@@ -6479,7 +6490,7 @@ function videoKnopfHtml(c) {
 }
 function hilfeObenHtml(c) {
   tippKnopfHtml.hinweis = "";
-  const knoepfe = videoKnopfHtml(c) + soGehtsKnopfHtml(c) + tippKnopfHtml();
+  const knoepfe = videoKnopfHtml(c) + soGehtsKnopfHtml(c) + belegInfoKnopfHtml(c) + tippKnopfHtml();
   const hkH = tippKnopfHtml.hinweis ? `<p class="hk-hinweis small muted">${tippKnopfHtml.hinweis}</p>` : "";
   const sg = "";   // kein Aufklappfeld mehr: „So geht’s“ startet die kurze Tour (tour.js)
   const tipps = tippListeHtml();
@@ -6498,6 +6509,41 @@ function hilfeMitteVerschieben() {
   document.body.classList.toggle("hilfe-mitte", !!(m && h && h.parentElement === m));
 }
 if (window.matchMedia) { try { window.matchMedia(HILFE_MITTE_MQ).addEventListener("change", hilfeMitteVerschieben); } catch (e) { } }
+
+/* Kleines blaues i neben „So geht’s“: Hinweis zu den antippbaren Belegteilen (Vorschau 22.12.2026) */
+function belegInfoKnopfHtml(c) {
+  try {
+    if (!c || !c.a || c.qs0 || c.geprueft) return "";
+    if (!(typeof belegErklaerungAktiv === "function" && belegErklaerungAktiv() && (c.a.beleg || c.a.zusatzbeleg))) return "";
+    return '<button type="button" class="bi-knopf" id="beleg-info" aria-label="Hinweis zu den Belegteilen" aria-expanded="false" aria-controls="beleg-info-pop">i</button>';
+  } catch (e) { return ""; }
+}
+function belegInfoSchliessen() {
+  const p = document.getElementById("beleg-info-pop"); if (p) p.remove();
+  const k = document.getElementById("beleg-info"); if (k) k.setAttribute("aria-expanded", "false");
+}
+function belegInfoOeffnen(k) {
+  belegInfoSchliessen();
+  const p = document.createElement("div");
+  p.id = "beleg-info-pop"; p.className = "bi-pop"; p.setAttribute("role", "note");
+  p.textContent = "Tippe direkt auf einen Teil des Belegs, um eine kurze Erklärung zu sehen.";
+  document.body.appendChild(p);
+  const r = k.getBoundingClientRect(), w = p.offsetWidth, vw = document.documentElement.clientWidth;
+  let left = r.left + r.width / 2 - w / 2;
+  left = Math.max(8, Math.min(left, vw - w - 8));
+  p.style.left = Math.round(left) + "px";
+  p.style.top = Math.round(r.bottom + 8) + "px";
+  p.style.setProperty("--pfeil", Math.round(r.left + r.width / 2 - left) + "px");
+  k.setAttribute("aria-expanded", "true");
+}
+document.addEventListener("click", ev => {
+  const k = ev.target.closest && ev.target.closest("#beleg-info");
+  if (k) { if (k.getAttribute("aria-expanded") === "true") belegInfoSchliessen(); else belegInfoOeffnen(k); return; }
+  if (!(ev.target.closest && ev.target.closest("#beleg-info-pop"))) belegInfoSchliessen();
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.getElementById("beleg-info-pop")) { ev.stopImmediatePropagation(); ev.preventDefault(); const k = document.getElementById("beleg-info"); belegInfoSchliessen(); if (k) k.focus(); } }, true);
+window.addEventListener("resize", belegInfoSchliessen);
+window.addEventListener("scroll", belegInfoSchliessen, true);
 function soGehtsBinden() {
   const k = $("#sogehts-knopf");
   /* Tipp auf „So geht’s“ startet die Aufgaben-Tour (tour.js). */
