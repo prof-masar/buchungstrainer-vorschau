@@ -3186,7 +3186,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <script src="avatar-liste.js?v=2026121804"></script>
 <script src="boss-monster.js?v=2026122202"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
-<script src="klassen-boss.js?v=2026122201"></script>
+<script src="klassen-boss.js?v=2026122203"></script>
 <script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -6851,7 +6851,22 @@ function lsLwPfadHtml(freiIds, opt) {
   const sortiert = LS_THEMEN_ORD.sortieren(frei.map(id => byId.get(id))).map(x => x.id);
   let gruppen;
   const ordM = LS_THEMEN_ORD.holen().some(LS_THEMEN_ORD.istBoss);
-  if (ordM && !wahl && E.length) {
+  const bw = !!(wahl && opt && opt.bossWahl), kst = bw && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer ? BT_KLASSENBOSS.setupFuer(S.lehrerModus) : null;
+  if (wahl && E.length) {   /* 22.12.2026: Bosse an den echten (ggf. verschobenen) Positionen wie in „Themen freigeben“ und index.html */
+    gruppen = []; let cur = [], k = 0;
+    const orig = !ordAn && (!freiSet || reihe.every(id => freiSet.has(id)));
+    LS_THEMEN_ORD.mitBossen(wahlListe).forEach(x => {
+      if (x.boss) {
+        if (cur.length) {
+          const t = cur.filter(id => !freiSet || freiSet.has(id));
+          if (t.length) { const mi = +x.id.slice(3) - 91, e = orig ? E[mi % E.length] : E[k % E.length]; gruppen.push({ nr: 0, titel: "", themen: cur, boss: Object.assign({}, e, { nr: k + 1, lwIdx: k, lwThemen: t, monster: orig ? e.monster : (BT_BOSS.neutral ? BT_BOSS.neutral(e.monster, k) : e.monster) }) }); k++; }
+          else gruppen.push({ nr: 0, titel: "", themen: cur, boss: null });
+        }
+        cur = [];
+      } else cur.push(x.id);
+    });
+    if (cur.length) gruppen.push({ nr: 0, titel: "", themen: cur, boss: null });
+  } else if (ordM && !wahl && E.length) {
     gruppen = []; let cur = [];
     const fs = new Set(frei);
     LS_THEMEN_ORD.mitBossen(kach.filter(x => x.typ !== "auswahl")).forEach(x => {
@@ -6885,7 +6900,10 @@ function lsLwPfadHtml(freiIds, opt) {
       nBoss++;
       const m = g.boss.monster || {};
       const svg = window.BT_BOSS && BT_BOSS.svg ? BT_BOSS.svg(g.boss, 40) : "";
-      h += '<li class="ls-lw-boss" style="--b-bg:' + esc(m.bg || "#eef6f6") + ';--b-ring:' + esc(m.ring || "#2f6f73") + '"><span class="ls-lw-boss-ico">' + svg + '</span><span class="ls-lw-boss-tx"><small>Boss-Challenge · Etappe ' + g.boss.nr + '</small><b>' + esc(m.name || "Boss") + '</b></span></li>';
+      const sel = !!(bw && kst && kst.aktiv && kst.lwIdx === g.boss.lwIdx);
+      const innen = '<span class="ls-lw-boss-ico">' + svg + '</span><span class="ls-lw-boss-tx"><small>' + (bw ? (sel ? 'Klassen-Boss · gewählt' : 'Klassen-Boss am Beamer · antippen') : 'Boss-Challenge · Etappe ' + g.boss.nr) + '</small><b>' + esc(m.name || "Boss") + '</b></span>' + (sel ? '<span class="ls-lw-haken" aria-hidden="true">✓</span>' : '');
+      h += '<li class="ls-lw-boss' + (sel ? ' an' : '') + (bw ? ' ls-lw-boss-wahl' : '') + '" style="--b-bg:' + esc(m.bg || "#eef6f6") + ';--b-ring:' + esc(m.ring || "#2f6f73") + '">'
+        + (bw ? '<button type="button" class="ls-lw-bosswahl" data-lw-boss="' + g.boss.lwIdx + '" data-lw-bossid="' + esc(g.boss.id) + '" data-lw-figur="' + esc(m.id || "") + '" data-lw-themen="' + esc((g.boss.lwThemen || []).join(",")) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + innen + '</button>' : innen) + '</li>';
     }
   });
   if (sortiert.length >= 5 || (!ordAn && frei.length >= reihe.length)) {
@@ -7399,16 +7417,18 @@ function renderThemenwahl() {
       ${lsThemenOrdPfeileHtml(k.id, k.titel, idx, kats.length)}
     </div>`;
   }).join("");
-  const stufenHtml = `<div class="ls-th-karte ls-lw-wahlkarte">${lsLwPfadHtml(klFreiIds, { wahl: true, liste: kats })}</div>`;
+  const kbWahl = (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer;
+  const kbSt = kbWahl ? BT_KLASSENBOSS.setupFuer(S.lehrerModus) : null;
+  if (kbSt && kbSt.aktiv && !Array.isArray(kbSt.lwThemen)) kbSt.aktiv = false;   // alter Schalter-Zustand ohne Lernweg-Boss: klassisch
+  const kbAn = !!(kbSt && kbSt.aktiv);
+  const stufenHtml = `<div class="ls-th-karte ls-lw-wahlkarte">${lsLwPfadHtml(klFreiIds, { wahl: true, liste: kats, bossWahl: !!kbWahl })}</div>${kbAn ? lsKbAnpassungHtml(kbSt, kats) : ""}`;
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
       <div class="bm-wahl-aktionen">
         <span class="bm-titel">${esc(lsModusTitel())} · Themen wählen</span>
         <button type="button" class="linkbtn" id="ls-zur-uebersicht">Zur Startseite</button>
       </div>`);
-  const kbWahl = (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer;
-  const kbAn = !!(kbWahl && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv);
-  const hinweis = kbAn ? "Wähle einen Boss. Die Themen stecken schon im Boss – beim „Eigenen Boss“ wählst du sie selbst." : "Wähle das oder die Themen und wie viele Geschäftsfälle du üben möchtest.";
-  const kbWahlHtml = kbWahl ? `<div class="ls-kb-wahl" role="radiogroup" aria-label="Art der Stunde"><button type="button" role="radio" class="ls-kb-opt${kbAn ? "" : " an"}" aria-checked="${!kbAn}" data-kb-wahl="klassisch">Klassisch</button><button type="button" role="radio" class="ls-kb-opt${kbAn ? " an" : ""}" aria-checked="${kbAn}" data-kb-wahl="boss">Klassen-Boss am Beamer</button></div>` : "";
+  const hinweis = kbWahl ? "Tippe Themen für die Übungsstunde an – oder einen Boss für den Klassen-Boss am Beamer." : "Wähle das oder die Themen und wie viele Geschäftsfälle du üben möchtest.";
+  const kbWahlHtml = "";
   const maxTxt = max > 0
     ? `<p class="ls-zahl-max" id="ls-zahl-max">Du kannst 1 bis ${LS_ZAHL_MAX} Fälle wählen. Wenn du mehr wählst, als in den Themen stehen, werden ähnliche Fälle dazu gemischt.</p>`
     : `<p class="ls-zahl-max" id="ls-zahl-max">Zuerst ein Thema wählen. Wenn du mehr Fälle willst, als im Thema stehen, werden ähnliche Fälle dazu gemischt.</p>`;
@@ -7422,17 +7442,16 @@ function renderThemenwahl() {
         </div>
         ${maxTxt}
       </div>
-      ${(S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS ? BT_KLASSENBOSS.setupHtml({ modus: S.lehrerModus }) : ""}
       <p class="ls-los-hinweis" id="ls-los-hinweis"${S.lsLosHinweis ? "" : " hidden"}>${S.lsLosHinweis ? esc(S.lsLosHinweis) : ""}</p>
-      <button type="button" id="ls-los"${(solo || (sitz && sitz.code)) ? "" : " disabled"}>Starten</button>
+      <button type="button" id="ls-los"${(solo || (sitz && sitz.code)) ? "" : " disabled"}>${kbAn ? "Klassen-Boss starten" : "Starten"}</button>
     </aside>`;
-  app().innerHTML = `<div id="lehrerstart" class="ls-themen-schirm${solo ? " ls-solo-wahl" : ""}${kbAn ? " kb-boss-an" : (kbWahl ? " kb-klassisch" : "")}">
+  app().innerHTML = `<div id="lehrerstart" class="ls-themen-schirm${solo ? " ls-solo-wahl" : ""}${kbWahl ? " kb-klassisch" : ""}${kbAn ? " kb-lw-boss" : ""}">
     <div id="startkarte">
     ${codeHtml}
     <div class="ls-kopf">
       <h1 class="ls-h1">${esc(lsModusTitel())}</h1>
       <p class="ls-lead">${hinweis}</p>
-      ${kbWahlHtml}${kbWahl ? '<p class="ls-kb-erkl">' + (S.lehrerModus === "lzk" ? (kbAn ? "Die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." : "Fixe Anzahl Belege – jede und jeder sieht den eigenen Stand (z. B. 3/9).") : (kbAn ? "Alle üben im eigenen Tempo – und treffen dabei gemeinsam das Monster am Beamer." : "Alle arbeiten in ihrem eigenen Tempo.")) + '</p>' : ""}
+      ${kbWahlHtml}
     </div>
     <div class="ls-themen-layout">
       <div class="ls-themen-stufen" id="ls-themen">${stufenHtml}</div>
@@ -7462,7 +7481,9 @@ function renderThemenwahl() {
     const lh = document.getElementById("ls-los-hinweis");
     if (lh) { lh.hidden = !S.lsLosHinweis; lh.textContent = S.lsLosHinweis || ""; }
   };
-  app().querySelectorAll("[data-thema]").forEach(b => {
+  const kbAus = () => { if (kbSt && kbSt.aktiv) { kbSt.aktiv = false; kbSt.lwIdx = null; kbSt.lwThemen = null; kbSt.figurId = ""; return true; } return false; };
+  app().querySelectorAll("[data-thema]:not([data-kb-thema])").forEach(b => {
+    if (kbSt && b.type !== "checkbox") { b.onclick = () => { S.lsLosHinweis = ""; const war = kbAus(); lsThemaKlick(b.dataset.thema); if (war) renderThemenwahl(); else lsThemenInPlaceSync(); }; return; }
     if (b.type === "checkbox") b.onchange = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
     else b.onclick = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
   });
@@ -7497,6 +7518,31 @@ function renderThemenwahl() {
       st.aktiv = neu; S.lsLosHinweis = ""; renderThemenwahl();
     };
   });
+  app().querySelectorAll("[data-lw-boss]").forEach(bt => {
+    bt.onclick = () => {
+      if (!kbSt) return;
+      S.lsLosHinweis = "";
+      const idx = +bt.dataset.lwBoss;
+      if (kbSt.aktiv && kbSt.lwIdx === idx) { kbAus(); renderThemenwahl(); return; }
+      kbSt.aktiv = true; kbSt.lwIdx = idx; kbSt.bossId = bt.dataset.lwBossid || kbSt.bossId;
+      kbSt.figurId = bt.dataset.lwFigur || ""; if (kbSt.figurId) kbSt.monsterId = kbSt.figurId;
+      kbSt.lwThemen = (bt.dataset.lwThemen || "").split(",").filter(Boolean);
+      S.lehrerThemen = [];
+      renderThemenwahl();
+      const anp = document.getElementById("ls-kb-anp"); if (anp && anp.scrollIntoView) anp.scrollIntoView({ block: "nearest" });
+    };
+  });
+  app().querySelectorAll("[data-kb-figur]").forEach(bt => {
+    bt.onclick = () => { kbSt.figurId = bt.dataset.kbFigur; kbSt.monsterId = kbSt.figurId; app().querySelectorAll("[data-kb-figur]").forEach(x => { const an = x === bt; x.classList.toggle("an", an); x.setAttribute("aria-pressed", an ? "true" : "false"); }); };
+  });
+  app().querySelectorAll("[data-kb-thema]").forEach(cb => {
+    cb.onchange = () => {
+      const id = cb.dataset.kbThema, a = Array.isArray(kbSt.lwThemen) ? kbSt.lwThemen.slice() : [], i = a.indexOf(id);
+      if (cb.checked && i < 0) a.push(id); else if (!cb.checked && i >= 0) a.splice(i, 1);
+      kbSt.lwThemen = a; cb.closest(".ls-kb-chip").classList.toggle("an", cb.checked);
+      const z = document.getElementById("ls-kb-anz"); if (z) z.textContent = a.length + (a.length === 1 ? " Thema" : " Themen") + " gewählt";
+    };
+  });
   const losB = document.getElementById("ls-los");
   if (losB) losB.onclick = () => lsStarteMitThemen();
   const qrG = document.getElementById("ls-klasse-gross");
@@ -7516,6 +7562,16 @@ function renderThemenwahl() {
   qsKeinKachelAutofokus();
 }
 
+/* 22.12.2026: Klassen-Boss vor dem Start anpassen (Aussehen + Themen) */
+function lsKbAnpassungHtml(st, kats) {
+  const E = window.BT_BOSS && Array.isArray(BT_BOSS.ETAPPEN) ? BT_BOSS.ETAPPEN : [];
+  const gew = new Set(Array.isArray(st.lwThemen) ? st.lwThemen : []);
+  const fig = E.map(e => { const an = st.figurId === e.monster.id; return '<button type="button" class="ls-kb-fig' + (an ? ' an' : '') + '" data-kb-figur="' + esc(e.monster.id) + '" aria-pressed="' + (an ? 'true' : 'false') + '" aria-label="Aussehen ' + esc(e.monster.name) + '">' + (BT_BOSS.svg ? BT_BOSS.svg(e.monster.id, 44) : '') + '</button>'; }).join("");
+  const th = kats.map(x => { const an = gew.has(x.id); return '<label class="ls-kb-chip' + (an ? ' an' : '') + '"><input type="checkbox" data-thema="' + esc(x.id) + '" data-kb-thema="' + esc(x.id) + '"' + (an ? ' checked' : '') + '><span>' + esc(x.titel) + '</span></label>'; }).join("");
+  return '<section class="ls-kb-anp" id="ls-kb-anp" aria-labelledby="ls-kb-anp-h"><h3 id="ls-kb-anp-h">Klassen-Boss vor dem Start anpassen</h3>'
+    + '<p class="ls-kb-anp-l">Aussehen</p><div class="ls-kb-figs">' + fig + '</div>'
+    + '<p class="ls-kb-anp-l">Themen <small id="ls-kb-anz">' + gew.size + (gew.size === 1 ? ' Thema' : ' Themen') + ' gewählt</small></p><div class="ls-kb-chips">' + th + '</div></section>';
+}
 function lsStarteMitThemen(zahl) {
   lebHueBeobachten(false);
   const kbAktiv = (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv;
@@ -8558,7 +8614,7 @@ function lsLaeuftWaechter() {
   } catch (x) { }
 }
 setInterval(lsLaeuftWaechter, 2000);
-function lsHubInhaltHtml() { return lsHubHtml() + lsLaeuftBandHtml() + lsKlassenansichtHtml(); }
+function lsHubInhaltHtml() { return lsHubHtml() + lsKlassenansichtHtml(); }   // 22.12.2026: Band „Läuft gerade · Zurückkehren“ entfernt (Stefan)
 /* Modi der Klassenansicht starten (gleicher Weg wie bisher, Klasse ist die oben gewählte) */
 function lsModiBinden() {
   const geheThemen = modus => {
@@ -18149,7 +18205,7 @@ if (_hubClassChrome) lsSetHubClass = function (an) {
 function qs0Host() {
   return { S, app, esc, punkteTxt, BULB, FLAMME, HAKEN, LOB, beamer: true,
     weiter: () => { S.idx++; if (S.idx < S.queue.length) renderAufgabe(); else { S.cur = null; renderAuswertung(); } },
-    beenden: () => { if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) { S.cur = null; renderAuswertung(); } },
+    beenden: () => { S.cur = null; renderAuswertung(); },   // 22.12.2026: ein Klick beendet, ohne Rückfrage
     geheZu: i => { if (i >= 0 && i < S.queue.length) { S.idx = i; renderAufgabe(); } } };
 }
 const _renderAufgabeQs0 = renderAufgabe;
@@ -18766,9 +18822,10 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   async function aktion(was) {
     try {
-      const { r, j } = await post({ aktion: was, code: sitz.code }, true);
+      if (was === "ende" && !sitz) { if (window.BT_KLASSENBOSS) BT_KLASSENBOSS.liveBeenden(); S.stundeOffen = false; ov().hidden = true; setzeLeisteSichtbar(false); if (typeof renderGratulation === "function") renderGratulation(); return; }
+      /* 22.12.2026 (Stefan): „Beenden“ beendet immer – Server-Ende geht raus, lokal wird auch bei Netzfehler aufgeräumt (Server schließt sonst spätestens nach 6 Stunden) */
+      const { r, j } = was === "ende" ? await post({ aktion: was, code: sitz.code }, true).catch(() => ({ r: { ok: false, status: 0 }, j: {} })) : await post({ aktion: was, code: sitz.code }, true);
       if (was === "ende") {
-        if (!(r.ok && j.ok) && !nichtMehrDa(r.status)) throw http(r, j);   // Ende nur, wenn der Server es angenommen hat (403/404/410: gibt es schon nicht mehr)
         const gespielt = gespielteFaelle();
         if (typeof lsStundeBeenden === "function") {
           try { if (gespielt.length) lsStundeBeenden(gespielt); else if (typeof S === "object") S.lehrerStundeProtokolliert = true; } catch (x) { }
@@ -19422,6 +19479,20 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
 @media (max-width:767px){#bt-neu-blase{display:none!important}}
 
 /* LZK / Im eigenen Tempo aufgeräumt (Vorschau 19.12.2026): Klassisch oder Klassen-Boss, nie zwei Themenlisten */
+#lehrerstart .ls-lw-bosswahl{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;cursor:pointer;border-radius:14px;padding:2px 8px 2px 2px;max-width:100%}
+#lehrerstart .ls-lw-bosswahl:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+#lehrerstart .ls-lw-boss.an .ls-lw-bosswahl{box-shadow:0 0 0 3px #1f9d8f;background:#e8f7f4}
+#lehrerstart .ls-lw-haken{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#1f9d8f;color:#fff;font-weight:700;flex:0 0 auto}
+#lehrerstart .ls-kb-anp{background:#fff;border:2px solid #1f9d8f;border-radius:16px;padding:12px 14px;margin:12px 0;box-sizing:border-box;max-width:100%}
+#lehrerstart .ls-kb-anp h3{margin:0 0 6px;font-size:18px}
+#lehrerstart .ls-kb-anp-l{margin:8px 0 4px;font-weight:700}#lehrerstart .ls-kb-anp-l small{font-weight:400;color:#4f5d6b;margin-left:6px}
+#lehrerstart .ls-kb-figs{display:flex;flex-wrap:wrap;gap:6px}
+#lehrerstart .ls-kb-fig{border:2px solid #d6e1e8;background:#fff;border-radius:12px;padding:3px;cursor:pointer;line-height:0;min-width:44px;min-height:44px}
+#lehrerstart .ls-kb-fig.an{border-color:#1f9d8f;box-shadow:0 0 0 2px #1f9d8f}
+#lehrerstart .ls-kb-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto}
+#lehrerstart .ls-kb-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd8e3;border-radius:999px;padding:5px 10px;font-size:14px;cursor:pointer;max-width:100%;box-sizing:border-box}
+#lehrerstart .ls-kb-chip span{overflow-wrap:anywhere}
+#lehrerstart .ls-kb-chip.an{background:#e8f7f4;border-color:#1f9d8f}
 .ls-kb-wahl{display:inline-flex;gap:4px;margin:4px 0 6px;padding:4px;border-radius:14px;background:#eef3f6;border:1px solid #d6e1e8;max-width:100%;box-sizing:border-box}
 .ls-kb-opt{border:0;background:transparent;padding:9px 16px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;color:#33505a;cursor:pointer;white-space:nowrap}
 .ls-kb-opt.an{background:#2f6f73;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -19722,13 +19793,13 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
       case "themen-solo": return [themen, anzahl,
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ geht es los. Die Belege erscheinen groß an der Wand, und du führst die Klasse Schritt für Schritt durch." }];
       case "themen-tempo": return [
-        { ziele: [".ls-kb-wahl"], titel: "Übungsstunde", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
+        { ziele: ["#ls-themen"], titel: "Übungsstunde", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
         { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Oben stehen Klasse und Klassencode. Tippe auf den Code, dann geht der QR-Code groß auf. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die in der Übungsstunde geübt werden sollen." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Übung. Danach arbeitet jede Schülerin und jeder Schüler auf dem eigenen Gerät." },
         { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Geschäftsfälle kommen. Direkt darunter startest du die Übung für die Klasse." }];
       case "themen-lzk": return [
-        { ziele: [".ls-kb-wahl"], titel: "Zwei Arten Lernzielkontrolle", text: "Klassisch: eine fixe Anzahl Belege, jede und jeder sieht den eigenen Stand (z. B. 3/9). Klassen-Boss: die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." },
+        { ziele: ["#ls-themen"], titel: "Zwei Arten Lernzielkontrolle", text: "Klassisch: eine fixe Anzahl Belege, jede und jeder sieht den eigenen Stand (z. B. 3/9). Klassen-Boss: die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." },
         { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Oben stehen Klasse und Klassencode. Tippe auf den Code, dann geht der QR-Code groß auf. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen für die Lernzielkontrolle. Die Schülerinnen und Schüler buchen ohne Musterlösung und sammeln Sterne." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Lernzielkontrolle. Du siehst danach nur Summen der Klasse, keine Namen." },

@@ -440,6 +440,7 @@ window.BT_KLASSENBOSS = (function () {
 
   function aktuelleThemen(modus) {
     const st = setupFuer(modus);
+    if (Array.isArray(st.lwThemen)) return st.lwThemen.slice();   /* 22.12.2026: Boss aus dem Lernweg, Themen von der Lehrkraft angepasst */
     if (st.bossId === "eigen" || st.monsterId === "eigen-chamaeleon") {
       return (st.eigeneThemen && st.eigeneThemen.length) ? st.eigeneThemen.slice() : ["qs-01", "qs-03"];
     }
@@ -1052,9 +1053,9 @@ window.BT_KLASSENBOSS = (function () {
       demo: false,
       modus: m,
       bossId: st.bossId,
-      monsterId: monsterIdVonBoss(st.bossId || st.monsterId),
+      monsterId: st.figurId || monsterIdVonBoss(st.bossId || st.monsterId),
       stufe: st.stufe || "selbst",
-      eigeneThemen: st.eigeneThemen,
+      eigeneThemen: Array.isArray(st.lwThemen) ? st.lwThemen : st.eigeneThemen,
       herzenModus: st.herzenModus,
       dabei: dabei || 0
     });
@@ -1173,7 +1174,7 @@ window.BT_KLASSENBOSS = (function () {
         const modusJetzt = (liveRunde && liveRunde.modus) || "tempo";
         const stW = setupFuer(modusJetzt);
         stW.bossId = bossIdVonMonster(mId) || stW.bossId;
-        stW.monsterId = mId; stW.herzenModus = hMod; stW.aktiv = true;
+        stW.monsterId = mId; stW.figurId = mId; stW.herzenModus = hMod; stW.aktiv = true;
         setup.monsterId = mId;
         setup.herzenModus = hMod;
         liveStarten(opts && opts.dabei, opts && opts.klasseId, modusJetzt);
