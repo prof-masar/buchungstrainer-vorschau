@@ -13,7 +13,98 @@
 #bmstage #lehrerstart .ls-gr-basis h2{font-size:19px !important;margin:0 !important}
 #bmstage #lehrerstart .ls-gr-basis .ls-erkl{font-size:14px !important;line-height:1.3;margin:2px 0 0 !important}
 html.bf-kontrast #bmstage #lehrerstart.ls-start-hub .ls-gr-basis .ls-karte.ls-ka-k,#lehrerstart .ls-gr-basis .ls-karte.ls-ka-k{background:#fff !important;border:2px solid #000 !important;border-left:6px solid #000 !important}
-</style>
+
+/* 22.12.2026: Themen freigeben ohne Umschaltmodus, Griff + Drag & Drop, Lernweg-Vorschau mit Bossen */
+#lehrerstart .ls-th-zeile{position:relative}
+#lehrerstart .ls-th-griff{display:inline-flex;align-items:center;justify-content:center;width:34px;height:40px;flex:0 0 auto;color:#6b7b86;cursor:grab;touch-action:none;border-radius:8px;user-select:none;-webkit-user-select:none}
+#lehrerstart .ls-th-griff:hover{background:#e8f1f1;color:#1b5357}
+#lehrerstart .ls-th-zeile.zieht{z-index:5;box-shadow:0 10px 24px rgba(24,42,46,.22);background:#fff;opacity:.96}
+#lehrerstart .ls-th-zeile.zieht .ls-th-griff{cursor:grabbing}
+#lehrerstart .ls-th-zeile.drop-vor::before,#lehrerstart .ls-th-zeile.drop-nach::after{content:"";position:absolute;left:4px;right:4px;height:4px;border-radius:2px;background:#2f6f73}
+#lehrerstart .ls-th-zeile.drop-vor::before{top:-5px}
+#lehrerstart .ls-th-zeile.drop-nach::after{bottom:-5px}
+#lehrerstart .lsfg-raster{display:block}
+#lehrerstart .lsfg-pv-spalte{margin-top:16px}
+@media (min-width:980px){
+  #lehrerstart .lsfg-raster{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+  #lehrerstart .lsfg-pv-spalte{margin-top:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
+}
+#lehrerstart .ls-lw-preview{margin:0;padding:12px 14px;border:1px solid #d5e2e0;border-radius:14px;background:#f5faf9}
+#lehrerstart .ls-lw-h{margin:0;font-size:15px;font-weight:800;color:#1b5357}
+#lehrerstart .ls-lw-preview .ls-lw-meta{margin:2px 0 8px;font-size:12.5px;font-weight:600;color:#4a5e63}
+#lehrerstart .ls-lw-weg{position:relative}
+#lehrerstart .ls-lw-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#lehrerstart .ls-lw-preview .ls-lw-bahn{position:relative;margin:0;padding:0;list-style:none;display:block;max-height:none;overflow:visible}
+#lehrerstart .ls-lw-stn{display:flex;align-items:center;gap:8px;margin:0 0 6px calc(var(--x,0) * (100% - 190px));max-width:190px;min-width:0}
+#lehrerstart .ls-lw-dot{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #2f8f86;color:#1b5357;font-weight:800;font-size:13px;box-shadow:0 0 0 4px #f5faf9}
+#lehrerstart .ls-lw-name{font-size:12.5px;font-weight:700;color:#1f2a37;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+#lehrerstart .ls-lw-etappe{width:max-content;max-width:100%;margin:8px 0 6px;padding:2px 10px;border-radius:999px;background:#fff;border:1px solid #cfe3df;font-size:11.5px;font-weight:700;color:#1f2a37}
+#lehrerstart .ls-lw-etappe span{color:#2f8f86;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+#lehrerstart .ls-lw-boss{display:flex;align-items:center;gap:10px;margin:6px 0 10px;padding:6px 10px;border-radius:12px;background:var(--b-bg,#eef6f6);border:2px solid var(--b-ring,#2f6f73);position:relative}
+#lehrerstart .ls-lw-boss-ico{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center}
+#lehrerstart .ls-lw-boss-ico svg{width:40px;height:40px}
+#lehrerstart .ls-lw-boss-tx{display:flex;flex-direction:column;min-width:0}
+#lehrerstart .ls-lw-boss-tx small{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5e63}
+#lehrerstart .ls-lw-boss-tx b{font-size:13.5px;color:#1f2a37}
+#lehrerstart .ls-lw-super{background:#f6efff;border-color:#f5b82e}
+#lehrerstart .ls-lw-gesp{margin-top:10px;padding-top:8px;border-top:1px dashed #c6d0da}
+#lehrerstart .ls-lw-gesp-t{margin:0 0 6px;font-size:12px;font-weight:700;color:#5b6d75}
+#lehrerstart .ls-lw-gesp ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+#lehrerstart .ls-lw-zu{font-size:12px;padding:2px 8px;border-radius:999px;border:1.5px dashed #b8c1cc;background:#f1f3f6;color:#6c7785}
+html.bf-kontrast #lehrerstart .ls-lw-preview{background:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-lw-dot{border-color:#000!important;color:#000!important}
+html.bf-kontrast #lehrerstart .ls-lw-boss{background:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-lw-zu{border-color:#000!important;color:#000!important;background:#fff!important}
+html.bf-kontrast #lehrerstart .ls-lw-linie{stroke:#000}
+html.bf-kontrast #lehrerstart .ls-th-griff{color:#000!important}
+html.bf-kontrast #lehrerstart .ls-th-zeile.drop-vor::before,html.bf-kontrast #lehrerstart .ls-th-zeile.drop-nach::after{background:#000}
+html.bf-gross #lehrerstart .ls-lw-name{font-size:14.5px}
+html.bf-ruhig #lehrerstart .ls-th-zeile.zieht{box-shadow:none}
+#lehrerstart .ls-th-griff:focus-visible{outline:3px solid #1F4E79;outline-offset:1px}
+/* 22.12.2026: Zweigeteilte Klassenkarte – links Code + QR, rechts „Themen freigeben“ */
+html body #lehrerstart .ls-ka-code{display:flex;flex-direction:row;align-items:stretch;gap:0}
+html body #lehrerstart .ls-ka-links{flex:1 1 50%;display:flex;align-items:center;gap:18px;min-width:0;padding-right:20px}
+html body #lehrerstart .ls-ka-links .ls-ka-text{flex:0 1 auto;min-width:0}
+html body #lehrerstart .ls-ka-frei-btn{flex:1 1 50%;display:flex;align-items:center;gap:14px;min-width:0;margin:0;padding:6px 6px 6px 22px;text-align:left;font:inherit;color:#1f2a37;background:transparent;border:0;border-left:1px solid #dfe7ea;border-radius:0 12px 12px 0;cursor:pointer}
+html body #lehrerstart .ls-ka-frei-btn:hover{background:#f3f8f8}
+html body #lehrerstart .ls-ka-frei-btn:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+html body #lehrerstart .ls-ka-frei-ico{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#e3f0ef;color:#1b5357}
+html body #lehrerstart .ls-ka-frei-ico svg{width:24px;height:24px}
+html body #lehrerstart .ls-ka-frei-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+html body #lehrerstart .ls-ka-frei-tx b{font-size:17px;font-weight:800;color:#1f2a37}
+html body #lehrerstart .ls-ka-frei-tx span{font-size:13.5px;color:#5b6d75}
+html body #lehrerstart .ls-ka-frei-pf{flex:0 0 auto;color:#7b8a93;font-size:20px}
+@media (max-width:768px){
+  html body #lehrerstart .ls-ka-code{flex-direction:column}
+  html body #lehrerstart .ls-ka-links{flex:0 0 auto;width:100%;padding-right:0;gap:12px;justify-content:space-between;flex-wrap:nowrap}
+  html body #lehrerstart .ls-ka-links .ls-ka-text{flex:1 1 auto}
+  html body #lehrerstart .ls-ka-frei-btn{flex:0 0 auto;width:100%;border-left:0;border-top:1px solid #dfe7ea;border-radius:0 0 12px 12px;padding:10px 4px 2px;margin-top:10px}
+  html body #lehrerstart .ls-ka-frei-ico{width:38px;height:38px}
+  html body #lehrerstart .ls-ka-frei-tx b{font-size:16px}
+}
+html.bf-kontrast body #lehrerstart .ls-ka-frei-btn{border-color:#000!important;color:#000!important}
+html.bf-kontrast body #lehrerstart .ls-ka-frei-ico{background:#fff!important;border:2px solid #000;color:#000!important}
+html.bf-kontrast body #lehrerstart .ls-ka-frei-tx span{color:#000!important}
+
+#lehrerstart .ls-lw-wahlweg{background:#fff}
+#lehrerstart .ls-lw-wahlweg .ls-lw-stn{max-width:270px;margin-left:calc(var(--x,0) * (100% - 270px));margin-bottom:8px}
+#lehrerstart .ls-lw-wahl{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:48px;padding:4px 10px 4px 4px;border:2px solid transparent;border-radius:999px;background:transparent;font:inherit;text-align:left;cursor:pointer;color:inherit}
+#lehrerstart .ls-lw-wahl:hover{background:#eef6f5}
+#lehrerstart .ls-lw-wahl:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+#lehrerstart .ls-lw-wahlweg .ls-lw-dot{width:42px;height:42px;position:relative}
+#lehrerstart .ls-lw-haken{display:none}
+#lehrerstart .ls-thema.an .ls-lw-wahl{background:#e3f3f0;border-color:#2f8f86}
+#lehrerstart .ls-thema.an .ls-lw-dot{background:#2f8f86;color:#fff}
+#lehrerstart .ls-thema.an .ls-lw-nr{display:none}
+#lehrerstart .ls-thema.an .ls-lw-haken{display:inline;font-size:18px;font-weight:900}
+#lehrerstart .ls-lw-wahlweg .ls-lw-name{font-size:14px}
+#lehrerstart .ls-lw-stn.gesperrt .ls-lw-dot{border-style:dashed;border-color:#b8c1cc;color:#7a8592;background:#f4f6f8}
+#lehrerstart .ls-lw-stn.gesperrt.an .ls-lw-dot{border-style:solid;border-color:#2f8f86;background:#2f8f86;color:#fff}
+#lehrerstart .ls-lw-zu-tx{display:block;font-size:11px;font-weight:600;color:#7a8592}
+html.bf-kontrast #lehrerstart .ls-thema.an .ls-lw-wahl{background:#fff!important;border:3px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-thema.an .ls-lw-dot{background:#000!important;color:#fff!important}
+html.bf-gross #lehrerstart .ls-lw-wahlweg .ls-lw-name{font-size:16px}
+html.bf-kontrast </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -6719,16 +6810,100 @@ const LS_THEMEN_ORD = (() => {
     speichern(voll);
     return true;
   };
-  return { aktiveKlasse, holen, holenFuer, speichern, aufKlasseSetzen, zuruecksetzen, istGeaendert, sortieren, verschieben };
+  const verschiebenNach = (sichtbareListe, id, ziel) => {
+    const vis = sichtbareListe.map(x => x.id);
+    const vi = vis.indexOf(id); if (vi < 0) return false;
+    const neu = vis.slice(); neu.splice(vi, 1); neu.splice(Math.max(0, Math.min(ziel, neu.length)), 0, id);
+    const basis = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.filter(x => x.typ !== "auswahl") : sichtbareListe);
+    const voll = sortieren(basis).map(x => x.id);
+    const visSet = new Set(vis); let j = 0;
+    speichern(voll.map(x => visSet.has(x) ? neu[j++] : x));
+    return true;
+  };
+  return { aktiveKlasse, holen, holenFuer, speichern, aufKlasseSetzen, zuruecksetzen, istGeaendert, sortieren, verschieben, verschiebenNach };
 })();
+
+/* 22.12.2026: Lernweg-Vorschau im Stil des Schüler-Lernwegs (index.html) inkl. Bosse.
+   Regeln wie index.html: Ohne eigene Reihenfolge und bei voller Freigabe die 6 Etappen mit Boss je Etappe;
+   sonst freigegebene Themen in Klassen-Reihenfolge als 4er-Etappen, Boss nach jedem vollen 4er-Block (Monster der Etappe 1, 2, …);
+   am Ende der Superboss „Bilanz-Koloss“ (ab 5 Themen). Nicht freigegebene Themen erscheinen bei den Schülern nicht im Lernweg. */
+const lsSortAn = () => S.lehrerScreen === "freigabe";
+const LS_LW_KRONE = '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#2a1840" stroke="#f5b82e" stroke-width="3"/><path d="M12 31l3-13 6 6 3-9 3 9 6-6 3 13z" fill="#f5b82e"/><rect x="12" y="32" width="24" height="4" rx="1.5" fill="#f5b82e"/></svg>';
+function lsLwPfadHtml(freiIds, opt) {
+  const wahl = !!(opt && opt.wahl), wahlListe = wahl && Array.isArray(opt.liste) ? opt.liste : [];
+  const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : [];
+  const kach = typeof QS_KACHELN !== "undefined" ? QS_KACHELN : [];
+  const byId = new Map(kach.concat(wahlListe).map(x => [x.id, x]));
+  const reihe = E.length ? E.reduce((r, e) => r.concat(e.themen), []).filter(id => byId.has(id)) : kach.filter(x => x.typ !== "auswahl").map(x => x.id);
+  const freiSet = Array.isArray(freiIds) ? new Set(freiIds) : null;
+  if (wahl) { reihe.length = 0; wahlListe.forEach(x => reihe.push(x.id)); }
+  const frei = (freiSet && !wahl) ? reihe.filter(id => freiSet.has(id)) : reihe.slice();
+  const ordAn = LS_THEMEN_ORD.holen().length > 0;
+  const sortiert = LS_THEMEN_ORD.sortieren(frei.map(id => byId.get(id))).map(x => x.id);
+  let gruppen;
+  if (!ordAn && frei.length >= reihe.length && E.length) {
+    const inR = new Set(reihe);
+    gruppen = E.map(e => ({ nr: e.nr, titel: e.titel, themen: e.themen.filter(id => byId.has(id) && inR.has(id)), boss: e })).filter(g => g.themen.length);
+    if (wahl) { const inE = new Set(E.reduce((r, e) => r.concat(e.themen), [])); const rest = reihe.filter(id => !inE.has(id)); if (rest.length) gruppen.push({ nr: 0, titel: "", themen: rest, boss: null }); }
+  } else {
+    gruppen = [];
+    for (let i = 0; i < sortiert.length; i += 4) {
+      const t = sortiert.slice(i, i + 4), n = gruppen.length;
+      gruppen.push({ nr: 0, titel: "", themen: t, boss: (t.length >= 4 && E.length) ? Object.assign({}, E[n % E.length], { nr: n + 1 }) : null });
+    }
+  }
+  let i = 0, h = "", nBoss = 0;
+  gruppen.forEach(g => {
+    if (g.titel) h += '<li class="ls-lw-etappe"><span>Etappe ' + g.nr + '</span> ' + esc(g.titel) + '</li>';
+    g.themen.forEach(id => {
+      const t = byId.get(id); const x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
+      if (wahl) {
+        const an = typeof lsThemaAn === "function" && lsThemaAn(id), zu = freiSet ? !freiSet.has(id) : false;
+        h += '<li class="ls-lw-stn ls-thema' + (an ? ' an' : '') + (zu ? ' gesperrt' : '') + '" style="--x:' + x + '" data-lw-id="' + esc(id) + '"><button type="button" class="ls-lw-wahl" data-thema="' + esc(id) + '" aria-pressed="' + (an ? 'true' : 'false') + '"' + (zu ? ' title="Für die Klasse nicht freigegeben"' : '') + '><span class="ls-lw-dot"><span class="ls-lw-nr">' + i + '</span><span class="ls-lw-haken" aria-hidden="true">✓</span></span><span class="ls-lw-name">' + esc(t ? t.titel : id) + (zu ? ' <small class="ls-lw-zu-tx">nicht freigegeben</small>' : '') + '</span></button></li>';
+      } else
+      h += '<li class="ls-lw-stn" style="--x:' + x + '" data-lw-id="' + esc(id) + '"><span class="ls-lw-dot">' + i + '</span><span class="ls-lw-name">' + esc(t ? t.titel : id) + '</span></li>';
+    });
+    if (g.boss) {
+      nBoss++;
+      const m = g.boss.monster || {};
+      const svg = window.BT_BOSS && BT_BOSS.svg ? BT_BOSS.svg(g.boss, 40) : "";
+      h += '<li class="ls-lw-boss" style="--b-bg:' + esc(m.bg || "#eef6f6") + ';--b-ring:' + esc(m.ring || "#2f6f73") + '"><span class="ls-lw-boss-ico">' + svg + '</span><span class="ls-lw-boss-tx"><small>Boss-Challenge · Etappe ' + g.boss.nr + '</small><b>' + esc(m.name || "Boss") + '</b></span></li>';
+    }
+  });
+  if (sortiert.length >= 5 || (!ordAn && frei.length >= reihe.length)) {
+    nBoss++;
+    h += '<li class="ls-lw-boss ls-lw-super"><span class="ls-lw-boss-ico">' + LS_LW_KRONE + '</span><span class="ls-lw-boss-tx"><small>Superboss · Alle Themen</small><b>Bilanz-Koloss</b></span></li>';
+  }
+  const gesp = (freiSet && !wahl) ? kach.filter(x => x.typ !== "auswahl" && !freiSet.has(x.id)) : [];
+  const gespHtml = gesp.length ? '<div class="ls-lw-gesp"><p class="ls-lw-gesp-t">Nicht freigegeben – Schüler sehen sie nicht im Lernweg:</p><ul>' + gesp.map(x => '<li class="ls-lw-zu" data-lw-zu="' + esc(x.id) + '">🔒 ' + esc(x.titel) + '</li>').join("") + '</ul></div>' : "";
+  const meta = wahl ? "Tippe die Themen an, die du nehmen willst. Mehrere sind möglich." : (frei.length + " freigegeben · " + gesp.length + " gesperrt · " + nBoss + (nBoss === 1 ? " Boss" : " Bosse"));
+  return '<section class="ls-lw-preview' + (wahl ? ' ls-lw-wahlweg' : '') + '" id="ls-lw-preview" aria-labelledby="ls-lw-h"><h3 class="ls-lw-h" id="ls-lw-h">' + (wahl ? 'Themen auf dem Lernweg wählen' : 'So sieht der Lernweg bei den Schülern aus') + '</h3><p class="ls-lw-meta">' + esc(meta) + '</p>'
+    + '<div class="ls-lw-weg"><svg class="ls-lw-svg" aria-hidden="true" focusable="false"></svg><ol class="ls-lw-bahn" aria-label="Vorschau Schüler-Lernweg">' + h + '</ol></div>' + gespHtml + '</section>';
+}
+function lsLwWegZeichnen() {
+  const box = document.querySelector("#ls-lw-preview .ls-lw-weg"); if (!box) return;
+  const svg = box.querySelector(".ls-lw-svg"), b = box.getBoundingClientRect();
+  if (!b.width) return;
+  svg.setAttribute("width", b.width); svg.setAttribute("height", b.height); svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+  const p = [...box.querySelectorAll(".ls-lw-dot, .ls-lw-boss-ico")].map(el => { const r = el.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; });
+  if (p.length < 2) { svg.innerHTML = ""; return; }
+  let d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+  for (let j = 1; j < p.length; j++) { const a = p[j - 1], c = p[j], my = (a[1] + c[1]) / 2; d += " C" + a[0].toFixed(1) + " " + my.toFixed(1) + " " + c[0].toFixed(1) + " " + my.toFixed(1) + " " + c[0].toFixed(1) + " " + c[1].toFixed(1); }
+  svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#cfe3df" stroke-width="10" stroke-linecap="round"/><path class="ls-lw-linie" d="' + d + '" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/>';
+}
+window.addEventListener("resize", () => { if (document.getElementById("ls-lw-preview")) lsLwWegZeichnen(); });
+const LS_GRIFF = '<svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></g></svg>';
+function lsSortNeuZeichnen(fn) { const sc = document.getElementById("ls-themen"); const st = sc ? sc.scrollTop : 0; const y = window.scrollY || document.documentElement.scrollTop || 0; fn(); const sc2 = document.getElementById("ls-themen"); if (sc2 && st) sc2.scrollTop = st; if (y) window.scrollTo(0, y); }
 function lsThemenSortKnopfeHtml() {
+  if (S.lehrerScreen !== "freigabe") return "";
+  return '<button type="button" class="btn ls-th-std-btn" data-th-sort-reset="1">Standard</button>';
   const an = !!S.lsSortModus;
   const geaendert = LS_THEMEN_ORD.istGeaendert();
   return `<button type="button" class="btn ls-th-ord-btn${an ? " an" : ""}" data-th-sort-toggle="1" aria-pressed="${an ? "true" : "false"}">${an ? "Reihenfolge fertig" : "Reihenfolge"}</button>`
     + (an || geaendert ? `<button type="button" class="btn ls-th-std-btn" data-th-sort-reset="1">Standard</button>` : "");
 }
 function lsThemenUebertragenHtml() {
-  if (!S.lsSortModus) return "";
+  if (!lsSortAn()) return "";
   const kl = LS_THEMEN_ORD.aktiveKlasse();
   const alle = (typeof LS_HUB === "object" && Array.isArray(LS_HUB.klassen)) ? LS_HUB.klassen : [];
   if (!kl || alle.length < 2) return "";
@@ -6742,28 +6917,45 @@ function lsThemenUebertragenHtml() {
   </div>`;
 }
 function lsThemenLernwegVorschauHtml(freiIds) {
-  if (!S.lsSortModus) return "";
-  const alle = LS_THEMEN_ORD.sortieren(typeof QS_KACHELN !== "undefined" ? QS_KACHELN.filter(x => x.typ !== "auswahl") : []);
-  const freiSet = Array.isArray(freiIds) ? new Set(freiIds) : null;
-  let nFrei = 0, nGesp = 0;
-  const items = alle.map((t, idx) => {
-    const gesp = freiSet ? !freiSet.has(t.id) : false;
-    if (gesp) nGesp++; else nFrei++;
-    return `<li class="ls-lw-station${gesp ? " gesperrt" : ""}" data-lw-id="${esc(t.id)}"><span class="ls-lw-nr">${idx + 1}</span><span class="ls-lw-titel">${esc(t.titel)}</span></li>`;
-  }).join("");
-  const meta = freiSet ? `${nFrei} freigegeben · ${nGesp} gesperrt` : `${alle.length} Stationen`;
-  const offen = S.lsLwPreviewOffen !== false;
-  return lsThemenUebertragenHtml() + `<details class="ls-lw-preview" id="ls-lw-preview"${offen ? " open" : ""}>
-    <summary><span>So sieht der Lernweg bei den Schülern aus</span><span class="ls-lw-meta">${esc(meta)}</span></summary>
-    <ol class="ls-lw-bahn" aria-label="Vorschau Schüler-Lernweg">${items}</ol>
-  </details>`;
+  return "";
 }
 function lsThemenOrdPfeileHtml(id, titel, idx, gesamt) {
-  if (!S.lsSortModus) return "";
-  return `<span class="ls-th-ord"><button type="button" class="ls-th-mv" data-th-move="-1" data-th-id="${esc(id)}" aria-label="${esc(titel)} nach oben"${idx === 0 ? " disabled" : ""}>↑</button><button type="button" class="ls-th-mv" data-th-move="1" data-th-id="${esc(id)}" aria-label="${esc(titel)} nach unten"${idx === gesamt - 1 ? " disabled" : ""}>↓</button></span>`;
+  if (!lsSortAn()) return "";
+  return `<span class="ls-th-ord"><span class="ls-th-griff" data-th-grip="${esc(id)}" title="Ziehen zum Verschieben" aria-hidden="true">${LS_GRIFF}</span><button type="button" class="ls-th-mv" data-th-move="-1" data-th-id="${esc(id)}" aria-label="${esc(titel)} nach oben"${idx === 0 ? " disabled" : ""}>↑</button><button type="button" class="ls-th-mv" data-th-move="1" data-th-id="${esc(id)}" aria-label="${esc(titel)} nach unten"${idx === gesamt - 1 ? " disabled" : ""}>↓</button></span>`;
 }
 function lsThemenSortBinden(root, sichtbareListe, rerenderFn, vorRerenderFn) {
   if (!root) return;
+  lsLwWegZeichnen();
+  root.querySelectorAll("[data-th-grip]").forEach(g => {
+    g.onpointerdown = ev => {
+      if (ev.button !== undefined && ev.button > 0) return;
+      ev.preventDefault();
+      const row = g.closest(".ls-th-zeile"); if (!row || !row.parentElement) return;
+      const rows = [...row.parentElement.querySelectorAll(".ls-th-zeile")];
+      const start = rows.indexOf(row); let ziel = start;
+      const y0 = ev.clientY;
+      try { g.setPointerCapture(ev.pointerId); } catch (e) { }
+      row.classList.add("zieht");
+      const mv = e => {
+        row.style.transform = "translateY(" + (e.clientY - y0) + "px)";
+        let z = rows.length;
+        for (let i = 0; i < rows.length; i++) { if (rows[i] === row) continue; const b = rows[i].getBoundingClientRect(); if (e.clientY < b.top + b.height / 2) { z = i; break; } }
+        ziel = z > start ? z - 1 : z;
+        rows.forEach(r => r.classList.remove("drop-vor", "drop-nach"));
+        if (ziel !== start) { if (z < rows.length) rows[z].classList.add("drop-vor"); else rows[rows.length - 1].classList.add("drop-nach"); }
+      };
+      const up = () => {
+        g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up); g.removeEventListener("pointercancel", up);
+        row.classList.remove("zieht"); row.style.transform = "";
+        rows.forEach(r => r.classList.remove("drop-vor", "drop-nach"));
+        if (ziel === start) return;
+        if (vorRerenderFn) vorRerenderFn();
+        if (LS_THEMEN_ORD.verschiebenNach(sichtbareListe, g.dataset.thGrip, ziel)) lsSortNeuZeichnen(rerenderFn);
+      };
+      g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
+    };
+  });
+
   const cpGo = root.querySelector("[data-th-copy-go]");
   if (cpGo) cpGo.onclick = () => {
     const sel = root.querySelector("[data-th-copy-sel]");
@@ -7189,16 +7381,7 @@ function renderThemenwahl() {
       ${lsThemenOrdPfeileHtml(k.id, k.titel, idx, kats.length)}
     </div>`;
   }).join("");
-  const stufenHtml = `<div class="ls-th-karte">
-    <div class="ls-th-werkzeug">
-      <button type="button" class="btn" id="ls-th-alle">Alle wählen</button>
-      <button type="button" class="btn" id="ls-th-keine">Keine wählen</button>
-      ${lsThemenSortKnopfeHtml()}
-    </div>
-    ${S.lsSortModus ? '<p class="ls-th-ord-hinweis">Verschiebe Themen mit ↑ und ↓. Die Reihenfolge gilt in allen Themenlisten.</p>' : ""}
-    ${lsThemenLernwegVorschauHtml(klFreiIds)}
-    <fieldset class="ls-th-liste"><legend>Themen</legend>${kachelnHtml}</fieldset>
-  </div>`;
+  const stufenHtml = `<div class="ls-th-karte ls-lw-wahlkarte">${lsLwPfadHtml(klFreiIds, { wahl: true, liste: kats })}</div>`;
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
       <div class="bm-wahl-aktionen">
         <span class="bm-titel">${esc(lsModusTitel())} · Themen wählen</span>
@@ -7229,7 +7412,7 @@ function renderThemenwahl() {
     <div id="startkarte">
     ${codeHtml}
     <div class="ls-kopf">
-      <h2 class="ls-h1">${esc(lsModusTitel())}</h2>
+      <h1 class="ls-h1">${esc(lsModusTitel())}</h1>
       <p class="ls-lead">${hinweis}</p>
       ${kbWahlHtml}${kbWahl ? '<p class="ls-kb-erkl">' + (S.lehrerModus === "lzk" ? (kbAn ? "Die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." : "Fixe Anzahl Belege – jede und jeder sieht den eigenen Stand (z. B. 3/9).") : (kbAn ? "Alle üben im eigenen Tempo – und treffen dabei gemeinsam das Monster am Beamer." : "Alle arbeiten in ihrem eigenen Tempo.")) + '</p>' : ""}
     </div>
@@ -8183,23 +8366,24 @@ function lsLizenzBereichHtml() {
 function lsKaCodeHtml(k) {
   const code = lsKlassenCode(k);
   const n = +k.belegt || 0;
-  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · <span id="ls-ka-frei">${esc(lsFreigabeKurz(k))}</span> <button type="button" class="ls-ka-aendern" id="ls-ka-aendern" data-themen-aendern aria-label="Freigegebene Themen ändern">Ändern</button></p>`;
+  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · <span id="ls-ka-frei">${esc(lsFreigabeKurz(k))}</span></p>`;
+  const freiBtn = `<button type="button" class="ls-ka-frei-btn" id="ls-kl-freigeben"><span class="ls-ka-frei-ico" aria-hidden="true">${lsKaSym("frei")}</span><span class="ls-ka-frei-tx"><b>Themen freigeben</b><span>und Reihenfolge festlegen.</span></span><span class="ls-ka-frei-pf" aria-hidden="true">›</span></button>`;
   if (!code) {
     const txt = k.hinweis
       ? `<p class="ls-ka-hilfe" id="ls-ka-wert">Klassencode noch nicht auf diesem Gerät. Einen neuen gibt es unter „Lizenz und Abmelden“; Geräte in der Klasse bleiben drin.</p>`
       : `<p class="ls-ka-hilfe" id="ls-ka-wert">Diese Klasse hat noch keinen Klassencode.</p>`;
-    return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
+    return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-links"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>${txt}
-      ${k.hinweis ? "" : `<p><button type="button" class="btn primary" id="ls-ka-code-neu">Klassencode erzeugen</button></p>`}${meta}</div></section>`;
+      ${k.hinweis ? "" : `<p><button type="button" class="btn primary" id="ls-ka-code-neu">Klassencode erzeugen</button></p>`}${meta}</div></div>${freiBtn}</section>`;
   }
   const qr = lsEinstiegQr(code);
-  return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
+  return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-links"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>
       <p class="ls-ka-wert" id="ls-ka-wert" data-code-gross tabindex="0" role="button" aria-label="Klassencode ${esc(code)} groß zeigen">${esc(code)}</p>
       <p class="ls-ka-hilfe"><span class="ls-gross-hinweis">Zum Vergrößern antippen.</span></p>
       ${meta}
       </div>
-      ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" data-code-gross tabindex="0" role="button" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}. Groß zeigen" src="${qr}">` : ""}</section>`;
+      ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" data-code-gross tabindex="0" role="button" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}. Groß zeigen" src="${qr}">` : ""}</div>${freiBtn}</section>`;
 }
 /* Schalter für die Startseite der Klasse: Einheit (mit „+ Einheit bauen“) und „Gemeinsam üben“ sind in dieser Version ausgeblendet, der Code dahinter ist unverändert da.
    Zum Wiedereinschalten einfach auf true setzen. */
@@ -8237,14 +8421,13 @@ function lsKaModiHtml(k) {
     solo: kachel("ls-quick", "solo", "Am Beamer erklären", "Belege vorzeigen, ohne Schülergeräte."),
     tempo: kachel("ls-tempo", "tempo", "Übungsstunde starten", "Themen wählen, Klasse übt am eigenen Gerät."),
     hue: kachel("ls-ka-hue", "hue", "Hausübung", "Aufgaben vergeben und Rückmeldungen sehen."),
-    lzk: kachel("ls-lzk", "lzk", "Digitale Prüfung", "Prüfung zusammenstellen – ohne Musterlösung."),
-    sa: kachel("ls-sa", "sa", "Schularbeiten- & Test-Generator", "Fertige Word-Angabe und Lösung erstellen."),
+    lzk: kachel("ls-lzk", "lzk", "Digitale Prüfung", "selbst zusammenstellen"),
+    sa: kachel("ls-sa", "sa", "Schularbeitsgenerator", "Word-Angabe und Lösung auf Knopfdruck."),
     frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", "und Reihenfolge festlegen."),
     fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Anonymer Überblick über den Übungsstand.")
   };
   // Ruhige, symmetrische Gruppen: Unterrichten, Üben & Hausübung, Prüfen & Generator, Fortschritt
   const gruppen = [
-    { cls: "basis", titel: "", n: ["frei"] },
     { cls: "unterricht", titel: "Unterrichten", n: [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo"].filter(Boolean) },
     { cls: "pruefen", titel: "Prüfen & Generator", n: ["lzk", "sa"] },
     { cls: "zuhause", titel: "Hausübung & Fortschritt", n: ["hue", "fort"] }
@@ -8273,10 +8456,10 @@ function lsKlassenansichtHtml() {
       <p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-lzk" id="ls-lzk"><span class="ls-ka-ico">${lsKaSym("lzk")}</span>
       <span class="ls-ka-txt"><h2>Digitale Prüfung</h2>
-      <p class="ls-erkl">Prüfung zusammenstellen – ohne Musterlösung.</p></span></button>
+      <p class="ls-erkl">selbst zusammenstellen</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-sa" id="ls-sa"><span class="ls-ka-ico">${lsKaSym("sa")}</span>
-      <span class="ls-ka-txt"><h2>Schularbeiten- &amp; Test-Generator</h2>
-      <p class="ls-erkl">Fertige Word-Angabe und Lösung erstellen.</p></span></button></nav>`;
+      <span class="ls-ka-txt"><h2>Schularbeitsgenerator</h2>
+      <p class="ls-erkl">Word-Angabe und Lösung auf Knopfdruck.</p></span></button></nav>`;
 }
 /* ===== Band „Läuft gerade“ auf der Startansicht (Entwurf 15.12.2026) =====
    Zeigt, dass eine Stunde (Im eigenen Tempo, Lernzielkontrolle) offen ist: Modus, Klasse, Startzeit. „Zurückkehren“ öffnet die Live-Übersicht,
@@ -8474,13 +8657,13 @@ function renderFreigabe() {
   }).join("");
   app().innerHTML = `<div id="lehrerstart" class="ls-fg-schirm">
     ${lsEinstiegKopfHtml(k)}
-    <div class="ls-kopf"><h2 class="ls-h1" id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h2>
+    <div class="ls-kopf"><h1 class="ls-h1" id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h1>
       <p class="ls-lead">Die Klasse sieht diese Themen unter „Von deiner Lehrkraft freigegeben“. Frei lernen bleibt möglich.</p></div>
     <form class="lsfg-seite" id="lsfg-form" novalidate>
       <div class="ls-th-werkzeug lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button>${lsThemenSortKnopfeHtml()}</div>
-      ${S.lsSortModus ? '<p class="ls-th-ord-hinweis">Verschiebe Themen mit ↑ und ↓. Die Reihenfolge gilt in allen Themenlisten.</p>' : ""}
-      ${lsThemenLernwegVorschauHtml(fgFreiIds)}
-      <fieldset class="ls-th-liste lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset>
+      ${lsThemenUebertragenHtml()}
+      <p class="ls-th-ord-hinweis">Hake Themen an und ziehe sie am Griff oder mit ↑/↓ in deine Reihenfolge.</p>
+      <div class="lsfg-raster"><fieldset class="ls-th-liste lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset><aside class="lsfg-pv-spalte" aria-label="Vorschau Schüler-Lernweg">${lsLwPfadHtml(fgFreiIds)}</aside></div>
       <p class="lsfg-msg" id="lsfg-msg" role="alert"></p>
       <div class="leb-aktionen">
         <button type="submit" class="btn primary" id="lsfg-ok">Freigabe speichern</button>
@@ -8498,17 +8681,7 @@ function renderFreigabe() {
     });
     if (S.lsFG) S.lsFG.gew = gew;
     const pv = document.getElementById("ls-lw-preview");
-    if (pv) {
-      const set = new Set(gew);
-      let nF = 0, nG = 0;
-      pv.querySelectorAll("[data-lw-id]").forEach(el => {
-        const g = !set.has(el.dataset.lwId);
-        el.classList.toggle("gesperrt", g);
-        if (g) nG++; else nF++;
-      });
-      const m = pv.querySelector(".ls-lw-meta");
-      if (m) m.textContent = `${nF} freigegeben · ${nG} gesperrt`;
-    }
+    if (pv) { pv.outerHTML = lsLwPfadHtml(gew); lsLwWegZeichnen(); }
   };
   boxen().forEach(c => { c.onchange = fgSync; });
   document.getElementById("lsfg-alle").onclick = () => { boxen().forEach(c => { c.checked = true; }); fgSync(); };
@@ -9195,7 +9368,7 @@ function renderKlasseHue() {
     const bLink = bCfg.link || "";
     app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
       ${lsEinstiegKopfHtml(se.klasse)}
-      <div class="ls-kopf kh-kopf"><div><h2 class="ls-h1">Hausübung</h2><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
+      <div class="ls-kopf kh-kopf"><div><h1 class="ls-h1">Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
         <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
       <section class="leb-karte leb-hue kh-neu" id="leb-hue">
         <h2>Neue Hausübung</h2>
@@ -9246,7 +9419,7 @@ function renderKlasseHue() {
   const schnell = [2, 3, 5, 8, 10, 15, 20].map(z => `<button type="button" class="kh-schnell${se.n === z ? " an" : ""}" data-kh-n="${z}" aria-pressed="${se.n === z}">${z}</button>`).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
     ${lsEinstiegKopfHtml(se.klasse)}
-    <div class="ls-kopf kh-kopf"><div><h2 class="ls-h1">Hausübung</h2><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
+    <div class="ls-kopf kh-kopf"><div><h1 class="ls-h1">Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
       <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
     <section class="leb-karte leb-hue kh-neu" id="leb-hue">
       <h2>Neue Hausübung</h2>
@@ -9440,11 +9613,11 @@ function renderDigitalePruefung() {
   }).join("");
   const k = lsHubKlasse();
   app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
-    '<div class="ls-kopf"><h2 class="ls-h1">Digitale Prüfung</h2>' +
-      '<p class="ls-lead">Belege, Aufgaben ohne Beleg &amp; Theorie selbst zusammenstellen – direkt im Buchungstrainer, ohne Musterlösung.</p>' +
+    '<div class="ls-kopf"><h1 class="ls-h1">Digitale Prüfung</h1>' +
+      '<p class="ls-lead">selbst zusammenstellen</p>' +
       '<div class="leb-aktionen"><button type="button" class="btn" id="dp-zurueck">' + (k ? "Zurück zur Klasse" : "Zurück") + '</button></div></div>' +
     '<section class="leb-karte sa-karte" id="dp-karte">' +
-      '<div class="dp-notice" id="dp-notice" role="note">' + esc(DP_RECHT_HINWEIS) + '</div>' +
+
       '<div class="sa-niveau-panel">' +
         '<div class="sa-niveau-grid">' +
           '<div class="sa-niveau-grp"><span class="sa-niveau-lbl">Schwierigkeit</span><div class="sa-seg" id="dp-stufe-seg">' +
@@ -10083,7 +10256,7 @@ function renderSchularbeit() {
   }).join("");
   const k = lsHubKlasse();
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">
-    <div class="ls-kopf"><h2 class="ls-h1">Schularbeiten- &amp; Test-Generator</h2>
+    <div class="ls-kopf"><h2 class="ls-h1">Schularbeitsgenerator</h2>
       <p class="ls-lead">Wähle die Themen und wie viele Belege je Thema. Du bekommst die <b>Angabe</b> und die <b>Lösung</b> als zwei Word-Dokumente mit gleichem Aufbau; die Aufträge stehen in der Sie-Form. Bei jedem Klick entstehen neue Belege.</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="sa-zurueck">${k ? "Zurück zur Klasse" : "Zurück"}</button></div></div>
     <section class="leb-karte sa-karte" id="sa-karte">

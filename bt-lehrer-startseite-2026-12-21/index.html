@@ -3866,12 +3866,14 @@ function qsSortiereKlassenReihe(liste) {
   }).sort((a, b) => a.p - b.p).map(x => x.item);
 }
 function btDynEtappen() {
-  const frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
+  let frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
   const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : null;
+  const ordK = (typeof FG === "object" && FG.reihenfolge) ? FG.reihenfolge() : null, hatOrd = !!(ordK && ordK.length);   /* 22.12.2026: eigene Klassen-Reihenfolge -> 4er-Etappen mit Bossen auch bei voller Freigabe */
+  if (!frei && hatOrd && E) frei = E.reduce((r, e) => r.concat(e.themen), []);
   if (!frei || !E) return null;
   const reihe = E.reduce((r, e) => r.concat(e.themen), []);
   const sicht = qsSortiereKlassenReihe(reihe.filter(id => frei.indexOf(id) >= 0 && qsKachel(id)));
-  if (!sicht.length || sicht.length >= reihe.length) return null;
+  if (!sicht.length || (sicht.length >= reihe.length && !hatOrd)) return null;
   const bl = [];
   for (let i = 0; i < sicht.length; i += 4) {
     const t = sicht.slice(i, i + 4), n = bl.length, m = E[n % E.length];
@@ -3988,8 +3990,8 @@ const SD = (() => {
   /** 20.12.2026: Klassen-Lernweg – bei aktiver Freigabe nur freigegebene Themen; leere Etappen fallen weg */
   function gruppenKlasse() {
     const f = fg(), frei = f && f.freiListe ? f.freiListe() : null;
-    if (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN))) return null;
     const dyn = btDynEtappen();
+    if (!dyn && (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN)))) return null;
     if (dyn) return dyn.map(e => ({ id: e.id, nr: e.nr, titel: "", kurz: "", klasse: true, etappe: e, themen: e.themen.map(id => qsKachel(id)).filter(Boolean) }));
     return window.BT_BOSS.ETAPPEN.map(e => { const t = e.themen.filter(id => frei.indexOf(id) >= 0); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", klasse: true, etappe: Object.assign({}, e, { themen: t }), themen: t.map(id => qsKachel(id)).filter(Boolean) }; })
       .filter(g => g.themen.length);
