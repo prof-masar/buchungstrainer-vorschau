@@ -3084,7 +3084,7 @@ const BELEG_TIPS = {
   bankverbindung: { titel: "Bankverbindung (IBAN)", erklaerung: "Kontodaten des Ausstellers für die Überweisung." }
 };
 function belegErklaerungAktiv() {
-  return typeof stufeLesen === "function" && stufeLesen() === "leicht";
+  return typeof stufeLesen === "function" && (stufeLesen() === "leicht" || stufeLesen() === "mittel");
 }
 function btTipAttr(id) {
   if (!belegErklaerungAktiv() || !id || !BELEG_TIPS[id]) return "";
