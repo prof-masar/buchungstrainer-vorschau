@@ -3186,7 +3186,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <script src="avatar-liste.js?v=2026121804"></script>
 <script src="boss-monster.js?v=2026122203"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
-<script src="klassen-boss.js?v=2026122203"></script>
+<script src="klassen-boss.js?v=2026122204"></script>
 <script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -6910,7 +6910,7 @@ function lsLwPfadHtml(freiIds, opt) {
       const sel = !!(bw && kst && kst.aktiv && kst.lwIdx === g.boss.lwIdx);
       const innen = '<span class="ls-lw-boss-ico">' + svg + '</span><span class="ls-lw-boss-tx"><small>' + (bw ? (sel ? 'Klassen-Boss · gewählt' : 'Klassen-Boss am Beamer · antippen') : 'Boss-Challenge · Etappe ' + g.boss.nr) + '</small><b>' + esc(m.name || "Boss") + '</b></span>' + (sel ? '<span class="ls-lw-haken" aria-hidden="true">✓</span>' : '');
       h += '<li class="ls-lw-boss' + (sel ? ' an' : '') + (bw ? ' ls-lw-boss-wahl' : '') + '" style="--b-bg:' + esc(m.bg || "#eef6f6") + ';--b-ring:' + esc(m.ring || "#2f6f73") + '">'
-        + (bw ? '<button type="button" class="ls-lw-bosswahl" data-lw-boss="' + g.boss.lwIdx + '" data-lw-bossid="' + esc(g.boss.id) + '" data-lw-figur="' + esc(m.id || "") + '" data-lw-themen="' + esc((g.boss.lwThemen || []).join(",")) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + innen + '</button>' : innen) + '</li>';
+        + (bw ? '<button type="button" class="ls-lw-bosswahl" data-lw-boss="' + g.boss.lwIdx + '" data-lw-bossid="' + esc(g.boss.id) + '" data-lw-figur="' + esc(m.id || "") + '"' + (g.boss.thematisch === false ? ' data-lw-name="' + esc(m.name || "") + '" data-lw-artikel="' + esc(m.artikel || "Der") + '"' : '') + ' data-lw-themen="' + esc((g.boss.lwThemen || []).join(",")) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + innen + '</button>' : innen) + '</li>';
     }
   });
   if (sortiert.length >= 5 || (!ordAn && frei.length >= reihe.length)) {
@@ -7488,7 +7488,7 @@ function renderThemenwahl() {
     const lh = document.getElementById("ls-los-hinweis");
     if (lh) { lh.hidden = !S.lsLosHinweis; lh.textContent = S.lsLosHinweis || ""; }
   };
-  const kbAus = () => { if (kbSt && kbSt.aktiv) { kbSt.aktiv = false; kbSt.lwIdx = null; kbSt.lwThemen = null; kbSt.figurId = ""; return true; } return false; };
+  const kbAus = () => { if (kbSt && kbSt.aktiv) { kbSt.aktiv = false; kbSt.lwIdx = null; kbSt.lwThemen = null; kbSt.figurId = ""; kbSt.anzeige = null; return true; } return false; };
   app().querySelectorAll("[data-thema]:not([data-kb-thema])").forEach(b => {
     if (kbSt && b.type !== "checkbox") { b.onclick = () => { S.lsLosHinweis = ""; const war = kbAus(); lsThemaKlick(b.dataset.thema); if (war) renderThemenwahl(); else lsThemenInPlaceSync(); }; return; }
     if (b.type === "checkbox") b.onchange = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
@@ -7534,6 +7534,7 @@ function renderThemenwahl() {
       kbSt.aktiv = true; kbSt.lwIdx = idx; kbSt.bossId = bt.dataset.lwBossid || kbSt.bossId;
       kbSt.figurId = bt.dataset.lwFigur || ""; if (kbSt.figurId) kbSt.monsterId = kbSt.figurId;
       kbSt.lwThemen = (bt.dataset.lwThemen || "").split(",").filter(Boolean);
+      kbSt.anzeige = bt.dataset.lwName ? { name: bt.dataset.lwName, artikel: bt.dataset.lwArtikel || "Der" } : null;
       S.lehrerThemen = [];
       renderThemenwahl();
       const anp = document.getElementById("ls-kb-anp"); if (anp && anp.scrollIntoView) anp.scrollIntoView({ block: "nearest" });
