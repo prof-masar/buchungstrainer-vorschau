@@ -1781,6 +1781,58 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .lsfg-seite .lsfg-opt span span{font-size:13px;font-weight:500;color:#5d6778}
 #lehrerstart .lsfg-seite .lsfg-msg{margin:8px 0;font-size:15px;font-weight:600;color:#a4262c}
 #lehrerstart .lsfg-seite .lsfg-msg:empty{display:none}
+
+/* ===== Einheitliche Themenauswahl im Stil von „Themen freigeben“ + eigene Reihenfolge + Lernweg-Vorschau (22.12.2026) ===== */
+#lehrerstart .ls-th-karte{background:#fff;border:1px solid #d8dee6;border-radius:16px;padding:14px 16px;box-sizing:border-box}
+#lehrerstart .ls-th-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+#lehrerstart .ls-th-werkzeug .btn{min-height:38px;padding:6px 12px;font-size:14px}
+#lehrerstart .ls-th-ord-btn.an{background:#2f6f73;border-color:#2f6f73;color:#fff;font-style:normal}
+#lehrerstart .ls-th-ord-hinweis{margin:0 0 10px;font-size:14px;color:#4a5465}
+#lehrerstart .ls-lw-preview{margin:0 0 12px;padding:10px 12px;border:1.5px solid #cfe0e2;border-radius:12px;background:#f4f9f9}
+#lehrerstart .ls-lw-preview>summary{cursor:pointer;font-size:14px;font-weight:700;color:#1b5357;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px}
+#lehrerstart .ls-lw-preview>summary::-webkit-details-marker{display:none}
+#lehrerstart .ls-lw-preview>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .12s}
+#lehrerstart .ls-lw-preview[open]>summary::before{transform:rotate(90deg)}
+#lehrerstart .ls-lw-meta{font-size:12px;font-weight:600;color:#4a5e63;margin-left:auto}
+#lehrerstart .ls-lw-bahn{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow-y:auto;padding-right:2px}
+#lehrerstart .ls-lw-station{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:999px;background:#fff;border:1.5px solid #2f6f73;color:#1d2430;font-size:13px;font-weight:600;line-height:1.2;max-width:100%;box-sizing:border-box}
+#lehrerstart .ls-lw-nr{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#2f6f73;color:#fff;font-size:11px;font-weight:800;flex:none}
+#lehrerstart .ls-lw-titel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lehrerstart .ls-lw-station.gesperrt{border-style:dashed;border-color:#c6d0da;background:#f8fafb;color:#6c7785;opacity:.82}
+#lehrerstart .ls-lw-station.gesperrt .ls-lw-nr{background:#9aa6b4}
+#lehrerstart .ls-th-liste{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:6px 12px}
+#lehrerstart .ls-th-liste legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#lehrerstart .ls-th-zeile{display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 10px;background:#fff;border:1.5px solid #e3e6eb;border-radius:10px;box-sizing:border-box;transition:border-color .12s,background-color .12s}
+#lehrerstart .ls-th-zeile:hover{border-color:#b8c7d4}
+#lehrerstart .ls-th-zeile.an,#lehrerstart .ls-th-zeile:has(input:checked){border-color:var(--accent,#2f6f73);background:#f3fafa;font-style:normal}
+#lehrerstart .ls-th-zeile:focus-within{outline:3px solid var(--accent,#2f6f73);outline-offset:1px}
+#lehrerstart .ls-th-lab{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;cursor:pointer;font-size:15px;font-weight:600;line-height:1.25;color:#1d2430}
+#lehrerstart .ls-th-lab input{width:20px;height:20px;margin:0;accent-color:var(--accent,#2f6f73);flex:none;cursor:pointer}
+#lehrerstart .ls-th-lab span{min-width:0;overflow-wrap:anywhere}
+#lehrerstart .ls-th-ord{display:inline-flex;align-items:center;gap:4px;flex:none}
+#lehrerstart .ls-th-mv{appearance:none;width:32px;height:32px;border:1px solid #c9d6e2;border-radius:8px;background:#f6f9fc;color:#1F4E79;font:inherit;font-size:16px;font-weight:800;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#lehrerstart .ls-th-mv:hover:not(:disabled){background:#e6f0f8;border-color:#1F4E79}
+#lehrerstart .ls-th-mv:focus-visible{outline:2px solid var(--accent,#2f6f73);outline-offset:1px}
+#lehrerstart .ls-th-mv:disabled{opacity:.32;cursor:default}
+#lehrerstart .ls-th-frei{appearance:none;width:100%;text-align:left;font:inherit;font-size:15px;font-weight:600;color:#1d2430;cursor:pointer;border-style:dashed}
+#lehrerstart .ls-th-frei .ls-th-plus{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e6f4f4;color:#1b5357;font-weight:800;flex:none}
+#lehrerstart.ls-themen-schirm #ls-themen.ls-themen-stufen{display:block;overflow:auto;min-height:0;padding:2px}
+@media (max-width:520px){
+  #lehrerstart .ls-th-liste{grid-template-columns:1fr}
+}
+/* Kompakte untere Fallanzahl-/Start-Leiste am Handy (22.12.2026) */
+@media (max-width:800px){
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #d8dee6;border-radius:14px 14px 0 0;box-shadow:0 -4px 14px rgba(20,30,45,.08)}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl{flex:0 0 auto;border:0;background:transparent;padding:0;text-align:left}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-label,
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-max{display:none}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-steuer{gap:6px}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-step{width:40px;height:44px;border-radius:10px;font-size:22px}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-wert{width:56px;height:44px;border-radius:10px;font-size:20px}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-los-hinweis{flex:1 1 100%;font-size:14px}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite #ls-los{flex:1 1 120px;width:auto;min-height:46px;font-size:20px;border-radius:12px;box-shadow:0 4px 12px rgba(31,157,143,.22)}
+}
+
 @media (max-width:1100px){
   #lehrerstart .ls-ka-modi{grid-template-columns:1fr 1fr}
 }
@@ -6507,6 +6559,108 @@ function lsThemaKlick(id) {
   if (i >= 0) a.splice(i, 1); else a.push(id);
   S.lehrerThemen = a;
 }
+/* ===== Eigene Themenreihenfolge der Lehrkraft (localStorage, gilt in allen Lehrer-Themenlisten) + Schüler-Lernweg-Vorschau ===== */
+const LS_THEMEN_ORD = (() => {
+  const KEY = "buchungstrainer:lehrer:themen-reihenfolge";
+  const holen = () => {
+    try {
+      const a = JSON.parse(localStorage.getItem(KEY) || "null");
+      return Array.isArray(a) ? a.filter(x => typeof x === "string") : [];
+    } catch (e) { return []; }
+  };
+  const speichern = ids => {
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) { }
+  };
+  const zuruecksetzen = () => {
+    try { localStorage.removeItem(KEY); } catch (e) { }
+  };
+  const istGeaendert = () => holen().length > 0;
+  const sortieren = liste => {
+    const ord = holen();
+    if (!ord.length) return liste.slice();
+    const pos = new Map(ord.map((id, i) => [id, i]));
+    return liste.map((item, idx) => ({ item, idx, p: pos.has(item.id) ? pos.get(item.id) : 10000 + idx }))
+      .sort((a, b) => a.p - b.p)
+      .map(x => x.item);
+  };
+  const verschieben = (sichtbareListe, id, dir) => {
+    const visIds = sichtbareListe.map(x => x.id);
+    const vi = visIds.indexOf(id);
+    const vj = vi + dir;
+    if (vi < 0 || vj < 0 || vj >= visIds.length) return false;
+    const basis = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.filter(x => x.typ !== "auswahl") : sichtbareListe);
+    const voll = sortieren(basis).map(x => x.id);
+    const ai = voll.indexOf(visIds[vi]);
+    const aj = voll.indexOf(visIds[vj]);
+    if (ai < 0 || aj < 0) return false;
+    const tmp = voll[ai]; voll[ai] = voll[aj]; voll[aj] = tmp;
+    speichern(voll);
+    return true;
+  };
+  return { holen, speichern, zuruecksetzen, istGeaendert, sortieren, verschieben };
+})();
+function lsThemenSortKnopfeHtml() {
+  const an = !!S.lsSortModus;
+  const geaendert = LS_THEMEN_ORD.istGeaendert();
+  return `<button type="button" class="btn ls-th-ord-btn${an ? " an" : ""}" data-th-sort-toggle="1" aria-pressed="${an ? "true" : "false"}">${an ? "Reihenfolge fertig" : "Reihenfolge"}</button>`
+    + (an || geaendert ? `<button type="button" class="btn ls-th-std-btn" data-th-sort-reset="1">Standard</button>` : "");
+}
+function lsThemenLernwegVorschauHtml(freiIds) {
+  if (!S.lsSortModus) return "";
+  const alle = LS_THEMEN_ORD.sortieren(typeof QS_KACHELN !== "undefined" ? QS_KACHELN.filter(x => x.typ !== "auswahl") : []);
+  const freiSet = Array.isArray(freiIds) ? new Set(freiIds) : null;
+  let nFrei = 0, nGesp = 0;
+  const items = alle.map((t, idx) => {
+    const gesp = freiSet ? !freiSet.has(t.id) : false;
+    if (gesp) nGesp++; else nFrei++;
+    return `<li class="ls-lw-station${gesp ? " gesperrt" : ""}" data-lw-id="${esc(t.id)}"><span class="ls-lw-nr">${idx + 1}</span><span class="ls-lw-titel">${esc(t.titel)}</span></li>`;
+  }).join("");
+  const meta = freiSet ? `${nFrei} freigegeben · ${nGesp} gesperrt` : `${alle.length} Stationen`;
+  const offen = S.lsLwPreviewOffen !== false;
+  return `<details class="ls-lw-preview" id="ls-lw-preview"${offen ? " open" : ""}>
+    <summary><span>So sieht der Lernweg bei den Schülern aus</span><span class="ls-lw-meta">${esc(meta)}</span></summary>
+    <ol class="ls-lw-bahn" aria-label="Vorschau Schüler-Lernweg">${items}</ol>
+  </details>`;
+}
+function lsThemenOrdPfeileHtml(id, titel, idx, gesamt) {
+  if (!S.lsSortModus) return "";
+  return `<span class="ls-th-ord"><button type="button" class="ls-th-mv" data-th-move="-1" data-th-id="${esc(id)}" aria-label="${esc(titel)} nach oben"${idx === 0 ? " disabled" : ""}>↑</button><button type="button" class="ls-th-mv" data-th-move="1" data-th-id="${esc(id)}" aria-label="${esc(titel)} nach unten"${idx === gesamt - 1 ? " disabled" : ""}>↓</button></span>`;
+}
+function lsThemenSortBinden(root, sichtbareListe, rerenderFn, vorRerenderFn) {
+  if (!root) return;
+  const pv = root.querySelector("#ls-lw-preview");
+  if (pv) pv.ontoggle = () => { S.lsLwPreviewOffen = pv.open; };
+  const tog = root.querySelector("[data-th-sort-toggle]");
+  if (tog) tog.onclick = () => {
+    if (vorRerenderFn) vorRerenderFn();
+    S.lsSortModus = !S.lsSortModus;
+    rerenderFn();
+  };
+  const res = root.querySelector("[data-th-sort-reset]");
+  if (res) res.onclick = () => {
+    if (vorRerenderFn) vorRerenderFn();
+    LS_THEMEN_ORD.zuruecksetzen();
+    rerenderFn();
+  };
+  root.querySelectorAll("[data-th-move]").forEach(b => {
+    b.onclick = ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (vorRerenderFn) vorRerenderFn();
+      const id = b.dataset.thId;
+      const dir = parseInt(b.dataset.thMove, 10) || 0;
+      if (LS_THEMEN_ORD.verschieben(sichtbareListe, id, dir)) {
+        const scEl = document.getElementById("ls-themen");
+        const scTop = scEl ? scEl.scrollTop : 0;
+        const winY = window.scrollY || document.documentElement.scrollTop || 0;
+        rerenderFn();
+        const scEl2 = document.getElementById("ls-themen");
+        if (scEl2 && scTop) scEl2.scrollTop = scTop;
+        if (winY) window.scrollTo(0, winY);
+      }
+    };
+  });
+}
+
 function lsThemenKats() {
   return (typeof bmKategorien === "function" ? bmKategorien() : []).filter(k => k.gruppe === "thema" && k.typ !== "auswahl" && k.id !== "qs-00");   // Startlektion nicht als Kachel (wie Schülerseite)
 }
@@ -6869,7 +7023,7 @@ function renderThemenwahl() {
   S.bmModus = "mit";
   lsLiveStundeAbgleichen(S.lsKlasse, S.lehrerModus);   // andere Klasse oder anderer Modus: alte Live-Stunde beenden, unten startet eine neue
   if (!Array.isArray(S.lehrerThemen)) S.lehrerThemen = [];
-  const kats = lsThemenKats();
+  const kats = LS_THEMEN_ORD.sortieren(lsThemenKats());
   const zahl = lsGewuenschteZahl();
   const max = lsMaxZahl();
   const plan = lsMischPlan(lsThemenGewaehlt(), zahl);
@@ -6877,25 +7031,25 @@ function renderThemenwahl() {
   const sitz = (window.LIVE && LIVE.sitzung) ? LIVE.sitzung : null;
   const kl = solo ? null : lsKlasseDerStunde(sitz);
   const codeHtml = solo || !kl ? "" : lsKlassenKarteHtml(kl);
-  const stufenHtml = (typeof QS_STUFEN !== "undefined" ? QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge) : [{ id: "alle", titel: "Themen", leitidee: "" }]).map(s => {
-    const liste = s.id === "alle" ? kats : kats.filter(k => k.stufe === s.id);
-    if (!liste.length) return "";
-    const kacheln = liste.map(k => {
-      const an = lsThemaAn(k.id);
-      const nMax = (k.nMax != null) ? k.nMax : lsThemaPool(k).length;
-      const kachel = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.find(x => x.id === k.id) : k);
-      return `<div class="ls-thema${an ? " an" : ""}">
-        <button type="button" class="ls-thema-wahl" data-thema="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}">
-          <h3>${esc(k.titel)}</h3>
-        </button>
-      </div>`;
-    }).join("");
-    return `<section class="ls-stufe" data-stufe="${esc(s.id)}">
-      <h2 class="ls-stufe-titel">${esc(s.titel)}</h2>
-      ${s.leitidee ? `<p class="ls-stufe-leit">${esc(s.leitidee)}</p>` : ""}
-      <div class="ls-themen-grid">${kacheln}</div>
-    </section>`;
+  const klVoll = kl ? ((LS_HUB.klassen || []).find(x => x.id === kl.id) || kl) : null;
+  const klFreiIds = klVoll && Array.isArray(klVoll.themen) ? klVoll.themen : null;
+  const kachelnHtml = kats.map((k, idx) => {
+    const an = lsThemaAn(k.id);
+    return `<div class="ls-th-zeile ls-thema${an ? " an" : ""}">
+      <label class="ls-th-lab"><input type="checkbox" data-thema="${esc(k.id)}"${an ? " checked" : ""}><span>${esc(k.titel)}</span></label>
+      ${lsThemenOrdPfeileHtml(k.id, k.titel, idx, kats.length)}
+    </div>`;
   }).join("");
+  const stufenHtml = `<div class="ls-th-karte">
+    <div class="ls-th-werkzeug">
+      <button type="button" class="btn" id="ls-th-alle">Alle wählen</button>
+      <button type="button" class="btn" id="ls-th-keine">Keine wählen</button>
+      ${lsThemenSortKnopfeHtml()}
+    </div>
+    ${S.lsSortModus ? '<p class="ls-th-ord-hinweis">Verschiebe Themen mit ↑ und ↓. Die Reihenfolge gilt in allen Themenlisten.</p>' : ""}
+    ${lsThemenLernwegVorschauHtml(klFreiIds)}
+    <fieldset class="ls-th-liste"><legend>Themen</legend>${kachelnHtml}</fieldset>
+  </div>`;
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
       <div class="bm-wahl-aktionen">
         <span class="bm-titel">${esc(lsModusTitel())} · Themen wählen</span>
@@ -6939,11 +7093,12 @@ function renderThemenwahl() {
   const lsThemenInPlaceSync = () => {
     const gew = new Set(S.lehrerThemen || []);
     app().querySelectorAll(".ls-thema").forEach(card => {
-      const btn = card.querySelector("[data-thema]");
-      if (!btn) return;
-      const an = gew.has(btn.dataset.thema);
+      const el = card.querySelector("[data-thema]");
+      if (!el) return;
+      const an = gew.has(el.dataset.thema);
       card.classList.toggle("an", an);
-      btn.setAttribute("aria-pressed", an ? "true" : "false");
+      if (el.type === "checkbox") el.checked = an;
+      else el.setAttribute("aria-pressed", an ? "true" : "false");
     });
     const maxN = lsMaxZahl();
     const zahlN = lsGewuenschteZahl();
@@ -6958,8 +7113,13 @@ function renderThemenwahl() {
     if (lh) { lh.hidden = !S.lsLosHinweis; lh.textContent = S.lsLosHinweis || ""; }
   };
   app().querySelectorAll("[data-thema]").forEach(b => {
-    b.onclick = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
+    if (b.type === "checkbox") b.onchange = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
+    else b.onclick = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
   });
+  const alleB = document.getElementById("ls-th-alle"), keineB = document.getElementById("ls-th-keine");
+  if (alleB) alleB.onclick = () => { S.lsLosHinweis = ""; S.lehrerThemen = kats.map(k => k.id); lsThemenInPlaceSync(); };
+  if (keineB) keineB.onclick = () => { S.lsLosHinweis = ""; S.lehrerThemen = []; lsThemenInPlaceSync(); };
+  lsThemenSortBinden(document.getElementById("ls-themen"), kats, renderThemenwahl);
   if (typeof qsVideoKnoepfeBinden === "function") qsVideoKnoepfeBinden(app());
   const zur = document.getElementById("ls-zur-uebersicht");
   if (zur) zur.onclick = () => { if (window.LIVE && typeof LIVE.lobbyFehlerLoeschen === "function") LIVE.lobbyFehlerLoeschen(); S.lehrerScreen = "hub"; renderStart(); };
@@ -8152,16 +8312,26 @@ function renderFreigabe() {
   if (!k) { S.lsFG = null; S.lehrerScreen = "hub"; return renderLehrerHub(); }
   lsSetHubClass(true);
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
-  const lekt = QS_KACHELN.filter(x => x.typ !== "auswahl");
-  const opts = lekt.map(x => `<label class="lsfg-opt"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${k.themen === null || k.themen.indexOf(x.id) >= 0 ? " checked" : ""}>
-      <span><b>${esc(x.titel)}</b><span>${esc(LS_STUFE[x.stufe] || "")}</span></span></label>`).join("");
+  const lekt = LS_THEMEN_ORD.sortieren(QS_KACHELN.filter(x => x.typ !== "auswahl"));
+  const gewSet = S.lsFG && Array.isArray(S.lsFG.gew) ? new Set(S.lsFG.gew) : null;
+  const istAn = id => gewSet ? gewSet.has(id) : (k.themen === null || k.themen.indexOf(id) >= 0);
+  const fgFreiIds = lekt.filter(x => istAn(x.id)).map(x => x.id);
+  const opts = lekt.map((x, idx) => {
+    const an = istAn(x.id);
+    return `<div class="ls-th-zeile${an ? " an" : ""}">
+      <label class="ls-th-lab"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${an ? " checked" : ""}><span>${esc(x.titel)}</span></label>
+      ${lsThemenOrdPfeileHtml(x.id, x.titel, idx, lekt.length)}
+    </div>`;
+  }).join("");
   app().innerHTML = `<div id="lehrerstart" class="ls-fg-schirm">
     ${lsEinstiegKopfHtml(k)}
     <div class="ls-kopf"><h1 id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h1>
       <p class="ls-lead">Die Klasse sieht diese Themen unter „Von deiner Lehrkraft freigegeben“. Frei lernen bleibt möglich.</p></div>
     <form class="lsfg-seite" id="lsfg-form" novalidate>
-      <div class="lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button></div>
-      <fieldset class="lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset>
+      <div class="ls-th-werkzeug lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button>${lsThemenSortKnopfeHtml()}</div>
+      ${S.lsSortModus ? '<p class="ls-th-ord-hinweis">Verschiebe Themen mit ↑ und ↓. Die Reihenfolge gilt in allen Themenlisten.</p>' : ""}
+      ${lsThemenLernwegVorschauHtml(fgFreiIds)}
+      <fieldset class="ls-th-liste lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset>
       <p class="lsfg-msg" id="lsfg-msg" role="alert"></p>
       <div class="leb-aktionen">
         <button type="submit" class="btn primary" id="lsfg-ok">Freigabe speichern</button>
@@ -8170,8 +8340,31 @@ function renderFreigabe() {
     </form>
   </div>`;
   const boxen = () => [...app().querySelectorAll('input[name="lsfg"]')];
-  document.getElementById("lsfg-alle").onclick = () => boxen().forEach(c => { c.checked = true; });
-  document.getElementById("lsfg-keine").onclick = () => boxen().forEach(c => { c.checked = false; });
+  const fgSync = () => {
+    const gew = [];
+    boxen().forEach(c => {
+      const z = c.closest(".ls-th-zeile");
+      if (z) z.classList.toggle("an", c.checked);
+      if (c.checked) gew.push(c.value);
+    });
+    if (S.lsFG) S.lsFG.gew = gew;
+    const pv = document.getElementById("ls-lw-preview");
+    if (pv) {
+      const set = new Set(gew);
+      let nF = 0, nG = 0;
+      pv.querySelectorAll("[data-lw-id]").forEach(el => {
+        const g = !set.has(el.dataset.lwId);
+        el.classList.toggle("gesperrt", g);
+        if (g) nG++; else nF++;
+      });
+      const m = pv.querySelector(".ls-lw-meta");
+      if (m) m.textContent = `${nF} freigegeben · ${nG} gesperrt`;
+    }
+  };
+  boxen().forEach(c => { c.onchange = fgSync; });
+  document.getElementById("lsfg-alle").onclick = () => { boxen().forEach(c => { c.checked = true; }); fgSync(); };
+  document.getElementById("lsfg-keine").onclick = () => { boxen().forEach(c => { c.checked = false; }); fgSync(); };
+  lsThemenSortBinden(document.getElementById("lsfg-form"), lekt, renderFreigabe, fgSync);
   document.getElementById("lsfg-ab").onclick = lsFreigabeSchliessen;
   if (typeof lsModiBinden === "function") lsModiBinden();
   lsEinstiegBeobachten(true);
@@ -8809,7 +9002,7 @@ function renderKlasseHue() {
   const klHue = !!(window.LS_KW && LS_KW.angemeldet() && Number.isInteger(+se.klasse.id) && se.hueKlasse !== "nicht_unterstuetzt");
   const k = khKlasse(se);
   const kannFrei = !!(window.LS_KW && LS_KW.angemeldet() && Number.isInteger(+se.klasse.id));
-  const alle = LEB_THEMEN();
+  const alle = LS_THEMEN_ORD.sortieren(LEB_THEMEN());
   const freiIds = khFreigegeben(k);
   const frei = alle.filter(t => freiIds.indexOf(t.id) >= 0);
   const weitere = alle.filter(t => freiIds.indexOf(t.id) < 0);
@@ -8819,11 +9012,24 @@ function renderKlasseHue() {
   const h = se.hue;
   const kasten = (name, wert, text, an) => `<label class="kh-opt"><input type="radio" name="${name}" value="${wert}"${an ? " checked" : ""}><span>${text}</span></label>`;
   const themenHtml = frei.length
-    ? `<div class="kh-chips" id="kh-themen">${frei.map(t => `<label class="kh-chip"><input type="checkbox" name="leb-hue-thema" value="${esc(t.id)}"${gew.indexOf(t.id) >= 0 ? " checked" : ""}><span>${esc(t.titel)}</span></label>`).join("")}</div>`
+    ? `<div class="ls-th-werkzeug">
+        <button type="button" class="btn" id="kh-th-alle">Alle wählen</button>
+        <button type="button" class="btn" id="kh-th-keine">Keine wählen</button>
+        ${lsThemenSortKnopfeHtml()}
+      </div>
+      ${S.lsSortModus ? '<p class="ls-th-ord-hinweis">Verschiebe Themen mit ↑ und ↓. Die Reihenfolge gilt in allen Themenlisten.</p>' : ""}
+      ${lsThemenLernwegVorschauHtml(freiIds)}
+      <div class="ls-th-liste" id="kh-themen">${frei.map((t, idx) => {
+        const an = gew.indexOf(t.id) >= 0;
+        return `<div class="ls-th-zeile${an ? " an" : ""}">
+          <label class="ls-th-lab"><input type="checkbox" name="leb-hue-thema" value="${esc(t.id)}"${an ? " checked" : ""}><span>${esc(t.titel)}</span></label>
+          ${lsThemenOrdPfeileHtml(t.id, t.titel, idx, frei.length)}
+        </div>`;
+      }).join("")}</div>`
     : `<p class="kh-leer" id="kh-keine-frei">Für diese Klasse ist noch kein Thema freigegeben.${weitere.length && kannFrei ? " Schalte unten ein Thema frei." : ""}</p>`;
   const weitereHtml = weitere.length ? `<details class="kh-weitere" id="kh-weitere"${se.weitereAuf || !frei.length ? " open" : ""}>
       <summary id="kh-weitere-knopf">Weitere Themen freischalten <span class="kh-zahl">${weitere.length}</span></summary>
-      ${kannFrei ? `<div class="kh-chips kh-weitere-liste">${weitere.map(t => `<button type="button" class="kh-chip kh-frei" data-kh-frei="${esc(t.id)}" aria-label="${esc(t.titel)} für die Klasse freischalten"><span aria-hidden="true">+</span> ${esc(t.titel)}</button>`).join("")}</div>`
+      ${kannFrei ? `<div class="ls-th-liste kh-weitere-liste">${weitere.map(t => `<button type="button" class="ls-th-zeile ls-th-frei" data-kh-frei="${esc(t.id)}" aria-label="${esc(t.titel)} für die Klasse freischalten"><span class="ls-th-plus" aria-hidden="true">+</span><span>${esc(t.titel)}</span></button>`).join("")}</div>`
         : `<p class="kh-hinweis">Dafür melde dich bitte als Lehrkraft an.</p>`}
     </details>` : "";
   const istBossHue = se.hueTyp === "boss";
@@ -8959,6 +9165,9 @@ function renderKlasseHue() {
     se.themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
   };
   app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { c.onchange = () => { merken(); se.freiMsg = ""; renderKlasseHue(); }; });
+  if ($i("kh-th-alle")) $i("kh-th-alle").onclick = () => { merken(); se.themen = frei.map(t => t.id); se.freiMsg = ""; renderKlasseHue(); };
+  if ($i("kh-th-keine")) $i("kh-th-keine").onclick = () => { merken(); se.themen = []; se.freiMsg = ""; renderKlasseHue(); };
+  lsThemenSortBinden($i("kh-themen-block"), frei, renderKlasseHue, merken);
   app().querySelectorAll('input[name="kh-art"]').forEach(r => { r.onchange = () => { merken(); se.art = r.value; renderKlasseHue(); }; });
   app().querySelectorAll('input[name="kh-bart"]').forEach(r => { r.onchange = () => { merken(); se.bart = r.value; renderKlasseHue(); }; });
   app().querySelectorAll('input[name="kh-stufe"]').forEach(r => { r.onchange = () => { merken(); se.stufe = r.value; renderKlasseHue(); }; });
