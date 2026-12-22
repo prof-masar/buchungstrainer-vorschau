@@ -1794,6 +1794,15 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-lw-preview[open]>summary::before{transform:rotate(90deg)}
 #lehrerstart .ls-lw-meta{font-size:12px;font-weight:600;color:#4a5e63;margin-left:auto}
 
+#lehrerstart .ls-th-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border:1px solid #d5e2e4;border-radius:10px;background:#f8fbfb}
+#lehrerstart .ls-th-copy-sel{min-height:38px;padding:4px 10px;border:1.5px solid #b8c7d4;border-radius:8px;background:#fff;color:#1d2430;font:inherit;font-size:14px;font-weight:600;max-width:100%}
+#lehrerstart .ls-th-copy-btn{min-height:38px;padding:6px 12px;font-size:14px}
+#lehrerstart .ls-th-copy-msg{font-size:14px;font-weight:600;color:#1b5357}
+#lehrerstart .ls-th-copy-msg:empty{display:none}
+html.bf-kontrast #lehrerstart .ls-th-copy{background:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-th-copy-msg{color:#000!important}
+
+
 /* ===== Barrierefreiheit für ruhige Lehrer-Startseite, Themenauswahl & Unteransichten (22.12.2026) ===== */
 html.bf-kontrast body.ls-hub.bm-am-start{background:#fff!important;color:#000!important}
 html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf{border-bottom:2px solid #000!important}
@@ -3080,7 +3089,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <script src="tastatur.js?v=2026121521"></script>
 <script src="startlektion.js?v=2026121704"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
-<script src="klassenwahl.js?v=2026121801"></script>
+<script src="klassenwahl.js?v=2026122201"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6615,20 +6624,66 @@ function lsThemaKlick(id) {
   if (i >= 0) a.splice(i, 1); else a.push(id);
   S.lehrerThemen = a;
 }
-/* ===== Eigene Themenreihenfolge der Lehrkraft (localStorage, gilt in allen Lehrer-Themenlisten) + Schüler-Lernweg-Vorschau ===== */
+/* ===== Eigene Themenreihenfolge pro Klasse (Server lehrer.php + lokaler Fallback) + Schüler-Lernweg-Vorschau + Übertragen ===== */
 const LS_THEMEN_ORD = (() => {
-  const KEY = "buchungstrainer:lehrer:themen-reihenfolge";
-  const holen = () => {
+  const KEY_LOCAL = "buchungstrainer:lehrer:themen-reihenfolge";
+  const keyFuer = klId => klId ? (KEY_LOCAL + ":k:" + klId) : KEY_LOCAL;
+  const lesenLokal = key => {
     try {
-      const a = JSON.parse(localStorage.getItem(KEY) || "null");
+      const a = JSON.parse(localStorage.getItem(key) || "null");
       return Array.isArray(a) ? a.filter(x => typeof x === "string") : [];
     } catch (e) { return []; }
   };
+  const schreibenLokal = (key, ids) => {
+    try {
+      if (Array.isArray(ids) && ids.length) localStorage.setItem(key, JSON.stringify(ids));
+      else localStorage.removeItem(key);
+    } catch (e) { }
+  };
+  const aktiveKlasse = () => {
+    let k = null;
+    if (typeof S === "object" && S) {
+      if (S.lehrerScreen === "freigabe" && S.lsFG && S.lsFG.klasse) k = S.lsFG.klasse;
+      else if (S.lehrerScreen === "klasse_hue" && S.lsKH && S.lsKH.klasse) k = S.lsKH.klasse;
+      else if (S.lehrerScreen === "themen" && S.lehrerModus !== "solo" && S.lsKlasse) k = S.lsKlasse;
+      else if (typeof lsHubKlasse === "function") k = lsHubKlasse();
+    }
+    if (!k || !k.id) return null;
+    const voll = (typeof LS_HUB === "object" && Array.isArray(LS_HUB.klassen)) ? LS_HUB.klassen.find(x => x.id === k.id) : null;
+    return voll || k;
+  };
+  const holenFuer = kl => {
+    if (kl && kl.id) {
+      if (Array.isArray(kl.themen_reihenfolge) && kl.themen_reihenfolge.length) return kl.themen_reihenfolge.slice();
+      return lesenLokal(keyFuer(kl.id));
+    }
+    return lesenLokal(KEY_LOCAL);
+  };
+  const holen = () => holenFuer(aktiveKlasse());
+  const aufKlasseSetzen = (klId, ids) => {
+    const wert = Array.isArray(ids) && ids.length ? ids.slice() : null;
+    if (klId && typeof LS_HUB === "object" && Array.isArray(LS_HUB.klassen)) {
+      const k = LS_HUB.klassen.find(x => x.id === klId);
+      if (k) k.themen_reihenfolge = wert;
+    }
+    schreibenLokal(keyFuer(klId), wert);
+    if (klId && window.LS_KW && typeof LS_KW.themenReihenfolge === "function" && LS_KW.angemeldet() && Number.isInteger(+klId)) {
+      return LS_KW.themenReihenfolge(+klId, wert).then(r => {
+        if (r && r.ok && Array.isArray(r.klassen) && r.klassen.length && typeof LS_HUB === "object") {
+          LS_HUB.klassen = r.klassen;
+        }
+        return r;
+      }).catch(() => ({ ok: false, fehler: "nicht_verfuegbar" }));
+    }
+    return Promise.resolve({ ok: true, lokal: true });
+  };
   const speichern = ids => {
-    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) { }
+    const kl = aktiveKlasse();
+    return aufKlasseSetzen(kl ? kl.id : null, ids);
   };
   const zuruecksetzen = () => {
-    try { localStorage.removeItem(KEY); } catch (e) { }
+    const kl = aktiveKlasse();
+    return aufKlasseSetzen(kl ? kl.id : null, null);
   };
   const istGeaendert = () => holen().length > 0;
   const sortieren = liste => {
@@ -6653,13 +6708,27 @@ const LS_THEMEN_ORD = (() => {
     speichern(voll);
     return true;
   };
-  return { holen, speichern, zuruecksetzen, istGeaendert, sortieren, verschieben };
+  return { aktiveKlasse, holen, holenFuer, speichern, aufKlasseSetzen, zuruecksetzen, istGeaendert, sortieren, verschieben };
 })();
 function lsThemenSortKnopfeHtml() {
   const an = !!S.lsSortModus;
   const geaendert = LS_THEMEN_ORD.istGeaendert();
   return `<button type="button" class="btn ls-th-ord-btn${an ? " an" : ""}" data-th-sort-toggle="1" aria-pressed="${an ? "true" : "false"}">${an ? "Reihenfolge fertig" : "Reihenfolge"}</button>`
     + (an || geaendert ? `<button type="button" class="btn ls-th-std-btn" data-th-sort-reset="1">Standard</button>` : "");
+}
+function lsThemenUebertragenHtml() {
+  if (!S.lsSortModus) return "";
+  const kl = LS_THEMEN_ORD.aktiveKlasse();
+  const alle = (typeof LS_HUB === "object" && Array.isArray(LS_HUB.klassen)) ? LS_HUB.klassen : [];
+  if (!kl || alle.length < 2) return "";
+  const andere = alle.filter(x => x.id !== kl.id);
+  if (!andere.length) return "";
+  const opts = andere.map(x => `<option value="${esc(String(x.id))}">${esc(x.name)}</option>`).join("");
+  return `<div class="ls-th-copy" id="ls-th-copy">
+    <select class="ls-th-copy-sel" data-th-copy-sel="1" aria-label="Zielklasse für Themenreihenfolge">${opts}</select>
+    <button type="button" class="btn ls-th-copy-btn" data-th-copy-go="1">Auf andere Klasse übertragen</button>
+    <span class="ls-th-copy-msg" data-th-copy-msg="1" role="status" aria-live="polite">${esc(S.lsSortCopyMsg || "")}</span>
+  </div>`;
 }
 function lsThemenLernwegVorschauHtml(freiIds) {
   if (!S.lsSortModus) return "";
@@ -6673,7 +6742,7 @@ function lsThemenLernwegVorschauHtml(freiIds) {
   }).join("");
   const meta = freiSet ? `${nFrei} freigegeben · ${nGesp} gesperrt` : `${alle.length} Stationen`;
   const offen = S.lsLwPreviewOffen !== false;
-  return `<details class="ls-lw-preview" id="ls-lw-preview"${offen ? " open" : ""}>
+  return lsThemenUebertragenHtml() + `<details class="ls-lw-preview" id="ls-lw-preview"${offen ? " open" : ""}>
     <summary><span>So sieht der Lernweg bei den Schülern aus</span><span class="ls-lw-meta">${esc(meta)}</span></summary>
     <ol class="ls-lw-bahn" aria-label="Vorschau Schüler-Lernweg">${items}</ol>
   </details>`;
@@ -6684,11 +6753,24 @@ function lsThemenOrdPfeileHtml(id, titel, idx, gesamt) {
 }
 function lsThemenSortBinden(root, sichtbareListe, rerenderFn, vorRerenderFn) {
   if (!root) return;
+  const cpGo = root.querySelector("[data-th-copy-go]");
+  if (cpGo) cpGo.onclick = () => {
+    const sel = root.querySelector("[data-th-copy-sel]");
+    const zielId = sel ? parseInt(sel.value, 10) : 0;
+    const zielName = sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "";
+    if (!zielId) return;
+    const ord = LS_THEMEN_ORD.holen();
+    LS_THEMEN_ORD.aufKlasseSetzen(zielId, ord.length ? ord : null);
+    S.lsSortCopyMsg = "Übertragen auf " + zielName + ".";
+    const m = root.querySelector("[data-th-copy-msg]");
+    if (m) m.textContent = S.lsSortCopyMsg;
+  };
   const pv = root.querySelector("#ls-lw-preview");
   if (pv) pv.ontoggle = () => { S.lsLwPreviewOffen = pv.open; };
   const tog = root.querySelector("[data-th-sort-toggle]");
   if (tog) tog.onclick = () => {
     if (vorRerenderFn) vorRerenderFn();
+    S.lsSortCopyMsg = "";
     S.lsSortModus = !S.lsSortModus;
     rerenderFn();
   };
