@@ -2158,6 +2158,30 @@ html.bf-kontrast .vid-xp-pill{background:#000;color:#fff;border:2px solid #fff;b
 .tf-m-begriff.ok{border-color:#2fa572;background:#f1faf5}
 .tf-m-begriff.bad{border-color:#e0756a;background:#fdf3f1}
 .tf-m-hint{margin:0 0 8px;font-size:.84rem;color:#5a6676}
+/* Duell-Gegner-Menü (Vorschau 23.12.2026) */
+.tf-gegner-liste{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+.tf-gegner{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"av tx" "st st";align-items:center;gap:6px 14px;width:100%;min-width:0;text-align:left;padding:12px 14px;border-radius:18px;border:1.5px solid #d5e6e4;background:#fff;box-shadow:0 3px 10px rgba(20,30,50,.06);font:inherit;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.tf-gegner:not(.zu):hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(20,30,50,.1)}
+.tf-gegner:focus-visible{outline:3px solid #2f6f73;outline-offset:2px}
+.tf-g-av{grid-area:av;position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#f3faf8}
+.tf-g-krone{position:absolute;top:-8px;right:-6px;font-size:1.1rem}
+.tf-g-tx{grid-area:tx;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tf-g-et{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#2f6f73}
+.tf-g-name{font-size:1.05rem;line-height:1.25}
+.tf-g-titel{font-size:.9rem;color:#334155;overflow-wrap:anywhere}
+.tf-g-meta{font-size:.8rem;color:#5a6676}
+.tf-g-los,.tf-g-sieg,.tf-g-zu{grid-area:st;justify-self:end;font-size:.85rem;font-weight:800;border-radius:999px;padding:5px 12px}
+.tf-g-los{background:#2f6f73;color:#fff}
+.tf-g-sieg{background:#e8f7ee;color:#1f7a45;border:1px solid #b6e2c6}
+.tf-g-zu{display:inline-flex;align-items:center;gap:6px;background:#f1f5f9;color:#64748b}
+.tf-gegner.zu{cursor:not-allowed;background:#f8fafc;border-style:dashed;box-shadow:none}
+.tf-gegner.zu .tf-g-av{filter:grayscale(1);opacity:.55}
+.tf-gegner.zu .tf-g-name,.tf-gegner.zu .tf-g-titel{color:#94a3b8}
+.tf-gegner.boss{border:2px solid #d9a92c;background:linear-gradient(135deg,#fffaf0,#fff 60%);box-shadow:0 4px 16px rgba(217,169,44,.18)}
+.tf-gegner.boss .tf-g-av{background:#fff3d6;width:72px;height:72px}
+.tf-g-abz{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:#d9a92c;color:#fff;border-radius:999px;padding:2px 9px}
+.tf-gegner.boss.zu{background:#fbfaf6;border-color:#e6d6a8}
+@media (min-width:768px){.tf-gegner-liste{grid-template-columns:1fr 1fr}.tf-gegner.boss{grid-column:1 / -1}}
 /* Theoriefragen: So geht’s + Zuordnen zweispaltig ab 1024px (Vorschau 23.12.2026) */
 .tf-sogehts{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 12px;border-radius:999px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;flex:0 0 auto;width:auto}
 .tf-m-hint-d{display:none}
@@ -5372,9 +5396,33 @@ const TF = (() => {
       nr, anzahl: map[nr], titel: titel[nr] || ("Etappe " + nr)
     }));
   }
+  /* Duell-Menü (Vorschau 23.12.2026): Etappen an den Lernweg gekoppelt.
+     Etappe 1 immer offen; höhere Etappen, sobald am Lernweg mindestens ein Thema dieser Etappe offen ist (FG: nicht gesperrt, nicht in der Kette, erlaubt). */
+  const BESIEGT_KEY = "bt_tf_besiegt";
+  function besiegtLaden() { try { const o = JSON.parse(localStorage.getItem(BESIEGT_KEY) || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } }
+  function besiegtMerken(key) { try { const o = besiegtLaden(); o[String(key)] = 1; localStorage.setItem(BESIEGT_KEY, JSON.stringify(o)); } catch (e) { } }
+  function etappeThemen(nr) {
+    const meta = window.BT_THEORIE_META || {}, et = meta.EINHEIT_THEMEN || {};
+    const ids = new Set();
+    alleAktiven().filter(q => (Number(q.etappe) || 1) === Number(nr)).forEach(q => (et[q.einheit] || []).forEach(id => ids.add(id)));
+    return [...ids];
+  }
+  function themaErreicht(id) {
+    try {
+      if (typeof FG !== "object") return true;
+      if (FG.gesperrt && FG.gesperrt(id)) return false;
+      if (FG.erlaubt && !FG.erlaubt(id)) return false;
+      if (FG.kette && FG.kette(id)) return false;
+      return true;
+    } catch (e) { return false; }
+  }
+  function etappeErreicht(nr) { return Number(nr) === 1 || etappeThemen(nr).some(themaErreicht); }
+  function offeneEtappen() { return etappenUebersicht().filter(e => etappeErreicht(e.nr)).map(e => e.nr); }
+  function bossOffen() { return offeneEtappen().length >= 2; }
+  function monsterFuer(key) { return key === "alle" ? TF_MONSTER.length - 1 : (Number(key) - 1) % (TF_MONSTER.length - 1); }
   function gefilterteFragen() {
     const fragen = erlaubteFragen();
-    if (etappeFilter === "alle") return fragen;
+    if (etappeFilter === "alle") { const of = new Set(offeneEtappen().map(String)); return fragen.filter(q => of.has(String(Number(q.etappe) || 1))); }
     return fragen.filter(q => String(q.etappe) === String(etappeFilter));
   }
   function mischen(arr) {
@@ -5391,7 +5439,8 @@ const TF = (() => {
     offen = true;
     runde = null;
     const et = etappenUebersicht();
-    if (etappeFilter !== "alle" && !et.some(x => String(x.nr) === String(etappeFilter))) etappeFilter = "alle";
+    if (etappeFilter !== "alle" && !et.some(x => String(x.nr) === String(etappeFilter) && etappeErreicht(x.nr))) etappeFilter = "1";
+    if (etappeFilter === "alle" && !bossOffen()) etappeFilter = "1";
     renderStart({ oben: true });
     const h = document.getElementById("tf-h");
     if (h) h.focus({ preventScroll: true });
@@ -5459,7 +5508,7 @@ const TF = (() => {
     const pool = mischen(gefilterteFragen());
     if (!pool.length) return;
     runde = {
-      liste: duellListe(pool),
+      liste: duellListe(pool), etappe: etappeFilter,
       monsterNr: tfMonsterNr, hp: TF_HP, herzen: TF_HERZEN, fehler: 0, treffer: false, herzWeg: false, spruch: "", ende: "",
       idx: 0,
       richtig: 0,
@@ -5506,7 +5555,7 @@ const TF = (() => {
     runde.aktOk = !!ok;
     if (ok) { runde.hp = Math.max(0, runde.hp - 1); runde.treffer = true; runde.spruch = TF_SPRUECHE[Math.floor(Math.random() * TF_SPRUECHE.length)]; }
     else { runde.herzen = Math.max(0, runde.herzen - 1); runde.fehler++; runde.herzWeg = true; }
-    if (runde.hp <= 0) runde.ende = "sieg"; else if (runde.herzen <= 0) runde.ende = "niederlage";
+    if (runde.hp <= 0) { runde.ende = "sieg"; besiegtMerken(runde.etappe || etappeFilter); } else if (runde.herzen <= 0) runde.ende = "niederlage";
     if (ok && !runde.beantwortet.has(q.id)) {
       runde.beantwortet.add(q.id);
       runde.richtig++;
@@ -5530,18 +5579,30 @@ const TF = (() => {
         + '<p>Fragen passend zu den freigeschalteten Themen deiner Klasse.</p></div></div>'
         + '<section class="tf-karte"><div class="tf-leer-box" id="tf-leer-hinweis" role="status">Deine Lehrkraft hat noch keine Themen für Theoriefragen freigegeben. Sobald ein Thema freigeschaltet wird, erscheinen hier die passenden Fragen.</div></section></div>';
     }
-    const rundenN = Math.min(5, gef.length);
-    const etChips = '<button type="button" class="tf-chip' + (etappeFilter === "alle" ? " an" : "") + '" data-tf-et="alle">Alle Themen (' + alleErlaubt.length + ')</button>'
-      + et.map(e => '<button type="button" class="tf-chip' + (String(etappeFilter) === String(e.nr) ? " an" : "") + '" data-tf-et="' + e.nr + '">Etappe ' + e.nr + ': ' + esc(e.titel) + ' (' + e.anzahl + ')</button>').join("");
+    const besiegt = besiegtLaden();
+    const SCHLOSS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+    const karte = (key, titel, unter, anzahl, offen, sperrTx, boss) => {
+      const m = TF_MONSTER[monsterFuer(key)], hat = !!besiegt[String(key)];
+      const tag = boss ? '<span class="tf-g-abz">Endgegner</span>' : '<span class="tf-g-et">' + esc(unter) + '</span>';
+      const status = !offen ? '<span class="tf-g-zu">' + SCHLOSS + esc(sperrTx) + '</span>'
+        : hat ? '<span class="tf-g-sieg" aria-label="schon besiegt">✓ Besiegt</span>' : '<span class="tf-g-los">Duell starten →</span>';
+      return '<button type="button" class="tf-gegner' + (boss ? ' boss' : '') + (offen ? '' : ' zu') + (hat ? ' besiegt' : '') + '" data-tf-gegner="' + key + '"' + (offen ? '' : ' disabled aria-disabled="true"') + '>'
+        + '<span class="tf-g-av">' + tfMonsterSvg(m.svg, boss ? 64 : 54, false) + (hat ? '<span class="tf-g-krone" aria-hidden="true">👑</span>' : '') + '</span>'
+        + '<span class="tf-g-tx">' + tag + '<b class="tf-g-name">' + esc(m.name) + '</b><span class="tf-g-titel">' + esc(titel) + '</span>'
+        + '<span class="tf-g-meta">' + anzahl + ' Fragen</span></span>' + status + '</button>';
+    };
+    const ofN = offeneEtappen();
+    const bossN = alleErlaubt.filter(q => ofN.indexOf(Number(q.etappe) || 1) >= 0).length;
+    const karten = et.map(e => karte(String(e.nr), e.titel, "Etappe " + e.nr, e.anzahl, etappeErreicht(e.nr), "Erst am Lernweg freischalten", false)).join("")
+      + (et.length >= 2 ? karte("alle", "Alle freigespielten Themen", "", bossN, bossOffen(), "Ab 2 freigespielten Etappen", true) : "");
     return '<div class="tf-wrap" id="tf-view">'
       + '<div class="tf-kopf">'
       + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2>'
       + '<p>' + (klAktiv ? "Fragen passend zu den freigeschalteten Themen deiner Klasse." : "Teste dein Buchhaltungswissen mit kurzen, klaren Fragen.") + '</p></div></div>'
       + '<section class="tf-karte">'
-      + '<div class="tf-filter-lbl">Themenbereich wählen</div>'
-      + '<div class="tf-chips">' + etChips + '</div>'
-      + '<div class="tf-start-zeile"><span class="tf-meta-info" id="tf-pool-info">Wissens-Duell: 5 richtige Antworten besiegen das Monster, jede falsche kostet 1 Herz (' + gef.length + ' Fragen im Pool)</span>'
-      + '<button type="button" class="tf-start-btn" id="tf-start"' + (gef.length ? "" : " disabled") + '>Duell starten</button></div>'
+      + '<div class="tf-filter-lbl">Wähle deinen Gegner</div>'
+      + '<p class="tf-meta-info" id="tf-pool-info">Wissens-Duell: 5 richtige Antworten besiegen das Monster, jede falsche kostet 1 Herz.</p>'
+      + '<div class="tf-gegner-liste">' + karten + '</div>'
       + '</section></div>';
   }
   function renderFrage() {
@@ -5652,7 +5713,7 @@ const TF = (() => {
       + sterne + '<p>' + esc(satz) + '</p>'
       + '<div class="tf-ergebnis-pille">' + runde.richtig + ' richtig' + (runde.xp > 0 ? " · +" + runde.xp + " XP" : "") + '</div>'
       + '<div class="tf-ergebnis-btns">'
-      + (sieg ? '<button type="button" class="tf-start-btn" id="tf-naechstes">Nächstes Monster</button>' : '<button type="button" class="tf-start-btn" id="tf-nochmal">Nochmal versuchen</button>')
+      + (sieg ? '<button type="button" class="tf-start-btn" id="tf-naechstes">Nächsten Gegner wählen</button>' : '<button type="button" class="tf-start-btn" id="tf-nochmal">Nochmal versuchen</button>')
       + '</div></section></div>';
   }
   function fokus(sel) { try { const el = app().querySelector(sel); if (el) el.focus({ preventScroll: true }); } catch (e) { } }
@@ -5685,8 +5746,15 @@ const TF = (() => {
     const ab = document.getElementById("tf-abbrechen"); if (ab) ab.onclick = () => { runde = null; render(); };
     const tw = document.getElementById("tf-themenwahl"); if (tw) tw.onclick = () => { runde = null; render(); };
     const nm = document.getElementById("tf-nochmal"); if (nm) nm.onclick = rundeStarten;
-    const nx = document.getElementById("tf-naechstes"); if (nx) nx.onclick = () => { tfMonsterNr = (tfMonsterNr + 1) % TF_MONSTER.length; rundeStarten(); };
+    const nx = document.getElementById("tf-naechstes"); if (nx) nx.onclick = () => { runde = null; render(); };
     const st = document.getElementById("tf-start"); if (st) st.onclick = rundeStarten;
+    app().querySelectorAll("[data-tf-gegner]").forEach(b => {
+      b.onclick = () => {
+        const key = b.dataset.tfGegner;
+        if (b.disabled || (key === "alle" ? !bossOffen() : !etappeErreicht(key))) return;
+        etappeFilter = key; tfMonsterNr = monsterFuer(key); rundeStarten();
+      };
+    });
     app().querySelectorAll("[data-tf-et]").forEach(b => {
       b.onclick = () => { etappeFilter = b.dataset.tfEt; render(); };
     });
