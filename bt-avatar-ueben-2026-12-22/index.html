@@ -5909,7 +5909,9 @@ const TF = (() => {
     offen = true; etappeFilter = lev ? "alle" : "1";
     runde = { liste: [0, 1, 2, 3, 4], etappe: etappeFilter, monsterNr: lev ? TF_MONSTER.length - 1 : 0, hp: nl ? 3 : 0, herzen: nl ? 0 : TF_HERZEN, fehler: nl ? 3 : 0,
       treffer: false, herzWeg: false, spruch: "", ende: nl ? "niederlage" : "sieg", idx: 5, richtig: nl ? 2 : 5, xp: nl ? 0 : 50, beantwortet: new Set(), aktGeprueft: false, aktOk: false, aktAuswahl: null, luecken: [], zuordnung: [], zAktiv: 0, xpPop: false };
+    let avAlt = null; try { avAlt = localStorage.getItem("bt_lw_avatar_v1"); } catch (e) { }
     app().innerHTML = renderErgebnis();
+    try { if (avAlt === null) localStorage.removeItem("bt_lw_avatar_v1"); } catch (e) { }   /* Vorschau hinterlässt keinen Avatar-Eintrag */
     if (!nl) tfSiegFeier(lev);
     const btns = app().querySelector(".tf-ergebnis-btns");
     if (btns) btns.insertAdjacentHTML("beforeend", '<button type="button" class="tf-link-btn" id="tf-vorschau-nochmal">↻ Nochmal abspielen</button>');
