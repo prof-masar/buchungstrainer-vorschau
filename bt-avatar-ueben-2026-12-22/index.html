@@ -14,6 +14,7 @@
 .bw-zeile .stufen-wahl{justify-content:center;margin:0 0 4px!important}
 .bw-zeile .stufen-knoepfe{justify-content:center;flex-wrap:wrap}
 @media (min-width:720px){.bw-zeile{flex-direction:column!important}}
+.bw-zeile .bw-opt span,.bw-zeile .stufen-btn{text-transform:none}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -4435,7 +4436,7 @@ function belegWahlRegel(w) {
 function belegWahlHtml() {
   const w = belegArtLesen();
   const opt = (v, t) => `<label class="bw-opt"><input type="radio" name="belegart" value="${v}"${w === v ? " checked" : ""}><span>${t}</span></label>`;
-  return `<div class="bw-zeile" id="bw-zeile"><div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-label="So übst du"><div class="bw-opts">${opt("mit", "Mit Belegen")}${opt("ohne", "Ohne Belege")}${opt("gemischt", "Gemischt")}</div></div>${stufenWahlHtml("start")}</div>`;
+  return `<div class="bw-zeile" id="bw-zeile"><div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-label="So übst du"><div class="bw-opts">${opt("mit", "mit Belegen")}${opt("ohne", "ohne Belege")}${opt("gemischt", "gemischt")}</div></div>${stufenWahlHtml("start")}</div>`;
 }
 function belegWahlBinden() {
   app().querySelectorAll('input[name="belegart"]').forEach(r => {
@@ -6790,7 +6791,7 @@ function stufenWahlHtml(ort) {
   const st = stufeLesen();
   const mitSterne = ort === "start";
   return '<div class="stufen-wahl stufen-' + ort + '" role="radiogroup" aria-label="Schwierigkeit">' + (ort === "start" ? '' : '<span class="stufen-lab">Schwierigkeit</span>') + '<span class="stufen-knoepfe">'
-    + STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === st ? " an" : "") + '" role="radio" aria-checked="' + (w === st) + '" data-stufe="' + w + '">' + t + (mitSterne ? '<span class="stufen-st" aria-hidden="true">' + stufenSterneTxt(w) + '</span>' : '') + '</button>').join("")
+    + STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === st ? " an" : "") + '" role="radio" aria-checked="' + (w === st) + '" data-stufe="' + w + '">' + (ort === "start" ? t.toLowerCase() : t) + (mitSterne ? '<span class="stufen-st" aria-hidden="true">' + stufenSterneTxt(w) + '</span>' : '') + '</button>').join("")
     + '</span></div>';
 }
 function stufenBinden() {
@@ -10737,7 +10738,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122304"></script>
+<script src="tour.js?v=2026122305"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}

@@ -45,7 +45,7 @@
       text: () => hueAktiv() ? "Hier startest du direkt die Hausübung, die dir deine Lehrkraft gegeben hat." : "Tippe auf „Starte mit …“ – dann geht es mit dem nächsten Thema los." });
     add(["#tf-auf"], "Theoriefragen", "Im Wissens-Duell trittst du gegen Monster an. So festigst du Begriffe und Regeln.");
     add(["#bw-wahl"], "So übst du", "Wähle: mit Belegen, ohne Belege (nur der Text) oder gemischt.");
-    add(["#bw-zeile .stufen-wahl"], "Schwierigkeit", "Wähle Leicht, Mittel oder Schwer. Pro Thema holst du so 1, 2 oder 3 Sterne.");
+    add(["#bw-zeile .stufen-wahl"], "Schwierigkeit", "Wähle leicht, mittel oder schwer. Pro Thema holst du so 1, 2 oder 3 Sterne.");
     add(["#qs-themen .qs-kachel.offen", "#qs-themen .sd-etappe", "#qs-themen"], "Dein Lernweg", "Übe die Themen der Reihe nach. Am Ende jeder Etappe wartet ein Boss auf dich.");
     add(["#sd-frei-btn"], "Frei üben", "Hier übst du Themen aus dem ganzen Lernweg durcheinander.");
     add(["#sd-mehr"], eingeloggt() ? "Klasse und Kontenplan" : "Kontenplan", eingeloggt() ? "Hier findest du deine Klasse, den Schlüssel und den Kontenplan zum Nachschauen." : "Hier kannst du jederzeit den Kontenplan nachschauen.");
