@@ -2,7 +2,19 @@
 <html lang="de-AT">
 <head>
 <meta name="theme-color" content="#f4f7f6">
-<style>html,body{background:#f4f7f6;}</style>
+<style>html,body{background:#f4f7f6;}
+/* Startbildschirm-Feinschliff (Vorschau 23.12.2026): So geht's wie in der Beleg-Ansicht, Auswahlblock ohne Beschriftung und mittig */
+.start-neu-hier.start-sogehts{gap:5px;min-height:44px;padding:8px 14px;border:1px solid #4ca05a;border-radius:12px;background:#eef7ef;color:#2f6b3c;font-size:.95rem;font-weight:700}
+.start-neu-hier.start-sogehts:hover{background:#e1f1e3;border-color:#3d8a4a}
+.start-sogehts .sg-ico{flex:0 0 auto}
+.bw-zeile .bw-label,.bw-zeile .stufen-lab{display:none}
+.bw-zeile{align-items:center!important;justify-content:center;text-align:center;gap:10px!important}
+.bw-zeile .bw-wahl{justify-content:center;flex:0 1 auto!important;margin:8px 0 0!important}
+.bw-zeile .bw-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.bw-zeile .stufen-wahl{justify-content:center;margin:0 0 4px!important}
+.bw-zeile .stufen-knoepfe{justify-content:center;flex-wrap:wrap}
+@media (min-width:720px){.bw-zeile{flex-direction:column!important}}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -4423,7 +4435,7 @@ function belegWahlRegel(w) {
 function belegWahlHtml() {
   const w = belegArtLesen();
   const opt = (v, t) => `<label class="bw-opt"><input type="radio" name="belegart" value="${v}"${w === v ? " checked" : ""}><span>${t}</span></label>`;
-  return `<div class="bw-zeile"><div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-labelledby="bw-label"><span class="bw-label" id="bw-label">So übst du:</span><div class="bw-opts">${opt("mit", "Mit Belegen")}${opt("ohne", "Ohne Belege")}${opt("gemischt", "Gemischt")}</div></div>${stufenWahlHtml("start")}</div>`;
+  return `<div class="bw-zeile" id="bw-zeile"><div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-label="So übst du"><div class="bw-opts">${opt("mit", "Mit Belegen")}${opt("ohne", "Ohne Belege")}${opt("gemischt", "Gemischt")}</div></div>${stufenWahlHtml("start")}</div>`;
 }
 function belegWahlBinden() {
   app().querySelectorAll('input[name="belegart"]').forEach(r => {
@@ -4809,7 +4821,7 @@ const SDV = (() => {
       const btnLbl = gesp ? (SD.SCHLOSS + ' Mit Klassencode') : 'Profi-Fälle üben →';
       return '<div class="sd-profi" data-thema="qs-36"><div class="sd-profi-info"><span class="sd-profi-badge">Profi-Abzweigung</span><h3>' + esc(pk.titel) + '</h3><p>Mehrere Konten im Soll und im Haben gleichzeitig buchen (10 komplexe Belege).</p>' + (!gesp ? SD.sterneZeile(z) : "") + '</div><div class="sd-profi-act"><button type="button" class="sd-profi-btn' + (gesp ? " zu" : "") + '" ' + btnAttr + '>' + btnLbl + '</button></div></div>';
     })();
-    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div>${(!(typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft())) ? '<div class="sd-wolke-fuss"><button type="button" class="sd-frei-btn' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? ' aktiv' : '') + '" id="sd-frei-btn">' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? 'Wieder der Reihe nach freispielen' : 'Ganzen Lernweg frei üben') + '</button></div>' : ""}${profiHtml}</section>`;
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier start-sogehts" id="start-neu-hier" aria-haspopup="dialog" aria-label="So geht’s – kurze Einführung starten"><svg class="sg-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 18V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 3.5h9.5l-2.6 3.5 2.6 3.5H6z" fill="currentColor"/></svg><span>So geht’s</span></button></div>${belegWahlHtml()}<div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div>${(!(typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft())) ? '<div class="sd-wolke-fuss"><button type="button" class="sd-frei-btn' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? ' aktiv' : '') + '" id="sd-frei-btn">' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? 'Wieder der Reihe nach freispielen' : 'Ganzen Lernweg frei üben') + '</button></div>' : ""}${profiHtml}</section>`;
   }
   /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
   function weg() {
@@ -6777,7 +6789,7 @@ function stufenWahlHtml(ort) {
   if (vg) return '<div class="stufen-wahl stufen-' + ort + ' stufen-vorgabe" id="stufen-vorgabe" role="status"><span class="stufen-lab">Schwierigkeit</span><span class="stufen-fest"><b>' + (vg === "leicht" ? "Leicht" : vg === "schwer" ? "Schwer" : "Mittel") + '</b> · von deiner Lehrkraft vorgegeben</span></div>';
   const st = stufeLesen();
   const mitSterne = ort === "start";
-  return '<div class="stufen-wahl stufen-' + ort + '" role="radiogroup" aria-label="Schwierigkeit"><span class="stufen-lab">Schwierigkeit</span><span class="stufen-knoepfe">'
+  return '<div class="stufen-wahl stufen-' + ort + '" role="radiogroup" aria-label="Schwierigkeit">' + (ort === "start" ? '' : '<span class="stufen-lab">Schwierigkeit</span>') + '<span class="stufen-knoepfe">'
     + STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === st ? " an" : "") + '" role="radio" aria-checked="' + (w === st) + '" data-stufe="' + w + '">' + t + (mitSterne ? '<span class="stufen-st" aria-hidden="true">' + stufenSterneTxt(w) + '</span>' : '') + '</button>').join("")
     + '</span></div>';
 }
@@ -10725,7 +10737,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122302"></script>
+<script src="tour.js?v=2026122303"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
