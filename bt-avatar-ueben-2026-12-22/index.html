@@ -11149,6 +11149,11 @@ html.bf-ruhig .tf-niederlage.tf-karte,html.bf-ruhig .tf-niederlage .tf-nl-mon .t
 
 /* Boss-Kampf: Kopfzeile nur mit Beenden (Vorschau 23.12.2026) */
 body.boss-kampf #app .bar:has(> #ende){justify-content:flex-start;margin-bottom:6px}
+
+/* Boss-Kampf: Abstand über der Duell-Karte so schlank wie darunter (Vorschau 23.12.2026) */
+body.boss-kampf #app > .bar:has(> #ende){display:none!important}
+@media (max-width:1023px){body.boss-kampf #app.wrap{padding-top:12px}body.boss-kampf #boss-bar.duell{margin-top:0}}
+@media (min-width:1024px){body.boss-kampf #ul-rechts-spalte{padding-top:2px}}
 </style>
 <script id="bt-dp-schueler">
 (function(){
