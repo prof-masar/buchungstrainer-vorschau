@@ -80,6 +80,32 @@
   }
 
 
+  /* Theoriefragen (Wissens-Duell, Vorschau 23.12.2026): 3 Schritte, Text je nach Fragetyp */
+  function theorieSchritte() {
+    const desk = () => window.matchMedia("(min-width:1024px)").matches;
+    const typ = () => document.querySelector("#tf-view .tf-m-begriffe") ? "zuordnung" : document.querySelector("#tf-view .tf-luecke-satz") ? "luecke" : document.querySelector("#tf-view .tf-opt-list") ? "sc" : document.querySelector("#tf-view .tf-rf-grid") ? "rf" : "";
+    const bereich = () => erstes(["#tf-view .tf-m-raster", "#tf-view .tf-m-begriffe", "#tf-view .tf-luecke-satz", "#tf-view .tf-opt-list", "#tf-view .tf-rf-grid"]);
+    const auftext = () => {
+      const t = typ();
+      if (t === "zuordnung") return desk() ? "Tippe links einen Fall an und dann rechts die passende Bedeutung." : "Tippe oben einen Fall an und dann unten die passende Bedeutung.";
+      if (t === "luecke") return "Lies den Satz. Tippe auf ein Wort – es kommt in die nächste freie Lücke. Tippst du auf eine gefüllte Lücke, wird sie wieder frei.";
+      if (t === "sc") return "Lies die Frage und tippe auf die passende Antwort.";
+      if (t === "rf") return "Lies die Aussage und tippe auf „Richtig“ oder „Falsch“.";
+      return "Lies die Frage genau durch.";
+    };
+    const pruefZiel = () => erstes(["#tf-weiter", "#tf-pruefen"]) || erstes(["#tf-view .tf-d-mon", "#tf-duell"]);
+    const pruefText = () => {
+      if (erstes(["#tf-weiter"])) return "Tippe auf den Knopf, um weiterzumachen. Nimmst du dem Monster alle 5 Energiepunkte weg, gewinnst du die Runde!";
+      if (erstes(["#tf-pruefen"])) return "Wenn alles ausgefüllt ist, tippe auf „Antwort prüfen“. Nimmst du dem Monster alle 5 Energiepunkte weg, gewinnst du die Runde!";
+      return "Deine Antwort wird gleich beim Antippen ausgewertet. Nimmst du dem Monster alle 5 Energiepunkte weg, gewinnst du die Runde!";
+    };
+    return [
+      { ziel: () => erstes(["#tf-duell"]), titel: "Das Duell", text: "Du trittst mit 3 Herzen gegen das Monster an. Jede richtige Antwort nimmt ihm 1 Energiepunkt weg – bei einer falschen verlierst du 1 Herz." },
+      { ziel: bereich, titel: "Aufgabe lösen", text: auftext },
+      { ziel: pruefZiel, titel: erstes(["#tf-weiter"]) ? "Weiter" : erstes(["#tf-pruefen"]) ? "Prüfen" : "Auswertung", text: pruefText }
+    ];
+  }
+
   /* „Neu hier?“: solange 0 Sterne und die Aufgaben-Tour in dieser Sitzung noch nicht gestartet/geschlossen wurde (nur sessionStorage). */
   const SKEY_SITZUNG = "btAufgabenTourSitzung";
   function sitzungGesehen() { try { return sessionStorage.getItem(SKEY_SITZUNG) === "1"; } catch (e) { return false; } }
@@ -227,8 +253,9 @@
     T.ziel = ziel;
     T.ohneZiel = !s.ziel;
     const karte = box.querySelector(".tourin");
-    if (ziel) { ziel.scrollIntoView({ block: "center", inline: "nearest" }); zielInsBild(ziel, karte); ziel.classList.add("bt-tour-hl"); }
+    if (ziel) { ziel.scrollIntoView({ block: T.art === "theorie" ? "nearest" : "center", inline: "nearest" }); zielInsBild(ziel, karte); ziel.classList.add("bt-tour-hl"); }
     const n = T.schritte.length;
+    box.querySelector("#bt-tour-h").textContent = typeof s.titel === "function" ? s.titel() : s.titel;
     box.querySelector(".bt-tour-nr").textContent = (T.art === "start" ? "Einführung" : "So geht’s") + " · Schritt " + (i + 1) + " von " + n;
     box.querySelector("#bt-tour-h").textContent = s.titel;
     box.querySelector("#bt-tour-t").textContent = typeof s.text === "function" ? s.text() : s.text;
@@ -252,7 +279,7 @@
 
   function start(art) {
     if (T) ende(true);
-    const schritte = (art === "start" ? startSchritte() : aufgabenSchritte()).filter(s => !s.ziel || s.ziel());
+    const schritte = (art === "start" ? startSchritte() : art === "theorie" ? theorieSchritte() : aufgabenSchritte()).filter(s => !s.ziel || s.ziel());
     if (!schritte.length) return;
     if (art === "aufgabe") sitzungMerken();
     if (art === "aufgabe") neuHierWeg();
@@ -288,6 +315,8 @@
 
   // „So geht’s“ in der Aufgabe startet die Aufgaben-Tour (Knopf wird bei jedem Zeichnen neu erzeugt).
   document.addEventListener("click", ev => {
+    const tk = ev.target && ev.target.closest && ev.target.closest("#tf-sogehts");
+    if (tk) { ev.preventDefault(); start("theorie"); return; }
     const k = ev.target && ev.target.closest && ev.target.closest("#sogehts-knopf, .neu-hier");
     if (!k) return;
     ev.preventDefault();
@@ -311,6 +340,7 @@
       if (T) {
         if (T.art === "start" && !startseiteDa()) return ende();
         if (T.art === "aufgabe" && !aufgabeDa()) return ende();
+        if (T.art === "theorie" && !document.getElementById("tf-view")) return ende();
         { const s = T.schritte[T.i]; if (s && (!T.ziel || !document.contains(T.ziel))) T.ziel = s.ziel ? s.ziel() : null; }
         platzieren();
         return;
