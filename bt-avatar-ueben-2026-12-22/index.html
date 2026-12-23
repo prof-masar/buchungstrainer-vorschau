@@ -3589,19 +3589,24 @@ function bzGestenBinden(bl) {
   bl.addEventListener("touchend", ende, { passive: true });
   bl.addEventListener("touchcancel", ende, { passive: true });
 }
-/* Laptop-Übung mit Beleg: nur Zeile „Beenden / Beleg x“ in die Titelzeile; Zoom-Leiste bleibt oben im linken Beleg-Panel. */
-let kopfBarPlatz = null;
+/* Laptop-Übung mit Beleg: Zeile „Beenden / Beleg x“ und Zoom-Leiste in die weiße Titelzeile (23.12.2026: Zoom oben, Beleg-Panel ohne eigene Leiste). */
+let kopfBarPlatz = null, kopfBzPlatz = null;
 function kopfZusammenlegen(an) {
   const zeile = document.querySelector("header.top .top-zeile"); if (!zeile) return;
   const bf = zeile.querySelector(".bf-knopf");
-  const neu = document.querySelector("#app > .bar");
-  let imKopf = zeile.querySelector(":scope > .bar");
-  if (neu && imKopf) { imKopf.remove(); imKopf = null; kopfBarPlatz = null; }
-  if (an) {
-    if (neu) { const m = document.createComment("platz"); neu.parentNode.insertBefore(m, neu); kopfBarPlatz = m; if (bf) zeile.insertBefore(neu, bf); else zeile.appendChild(neu); }
-  } else if (imKopf) {
-    if (kopfBarPlatz && kopfBarPlatz.parentNode) { kopfBarPlatz.parentNode.insertBefore(imKopf, kopfBarPlatz); kopfBarPlatz.remove(); } else imKopf.remove();
-    kopfBarPlatz = null;
+  const teile = [["#app > .bar", ":scope > .bar", () => kopfBarPlatz, m => { kopfBarPlatz = m; }],
+                 [".ul-belege > #belegzoom", ":scope > #belegzoom", () => kopfBzPlatz, m => { kopfBzPlatz = m; }]];
+  for (const [neuSel, kopfSel, getP, setP] of teile) {
+    const neu = document.querySelector(neuSel);
+    let imKopf = zeile.querySelector(kopfSel);
+    if (neu && imKopf) { imKopf.remove(); imKopf = null; setP(null); }
+    if (an) {
+      if (neu) { const m = document.createComment("platz"); neu.parentNode.insertBefore(m, neu); setP(m); if (bf) zeile.insertBefore(neu, bf); else zeile.appendChild(neu); }
+    } else if (imKopf) {
+      const m = getP();
+      if (m && m.parentNode) { m.parentNode.insertBefore(imKopf, m); m.remove(); } else imKopf.remove();
+      setP(null);
+    }
   }
 }
 function ulGrenzen(lay) {
