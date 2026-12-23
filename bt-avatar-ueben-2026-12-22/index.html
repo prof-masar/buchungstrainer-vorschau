@@ -10588,6 +10588,29 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
 
 </script>
 <script src="tour.js?v=2026122002"></script>
+<script>
+/* „So geht’s“-Texte passend zur Oberfläche (Vorschau 23.12.2026): Beleg-Zoom oben (Desktop), zwei Finger (Handy), Belegteile antippen, Knopf-Beschriftungen */
+(function () {
+  function belegText() {
+    const desk = window.matchMedia("(min-width:1024px)").matches && !!document.querySelector("header.top #belegzoom");
+    let t = "Lies zuerst die Angabe und den Beleg. ";
+    t += desk ? "Mit + und − oben in der Leiste kannst du den Beleg größer oder kleiner machen." : "Mit zwei Fingern kannst du den Beleg größer ziehen.";
+    try { if (typeof belegErklaerungAktiv === "function" && belegErklaerungAktiv() && document.querySelector(".beleg-frame [data-beleg-tip]")) t += " Tippe auf einen Teil des Belegs, dann siehst du eine kurze Erklärung."; } catch (e) { }
+    return t;
+  }
+  function knopfName(sel, std) { const k = document.querySelector(sel); const n = k && (k.innerText || "").split("\n")[0].trim(); return n || std; }
+  function anpassen() {
+    const box = document.getElementById("bt-tour"); if (!box || !box.classList.contains("open")) return;
+    const h = box.querySelector("#bt-tour-h"), p = box.querySelector("#bt-tour-t"); if (!h || !p) return;
+    let t = null;
+    if (h.textContent === "Beleg lesen") t = belegText();
+    else if (h.textContent === "Tipp anzeigen") { const n = knopfName(".bt-tour-hl", "Tipp anzeigen"); t = "Wenn du nicht weiterweißt, tippe auf „" + n + "“."; }
+    else if (h.textContent === "Prüfen") t = "Wenn beide Seiten fertig sind, tippe auf „Prüfen“. Du siehst sofort, ob es stimmt, und danach die Lösung.";
+    if (t && p.textContent !== t) p.textContent = t;
+  }
+  new MutationObserver(anpassen).observe(document.body, { subtree: true, childList: true, characterData: true });
+})();
+</script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
@@ -10697,8 +10720,26 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
       const ganz = ganzUnten - ganzOben;
       // Ganzen sichtbaren Bereich nutzen (Überdeckung des Ziels möglich), damit Text und Knöpfe vollständig sichtbar bleiben.
       // Nur wenn die Karte höher als der sichtbare Bereich ist, wird sie begrenzt und nur der Textbereich scrollt.
+      const seitlich = Math.max(freiLinks, freiRechts);
+      if (breit && seitlich >= 300) {
+        karte.style.setProperty("width", Math.floor(Math.min(440, seitlich)) + "px", "important");
+        ch = karte.offsetHeight;
+        if (ch > ganz) begrenzen(ganz);
+        seite = freiRechts >= freiLinks ? "rechts" : "links";
+        y = adKlemme(zmy - ch / 2, oben, untenMax - ch);
+        x = seite === "rechts" ? t.right + AD_GAP : t.left - AD_GAP - karte.offsetWidth;
+        fertig(x, y);
+        adZeigerWeg(box, zeigerId);
+        return seite;
+      }
       seite = "mitte-ueber";
       if (ch > ganz) begrenzen(ganz);
+      if (!breit) {
+        /* Handy: Karte an den unteren Rand, damit der Anfang des Ziels (z. B. Belegkopf) sichtbar bleibt */
+        fertig(xMitte(), untenMax - ch);
+        adZeigerWeg(box, zeigerId);
+        return seite;
+      }
       x = xMitte();
       y = ganzOben + Math.max(0, (ganz - ch) / 2);
     }
