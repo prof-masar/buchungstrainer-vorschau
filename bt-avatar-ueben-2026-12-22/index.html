@@ -1512,11 +1512,11 @@ html.bf-ruhig .lw-ende-ov,html.bf-ruhig .lw-ende-ov .lw-ende,html.bf-ruhig .lw-s
 html.bf-ruhig .lw-ende-konfetti{display:none!important}
 
 /* Wissens-Duell bei den Theoriefragen (Vorschau 22.12.2026) */
-.tf-duell{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:8px 10px;border-radius:14px;background:#f6f9fc;border:1.5px solid #dbe5ef;min-width:0}
+.tf-duell{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:0 0 12px;padding:8px 10px;border-radius:14px;background:#f6f9fc;border:1.5px solid #dbe5ef;min-width:0}
 .tf-d-seite{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 0}
 .tf-d-mon{justify-content:flex-end}
 .tf-d-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
-.tf-d-tx b{font-size:.85rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tf-d-tx b{font-size:.85rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
 .tf-d-tx-r{align-items:flex-end;text-align:right}
 .tf-d-herzen{display:inline-flex;gap:2px}
 .tf-d-herz.weg svg{animation:tfHerzWeg .6s ease-out}
@@ -1524,7 +1524,7 @@ html.bf-ruhig .lw-ende-konfetti{display:none!important}
 .tf-d-hp i{display:block;width:14px;height:8px;border-radius:4px;background:#e5e7eb}
 .tf-d-hp i.an{background:#f59e0b}
 .tf-d-hp i.weg{animation:tfPipWeg .6s ease-out}
-.tf-d-vs{flex:0 0 auto;font-weight:900;font-size:.8rem;color:#94a3b8;letter-spacing:.06em}
+.tf-d-vs{flex:0 0 auto;justify-self:center;padding:0 2px;font-weight:900;font-size:.8rem;color:#94a3b8;letter-spacing:.06em}
 .tf-mon{position:relative;flex:0 0 auto;display:inline-flex}
 .tf-mon svg,.tf-mon svg *{animation:none!important}
 .tf-mon.treffer > svg{animation:tfTreffer .55s ease-out!important}
@@ -5553,6 +5553,7 @@ const TF = (() => {
     const q = runde.liste[runde.idx];
     runde.aktGeprueft = true;
     runde.aktOk = !!ok;
+    runde.xpNeu = false;
     if (ok) { runde.hp = Math.max(0, runde.hp - 1); runde.treffer = true; runde.spruch = TF_SPRUECHE[Math.floor(Math.random() * TF_SPRUECHE.length)]; }
     else { runde.herzen = Math.max(0, runde.herzen - 1); runde.fehler++; runde.herzWeg = true; }
     if (runde.hp <= 0) { runde.ende = "sieg"; besiegtMerken(runde.etappe || etappeFilter); } else if (runde.herzen <= 0) runde.ende = "niederlage";
@@ -5561,6 +5562,7 @@ const TF = (() => {
       runde.richtig++;
       runde.xp += 10;
       runde.xpPop = true;
+      runde.xpNeu = true;
       if (typeof MOT === "object" && MOT.xpDazu) MOT.xpDazu(10, "theorie", { id: q.id });
     } else {
       runde.beantwortet.add(q.id);
@@ -5679,9 +5681,16 @@ const TF = (() => {
     }
     let fb = "";
     if (runde.aktGeprueft) {
-      const kopf = runde.aktOk ? (runde.spruch + " Das Monster verliert 1 Energie. +10 XP") : "Nicht ganz – das kostet 1 Herz. Darum stimmt die richtige Antwort:";
-      const solZeile = (!runde.aktOk && (q.typ === "luecke" || q.typ === "rf"))
-        ? '<p><b>Richtige Lösung:</b> ' + esc(loesungText(q)) + '</p>' : "";
+      /* Rückmeldung (Vorschau 23.12.2026): kurz und natürlich; +10 XP nur, wenn es wirklich XP gab */
+      const kopf = runde.aktOk ? (runde.spruch + " Das Monster verliert 1 Energiepunkt." + (runde.xpNeu ? " +10 XP" : "")) : "Nicht ganz – das kostet 1 Herz.";
+      let sol = "";
+      if (!runde.aktOk) {
+        if (q.typ === "zuordnung") {
+          const kats = q.kategorien || [];
+          sol = (q.paare || []).filter((pp, i) => String(runde.zuordnung[i]) !== String(pp.loesung)).map(pp => pp.begriff + " → " + (kats[pp.loesung] || "")).join("; ");
+        } else sol = loesungText(q);
+      }
+      const solZeile = sol ? '<p class="tf-fb-sol"><b>Richtig ist:</b> ' + esc(sol) + '</p>' : "";
       fb = '<div class="tf-fb ' + (runde.aktOk ? "ok" : "bad") + '" id="tf-fb" role="status">'
         + '<b>' + esc(kopf) + '</b>' + solZeile
         + '<p>' + esc(q.erklaerung || "") + '</p></div>'
