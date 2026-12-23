@@ -864,6 +864,10 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
   body.ul-an .ul-rechts-spalte > .ul-angabe .neu-hier::before,body.ul-an .ul-rechts-spalte > .ul-angabe .neu-hier::after{display:none}
   body.ul-an .ul-rechts-spalte > .ul-angabe .hilfzeile > .bi-knopf{align-self:center;margin-bottom:0}
   body.ul-an .ul-rechts-spalte .tippmore .small{flex-basis:auto;margin-left:auto;font-size:.75rem;align-self:center}
+  /* Beide Leisten rechts oben kompakt und mittig (Vorschau 23.12.2026) */
+  body.ul-an .ul-rechts-spalte > .lw-kopf .lw-bar{justify-content:center!important;gap:28px!important}
+  body.ul-an .ul-rechts-spalte > .lw-kopf .lw-bar > *{flex:0 0 auto!important;margin-left:0!important;margin-right:0!important}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .hilfzeile{justify-content:center}
   body.ul-an .ul-rechts-spalte .wir{margin-top:2px!important;padding:0}
   body.ul-an .ul-rechts-spalte .fall{margin:6px 0 0}
   body.ul-an .ul-rechts-spalte > #buchung{padding:10px 14px;margin:0;width:100%;max-width:none;box-sizing:border-box;flex:0 0 auto}
@@ -10587,30 +10591,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122002"></script>
-<script>
-/* „So geht’s“-Texte passend zur Oberfläche (Vorschau 23.12.2026): Beleg-Zoom oben (Desktop), zwei Finger (Handy), Belegteile antippen, Knopf-Beschriftungen */
-(function () {
-  function belegText() {
-    const desk = window.matchMedia("(min-width:1024px)").matches && !!document.querySelector("header.top #belegzoom");
-    let t = "Lies zuerst die Angabe und den Beleg. ";
-    t += desk ? "Mit + und − oben in der Leiste kannst du den Beleg größer oder kleiner machen." : "Mit zwei Fingern kannst du den Beleg größer ziehen.";
-    try { if (typeof belegErklaerungAktiv === "function" && belegErklaerungAktiv() && document.querySelector(".beleg-frame [data-beleg-tip]")) t += " Tippe auf einen Teil des Belegs, dann siehst du eine kurze Erklärung."; } catch (e) { }
-    return t;
-  }
-  function knopfName(sel, std) { const k = document.querySelector(sel); const n = k && (k.innerText || "").split("\n")[0].trim(); return n || std; }
-  function anpassen() {
-    const box = document.getElementById("bt-tour"); if (!box || !box.classList.contains("open")) return;
-    const h = box.querySelector("#bt-tour-h"), p = box.querySelector("#bt-tour-t"); if (!h || !p) return;
-    let t = null;
-    if (h.textContent === "Beleg lesen") t = belegText();
-    else if (h.textContent === "Tipp anzeigen") { const n = knopfName(".bt-tour-hl", "Tipp anzeigen"); t = "Wenn du nicht weiterweißt, tippe auf „" + n + "“."; }
-    else if (h.textContent === "Prüfen") t = "Wenn beide Seiten fertig sind, tippe auf „Prüfen“. Du siehst sofort, ob es stimmt, und danach die Lösung.";
-    if (t && p.textContent !== t) p.textContent = t;
-  }
-  new MutationObserver(anpassen).observe(document.body, { subtree: true, childList: true, characterData: true });
-})();
-</script>
+<script src="tour.js?v=2026122301"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
