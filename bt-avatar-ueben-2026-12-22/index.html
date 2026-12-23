@@ -1183,6 +1183,19 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 .lw-herz svg{display:block;width:24px;height:24px}
 .lw-herz.lw-herz-schaden{animation:lwHerzWackel .55s ease 1}
 .lw-herz.lw-herz-tipp{animation:lwHerzTipp .45s ease 1}
+/* Herzstand in der roten Rückmelde-Box (Vorschau 23.12.2026) */
+.fb-kopfzeile{display:flex;align-items:flex-start;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.fb-kopfzeile > .fb-diag{flex:1 1 180px;min-width:0}
+.fb-herzen{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid #fecdd3}
+.fb-herzen .lw-herz,.fb-herzen .lw-herz svg{width:20px;height:20px}
+.fb-herz .fb-herz-alt{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.fb-herz-weg{animation:fbHerzZuck .7s ease .35s both}
+.fb-herz-weg .fb-herz-alt{animation:fbHerzBlass .7s ease .35s both}
+@keyframes fbHerzZuck{0%{transform:scale(1)}18%{transform:scale(1.28) rotate(-8deg)}36%{transform:scale(.9) rotate(7deg)}55%{transform:scale(1.08) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes fbHerzBlass{0%,30%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.fb-herz-weg,.fb-herz-weg .fb-herz-alt{animation:none!important}.fb-herz-weg .fb-herz-alt{opacity:0}}
+html.bf-ruhig .fb-herz-weg,html.bf-ruhig .fb-herz-weg .fb-herz-alt{animation:none!important}
+html.bf-ruhig .fb-herz-weg .fb-herz-alt{opacity:0}
 .lw-herz-delta{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;font-size:.76rem;font-weight:800;white-space:nowrap;animation:lwDeltaPop .45s ease both}
 .lw-herz-delta.tipp{background:#fff7ed;border-color:#fed7aa;color:#b45309}
 .lw-sterne-wrap{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#fffbeb;border:1px solid #fde68a;flex:none}
@@ -6537,7 +6550,21 @@ const LW = (() => {
       }, 2400);
     }
   }
-  return { aktiv, avatar, bossFuerThema, barHtml, bossRandHtml, tippAbzug, nachPruefen, weiter, renderEnde, rueckkehrAnim };
+  /* Herzstand in der roten Rückmelde-Box (Vorschau 23.12.2026): nur im Lernweg mit Herzen und nur, wenn gerade 1 Herz (4 Viertel) abgezogen wurde.
+     Vorher = jetzt + 4 Viertel; jedes Herz, dessen Füllstand sich ändert, zeigt kurz den alten Zustand und blendet in den neuen über. */
+  function fbHerzenHtml(L) {
+    if (!aktiv(L) || L.letzterHerzVerlust !== 4 || L.letzterHerzGrund !== "fehler") return "";
+    const v = Math.max(0, Math.min(12, L.viertelHerzen)), vor = Math.min(12, v + 4);
+    let h = "";
+    for (let i = 0; i < 3; i++) {
+      const q = Math.max(0, Math.min(4, v - i * 4)), qv = Math.max(0, Math.min(4, vor - i * 4));
+      const anim = q !== qv;
+      h += '<span class="lw-herz fb-herz' + (anim ? ' fb-herz-weg' : '') + '" data-herz-idx="' + i + '" data-herz-q="' + q + '"' + (anim ? ' data-herz-vorher="' + qv + '"' : '') + '>'
+        + herzSvg(q, "fb" + i) + (anim ? '<span class="fb-herz-alt" aria-hidden="true">' + herzSvg(qv, "fbv" + i) + '</span>' : '') + '</span>';
+    }
+    return '<span class="fb-herzen" id="fb-herzen" role="img" aria-label="Noch ' + esc(herzenText(v)) + '" data-viertel="' + v + '">' + h + '</span>';
+  }
+  return { aktiv, avatar, bossFuerThema, barHtml, bossRandHtml, tippAbzug, nachPruefen, weiter, renderEnde, rueckkehrAnim, fbHerzenHtml };
 })();
 let lastY = 0;
 function restoreScroll() { window.scrollTo(0, lastY); }
@@ -8623,7 +8650,9 @@ function feedbackLaufHtml(c) {
   const mehr = links.length ? '<p class="fb-mehr">' + links.join('<span aria-hidden="true"> · </span>') + '</p>' : "";
   const art = c.res && c.res.art || "";
   const bez = S.lauf && S.lauf.wort === "Aufgabe" ? "Diese Aufgabe" : "Dieser Beleg";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}" data-versuch="${c.versuch}" data-fertig="true">${fbDiagHtml(c)}${vorrat}<p class="mut">Schau dir die Lösung kurz an, dann weiter!</p></div>
+  const fbHz = (typeof LW === "object" && LW.fbHerzenHtml) ? LW.fbHerzenHtml(S.lauf) : "";
+  const kopf = fbHz ? `<div class="fb-kopfzeile">${fbDiagHtml(c)}${fbHz}</div>` : fbDiagHtml(c);
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}" data-versuch="${c.versuch}" data-fertig="true">${kopf}${vorrat}<p class="mut">Schau dir die Lösung kurz an, dann weiter!</p></div>
     ${loesung}${mehr}`;
 }
 /* Erstes Thema der Liste (ohne die Startlektion qs-00): nur dort wird nach einem Fehler „So funktioniert Buchen“ angeboten */
