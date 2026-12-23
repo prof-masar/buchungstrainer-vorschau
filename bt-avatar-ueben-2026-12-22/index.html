@@ -5971,7 +5971,7 @@ const LW = (() => {
     return '<div class="lw-bar" id="lw-avatar-bar" data-viertel="' + v + '" data-richtig="' + okN + '" data-sterne="' + st + '" data-stufe="' + esc(aktSt) + '" data-grund="' + esc(grund) + '">'
       + '<div class="lw-av-gruppe"><span class="lw-av-ico" aria-hidden="true">' + av.svg(38) + '</span>'
       + '<span class="lw-av-txt"><span class="lw-av-name" id="lw-av-name"><span class="lw-av-n">' + esc(av.name) + '</span><span class="lw-stufe-badge" data-stufe-badge="' + esc(aktSt) + '" title="Schwierigkeit">' + stufenName(aktSt) + '<span class="lw-sb-st" aria-hidden="true">' + stufenSterneTxt(aktSt) + '</span></span></span>'
-      + (k ? '<span class="lw-av-sub">' + esc(k.titel) + '</span>' : '') + '</span></div>'
+      + ((k && aktSt === "leicht") ? '<span class="lw-av-sub">' + esc(k.titel) + '</span>' : '') + '</span></div>'   /* Themenname nur auf Leicht (23.12.2026) */
       + '<div class="lw-mitte" id="lw-mitte"></div>'
       + '<div class="lw-herzen-wrap"><span class="lw-herzen" id="lw-herzen" role="img" aria-label="Herzen: ' + esc(herzenText(v)) + '">' + herzen + '</span>' + delta + '</div>'
       + '<div class="lw-sterne-wrap lw-runde-wrap" id="lw-sterne" data-richtig="' + okN + '" data-ziel-sterne="' + stufenZielSterne(aktSt) + '" aria-label="' + okN + ' von ' + nZiel + ' richtigen Belegen in dieser Runde"><span class="lw-sterne">' + pktHtml + '</span><span class="lw-sterne-txt">' + okN + '/' + nZiel + '</span></div>'
