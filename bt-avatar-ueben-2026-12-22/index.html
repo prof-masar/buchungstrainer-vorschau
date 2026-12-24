@@ -5728,9 +5728,14 @@ const TF = (() => {
       + '<section class="tf-karte tf-fkarte">'
       + duellHtml()
       + '<div class="tf-tag">Etappe ' + esc(String(q.etappe)) + ' · ' + esc(q.thema || q.einheit) + '</div>'
-      + (q.typ !== "luecke" ? '<p class="tf-frage" id="tf-frage-txt">' + esc(q.frage) + '</p>' : '<p class="tf-frage" id="tf-frage-txt">Tippe die passenden Begriffe in die Lücken:</p>')
+      + (q.typ !== "luecke" ? '<p class="tf-frage" id="tf-frage-txt">' + tfFrageHtml(q.frage) + '</p>' : '<p class="tf-frage" id="tf-frage-txt">Tippe die passenden Begriffe in die Lücken:</p>')
       + body + fb
       + '</section></div>';
+  }
+  /* Angabe sparsam fett (Vorschau 24.12.2026): Grundtext normal, nur Fragesaetze (enden mit ?) fett */
+  function tfFrageHtml(text) {
+    const t = String(text || "");
+    return t.split(/(?<=[.!?])\s+/).map(satz => satz.trim().endsWith("?") ? '<strong class="tf-frage-f">' + esc(satz) + '</strong>' : esc(satz)).join(" ");
   }
   function renderErgebnis() {
     const sieg = runde.ende === "sieg", m = TF_MONSTER[runde.monsterNr % TF_MONSTER.length];
@@ -11154,6 +11159,10 @@ body.boss-kampf #app .bar:has(> #ende){justify-content:flex-start;margin-bottom:
 body.boss-kampf #app > .bar:has(> #ende){display:none!important}
 @media (max-width:1023px){body.boss-kampf #app.wrap{padding-top:12px}body.boss-kampf #boss-bar.duell{margin-top:0}}
 @media (min-width:1024px){body.boss-kampf #ul-rechts-spalte{padding-top:2px}}
+
+/* Theoriefragen-Angabe: normal, nur die eigentliche Frage fett (Vorschau 24.12.2026) */
+.tf-frage{font-weight:400}
+.tf-frage .tf-frage-f{font-weight:700}
 </style>
 <script id="bt-dp-schueler">
 (function(){
