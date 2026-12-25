@@ -10198,13 +10198,13 @@ function renderDpKlasseLive() {
     const barCls = pct === null ? "" : (pct >= 75 ? "dp-bar-ok" : (pct >= 45 ? "dp-bar-mid" : "dp-bar-low"));
     const typLbl = it.art === "beleg" ? "Beleg" : (it.art === "ob" ? "Ohne Beleg" : "Theorie");
     const leerHinw = (st.abgaben || 0) === 0 ? "noch keine Abgabe" : "ab 5 Abgaben sichtbar";
-    return "<tr>" +
-      "<td><strong>" + (i + 1) + "</strong></td>" +
-      "<td><strong>" + esc(it.titel) + "</strong><div style="font-size:12px;color:#64748b">" + esc(it.kurz || "") + "</div></td>" +
-      "<td>" + esc(typLbl) + "</td>" +
-      "<td class="dp-bar-cell">" + (pct === null ? "<span class="muted">" + leerHinw + "</span>" : ("<strong>" + pct + " %</strong><div class="dp-bar-track"><div class="dp-bar-fill " + barCls + "" style="width:" + pct + "%"></div></div>")) + "</td>" +
-      "<td><strong>" + avgP + "</strong> / " + it.punkte + " Pkt.</td>" +
-    "</tr>";
+    return '<tr>' +
+      '<td><strong>' + (i + 1) + '</strong></td>' +
+      '<td><strong>' + esc(it.titel) + '</strong><div style="font-size:12px;color:#64748b">' + esc(it.kurz || '') + '</div></td>' +
+      '<td>' + esc(typLbl) + '</td>' +
+      '<td class="dp-bar-cell">' + (pct === null ? '<span class="muted">' + leerHinw + '</span>' : ('<strong>' + pct + ' %</strong><div class="dp-bar-track"><div class="dp-bar-fill ' + barCls + '" style="width:' + pct + '%"></div></div>')) + '</td>' +
+      '<td><strong>' + avgP + '</strong> / ' + it.punkte + ' Pkt.</td>' +
+    '</tr>';
   }).join("");
   app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
     '<div class="ls-kopf"><h2 class="ls-h1">' + esc(pl.titel) + '</h2>' +
