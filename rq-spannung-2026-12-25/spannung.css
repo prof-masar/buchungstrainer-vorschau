@@ -1,0 +1,154 @@
+/* Recht Quest – Spannungs-Vorschau (25.12.2026). Ergänzt style.css, ändert bestehende Ansichten nicht. */
+.sp-start { margin: 4px 0 18px; }
+.sp-rang { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 14px; }
+.sp-avatar-knopf { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 0; color: var(--accent); }
+.sp-avatar { width: 60px; height: 60px; display: block; border-radius: 50%; }
+.sp-avatar.klein { width: 46px; height: 46px; }
+.sp-avatar-hint { font-size: .78rem; font-weight: 600; }
+.sp-rang-text { flex: 1; min-width: 0; }
+.sp-rang-name { margin: 0 0 6px; }
+.sp-rang-xp { margin: 6px 0 0; font-size: .92rem; color: var(--muted); }
+.sp-rang-bar { height: 8px; background: #ece8df; border-radius: 99px; overflow: hidden; }
+.sp-rang-bar > span { display: block; height: 100%; background: var(--gold); border-radius: 99px; }
+.sp-avatarwahl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+.sp-avatarwahl-k { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 8px 4px; font-size: .9rem; color: var(--ink); }
+.sp-avatarwahl-k.aktiv { border-color: var(--accent); background: #eef1fb; }
+.sp-start-h { margin: 16px 0 8px; font-size: 1.15rem; }
+.sp-modi { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.sp-modus { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 2px solid var(--line); border-left: 6px solid var(--accent); border-radius: 14px; padding: 12px 14px; color: var(--ink); box-shadow: var(--shadow); }
+.sp-modus-duell { border-left-color: #6b4fb3; }
+.sp-modus-blitz { border-left-color: var(--gold); }
+.sp-modus-einspruch { border-left-color: #c2413b; }
+.sp-modus-muster { border-left-color: var(--ok); }
+.sp-modus:hover { border-color: var(--accent); }
+.sp-modus-icon { font-size: 1.6rem; line-height: 1; flex: 0 0 auto; }
+.sp-modus-text { display: flex; flex-direction: column; min-width: 0; }
+.sp-modus-titel { font-weight: 700; }
+.sp-modus-sub { color: var(--muted); font-size: .95rem; }
+
+.sp-kopf { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+.sp-kopf .sp-titel { margin: 0; font-size: 1.2rem; }
+.sp-lead { margin: 0 0 14px; }
+.sp-klein { font-size: .95rem; }
+.sp-karte { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; }
+.sp-fallzeile { margin: 0 0 6px; font-size: .88rem; color: var(--muted); font-weight: 600; }
+.sp-lage { margin: 0 0 8px; }
+.sp-frage { margin: 0 0 10px; }
+.sp-opts { display: grid; gap: 8px; }
+.sp-opt { text-align: left; }
+.sp-opt.wrong, .sp-zwei-knopf.wrong { border-color: #c2413b !important; background: #fbe9e7 !important; }
+
+.sp-feedback { margin-top: 10px; }
+.sp-feedback.ok, .sp-feedback.nok, .sp-feedback.hinweis { border-radius: 12px; padding: 10px 12px; }
+.sp-feedback.ok { background: var(--ok-bg); border: 1px solid #b9dfc8; }
+.sp-feedback.nok { background: var(--warn-bg); border: 1px solid #f0cfaa; }
+.sp-feedback.hinweis { background: #eef1fb; border: 1px solid #cbd4f0; }
+.sp-fb-kopf { font-weight: 700; margin: 0 0 4px; }
+.sp-feedback.ok .sp-fb-kopf { color: var(--ok); }
+.sp-feedback.nok .sp-fb-kopf { color: var(--warn); }
+.sp-fb-text { margin: 0 0 10px; }
+.sp-weiter { margin-top: 2px; }
+
+/* Duell */
+.sp-gegner-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.sp-gegner { display: grid; grid-template-columns: 72px 1fr; grid-template-areas: "bild name" "bild bereich" "bild spruch" "bild los"; column-gap: 12px; text-align: left; align-items: center; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 12px; color: var(--ink); box-shadow: var(--shadow); }
+.sp-gegner:hover { border-color: var(--accent); }
+.sp-gegner-bild { grid-area: bild; width: 72px; height: 72px; }
+.sp-gegner-name { grid-area: name; font-weight: 700; font-size: 1.05rem; }
+.sp-gegner-bereich { grid-area: bereich; color: var(--muted); font-size: .92rem; }
+.sp-gegner-spruch { grid-area: spruch; font-size: .95rem; margin-top: 2px; }
+.sp-gegner-los { grid-area: los; color: var(--accent); font-weight: 700; margin-top: 4px; }
+.sp-duell { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 12px; margin: 0 0 10px; }
+.sp-duell-seite { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sp-duell-seite.rechts { justify-content: flex-end; text-align: right; }
+.sp-duell-bild { width: 52px; height: 52px; flex: 0 0 auto; }
+.sp-duell-name { margin: 0; font-weight: 700; font-size: .95rem; line-height: 1.2; }
+.sp-herzen { display: inline-block; letter-spacing: 1px; font-size: 1.15rem; line-height: 1.2; color: #c2413b; white-space: nowrap; }
+.sp-herz.leer { color: #b8b3a8; }
+.sp-glaub { display: block; font-size: .75rem; color: var(--muted); line-height: 1; }
+.sp-vs { font-weight: 800; color: var(--muted); }
+.sp-duell.treffer-gegner .sp-duell-seite.rechts .sp-duell-bild { animation: sp-wackeln .5s ease; }
+.sp-duell.treffer-spieler .sp-duell-seite:not(.rechts) .sp-duell-bild { animation: sp-wackeln .5s ease; }
+@keyframes sp-wackeln { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px) rotate(-6deg); } 75% { transform: translateX(6px) rotate(6deg); } }
+
+.sp-ende { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 16px; text-align: center; }
+.sp-ende.sieg { border-top: 6px solid var(--ok); }
+.sp-ende.niederlage { border-top: 6px solid #c2413b; }
+.sp-ende-bilder { display: flex; justify-content: center; gap: 36px; margin-bottom: 8px; }
+.sp-ende-figur { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sp-ende-bild { width: 96px; height: 96px; }
+.sp-ende-figur.jubel .sp-ende-bild { animation: sp-jubel .9s ease 2; }
+.sp-ende-figur.traurig .sp-ende-bild { filter: grayscale(.6); transform: rotate(8deg); }
+.sp-ende.sieg .sp-ende-titel { color: var(--ok); animation: sp-pop .6s ease; }
+@keyframes sp-jubel { 0%,100% { transform: translateY(0) scale(1); } 40% { transform: translateY(-16px) scale(1.08); } }
+@keyframes sp-pop { 0% { transform: scale(.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.sp-ende-titel { margin: 4px 0 8px; font-size: 1.4rem; }
+.sp-ende-xp { font-weight: 700; color: var(--gold); }
+.sp-ende-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+
+/* Blitz */
+.sp-fortschritt { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+.sp-fortschritt .sp-rang-bar { flex: 1; }
+.sp-fort-text { font-weight: 700; white-space: nowrap; }
+.sp-zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sp-zwei-knopf { min-height: 64px; font-size: 1.15rem; font-weight: 700; border-radius: 14px; border: 2px solid var(--accent); background: #eef1fb; color: var(--accent); }
+.sp-zwei-knopf.right { border-color: var(--ok) !important; background: var(--ok-bg) !important; color: var(--ok); }
+.sp-zwei-knopf:disabled { cursor: default; }
+.sp-sterne { margin: 0 0 4px; font-size: 2.4rem; line-height: 1; letter-spacing: 4px; }
+.sp-stern { color: #d6d1c6; display: inline-block; }
+.sp-stern.voll { color: var(--gold); animation: sp-pop .5s ease both; }
+.sp-stern.voll:nth-child(2) { animation-delay: .15s; }
+.sp-stern.voll:nth-child(3) { animation-delay: .3s; }
+
+/* Einspruch */
+.sp-dok-liste { display: grid; gap: 10px; }
+.sp-dok-wahl { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; color: var(--ink); box-shadow: var(--shadow); }
+.sp-dok-wahl > span:last-child { display: flex; flex-direction: column; }
+.sp-dok-wahl:hover { border-color: var(--accent); }
+.sp-dok-nr { flex: 0 0 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #fbe9e7; color: #c2413b; font-weight: 800; }
+.sp-auftrag { margin: 0 0 10px; }
+.sp-einspruch-grid { display: grid; gap: 12px; }
+.sp-dokument { background: #fffdf8; border: 1px solid #d9d2c3; border-radius: 6px; padding: 14px 14px 10px; box-shadow: 0 3px 12px rgba(30,36,48,.10); font-family: Georgia, "Times New Roman", serif; }
+.sp-dokument.chat { background: #e9f0e6; font-family: inherit; border-radius: 14px; }
+.sp-dok-kopf { text-align: center; font-weight: 700; border-bottom: 1px solid #d9d2c3; padding-bottom: 6px; margin: 0 0 8px; }
+.sp-teil { display: block; width: 100%; text-align: left; background: transparent; border: 2px dashed transparent; border-radius: 8px; padding: 7px 8px; margin: 0 0 4px; color: var(--ink); font: inherit; line-height: 1.4; }
+.sp-teil:hover:not(:disabled) { border-color: #b9b1a0; background: #fff; }
+.sp-dokument.chat .sp-teil { width: 88%; background: #fff; border-radius: 12px 12px 12px 4px; box-shadow: 0 1px 2px rgba(0,0,0,.08); margin-bottom: 8px; border-style: solid; border-color: transparent; }
+.sp-dokument.chat .sp-teil.ich { margin-left: auto; background: #d9fdd3; border-radius: 12px 12px 4px 12px; }
+.sp-chat-von { display: block; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.sp-teil.geprueft { border-color: #9aa6d6; background: #eef1fb; }
+.sp-teil.gefunden { border: 2px solid var(--ok); background: var(--ok-bg); }
+.sp-teil:disabled { cursor: default; }
+.sp-einspruch-fb { margin-top: 0; align-self: start; background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px; }
+.sp-einspruch-fb.ok, .sp-einspruch-fb.hinweis { border-style: solid; }
+
+/* Musterfall */
+.sp-rollen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.sp-schritt { font-weight: 700; color: var(--muted); }
+.sp-rolle { background: #3b2c8f; color: #fff; font-weight: 700; border-radius: 99px; padding: 4px 12px; font-size: .95rem; }
+.sp-beweis { background: #fff6dc; border: 2px solid var(--gold); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; animation: sp-beweis .55s ease; }
+.sp-beweis-marke { display: inline-block; background: var(--gold); color: #fff; font-weight: 800; border-radius: 8px; padding: 2px 8px; margin: 0 8px 4px 0; }
+@keyframes sp-beweis { 0% { transform: translateY(-10px) scale(.97); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+@media (min-width: 700px) {
+  .sp-modi { grid-template-columns: 1fr 1fr; }
+  .sp-gegner-grid { grid-template-columns: repeat(3, 1fr); }
+  .sp-gegner { grid-template-columns: 1fr; grid-template-areas: "bild" "name" "bereich" "spruch" "los"; justify-items: center; text-align: center; }
+  .sp-gegner-bild { width: 92px; height: 92px; }
+  .sp-einspruch-grid { grid-template-columns: 1.25fr 1fr; align-items: start; }
+}
+@media (min-width: 1000px) {
+  .sp-duell-view .sp-lage, .sp-muster-view .sp-lage, .sp-blitz-view .sp-lage { font-size: .98rem; }
+}
+/* Laptop: Antwortfläche und Weiter-Knopf ohne Scrollen im Bild */
+@media (min-width: 1000px) and (max-height: 860px) {
+  .sp-view { padding-top: 14px; }
+  .sp-duell-view .sp-kopf, .sp-muster-view .sp-kopf, .sp-blitz-view .sp-kopf, .sp-einspruch-view .sp-kopf { margin-bottom: 8px; }
+  .sp-duell { padding: 6px 12px; margin-bottom: 8px; }
+  .sp-duell-bild { width: 44px; height: 44px; }
+  .sp-karte { padding: 10px 14px; }
+  .sp-lage, .sp-fb-text { line-height: 1.38; }
+  .sp-opt { padding-top: 7px; padding-bottom: 7px; }
+  .sp-feedback.ok, .sp-feedback.nok { padding: 8px 10px; }
+}
+
