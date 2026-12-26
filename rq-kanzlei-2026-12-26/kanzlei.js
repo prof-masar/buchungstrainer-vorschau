@@ -198,8 +198,12 @@
   var DEZERNAT_GEGNER = ["fuchs", "sphinx", "kobold", "vampir", "anwalt", "drache", "krake"];
 
   function herzen(n, max, cls) {
+    var verloren = D && D.treffer && ((cls === "spieler" && D.treffer === "spieler") || (cls === "gegner" && D.treffer === "gegner"));
     var box = el("span", { class: "kz-herzen " + (cls || ""), role: "img", "aria-label": n + " von " + max + " Herzen" });
-    for (var i = 0; i < max; i++) box.appendChild(el("span", { class: "kz-herz" + (i < n ? "" : " leer"), "aria-hidden": "true", text: i < n ? "♥" : "♡" }));
+    for (var i = 0; i < max; i++) {
+      var weg = verloren && i === n;
+      box.appendChild(el("span", { class: "kz-herz" + (i < n ? "" : " leer") + (weg ? " kz-herz-weg" : ""), "aria-hidden": "true", text: i < n ? "♥" : "♡" }));
+    }
     return box;
   }
 
@@ -517,7 +521,8 @@
     while (fb.firstChild) fb.removeChild(fb.firstChild);
     var richtig = !!o.richtig;
     fb.className = "kz-feedback " + (richtig ? "ok" : "nok");
-    fb.appendChild(el("p", { class: "kz-fb-kopf", text: richtig ? lob() + " " + D.g.name + " verliert 1 Herz." : "Leider nicht richtig. Du verlierst 1 Herz." }));
+    fb.appendChild(el("p", { class: "kz-fb-kopf", text: richtig ? lob() : "Leider nicht richtig." }));
+    fb.appendChild(el("span", { class: "sr-only", text: richtig ? D.g.name + " verliert 1 Herz." : "Du verlierst 1 Herz." }));
     fb.appendChild(rich(el("p", { class: "kz-fb-text" }), spFall(f.kennung, f.nr, "opt_feedback", o.feedback || "", o.origIdx)));
     var ende = D.spieler <= 0 || D.gegner <= 0;
     var weiter = el("button", { class: "btn primary kz-weiter", type: "button", text: ende ? "Zum Urteil" : "Nächste Frage", onclick: function () {

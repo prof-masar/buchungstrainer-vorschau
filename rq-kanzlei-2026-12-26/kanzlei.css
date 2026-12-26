@@ -366,7 +366,24 @@ html.kz-ruhig .kz-hb-splitter, html.kz-ruhig .kz-kreis-sterne {
 
 /* iPhone Safe-Area & ruhiges Mitscrollen der Duell-Leiste (nie hinter iOS-Statusleiste) */
 .app, .kz-view { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
-.kz-duell { position: static; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+.kz-duell {
+  position: sticky;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  z-index: 30;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(20, 30, 50, .16);
+}
+html.bf-kontrast .kz-duell { background: #fff !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .28) !important; }
+.kz-herz.kz-herz-weg { display: inline-block; animation: kz-herz-weg .55s ease; }
+@keyframes kz-herz-weg {
+  0% { transform: scale(1); opacity: 1; color: #c2413b; }
+  35% { transform: scale(1.55); opacity: 1; color: #c2413b; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kz-herz.kz-herz-weg { animation: none !important; }
+}
+html.bf-ruhig .kz-herz.kz-herz-weg { animation: none !important; }
 
 /* Sprachstufen-Umschalter (Einfache Sprache | Fachsprache) */
 .rq-sprache-gruppe {
