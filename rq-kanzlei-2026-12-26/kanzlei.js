@@ -492,7 +492,6 @@
     app.appendChild(kopf(D.g.name + " · " + D.bereich, renderDuellWahl, "← Gegenseite wählen"));
     app.appendChild(duellLeiste());
     var karte = el("section", { class: "kz-karte" });
-    karte.appendChild(el("p", { class: "kz-fallzeile", "data-kennung": f.kennung, text: "Fall " + f.kennung + " · " + f.titel + (f.gesamt > 1 ? " · Teil " + f.nr : "") + " · Frage " + D.frageNr }));
     var lageText = spFall(f.kennung, f.nr, f.nr === 1 ? "einleitung" : "zusatz", f.lage);
     if (lageText) karte.appendChild(rich(el("p", { class: "kz-lage" }), lageText));
     var frageP = el("p", { class: "kz-frage" });
