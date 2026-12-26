@@ -1,0 +1,54 @@
+{
+  "entwurf": false,
+  "lehrer_login_aktiv": false,
+  "stand": "25. Dezember 2026",
+  "name": "Stefan Masar",
+  "email": "kontakt@profmasar.at",
+  "strasse": null,
+  "plz_ort": "1130 Wien",
+  "land": "Österreich",
+  "rechtsform": null,
+  "telefon": null,
+  "support_telefon": null,
+  "support_zeiten": null,
+  "unternehmensgegenstand": null,
+  "gewerbe": {
+    "kein_gewerbe_neue_selbststaendigkeit": null,
+    "wortlaut": null,
+    "standort": null,
+    "behoerde": null,
+    "kammer": null,
+    "berufsbezeichnung": null
+  },
+  "uid": null,
+  "kleinunternehmer": null,
+  "preise_hinweis": null,
+  "firmenbuch": {
+    "eingetragen": null,
+    "firma": null,
+    "rechtsform": null,
+    "sitz": null,
+    "nummer": null,
+    "gericht": null
+  },
+  "alleininhaber_bestaetigt": null,
+  "richtung_bestaetigt": null,
+  "barrierefreiheit_url": "barrierefreiheit.html",
+  "lizenzbedingungen_url": null,
+  "loeschfristen": {
+    "serverprotokolle": "14 Tage (tägliche Rotation; Zero-Logging für Avatar-Fortschritt, Klassensummen und Klassenziel)",
+    "support_lizenz": null
+  },
+  "hoster_a": {
+    "name": "Hetzner Online GmbH",
+    "sitz": "Industriestr. 25, 91710 Gunzenhausen",
+    "land": "Deutschland (EU)",
+    "rechenzentrum": "Nürnberg (Deutschland, EU)",
+    "unterauftragsverarbeiter": "keine für Serverstandorte in Deutschland (AVV Anlage 3)"
+  },
+  "hoster_b": null,
+  "steuerberatung": null,
+  "sprachdienst": null,
+  "drittland_absatz_zeigen": false,
+  "zahlungsweg": null
+}
