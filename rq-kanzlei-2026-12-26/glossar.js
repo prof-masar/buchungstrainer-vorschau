@@ -558,6 +558,11 @@ window.GLOSSAR = [
   "erklaerung": "Erbunwürdig ist, wer z. B. eine vorsätzliche schwere Straftat gegen die verstorbene Person begangen hat. Dann erbt man nicht, auch wenn ein Testament etwas anderes sagt."
  },
  {
+  "begriff": "Erklärungsfiktion",
+  "varianten": [],
+  "erklaerung": "Eine Erklärungsfiktion bedeutet: Schweigen wird rechtlich wie eine Erklärung behandelt. Beim Abo gilt das nur, wenn vorher deutlich auf die Folgen hingewiesen wurde."
+ },
+ {
   "begriff": "Erpressung",
   "varianten": [],
   "erklaerung": "Erpressung liegt vor, wenn jemand mit einem ernsthaften Nachteil droht, um unrechtmäßig an Geld oder einen Vorteil zu kommen. Das ist vor Gericht strafbar."
@@ -1492,6 +1497,13 @@ window.GLOSSAR = [
   "erklaerung": "Das Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger (StGG) von 1867 enthält zentrale Grundrechte, z. B. die Meinungsfreiheit. Es gilt in Österreich weiter als Verfassungsrecht und wird durch die Konvention zum Schutze der Menschenrechte und Grundfreiheiten (Europäische Menschenrechtskonvention, EMRK) ergänzt."
  },
  {
+  "begriff": "stillschweigende Vertragsverlängerung",
+  "varianten": [
+   "stillschweigende Verlängerung"
+  ],
+  "erklaerung": "Eine stillschweigende Vertragsverlängerung heißt: Der Vertrag läuft weiter, wenn niemand rechtzeitig kündigt. Bei Verbraucherinnen und Verbrauchern braucht es dafür einen klaren Hinweis."
+ },
+ {
   "begriff": "stimmberechtigte",
   "varianten": [
    "stimmberechtigten"
@@ -1762,6 +1774,13 @@ window.GLOSSAR = [
    "Lieferverzug"
   ],
   "erklaerung": "Verzug liegt vor, wenn jemand eine fällige Leistung – etwa eine Zahlung oder Lieferung – nicht rechtzeitig erbringt."
+ },
+ {
+  "begriff": "Verzugszinsen",
+  "varianten": [
+   "Verzugszins"
+  ],
+  "erklaerung": "Verzugszinsen sind Zinsen, die man zahlen muss, wenn man eine fällige Geldschuld zu spät bezahlt."
  },
  {
   "begriff": "Veräußerer",

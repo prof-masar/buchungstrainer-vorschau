@@ -479,7 +479,7 @@
       ]),
       el("span", { class: "kz-vs", "aria-hidden": "true", text: "VS" }),
       el("div", { class: "kz-duell-seite rechts" }, [
-        el("div", {}, [el("p", { class: "kz-duell-name", text: g.name }), herzen(D.gegner, 5, "gegner"), el("span", { class: "kz-glaub", text: "Glaubwürdigkeit" })]),
+        el("div", {}, [el("p", { class: "kz-duell-name", text: g.name }), herzen(D.gegner, 5, "gegner")]),
         svgAus(g.svg, "kz-duell-bild")
       ])
     ]);
@@ -604,7 +604,7 @@
     }
 
     buehne.appendChild(el("h2", { class: "kz-ende-titel", text: sieg ? "Verhandlung gewonnen!" : "Diesmal hat die Gegenseite gewonnen." }));
-    buehne.appendChild(el("p", { text: sieg ? D.g.name + " hat keine Glaubwürdigkeit mehr. Deine Kanzlei hat stark argumentiert!" : "Dein letztes Herz ist weg. Lies die Begründungen nach und geh sofort in die nächste Runde." }));
+    buehne.appendChild(el("p", { text: sieg ? D.g.name + " hat keine Herzen mehr. Deine Kanzlei hat stark argumentiert!" : "Dein letztes Herz ist weg. Lies die Begründungen nach und geh sofort in die nächste Runde." }));
     buehne.appendChild(el("p", { class: "kz-xp-pille", text: D.richtig + " richtige " + (D.richtig === 1 ? "Antwort" : "Antworten") + " in " + D.frageNr + " Fragen · +" + xp + " XP" }));
 
     var knoepfe;
@@ -630,114 +630,323 @@
 
   /* ---------------- B. „Einspruch!“ – 6 Alltagsdokumente ---------------- */
   var DOKS = [
-    { id: "agb", titel: "Online-Shop AGB", kurz: "Elektronik-Shop: Gewährleistung einfach ausgeschlossen?",
-      auftrag: {
-        einfach: "Du hast im Onlineshop Kopfhörer bestellt. Tippe die verbotene Klausel an.",
-        fach: "Du hast als Verbraucher im Fernabsatz Kopfhörer bestellt. Markiere die rechtswidrige AGB-Klausel."
+    {
+      "id": "agb",
+      "titel": "Online-Shop AGB",
+      "kurz": "Elektronik-Shop: Bedingungen im Onlineshop prüfen",
+      "auftrag": {
+        "einfach": "Du hast im Onlineshop Kopfhörer bestellt. Tippe die problematische Klausel an.",
+        "fach": "Du hast als Verbraucher im Fernabsatz Kopfhörer bestellt. Markiere die rechtlich problematische Bestimmung."
       },
-      art: "dok", kopfzeile: "TechnikWelt Online-Shop · Allgemeine Geschäftsbedingungen",
-      teile: [
-        { t: "1. Geltungsbereich: Diese Bedingungen gelten für alle Bestellungen in unserem Onlineshop." },
-        { t: "2. Preise: Alle Preise sind in Euro angegeben und enthalten die gesetzliche Umsatzsteuer." },
-        { t: "3. Lieferung: Wir liefern innerhalb von 5 Werktagen innerhalb Österreichs." },
-        { t: "4. Gewährleistung: Gegenüber Verbraucherinnen und Verbrauchern ist jede Gewährleistung ausgeschlossen.", problem: true },
-        { t: "5. Zahlung: Du kannst an der Online-Kassa mit Karte oder per Überweisung zahlen." }
+      "art": "dok",
+      "kopfzeile": "TechnikWelt Online-Shop · Allgemeine Geschäftsbedingungen",
+      "teile": [
+        {
+          "t": {
+            "einfach": "1. Geltungsbereich: Diese Bedingungen gelten für alle Bestellungen in unserem Onlineshop.",
+            "fach": "1. Geltungsbereich: Diese Allgemeinen Geschäftsbedingungen gelten für sämtliche Vertragsabschlüsse über unseren Onlineshop."
+          }
+        },
+        {
+          "t": {
+            "einfach": "2. Preise: Alle Preise sind in Euro angegeben und enthalten die gesetzliche Umsatzsteuer.",
+            "fach": "2. Preise: Sämtliche Preise verstehen sich in Euro und enthalten die gesetzliche Umsatzsteuer."
+          }
+        },
+        {
+          "t": {
+            "einfach": "3. Lieferung: Wir liefern innerhalb von 5 Werktagen innerhalb Österreichs.",
+            "fach": "3. Lieferung: Die Lieferung erfolgt innerhalb von 5 Werktagen im Inland."
+          }
+        },
+        {
+          "t": {
+            "einfach": "4. Gewährleistung: Gegenüber Verbraucherinnen und Verbrauchern ist jede Gewährleistung ausgeschlossen.",
+            "fach": "4. Gewährleistung: Gegenüber Verbraucherinnen und Verbrauchern sind sämtliche Gewährleistungsansprüche ausgeschlossen."
+          },
+          "problem": true
+        },
+        {
+          "t": {
+            "einfach": "5. Zahlung: Du kannst an der Online-Kassa mit Karte oder per Überweisung zahlen.",
+            "fach": "5. Zahlung: Die Zahlung kann an der Online-Kassa mittels Karte oder durch Überweisung erfolgen."
+          }
+        }
       ],
-      ok: { einfach: "Diese Klausel gilt nicht.", fach: "Diese Gewährleistungsausschluss-Klausel ist unwirksam." },
-      erkl: {
-        einfach: "Ein Onlineshop darf deine Gewährleistung nicht einfach streichen (§ 3 VGG). Gehen die Kopfhörer kaputt, hast du Anspruch auf Reparatur oder Austausch (§ 10 VGG).",
-        fach: "Nach § 3 VGG sind die Gewährleistungsrechte von Verbrauchern zwingend und dürfen vor Kenntnis des Mangels weder ausgeschlossen noch eingeschränkt werden. Bei einem Mangel bestehen insbesondere Ansprüche auf Verbesserung oder Austausch (§ 10 VGG)."
-      } },
-    { id: "chat", titel: "WG- & Miet-Chatverlauf", kurz: "Mietrecht: Fristlose Räumung und Schlosstausch per Chat?",
-      auftrag: {
-        einfach: "Sara K. mietet ein Zimmer. Tippe die verbotene Nachricht des Vermieters an.",
-        fach: "Sara K. ist Mieterin eines Zimmers. Markiere die rechtswidrige Androhung des Vermieters."
+      "ok": {
+        "einfach": "Diese Klausel gilt nicht.",
+        "fach": "Diese Gewährleistungsausschluss-Klausel ist unwirksam."
       },
-      art: "chat", kopfzeile: "Chat · Vermieter Herr G.",
-      teile: [
-        { von: "Herr G.", t: "Hallo Sara, die Betriebskostenabrechnung schicke ich dir im Jänner." },
-        { von: "Sara K.", t: "Danke! Die Miete für diesen Monat habe ich gestern überwiesen." },
-        { von: "Herr G.", t: "Ist noch nicht am Konto. Wenn das Geld bis morgen früh nicht da ist, tausche ich das Schloss aus und behalte die Kaution.", problem: true },
-        { von: "Sara K.", t: "Ich schicke dir sofort die Überweisungsbestätigung." },
-        { von: "Herr G.", t: "Die Waschküche wird am Montag kurz gewartet." }
-      ],
-      ok: { einfach: "Der Vermieter darf das Schloss nicht selbst tauschen.", fach: "Ein eigenmächtiger Schlosstausch ist verbotene Eigenmacht." },
-      erkl: {
-        einfach: "Auch wenn eine Miete zu spät kommt, darf der Vermieter das Schloss nicht einfach selbst tauschen (§ 339 ABGB). Er muss den Weg über das Gericht gehen. Auch die Kaution darf er nicht einfach als Strafe behalten (§ 16b MRG).",
-        fach: "Eigenmächtiges Auswechseln des Wohnungsschlosses stellt eine unzulässige Besitzstörung dar (§ 339 ABGB). Der Vermieter muss eine Räumung gerichtlich durchsetzen. Zudem ist die Kaution zweckgebunden und darf nicht strafweise verfallen (§ 16b MRG)."
-      } },
-    { id: "arbeit", titel: "Arbeitsvertrag & Kündigung", kurz: "Arbeitsrecht: Darf der Vertrag den Urlaub streichen?",
-      auftrag: {
-        einfach: "Lukas H. beginnt als Angestellter. Tippe die verbotene Stelle im Vertrag an.",
-        fach: "Lukas H. tritt ein Angestelltenverhältnis an. Markiere die unzulässige Vertragsklausel."
+      "erkl": {
+        "einfach": "Ein Onlineshop darf deine Gewährleistung nicht einfach streichen (§ 3 VGG). Gehen die Kopfhörer kaputt, hast du Anspruch auf Reparatur oder Austausch (§ 10 VGG).",
+        "fach": "Nach § 3 VGG sind die Gewährleistungsrechte von Verbrauchern zwingend und dürfen vor Kenntnis des Mangels weder ausgeschlossen noch eingeschränkt werden. Bei einem Mangel bestehen insbesondere Ansprüche auf Verbesserung oder Austausch (§ 10 VGG)."
+      }
+    },
+    {
+      "id": "chat",
+      "titel": "WG- & Miet-Chatverlauf",
+      "kurz": "Mietrecht: Nachrichten zwischen Mieterin und Vermieter",
+      "auftrag": {
+        "einfach": "Sara K. mietet ein Zimmer. Tippe die problematische Nachricht an.",
+        "fach": "Sara K. ist Mieterin eines Zimmers. Markiere die rechtlich problematische Nachricht."
       },
-      art: "vertrag", kopfzeile: "Dienstvertrag · Café Sonnenblick GmbH",
-      teile: [
-        { t: "1. Beginn: Das Dienstverhältnis beginnt am 1. Jänner und gilt auf unbestimmte Zeit." },
-        { t: "2. Probezeit: Der erste Monat gilt als Probezeit." },
-        { t: "3. Urlaub: Im ersten Dienstjahr verzichtet der Dienstnehmer vollständig auf bezahlten Urlaub.", problem: true },
-        { t: "4. Gehalt: Das Monatsgehalt richtet sich nach dem geltenden Kollektivvertrag." },
-        { t: "5. Arbeitsort: Dienstort ist die Filiale in Wien." }
+      "art": "chat",
+      "kopfzeile": "Chat · Vermieter Herr G.",
+      "teile": [
+        {
+          "von": "Herr G.",
+          "t": {
+            "einfach": "Hallo Sara, die Betriebskostenabrechnung schicke ich dir im Jänner.",
+            "fach": "Sehr geehrte Frau K., die Betriebskostenabrechnung übermittle ich Ihnen im Jänner."
+          }
+        },
+        {
+          "von": "Sara K.",
+          "t": {
+            "einfach": "Danke! Die Miete für diesen Monat habe ich gestern überwiesen.",
+            "fach": "Danke. Den Mietzins für diesen Monat habe ich gestern überwiesen."
+          }
+        },
+        {
+          "von": "Herr G.",
+          "t": {
+            "einfach": "Ist noch nicht am Konto. Wenn das Geld bis morgen früh nicht da ist, tausche ich das Schloss aus und behalte die Kaution.",
+            "fach": "Der Betrag ist noch nicht eingelangt. Bei Zahlungsverzug bis morgen früh werde ich das Schloss austauschen und die Kaution einbehalten."
+          },
+          "problem": true
+        },
+        {
+          "von": "Sara K.",
+          "t": {
+            "einfach": "Ich schicke dir sofort die Überweisungsbestätigung.",
+            "fach": "Ich übermittle Ihnen unverzüglich die Überweisungsbestätigung."
+          }
+        },
+        {
+          "von": "Herr G.",
+          "t": {
+            "einfach": "Die Waschküche wird am Montag kurz gewartet.",
+            "fach": "Die Waschküche wird am Montag kurz gewartet."
+          }
+        }
       ],
-      ok: { einfach: "Auf bezahlten Urlaub kann man im Vertrag nicht verzichten.", fach: "Ein vertraglicher Verzicht auf den gesetzlichen Urlaubsanspruch ist unwirksam." },
-      erkl: {
-        einfach: "Alle Arbeitnehmerinnen und Arbeitnehmer haben Anspruch auf fünf Wochen bezahlten Urlaub im Jahr (§ 2 UrlG). Ein Arbeitsvertrag darf dieses Recht nicht streichen.",
-        fach: "Nach § 2 UrlG gebührt Arbeitnehmerinnen und Arbeitnehmern ein zwingender jährlicher Erholungsurlaub von fünf Wochen. Vertragliche Vereinbarungen zu Ungunsten des Arbeitnehmers sind unwirksam."
-      } },
-    { id: "mahnung", titel: "Mahnschreiben", kurz: "Exekution: Sofortige Pfändung ohne Gericht?",
-      auftrag: {
-        einfach: "Nina F. bekommt eine Mahnung. Tippe die verbotene Drohung an.",
-        fach: "Nina F. erhält ein Mahnschreiben. Markiere die rechtswidrige Ankündigung einer Zwangsvollstreckung."
+      "ok": {
+        "einfach": "Der Vermieter darf das Schloss nicht selbst tauschen.",
+        "fach": "Ein eigenmächtiger Schlosstausch ist verbotene Eigenmacht."
       },
-      art: "mahnung", kopfzeile: "Letzte Mahnung · SchnellInkasso e.U.",
-      teile: [
-        { t: "Betreff: Offene Rechnung Nr. 2026-418 über 59,00 €." },
-        { t: "Unsere Buchhaltung hat festgestellt, dass der offene Rechnungsbetrag noch nicht eingelangt ist." },
-        { t: "Bitte überweisen Sie den offenen Betrag binnen 10 Tagen auf das unten angeführte Konto." },
-        { t: "Sollten Sie nicht zahlen, pfänden wir am nächsten Werktag sofort Ihr Gehalt und Ihre Wohnung – ganz ohne Gericht.", problem: true },
-        { t: "Falls Sie bereits bezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos." }
-      ],
-      ok: { einfach: "Ohne Gericht darf niemand pfänden.", fach: "Eine Pfändung ohne gerichtlichen Exekutionstitel ist unzulässig." },
-      erkl: {
-        einfach: "Für eine Pfändung braucht man immer zuerst das Gericht – zum Beispiel ein Urteil oder einen Zahlungsbefehl (§ 1 EO). Ein Inkassobüro darf niemals selbst pfänden.",
-        fach: "Nach § 1 EO ist jede Zwangsvollstreckung nur aufgrund eines gerichtlichen Exekutionstitels zulässig. Private Gläubiger oder Inkassobüros dürfen keine eigenmächtige Pfändung vornehmen."
-      } },
-    { id: "abo", titel: "Fitness-Abo-Vertrag", kurz: "Abo-Falle: Automatische Verlängerung ohne Hinweis?",
-      auftrag: {
-        einfach: "Tim B. liest seinen Fitnessstudio-Vertrag. Tippe die problematische Klausel an.",
-        fach: "Tim B. prüft seinen Mitgliedschaftsvertrag. Markiere die unwirksame Verlängerungsklausel."
+      "erkl": {
+        "einfach": "Auch wenn eine Miete zu spät kommt, darf der Vermieter das Schloss nicht einfach selbst tauschen (§ 339 ABGB). Er muss den Weg über das Gericht gehen. Auch die Kaution darf er nicht einfach als Strafe behalten (§ 16b MRG).",
+        "fach": "Eigenmächtiges Auswechseln des Wohnungsschlosses stellt eine unzulässige Besitzstörung dar (§ 339 ABGB). Der Vermieter muss eine Räumung gerichtlich durchsetzen. Zudem ist die Kaution zweckgebunden und darf nicht strafweise verfallen (§ 16b MRG)."
+      }
+    },
+    {
+      "id": "arbeit",
+      "titel": "Arbeitsvertrag & Kündigung",
+      "kurz": "Arbeitsrecht: Dienstvertrag eines Angestellten prüfen",
+      "auftrag": {
+        "einfach": "Lukas H. beginnt als Angestellter. Tippe die problematische Stelle im Vertrag an.",
+        "fach": "Lukas H. tritt ein Angestelltenverhältnis an. Markiere die rechtlich problematische Bestimmung."
       },
-      art: "vertrag", kopfzeile: "FitPlus Studio · Mitgliedschaftsvertrag",
-      teile: [
-        { t: "1. Leistung: Die Mitgliedschaft umfasst die Nutzung aller Trainingsgeräte während der Öffnungszeiten." },
-        { t: "2. Monatsbeitrag: Der vereinbarte Beitrag wird jeweils am Monatsersten abgebucht." },
-        { t: "3. Erstbindung: Die Erstbindung beträgt 12 Monate ab Vertragsbeginn." },
-        { t: "4. Verlängerung: Kündigt das Mitglied nicht 3 Monate vorher, verlängert sich der Vertrag automatisch um weitere 12 Monate – ohne gesonderten Hinweis des Studios.", problem: true },
-        { t: "5. Hausordnung: In den Trainingsräumen sind saubere Hallenschuhe zu tragen." }
+      "art": "vertrag",
+      "kopfzeile": "Dienstvertrag · Café Sonnenblick GmbH",
+      "teile": [
+        {
+          "t": {
+            "einfach": "1. Beginn: Das Dienstverhältnis beginnt am 1. Jänner und gilt auf unbestimmte Zeit.",
+            "fach": "1. Beginn: Das Dienstverhältnis beginnt am 1. Jänner und wird auf unbestimmte Zeit abgeschlossen."
+          }
+        },
+        {
+          "t": {
+            "einfach": "2. Probezeit: Der erste Monat gilt als Probezeit.",
+            "fach": "2. Probezeit: Der erste Monat des Dienstverhältnisses gilt als Probezeit."
+          }
+        },
+        {
+          "t": {
+            "einfach": "3. Urlaub: Im ersten Dienstjahr verzichtet der Dienstnehmer vollständig auf bezahlten Urlaub.",
+            "fach": "3. Urlaub: Der Dienstnehmer verzichtet im ersten Dienstjahr zur Gänze auf den bezahlten Erholungsurlaub."
+          },
+          "problem": true
+        },
+        {
+          "t": {
+            "einfach": "4. Gehalt: Das Monatsgehalt richtet sich nach dem geltenden Kollektivvertrag.",
+            "fach": "4. Entgelt: Das monatliche Entgelt richtet sich nach dem anzuwendenden Kollektivvertrag."
+          }
+        },
+        {
+          "t": {
+            "einfach": "5. Arbeitsort: Dienstort ist die Filiale in Wien.",
+            "fach": "5. Dienstort: Als Dienstort wird die Filiale in Wien vereinbart."
+          }
+        }
       ],
-      ok: { einfach: "Eine automatische Verlängerung ohne rechtzeitigen Hinweis gilt nicht.", fach: "Eine stillschweigende Vertragsverlängerung ohne rechtzeitige Hinweispflicht ist unwirksam." },
-      erkl: {
-        einfach: "Das Studio muss dich rechtzeitig vor der Kündigungsfrist erinnern, dass sich der Vertrag sonst verlängert. Überraschende oder gröblich benachteiligende Klauseln im Kleingedruckten gelten nicht (§ 864a ABGB, § 879 ABGB).",
-        fach: "Verbraucherschutzrechtlich ist eine stillschweigende Verlängerung nur wirksam, wenn das Unternehmen zu Beginn der Kündigungsfrist gesondert darauf hinweist. Zudem sind überraschende und gröblich benachteiligende AGB-Klauseln nach § 864a ABGB und § 879 ABGB unwirksam."
-      } },
-    { id: "bescheid", titel: "Behördenbescheid", kurz: "Verwaltungsverfahren: Wirklich nur 3 Tage Beschwerdefrist?",
-      auftrag: {
-        einfach: "Jonas P. bekommt einen Strafbescheid. Tippe die falsche Stelle an.",
-        fach: "Jonas P. erhält einen behördlichen Strafbescheid. Markiere die fehlerhafte Rechtsmittelbelehrung."
+      "ok": {
+        "einfach": "Auf bezahlten Urlaub kann man im Vertrag nicht verzichten.",
+        "fach": "Ein vertraglicher Verzicht auf den gesetzlichen Urlaubsanspruch ist unwirksam."
       },
-      art: "bescheid", kopfzeile: "Bezirkshauptmannschaft · Strafbescheid",
-      teile: [
-        { t: "Spruch: Sie haben am 4. November um 22:40 Uhr ungebührlich störenden Lärm erregt. Geldstrafe: 70 €." },
-        { t: "Begründung: Der Sachverhalt wurde durch die Anzeige der Polizei festgestellt." },
-        { t: "Zahlung: Die Geldstrafe ist binnen zwei Wochen nach Rechtskraft einzuzahlen." },
-        { t: "Rechtsmittelbelehrung: Gegen diesen Bescheid können Sie binnen 3 Tagen Beschwerde an das Landesverwaltungsgericht erheben.", problem: true },
-        { t: "Die Beschwerde ist schriftlich bei der Bezirkshauptmannschaft einzubringen." }
+      "erkl": {
+        "einfach": "Alle Arbeitnehmerinnen und Arbeitnehmer haben Anspruch auf fünf Wochen bezahlten Urlaub im Jahr (§ 2 UrlG). Ein Arbeitsvertrag darf dieses Recht nicht streichen.",
+        "fach": "Nach § 2 UrlG gebührt Arbeitnehmerinnen und Arbeitnehmern ein zwingender jährlicher Erholungsurlaub von fünf Wochen. Vertragliche Vereinbarungen zu Ungunsten des Arbeitnehmers sind unwirksam."
+      }
+    },
+    {
+      "id": "mahnung",
+      "titel": "Mahnschreiben",
+      "kurz": "Mahnung: Schreiben eines Inkassobüros prüfen",
+      "auftrag": {
+        "einfach": "Nina F. bekommt eine Mahnung. Tippe die problematische Stelle an.",
+        "fach": "Nina F. erhält ein Mahnschreiben. Markiere die rechtlich problematische Stelle."
+      },
+      "art": "mahnung",
+      "kopfzeile": "Letzte Mahnung · SchnellInkasso e.U.",
+      "teile": [
+        {
+          "t": {
+            "einfach": "Betreff: Offene Rechnung Nr. 2026-418 über 59,00 €.",
+            "fach": "Betreff: Offene Forderung aus Rechnung Nr. 2026-418 über 59,00 €."
+          }
+        },
+        {
+          "t": {
+            "einfach": "Unsere Buchhaltung hat festgestellt, dass der offene Rechnungsbetrag noch nicht eingelangt ist.",
+            "fach": "Unsere Buchhaltung hat festgestellt, dass der offene Rechnungsbetrag bislang nicht eingelangt ist."
+          }
+        },
+        {
+          "t": {
+            "einfach": "Bitte überweisen Sie den offenen Betrag binnen 10 Tagen auf das unten angeführte Konto.",
+            "fach": "Wir fordern Sie auf, den offenen Betrag binnen 10 Tagen auf das unten angeführte Konto zu überweisen."
+          }
+        },
+        {
+          "t": {
+            "einfach": "Sollten Sie nicht zahlen, pfänden wir am nächsten Werktag sofort Ihr Gehalt und Ihre Wohnung – ganz ohne Gericht.",
+            "fach": "Bei Nichtzahlung werden wir am nächsten Werktag im Wege der exekutiven Eintreibung Ihr Gehalt und Ihre Wohnung pfänden, und zwar ohne gerichtlichen Titel."
+          },
+          "problem": true
+        },
+        {
+          "t": {
+            "einfach": "Falls Sie bereits bezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos.",
+            "fach": "Sollten Sie die Zahlung bereits geleistet haben, betrachten Sie dieses Schreiben bitte als gegenstandslos."
+          }
+        }
       ],
-      ok: { einfach: "Die Frist von 3 Tagen ist viel zu kurz und falsch.", fach: "Die angegebene Rechtsmittelfrist ist gesetzwidrig zu kurz." },
-      erkl: {
-        einfach: "Für eine Beschwerde gegen einen Bescheid hast du vier Wochen Zeit, nicht nur 3 Tage (§ 7 VwGVG). Eine falsche, zu kurze Angabe verkürzt deine echte Frist nicht.",
-        fach: "Nach § 7 VwGVG beträgt die Frist zur Erhebung einer Bescheidbeschwerde vier Wochen. Eine unrichtig zu kurz angegebene Rechtsmittelbelehrung verkürzt die gesetzliche Frist nicht."
-      } }
+      "ok": {
+        "einfach": "Ohne Gericht darf niemand pfänden.",
+        "fach": "Eine Pfändung ohne gerichtlichen Exekutionstitel ist unzulässig."
+      },
+      "erkl": {
+        "einfach": "Für eine Pfändung braucht man immer zuerst das Gericht – zum Beispiel ein Urteil oder einen Zahlungsbefehl (§ 1 EO). Ein Inkassobüro darf niemals selbst pfänden.",
+        "fach": "Nach § 1 EO ist jede Zwangsvollstreckung nur aufgrund eines gerichtlichen Exekutionstitels zulässig. Private Gläubiger oder Inkassobüros dürfen keine eigenmächtige Pfändung vornehmen."
+      }
+    },
+    {
+      "id": "abo",
+      "titel": "Fitness-Abo-Vertrag",
+      "kurz": "Fitnessstudio: Mitgliedschaftsvertrag prüfen",
+      "auftrag": {
+        "einfach": "Tim B. liest seinen Fitnessstudio-Vertrag. Tippe die problematische Klausel an.",
+        "fach": "Tim B. prüft seinen Mitgliedschaftsvertrag. Markiere die rechtlich unwirksame Bestimmung."
+      },
+      "art": "vertrag",
+      "kopfzeile": "FitPlus Studio · Mitgliedschaftsvertrag",
+      "teile": [
+        {
+          "t": {
+            "einfach": "1. Leistung: Die Mitgliedschaft umfasst die Nutzung aller Trainingsgeräte während der Öffnungszeiten.",
+            "fach": "1. Leistungsumfang: Die Mitgliedschaft berechtigt zur Nutzung sämtlicher Trainingsgeräte während der Öffnungszeiten."
+          }
+        },
+        {
+          "t": {
+            "einfach": "2. Monatsbeitrag: Der vereinbarte Beitrag wird jeweils am Monatsersten abgebucht.",
+            "fach": "2. Mitgliedsbeitrag: Der vereinbarte Beitrag wird jeweils am Monatsersten eingezogen."
+          }
+        },
+        {
+          "t": {
+            "einfach": "3. Erstbindung: Die Erstbindung beträgt 12 Monate ab Vertragsbeginn.",
+            "fach": "3. Mindestvertragsdauer: Die Erstbindung beträgt 12 Monate ab Vertragsbeginn."
+          }
+        },
+        {
+          "t": {
+            "einfach": "4. Verlängerung: Kündigt das Mitglied nicht 3 Monate vorher, verlängert sich der Vertrag automatisch um weitere 12 Monate – ohne gesonderten Hinweis des Studios.",
+            "fach": "4. Vertragsdauer: Unterbleibt die ordentliche Kündigung durch das Mitglied spätestens 3 Monate vor Ablauf, tritt eine stillschweigende Vertragsverlängerung um weitere 12 Monate ein. Eine Erklärungsfiktion gilt ohne gesonderten Hinweis des Studios."
+          },
+          "problem": true
+        },
+        {
+          "t": {
+            "einfach": "5. Hausordnung: In den Trainingsräumen sind saubere Hallenschuhe zu tragen.",
+            "fach": "5. Hausordnung: In den Trainingsräumen ist geeignetes, sauberes Schuhwerk zu tragen."
+          }
+        }
+      ],
+      "ok": {
+        "einfach": "Eine automatische Verlängerung ohne rechtzeitigen Hinweis gilt nicht.",
+        "fach": "Eine stillschweigende Vertragsverlängerung ohne Hinweispflicht im Vertrag ist unwirksam."
+      },
+      "erkl": {
+        "einfach": "Die Hinweispflicht muss schon im Vertrag stehen. Das Studio muss dich zu Beginn der Kündigungsfrist besonders deutlich darauf hinweisen, was passiert, wenn du nicht kündigst, und dir dafür eine angemessene Zeit zum Überlegen lassen (§ 6 Abs. 1 Z 2 KSchG).",
+        "fach": "Nach § 6 Abs. 1 Z 2 KSchG muss die Hinweispflicht bereits im Vertrag verankert sein. Der Unternehmer hat die Verbraucherin oder den Verbraucher zu Beginn der Kündigungsfrist besonders deutlich auf die Folgen des Nicht-Kündigens hinzuweisen, und zwar unter Einräumung einer angemessenen Erklärungsfrist."
+      }
+    },
+    {
+      "id": "bescheid",
+      "titel": "Behördenbescheid",
+      "kurz": "Verwaltungsverfahren: Strafbescheid prüfen",
+      "auftrag": {
+        "einfach": "Jonas P. bekommt einen Strafbescheid. Tippe die problematische Stelle an.",
+        "fach": "Jonas P. erhält einen behördlichen Strafbescheid. Markiere die rechtlich problematische Stelle."
+      },
+      "art": "bescheid",
+      "kopfzeile": "Bezirkshauptmannschaft · Strafbescheid",
+      "teile": [
+        {
+          "t": {
+            "einfach": "Spruch: Sie haben am 4. November um 22:40 Uhr ungebührlich störenden Lärm erregt. Geldstrafe: 70 €.",
+            "fach": "Spruch: Sie haben am 4. November um 22:40 Uhr ungebührlicherweise störenden Lärm erregt. Es wird eine Geldstrafe von 70 € verhängt."
+          }
+        },
+        {
+          "t": {
+            "einfach": "Begründung: Der Sachverhalt wurde durch die Anzeige der Polizei festgestellt.",
+            "fach": "Begründung: Der maßgebliche Sachverhalt wurde aufgrund der Anzeige der Polizei als erwiesen festgestellt."
+          }
+        },
+        {
+          "t": {
+            "einfach": "Zahlung: Die Geldstrafe ist binnen zwei Wochen nach Rechtskraft einzuzahlen.",
+            "fach": "Zahlung: Die Geldstrafe ist binnen zwei Wochen nach Eintritt der Rechtskraft zu entrichten."
+          }
+        },
+        {
+          "t": {
+            "einfach": "Rechtsmittelbelehrung: Gegen diesen Bescheid können Sie binnen 3 Tagen Beschwerde an das Landesverwaltungsgericht erheben.",
+            "fach": "Rechtsmittelbelehrung: Gegen diesen Bescheid kann binnen einer Frist von 3 Tagen Beschwerde an das Landesverwaltungsgericht erhoben werden."
+          },
+          "problem": true
+        },
+        {
+          "t": {
+            "einfach": "Die Beschwerde ist schriftlich bei der Bezirkshauptmannschaft einzubringen.",
+            "fach": "Die Beschwerde ist schriftlich bei der Bezirkshauptmannschaft einzubringen."
+          }
+        }
+      ],
+      "ok": {
+        "einfach": "Die Frist von 3 Tagen ist viel zu kurz und falsch.",
+        "fach": "Die angegebene Rechtsmittelfrist ist gesetzwidrig zu kurz."
+      },
+      "erkl": {
+        "einfach": "Für eine Beschwerde gegen einen Bescheid hast du vier Wochen Zeit, nicht nur 3 Tage (§ 7 VwGVG). Eine falsche, zu kurze Angabe verkürzt deine echte Frist nicht.",
+        "fach": "Nach § 7 VwGVG beträgt die Frist zur Erhebung einer Bescheidbeschwerde vier Wochen. Eine unrichtig zu kurz angegebene Rechtsmittelbelehrung verkürzt die gesetzliche Frist nicht."
+      }
+    }
   ];
 
   var E = null;
@@ -775,7 +984,7 @@
     d.teile.forEach(function (teil, k) {
       var inhalt = [];
       if (teil.von) inhalt.push(el("span", { class: "kz-chat-von", text: teil.von }));
-      inhalt.push(el("span", { class: "kz-teil-text", text: teil.t }));
+      inhalt.push(rich(el("span", { class: "kz-teil-text" }), teil.t));
       var btn = el("button", { class: "kz-teil" + (teil.von === "Sara K." ? " ich" : "") + (E.geloest && teil.problem ? " treffer" : ""), type: "button", "data-teil": k, "data-problem": teil.problem ? "1" : "0",
         onclick: function (ev) { einspruchPruefen(teil, ev.currentTarget); } }, inhalt);
       if (E.geloest) btn.disabled = true;
@@ -785,10 +994,8 @@
     var fb = el("div", { class: "kz-feedback kz-einspruch-fb", id: "kz-feedback", "aria-live": "polite" });
     if (E.geloest) {
       einspruchFeedbackFuellen(fb, d, false);
-    } else {
-      fb.appendChild(el("p", { class: "muted", text: "Tippe die verdächtige Stelle im Dokument an." }));
+      wrap.appendChild(fb);
     }
-    wrap.appendChild(fb);
     app.appendChild(wrap);
     app.appendChild(fuss());
   }
