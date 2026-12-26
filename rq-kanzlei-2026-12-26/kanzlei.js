@@ -117,7 +117,7 @@
     app.className = "app view-wide kz-view" + (cls ? " " + cls : "");
   }
   function kopf(titel, zurueckFn, zurueckText) {
-    return el("div", { class: "kz-kopf" }, [
+    return el("header", { class: "kz-kopf" }, [
       el("button", { class: "btn ghost kz-zurueck", type: "button", text: zurueckText || "← Startseite", onclick: zurueckFn || zurStart }),
       el("h1", { class: "kz-titel", text: titel })
     ]);
@@ -235,7 +235,7 @@
     function markeWeg() {
       Array.prototype.forEach.call(document.querySelectorAll(".kz-tour-ziel"), function (n) { n.classList.remove("kz-tour-ziel"); });
     }
-    var ov = el("div", { class: "kz-tour-wrap", id: "kz-tour-overlay", role: "dialog", "aria-modal": "false", "aria-labelledby": "kz-tour-h" });
+    var ov = el("div", { class: "kz-tour-wrap", id: "kz-tour-overlay", role: "dialog", "aria-modal": "true", "aria-labelledby": "kz-tour-h" });
     var box = el("div", { class: "kz-tour-box" });
     ov.appendChild(box);
     document.body.appendChild(ov);
@@ -288,7 +288,7 @@
     if (aufstiegHinweis) {
       var msg = aufstiegHinweis;
       aufstiegHinweis = null;
-      box.appendChild(el("div", { class: "kz-aufstieg", role: "status" }, [
+      box.appendChild(el("div", { class: "kz-aufstieg", role: "status", "aria-live": "polite" }, [
         el("span", { text: "🎉 " + msg })
       ]));
     }
