@@ -362,3 +362,25 @@ html.kz-ruhig .kz-hb-splitter, html.kz-ruhig .kz-kreis-sterne {
   .kz-feedback.ok, .kz-feedback.nok { padding: 8px 10px; }
   .kz-beweis { padding: 7px 10px; margin-bottom: 8px; font-size: .95rem; }
 }
+
+
+/* iPhone Safe-Area & ruhiges Mitscrollen der Duell-Leiste (nie hinter iOS-Statusleiste) */
+.app, .kz-view { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+.kz-duell { position: static; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+
+/* Sprachstufen-Umschalter (Einfache Sprache | Fachsprache) */
+.rq-sprache-gruppe {
+  display: inline-flex; flex-wrap: nowrap; align-items: stretch; max-width: 100%;
+  border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card);
+}
+.rq-sprache-btn {
+  min-height: 44px; padding: 6px 11px; border: 0; background: transparent; color: var(--ink);
+  font: 600 .86rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  cursor: pointer; white-space: nowrap;
+}
+.rq-sprache-btn + .rq-sprache-btn { border-left: 1px solid var(--line); }
+.rq-sprache-btn.aktiv { background: var(--accent); color: #fff; }
+.rq-play-sprache { margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 420px) {
+  .rq-sprache-btn { padding: 6px 9px; font-size: .82rem; }
+}

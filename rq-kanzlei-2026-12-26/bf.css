@@ -86,3 +86,7 @@ html.bf-kontrast :focus-visible{outline:4px solid #000!important;outline-offset:
 /* ---------- weniger Bewegung ---------- */
 html.bf-ruhig *,html.bf-ruhig *::before,html.bf-ruhig *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 html.bf-ruhig .kz-funken{display:none!important}
+
+html.bf-kontrast .rq-sprache-gruppe{border:2px solid #000!important;background:#fff!important}
+html.bf-kontrast .rq-sprache-btn{color:#000!important;background:#fff!important}
+html.bf-kontrast .rq-sprache-btn.aktiv{background:#0b3a8f!important;color:#fff!important}

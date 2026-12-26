@@ -98,6 +98,23 @@
     (kinder || []).forEach(function (c) { if (c) n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
     return n;
   }
+  function sp(v) {
+    return (window.RQSprache && typeof window.RQSprache.waehle === "function") ? window.RQSprache.waehle(v) : (v && typeof v === "object" ? (v.einfach || v.fach || "") : String(v == null ? "" : v));
+  }
+  function spFall(kennung, nr, feld, orig, optIdx) {
+    return (window.RQSprache && typeof window.RQSprache.fallText === "function") ? window.RQSprache.fallText(kennung, (nr || 1) - 1, feld, orig, optIdx) : orig;
+  }
+  function rich(node, text, opts) {
+    var s = sp(text);
+    if (window.RQRich && typeof window.RQRich.set === "function") {
+      return window.RQRich.set(node, s, Object.assign({ frei: true }, opts || {}));
+    }
+    node.textContent = s;
+    return node;
+  }
+  function spracheSchalter() {
+    return (window.RQSprache && typeof window.RQSprache.umschalter === "function") ? window.RQSprache.umschalter() : null;
+  }
   function svgAus(markup, cls) {
     var w = document.createElement("div");
     w.innerHTML = markup;
@@ -119,7 +136,8 @@
   function kopf(titel, zurueckFn, zurueckText) {
     return el("header", { class: "kz-kopf" }, [
       el("button", { class: "btn ghost kz-zurueck", type: "button", text: zurueckText || "← Startseite", onclick: zurueckFn || zurStart }),
-      el("h1", { class: "kz-titel", text: titel })
+      el("h1", { class: "kz-titel", text: titel }),
+      spracheSchalter()
     ]);
   }
   function fuss() {
@@ -142,31 +160,42 @@
   ];
   function avatarVon(id) { for (var i = 0; i < AVATARE.length; i++) if (AVATARE[i].id === id) return AVATARE[i]; return AVATARE[0]; }
 
+  /* 7 Gegenseiten – strikt 1:1 den 7 Bereichen aus gliederung.js zugeordnet */
   var GEGNER = [
-    { id: "kobold", name: "Kleingedruckt-Kobold", bereich: "Vertrags- & Konsumentenrecht", themen: [6, 7],
-      spruch: "Im Kleingedruckten schließe ich einfach alles aus. Merkst du’s?",
-      svg: '<svg viewBox="0 0 64 64"><path d="M10 26 4 14l16 6zM54 26l6-12-16 6z" fill="#5a3fa0"/><circle cx="32" cy="34" r="20" fill="#7d5fc4"/><path d="M20 12l6-8 4 8zM44 12l-6-8-4 8z" fill="#5a3fa0"/><circle cx="25" cy="32" r="5" fill="#fff"/><circle cx="39" cy="32" r="5" fill="#fff"/><circle cx="26" cy="32" r="2.4" fill="#1f2430"/><circle cx="38" cy="32" r="2.4" fill="#1f2430"/><path d="M24 43c5 3 11 3 16 0" stroke="#1f2430" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="40" y="44" width="18" height="14" rx="2" fill="#fff" stroke="#c9c2b4"/><path d="M43 48h12M43 51h12M43 54h8" stroke="#8a8f99" stroke-width="1.2"/></svg>' },
-    { id: "fuchs", name: "Fristen-Fuchs", bereich: "Öffentliches Recht & Verfahren", themen: [1, 2, 9, 10, 13],
-      spruch: "Zu spät! Jede Frist ist bei mir schon abgelaufen – oder doch nicht?",
+    { id: "fuchs", bereichIdx: 0, name: "Fristen-Fuchs", fallbackBereich: "Recht und Staat",
+      spruch: "Frist verpasst? Gesetz nicht gelesen? Das zählt nicht!",
       svg: '<svg viewBox="0 0 64 64"><path d="M10 12l14 10H10zM54 12 40 22h14z" fill="#b8561a"/><path d="M10 20c0-4 8-6 22-6s22 2 22 6c0 14-8 30-22 34C18 50 10 34 10 20z" fill="#e0762b"/><path d="M16 34c4 8 10 14 16 16 6-2 12-8 16-16-4 4-10 6-16 6s-12-2-16-6z" fill="#fff4ea"/><circle cx="23" cy="29" r="2.8" fill="#1f2430"/><circle cx="41" cy="29" r="2.8" fill="#1f2430"/><ellipse cx="32" cy="40" rx="3" ry="2.2" fill="#1f2430"/><circle cx="49" cy="48" r="11" fill="#fff" stroke="#3b5bb5" stroke-width="2.5"/><path d="M49 42v6l4 3" stroke="#3b5bb5" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>' },
-    { id: "anwalt", name: "Ausreden-Anwalt", bereich: "Arbeits- & Sozialrecht", themen: [11, 12, 13],
-      spruch: "Für unbezahlte Überstunden habe ich immer eine Ausrede parat!",
-      svg: '<svg viewBox="0 0 64 64"><path d="M14 60c0-12 8-18 18-18s18 6 18 18z" fill="#2f3a4a"/><path d="M28 44h8l-4 14z" fill="#d23b3b"/><circle cx="32" cy="28" r="15" fill="#f1c9a5"/><path d="M17 26c0-12 7-16 15-16s15 4 15 16c-4-4-9-6-15-6s-11 2-15 6z" fill="#4a3a2a"/><circle cx="26" cy="28" r="2.4" fill="#1f2430"/><circle cx="38" cy="28" r="2.4" fill="#1f2430"/><path d="M27 36c3-2 7-2 10 0" stroke="#1f2430" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="20" y="24" width="10" height="7" rx="2" fill="none" stroke="#1f2430" stroke-width="1.6"/><rect x="34" y="24" width="10" height="7" rx="2" fill="none" stroke="#1f2430" stroke-width="1.6"/><path d="M30 27h4" stroke="#1f2430" stroke-width="1.6"/></svg>' },
-    { id: "vampir", name: "Vertrags-Vampir", bereich: "Wohnen & Mietrecht", themen: [6, 7], stichwort: /miet|wohnung|kaution|vermieter|makler|befrist|dach|betriebskosten|grundbuch|besitz/i,
-      spruch: "Kaution behalten, Schloss tauschen – ein Biss in den Mietvertrag!",
+    { id: "sphinx", bereichIdx: 1, name: "Justitia-Sphinx", fallbackBereich: "Person, Familie, Erbe",
+      spruch: "Geschäftsfähig, verheiratet oder erbberechtigt? Beweis es mir!",
+      svg: '<svg viewBox="0 0 64 64"><path d="M14 54 18 22h28l4 32z" fill="#c58a12"/><path d="M18 22h28l2 8H16zM15 36h34l1 6H14z" fill="#2f4f7f"/><circle cx="32" cy="28" r="13" fill="#f3d6a4"/><path d="M24 14h16l-8-8z" fill="#c58a12"/><circle cx="27" cy="27" r="2.2" fill="#1f2430"/><circle cx="37" cy="27" r="2.2" fill="#1f2430"/><path d="M28 34c2.5 1.5 5.5 1.5 8 0" stroke="#1f2430" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>' },
+    { id: "kobold", bereichIdx: 2, name: "Kleingedruckt-Kobold", fallbackBereich: "Eigentum und Verträge",
+      spruch: "Steht alles im Kleingedruckten – unterschrieben ist unterschrieben!",
+      svg: '<svg viewBox="0 0 64 64"><path d="M10 26 4 14l16 6zM54 26l6-12-16 6z" fill="#5a3fa0"/><circle cx="32" cy="34" r="20" fill="#7d5fc4"/><path d="M20 12l6-8 4 8zM44 12l-6-8-4 8z" fill="#5a3fa0"/><circle cx="25" cy="32" r="5" fill="#fff"/><circle cx="39" cy="32" r="5" fill="#fff"/><circle cx="26" cy="32" r="2.4" fill="#1f2430"/><circle cx="38" cy="32" r="2.4" fill="#1f2430"/><path d="M24 43c5 3 11 3 16 0" stroke="#1f2430" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="40" y="44" width="18" height="14" rx="2" fill="#fff" stroke="#c9c2b4"/><path d="M43 48h12M43 51h12M43 54h8" stroke="#8a8f99" stroke-width="1.2"/></svg>' },
+    { id: "vampir", bereichIdx: 3, name: "Vertrags-Vampir", fallbackBereich: "Verfahren und Schulden",
+      spruch: "Schulden sind Schulden – ich pfände sofort, ohne Umweg!",
       svg: '<svg viewBox="0 0 64 64"><path d="M8 58 14 26l18 12 18-12 6 32z" fill="#2b2038"/><path d="M14 26l8 16h20l8-16-18 10z" fill="#8b2036"/><circle cx="32" cy="29" r="15" fill="#efe9f4"/><path d="M17 25c2-11 10-15 15-15s13 4 15 15l-8-4-7 6-7-6z" fill="#20192b"/><circle cx="26" cy="28" r="2.6" fill="#1f2430"/><circle cx="38" cy="28" r="2.6" fill="#1f2430"/><path d="M26 36h12" stroke="#1f2430" stroke-width="2"/><path d="M28 36l2 5 2-5M34 36l2 5 2-5" fill="#fff"/></svg>' },
-    { id: "drache", name: "Paragrafen-Drache", bereich: "Straf- & Jugendrecht", themen: [8],
-      spruch: "Ich speie harte Strafen – kennst du das Strafrecht wirklich genau?",
+    { id: "anwalt", bereichIdx: 4, name: "Ausreden-Anwalt", fallbackBereich: "Arbeit und Soziales",
+      spruch: "Überstunden im Ferialjob? Das machen bei uns alle freiwillig.",
+      svg: '<svg viewBox="0 0 64 64"><path d="M14 60c0-12 8-18 18-18s18 6 18 18z" fill="#2f3a4a"/><path d="M28 44h8l-4 14z" fill="#d23b3b"/><circle cx="32" cy="28" r="15" fill="#f1c9a5"/><path d="M17 26c0-12 7-16 15-16s15 4 15 16c-4-4-9-6-15-6s-11 2-15 6z" fill="#4a3a2a"/><circle cx="26" cy="28" r="2.4" fill="#1f2430"/><circle cx="38" cy="28" r="2.4" fill="#1f2430"/><path d="M27 36c3-2 7-2 10 0" stroke="#1f2430" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="20" y="24" width="10" height="7" rx="2" fill="none" stroke="#1f2430" stroke-width="1.6"/><rect x="34" y="24" width="10" height="7" rx="2" fill="none" stroke="#1f2430" stroke-width="1.6"/><path d="M30 27h4" stroke="#1f2430" stroke-width="1.6"/></svg>' },
+    { id: "drache", bereichIdx: 5, name: "Paragrafen-Drache", fallbackBereich: "Strafrecht",
+      spruch: "Das war doch nur ein Spaß – dafür gibt es keine Strafe!",
       svg: '<svg viewBox="0 0 64 64"><path d="M16 14 10 4l12 6zM48 14l6-10-12 6z" fill="#c58a12"/><circle cx="32" cy="34" r="20" fill="#2d7a57"/><ellipse cx="32" cy="40" rx="13" ry="10" fill="#a8dec0"/><circle cx="24" cy="29" r="4.5" fill="#fff3c4"/><circle cx="40" cy="29" r="4.5" fill="#fff3c4"/><ellipse cx="24" cy="29" rx="1.6" ry="3.4" fill="#1f2430"/><ellipse cx="40" cy="29" rx="1.6" ry="3.4" fill="#1f2430"/><circle cx="28" cy="38" r="1.8" fill="#1f4d37"/><circle cx="36" cy="38" r="1.8" fill="#1f4d37"/><path d="M23 44c5 3 13 3 18 0" stroke="#1f4d37" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' },
-    { id: "krake", name: "Klick-Krake", bereich: "Recht im Internet", themen: [14],
-      spruch: "Acht Arme, null Impressum und alle Cookies an! Stoppst du mich?",
-      svg: '<svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="18" fill="#3a6ea5"/><path d="M14 38c-4 8-2 16 4 18M22 41c-2 9 0 16 4 18M32 42v17M42 41c2 9 0 16-4 18M50 38c4 8 2 16-4 18" stroke="#3a6ea5" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="25" cy="26" r="5" fill="#fff"/><circle cx="39" cy="26" r="5" fill="#fff"/><circle cx="26" cy="26" r="2.4" fill="#1f2430"/><circle cx="38" cy="26" r="2.4" fill="#1f2430"/><path d="M27 34c3 2 7 2 10 0" stroke="#1f2430" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' },
-    { id: "sphinx", name: "Justitia-Sphinx", bereich: "Gemischte Endverhandlung · alle Bereiche", themen: null,
-      spruch: "Alle Rechtsgebiete auf einmal. Besteht deine Kanzlei die Prüfung?",
-      svg: '<svg viewBox="0 0 64 64"><path d="M14 54 18 22h28l4 32z" fill="#c58a12"/><path d="M18 22h28l2 8H16zM15 36h34l1 6H14z" fill="#2f4f7f"/><circle cx="32" cy="28" r="13" fill="#f3d6a4"/><path d="M24 14h16l-8-8z" fill="#c58a12"/><circle cx="27" cy="27" r="2.2" fill="#1f2430"/><circle cx="37" cy="27" r="2.2" fill="#1f2430"/><path d="M28 34c2.5 1.5 5.5 1.5 8 0" stroke="#1f2430" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>' }
+    { id: "krake", bereichIdx: 6, name: "Klick-Krake", fallbackBereich: "Recht im Internet",
+      spruch: "Im Internet gefunden, also darf ich es einfach posten!",
+      svg: '<svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="18" fill="#3a6ea5"/><path d="M14 38c-4 8-2 16 4 18M22 41c-2 9 0 16 4 18M32 42v17M42 41c2 9 0 16-4 18M50 38c4 8 2 16-4 18" stroke="#3a6ea5" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="25" cy="26" r="5" fill="#fff"/><circle cx="39" cy="26" r="5" fill="#fff"/><circle cx="26" cy="26" r="2.4" fill="#1f2430"/><circle cx="38" cy="26" r="2.4" fill="#1f2430"/><path d="M27 34c3 2 7 2 10 0" stroke="#1f2430" stroke-width="2" fill="none" stroke-linecap="round"/></svg>' }
   ];
+  function bereichVonGegner(g) {
+    var gl = window.RQ_GLIEDERUNG && Array.isArray(window.RQ_GLIEDERUNG.bereiche) ? window.RQ_GLIEDERUNG.bereiche : [];
+    var b = gl[g.bereichIdx];
+    if (!b) return { name: g.fallbackBereich || "", zeile: "", faelle: {} };
+    var set = {};
+    (b.themen || []).forEach(function (th) {
+      (th.faelle || []).forEach(function (k) { set[String(k)] = true; });
+    });
+    return { name: b.name, zeile: b.zeile || "", faelle: set };
+  }
   function gegnerVon(id) { for (var i = 0; i < GEGNER.length; i++) if (GEGNER[i].id === id) return GEGNER[i]; return GEGNER[0]; }
-  var DEZERNAT_GEGNER = ["fuchs", "sphinx", "kobold", "fuchs", "anwalt", "drache", "krake"];
+  var DEZERNAT_GEGNER = ["fuchs", "sphinx", "kobold", "vampir", "anwalt", "drache", "krake"];
 
   function herzen(n, max, cls) {
     var box = el("span", { class: "kz-herzen " + (cls || ""), role: "img", "aria-label": n + " von " + max + " Herzen" });
@@ -276,6 +305,7 @@
     var top = app.querySelector("header.top");
     if (top && !top.querySelector(".kz-kopf-werkzeuge")) {
       var tools = el("div", { class: "kz-kopf-werkzeuge" }, [
+        spracheSchalter(),
         el("button", { class: "kz-tour-pille", type: "button", text: "So geht’s", onclick: starteTour }),
         el("a", { class: "kz-lehrer-link", href: "lehrerversion.html", text: "Lehrkraft / Beamer" })
       ]);
@@ -378,55 +408,58 @@
     ]);
   }
 
-  /* ---------------- A. Gerichtsverhandlung (7 Gegner) ---------------- */
+  /* ---------------- A. Gerichtsverhandlung (7 Gegner, 1:1 pro Bereich) ---------------- */
   function fragenPool(g) {
     var alle = Array.isArray(window.KURZFAELLE) ? window.KURZFAELLE : [];
-    var pool = [];
-    function sammeln(mitStichwort) {
-      var res = [];
-      alle.forEach(function (f) {
-        if (!f || f.typ !== "kurzfall" || !Array.isArray(f.schritte)) return;
-        if (g.themen && g.themen.indexOf(f.thema_nr) < 0) return;
-        if (mitStichwort && g.stichwort && !g.stichwort.test((f.titel || "") + " " + (f.einleitung || ""))) return;
-        f.schritte.forEach(function (st, i) {
-          if (!st || !Array.isArray(st.optionen) || !st.optionen.some(function (o) { return o.richtig; })) return;
-          res.push({ titel: f.titel, kennung: f.kennung, nr: i + 1, gesamt: f.schritte.length,
-            lage: i === 0 ? (f.einleitung || "") : (st.zusatz || ""), frage: st.text || "", optionen: st.optionen });
+    var bi = bereichVonGegner(g);
+    var res = [];
+    alle.forEach(function (f) {
+      if (!f || f.typ !== "kurzfall" || !Array.isArray(f.schritte)) return;
+      if (!bi.faelle[String(f.kennung)]) return;
+      f.schritte.forEach(function (st, i) {
+        if (!st || !Array.isArray(st.optionen) || !st.optionen.some(function (o) { return o.richtig; })) return;
+        res.push({
+          titel: f.titel, kennung: f.kennung, bereich: bi.name, nr: i + 1, gesamt: f.schritte.length,
+          lage: i === 0 ? (f.einleitung || "") : (st.zusatz || ""),
+          frage: st.text || "",
+          optionen: st.optionen.map(function (o, oi) { return { text: o.text, richtig: !!o.richtig, feedback: o.feedback || "", origIdx: oi }; })
         });
       });
-      return res;
-    }
-    pool = sammeln(true);
-    if (pool.length < 10 && g.stichwort) pool = sammeln(false);
-    return pool;
+    });
+    return res;
   }
 
   function renderDuellWahl() {
     ansichtStarten();
+    aktivModus = "duell-wahl";
     var s = laden(), av = avatarVon(s.avatar);
     app.appendChild(kopf("Gerichtsverhandlung"));
-    app.appendChild(el("p", { class: "kz-lead", text: "Wähle deine Gegenseite aus 7 Rechts-Gegnern. Du hast 4 Herzen, die Gegenseite hat 5. Jede richtige Antwort kostet die Gegenseite 1 Herz, jeder Fehler kostet dich 1 Herz. Das Duell läuft bis zur Entscheidung." }));
+    app.appendChild(el("p", { class: "kz-lead", text: "Jede der 7 Gegenseiten vertritt genau einen Rechtsbereich. Du hast 4 Herzen, die Gegenseite hat 5. Das Duell läuft bis zur Entscheidung." }));
     var grid = el("div", { class: "kz-gegner-grid" });
     GEGNER.forEach(function (g) {
       var gew = (s.siege && s.siege[g.id]) || 0;
-      grid.appendChild(el("button", { class: "kz-gegner", type: "button", "data-gegner": g.id, onclick: function () { duellStart(g.id); oben(); } }, [
+      var bi = bereichVonGegner(g);
+      grid.appendChild(el("button", { class: "kz-gegner", type: "button", "data-gegner": g.id, "data-bereich": bi.name, onclick: function () { duellStart(g.id); oben(); } }, [
         svgAus(g.svg, "kz-gegner-bild"),
         el("span", { class: "kz-gegner-name", text: g.name }),
-        el("span", { class: "kz-gegner-bereich", text: g.bereich }),
+        el("span", { class: "kz-gegner-bereich", text: bi.name + (bi.zeile ? " · " + bi.zeile : "") }),
         el("span", { class: "kz-gegner-spruch", text: "„" + g.spruch + "“" }),
         el("span", { class: "kz-gegner-los", text: gew ? "✓ " + gew + "× besiegt · Nochmal" : "Verhandlung beginnen" })
       ]));
     });
     app.appendChild(grid);
-    app.appendChild(el("p", { class: "muted small", text: "Du trittst an als " + av.name + ". Die Fragen stammen aus den echten Recht-Quest-Kurzfällen." }));
+    app.appendChild(el("p", { class: "muted small", text: "Du trittst an als " + av.name + ". Alle Fragen stammen ausschließlich aus dem jeweiligen Rechtsbereich." }));
     app.appendChild(fuss());
   }
 
   var D = null;
   function duellStart(gid) {
     var g = gegnerVon(gid);
-    D = { g: g, pool: mischen(fragenPool(g)), pos: 0, spieler: 4, gegner: 5, frageNr: 0, richtig: 0, beantwortet: false };
+    var bi = bereichVonGegner(g);
+    D = { g: g, bereich: bi.name, pool: mischen(fragenPool(g)), pos: 0, spieler: 4, gegner: 5, frageNr: 0, richtig: 0, beantwortet: false, gewaehlt: null, gemischtOpts: null };
     if (!D.pool.length) { renderDuellWahl(); return; }
+    D.frageNr = 1;
+    D.gemischtOpts = mischen(duellFrage().optionen);
     renderDuell();
   }
   function duellFrage() {
@@ -435,7 +468,7 @@
   }
   function duellLeiste() {
     var s = laden(), av = avatarVon(s.avatar), g = D.g;
-    return el("div", { class: "kz-duell" + (D.treffer === "gegner" ? " treffer-gegner" : "") + (D.treffer === "spieler" ? " treffer-spieler" : ""), "data-frage": D.frageNr }, [
+    return el("div", { class: "kz-duell" + (D.treffer === "gegner" ? " treffer-gegner" : "") + (D.treffer === "spieler" ? " treffer-spieler" : ""), "data-frage": D.frageNr, role: "status", "aria-live": "polite" }, [
       el("div", { class: "kz-duell-seite" }, [
         svgAus(av.svg, "kz-duell-bild"),
         el("div", {}, [el("p", { class: "kz-duell-name", text: av.name }), herzen(D.spieler, 4, "spieler")])
@@ -449,26 +482,55 @@
   }
   function renderDuell() {
     ansichtStarten("kz-duell-view");
-    D.frageNr++;
-    D.beantwortet = false;
+    aktivModus = "duell";
     var f = duellFrage();
-    app.appendChild(kopf("Gerichtsverhandlung", renderDuellWahl, "← Gegenseite wählen"));
+    if (!D.gemischtOpts) D.gemischtOpts = mischen(f.optionen);
+    app.appendChild(kopf(D.g.name + " · " + D.bereich, renderDuellWahl, "← Gegenseite wählen"));
     app.appendChild(duellLeiste());
     var karte = el("section", { class: "kz-karte" });
-    karte.appendChild(el("p", { class: "kz-fallzeile", text: "Fall " + f.kennung + " · " + f.titel + (f.gesamt > 1 ? " · Teil " + f.nr : "") + " · Frage " + D.frageNr }));
-    if (f.lage) karte.appendChild(el("p", { class: "kz-lage", text: f.lage }));
-    karte.appendChild(el("p", { class: "kz-frage" }, [el("b", { text: f.frage })]));
+    karte.appendChild(el("p", { class: "kz-fallzeile", "data-kennung": f.kennung, text: "Fall " + f.kennung + " · " + f.titel + (f.gesamt > 1 ? " · Teil " + f.nr : "") + " · Frage " + D.frageNr }));
+    var lageText = spFall(f.kennung, f.nr, f.nr === 1 ? "einleitung" : "zusatz", f.lage);
+    if (lageText) karte.appendChild(rich(el("p", { class: "kz-lage" }), lageText));
+    var frageP = el("p", { class: "kz-frage" });
+    var frageB = el("b");
+    rich(frageB, spFall(f.kennung, f.nr, "text", f.frage));
+    frageP.appendChild(frageB);
+    karte.appendChild(frageP);
     var opts = el("div", { class: "kz-opts", role: "group", "aria-label": "Antworten" });
-    mischen(f.optionen).forEach(function (o) {
-      opts.appendChild(el("button", { class: "opt kz-opt", type: "button", "data-richtig": o.richtig ? "1" : "0", text: o.text, onclick: function (ev) { duellAntwort(o, ev.currentTarget, opts); } }));
+    D.gemischtOpts.forEach(function (o) {
+      var optLabel = spFall(f.kennung, f.nr, "opt_text", o.text, o.origIdx);
+      var b = el("button", { class: "opt kz-opt", type: "button", "data-richtig": o.richtig ? "1" : "0", text: optLabel, onclick: function (ev) { duellAntwort(o, ev.currentTarget, opts, f); } });
+      if (D.beantwortet) {
+        b.disabled = true;
+        if (o.richtig) b.classList.add("right");
+        if (D.gewaehlt === o && !o.richtig) b.classList.add("wrong");
+      }
+      opts.appendChild(b);
     });
     karte.appendChild(opts);
-    karte.appendChild(el("div", { class: "kz-feedback", id: "kz-feedback", "aria-live": "polite" }));
+    var fb = el("div", { class: "kz-feedback", id: "kz-feedback", "aria-live": "polite" });
+    karte.appendChild(fb);
     app.appendChild(karte);
+    if (D.beantwortet && D.gewaehlt) duellFeedbackFuellen(fb, D.gewaehlt, f, false);
   }
-  function duellAntwort(o, btn, opts) {
+  function duellFeedbackFuellen(fb, o, f, fokusWeiter) {
+    while (fb.firstChild) fb.removeChild(fb.firstChild);
+    var richtig = !!o.richtig;
+    fb.className = "kz-feedback " + (richtig ? "ok" : "nok");
+    fb.appendChild(el("p", { class: "kz-fb-kopf", text: richtig ? lob() + " " + D.g.name + " verliert 1 Herz." : "Leider nicht richtig. Du verlierst 1 Herz." }));
+    fb.appendChild(rich(el("p", { class: "kz-fb-text" }), spFall(f.kennung, f.nr, "opt_feedback", o.feedback || "", o.origIdx)));
+    var ende = D.spieler <= 0 || D.gegner <= 0;
+    var weiter = el("button", { class: "btn primary kz-weiter", type: "button", text: ende ? "Zum Urteil" : "Nächste Frage", onclick: function () {
+      if (ende) { renderDuellEnde(D.gegner <= 0); oben(); }
+      else { D.pos++; D.frageNr++; D.beantwortet = false; D.gewaehlt = null; D.gemischtOpts = mischen(duellFrage().optionen); renderDuell(); oben(); }
+    } });
+    fb.appendChild(weiter);
+    if (fokusWeiter) weiter.focus({ preventScroll: true });
+  }
+  function duellAntwort(o, btn, opts, f) {
     if (D.beantwortet) return;
     D.beantwortet = true;
+    D.gewaehlt = o;
     var richtig = !!o.richtig;
     Array.prototype.forEach.call(opts.children, function (b) {
       b.disabled = true;
@@ -480,30 +542,30 @@
     var leiste = app.querySelector(".kz-duell");
     if (leiste) leiste.parentNode.replaceChild(duellLeiste(), leiste);
     D.treffer = null;
-    var fb = document.getElementById("kz-feedback");
-    fb.className = "kz-feedback " + (richtig ? "ok" : "nok");
-    fb.appendChild(el("p", { class: "kz-fb-kopf", text: richtig ? lob() + " " + D.g.name + " verliert 1 Herz." : "Leider nicht richtig. Du verlierst 1 Herz." }));
-    fb.appendChild(el("p", { class: "kz-fb-text", text: o.feedback || "" }));
-    var ende = D.spieler <= 0 || D.gegner <= 0;
-    var weiter = el("button", { class: "btn primary kz-weiter", type: "button", text: ende ? "Zum Urteil" : "Nächste Frage", onclick: function () {
-      if (ende) { renderDuellEnde(D.gegner <= 0); oben(); }
-      else { D.pos++; renderDuell(); oben(); }
-    } });
-    fb.appendChild(weiter);
-    weiter.focus({ preventScroll: true });
+    duellFeedbackFuellen(document.getElementById("kz-feedback"), o, f, true);
+  }
+  function naechsteUnbesiegteGegenseite(aktuelleId) {
+    var s = laden();
+    var startIdx = 0;
+    for (var i = 0; i < GEGNER.length; i++) if (GEGNER[i].id === aktuelleId) { startIdx = i; break; }
+    for (var off = 1; off <= GEGNER.length; off++) {
+      var cand = GEGNER[(startIdx + off) % GEGNER.length];
+      if (!(s.siege && s.siege[cand.id])) return cand;
+    }
+    return null;
   }
   function renderDuellEnde(sieg) {
     ansichtStarten();
+    aktivModus = "duell-ende";
     var av = avatarVon(laden().avatar);
     var xp = sieg ? 35 : 10;
     plusXp(xp, function (s) { if (sieg) s.siege[D.g.id] = (s.siege[D.g.id] || 0) + 1; });
-    app.appendChild(kopf("Gerichtsverhandlung", renderDuellWahl, "← Gegenseite wählen"));
+    app.appendChild(kopf(D.g.name + " · " + D.bereich, renderDuellWahl, "← Gegenseite wählen"));
 
     var sterneZahl = sieg ? (D.spieler >= 4 ? 3 : D.spieler >= 2 ? 2 : 1) : 0;
     var buehne = el("section", { class: "kz-ende " + (sieg ? "sieg" : "niederlage"), "data-ergebnis": sieg ? "sieg" : "niederlage" });
 
     if (sieg) {
-      /* Gold-Konfetti/Funken */
       var funken = el("div", { class: "kz-funken", "aria-hidden": "true" });
       for (var f = 0; f < 10; f++) funken.appendChild(el("span", { class: "kz-funke f" + f }));
       buehne.appendChild(funken);
@@ -528,7 +590,6 @@
       }
       buehne.appendChild(stSvg);
     } else {
-      /* Zersplitterndes letztes Herz */
       buehne.appendChild(el("div", { class: "kz-herz-bruch", "aria-hidden": "true" }, [
         el("span", { class: "kz-hb-links", text: "♥" }),
         el("span", { class: "kz-hb-rechts", text: "♥" }),
@@ -541,18 +602,35 @@
     buehne.appendChild(el("h2", { class: "kz-ende-titel", text: sieg ? "Verhandlung gewonnen!" : "Diesmal hat die Gegenseite gewonnen." }));
     buehne.appendChild(el("p", { text: sieg ? D.g.name + " hat keine Glaubwürdigkeit mehr. Deine Kanzlei hat stark argumentiert!" : "Dein letztes Herz ist weg. Lies die Begründungen nach und geh sofort in die nächste Runde." }));
     buehne.appendChild(el("p", { class: "kz-xp-pille", text: D.richtig + " richtige " + (D.richtig === 1 ? "Antwort" : "Antworten") + " in " + D.frageNr + " Fragen · +" + xp + " XP" }));
-    buehne.appendChild(el("div", { class: "kz-ende-knoepfe" }, [
-      el("button", { class: "btn primary", type: "button", text: "Nochmal gegen " + D.g.name, onclick: function () { duellStart(D.g.id); oben(); } }),
-      el("button", { class: "btn ghost", type: "button", text: "Andere Gegenseite", onclick: function () { renderDuellWahl(); oben(); } }),
-      el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
-    ]));
+
+    var knoepfe;
+    if (sieg) {
+      var naechste = naechsteUnbesiegteGegenseite(D.g.id);
+      knoepfe = [
+        naechste
+          ? el("button", { class: "btn primary", type: "button", "data-sieg-haupt": "naechste", text: "Nächste Gegenseite", onclick: function () { duellStart(naechste.id); oben(); } })
+          : el("button", { class: "btn primary", type: "button", "data-sieg-haupt": "alle", text: "Alle Gegenseiten ansehen", onclick: function () { renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: "Gegenseite wählen", onclick: function () { renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+      ];
+    } else {
+      knoepfe = [
+        el("button", { class: "btn primary", type: "button", "data-niederlage-haupt": "nochmal", text: "Nochmal gegen " + D.g.name, onclick: function () { duellStart(D.g.id); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: "Gegenseite wählen", onclick: function () { renderDuellWahl(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+      ];
+    }
+    buehne.appendChild(el("div", { class: "kz-ende-knoepfe" }, knoepfe));
     app.appendChild(buehne);
   }
 
   /* ---------------- B. „Einspruch!“ – 6 Alltagsdokumente ---------------- */
   var DOKS = [
     { id: "agb", titel: "Online-Shop AGB", kurz: "Elektronik-Shop: Gewährleistung einfach ausgeschlossen?",
-      auftrag: "Du hast im Onlineshop Kopfhörer bestellt. Tippe die rechtswidrige Klausel an.",
+      auftrag: {
+        einfach: "Du hast im Onlineshop Kopfhörer bestellt. Tippe die verbotene Klausel an.",
+        fach: "Du hast als Verbraucher im Fernabsatz Kopfhörer bestellt. Markiere die rechtswidrige AGB-Klausel."
+      },
       art: "dok", kopfzeile: "TechnikWelt Online-Shop · Allgemeine Geschäftsbedingungen",
       teile: [
         { t: "1. Geltungsbereich: Diese Bedingungen gelten für alle Bestellungen in unserem Onlineshop." },
@@ -561,10 +639,16 @@
         { t: "4. Gewährleistung: Gegenüber Verbraucherinnen und Verbrauchern ist jede Gewährleistung ausgeschlossen.", problem: true },
         { t: "5. Zahlung: Du kannst an der Online-Kassa mit Karte oder per Überweisung zahlen." }
       ],
-      ok: "Diese Klausel ist unwirksam.",
-      erkl: "Das Konsumentenschutzgesetz (KSchG) bestimmt in § 9, dass Gewährleistungsrechte von Verbraucherinnen und Verbrauchern vor Kenntnis des Mangels nicht ausgeschlossen oder eingeschränkt werden dürfen. Gehen die Kopfhörer kaputt, hast du weiterhin Anspruch auf Verbesserung oder Austausch." },
+      ok: { einfach: "Diese Klausel gilt nicht.", fach: "Diese Gewährleistungsausschluss-Klausel ist unwirksam." },
+      erkl: {
+        einfach: "Ein Onlineshop darf deine Gewährleistung nicht einfach streichen (§ 3 VGG). Gehen die Kopfhörer kaputt, hast du Anspruch auf Reparatur oder Austausch (§ 10 VGG).",
+        fach: "Nach § 3 VGG sind die Gewährleistungsrechte von Verbrauchern zwingend und dürfen vor Kenntnis des Mangels weder ausgeschlossen noch eingeschränkt werden. Bei einem Mangel bestehen insbesondere Ansprüche auf Verbesserung oder Austausch (§ 10 VGG)."
+      } },
     { id: "chat", titel: "WG- & Miet-Chatverlauf", kurz: "Mietrecht: Fristlose Räumung und Schlosstausch per Chat?",
-      auftrag: "Sara K. mietet ein Zimmer. Tippe die rechtswidrige Nachricht des Vermieters an.",
+      auftrag: {
+        einfach: "Sara K. mietet ein Zimmer. Tippe die verbotene Nachricht des Vermieters an.",
+        fach: "Sara K. ist Mieterin eines Zimmers. Markiere die rechtswidrige Androhung des Vermieters."
+      },
       art: "chat", kopfzeile: "Chat · Vermieter Herr G.",
       teile: [
         { von: "Herr G.", t: "Hallo Sara, die Betriebskostenabrechnung schicke ich dir im Jänner." },
@@ -573,10 +657,16 @@
         { von: "Sara K.", t: "Ich schicke dir sofort die Überweisungsbestätigung." },
         { von: "Herr G.", t: "Die Waschküche wird am Montag kurz gewartet." }
       ],
-      ok: "Der Vermieter darf das Schloss nicht selbst austauschen.",
-      erkl: "Selbst bei Zahlungsverzug muss der Vermieter den Gerichtsweg gehen, etwa mit einer Kündigung oder Räumungsklage nach dem Mietrechtsgesetz (MRG). Eigenmächtig das Schloss auszutauschen ist verbotene Eigenmacht: Das Allgemeine Bürgerliche Gesetzbuch (ABGB) schützt den Besitz davor. Auch die Kaution darf nicht einfach als Strafe einbehalten werden." },
+      ok: { einfach: "Der Vermieter darf das Schloss nicht selbst tauschen.", fach: "Ein eigenmächtiger Schlosstausch ist verbotene Eigenmacht." },
+      erkl: {
+        einfach: "Auch wenn eine Miete zu spät kommt, darf der Vermieter das Schloss nicht einfach selbst tauschen (§ 339 ABGB). Er muss den Weg über das Gericht gehen. Auch die Kaution darf er nicht einfach als Strafe behalten (§ 16b MRG).",
+        fach: "Eigenmächtiges Auswechseln des Wohnungsschlosses stellt eine unzulässige Besitzstörung dar (§ 339 ABGB). Der Vermieter muss eine Räumung gerichtlich durchsetzen. Zudem ist die Kaution zweckgebunden und darf nicht strafweise verfallen (§ 16b MRG)."
+      } },
     { id: "arbeit", titel: "Arbeitsvertrag & Kündigung", kurz: "Arbeitsrecht: Darf der Vertrag den Urlaub streichen?",
-      auftrag: "Lukas H. beginnt als Angestellter. Tippe die unzulässige Klausel im Vertrag an.",
+      auftrag: {
+        einfach: "Lukas H. beginnt als Angestellter. Tippe die verbotene Stelle im Vertrag an.",
+        fach: "Lukas H. tritt ein Angestelltenverhältnis an. Markiere die unzulässige Vertragsklausel."
+      },
       art: "vertrag", kopfzeile: "Dienstvertrag · Café Sonnenblick GmbH",
       teile: [
         { t: "1. Beginn: Das Dienstverhältnis beginnt am 1. Jänner und gilt auf unbestimmte Zeit." },
@@ -585,10 +675,16 @@
         { t: "4. Gehalt: Das Monatsgehalt richtet sich nach dem geltenden Kollektivvertrag." },
         { t: "5. Arbeitsort: Dienstort ist die Filiale in Wien." }
       ],
-      ok: "Ein Verzicht auf bezahlten Urlaub ist unwirksam.",
-      erkl: "Das Urlaubsgesetz (UrlG) sichert Arbeitnehmerinnen und Arbeitnehmern einen zwingenden Anspruch auf fünf Wochen bezahlten Urlaub pro Arbeitsjahr zu. Diese Rechte dürfen im Arbeitsvertrag nicht zum Nachteil der Beschäftigten gestrichen werden; auch das Angestelltengesetz (AngG) und der Kollektivvertrag schützen Mindestansprüche." },
+      ok: { einfach: "Auf bezahlten Urlaub kann man im Vertrag nicht verzichten.", fach: "Ein vertraglicher Verzicht auf den gesetzlichen Urlaubsanspruch ist unwirksam." },
+      erkl: {
+        einfach: "Alle Arbeitnehmerinnen und Arbeitnehmer haben Anspruch auf fünf Wochen bezahlten Urlaub im Jahr (§ 2 UrlG). Ein Arbeitsvertrag darf dieses Recht nicht streichen.",
+        fach: "Nach § 2 UrlG gebührt Arbeitnehmerinnen und Arbeitnehmern ein zwingender jährlicher Erholungsurlaub von fünf Wochen. Vertragliche Vereinbarungen zu Ungunsten des Arbeitnehmers sind unwirksam."
+      } },
     { id: "mahnung", titel: "Mahnschreiben", kurz: "Exekution: Sofortige Pfändung ohne Gericht?",
-      auftrag: "Nina F. erhält eine Zahlungserinnerung. Tippe die unzulässige Drohung an.",
+      auftrag: {
+        einfach: "Nina F. bekommt eine Mahnung. Tippe die verbotene Drohung an.",
+        fach: "Nina F. erhält ein Mahnschreiben. Markiere die rechtswidrige Ankündigung einer Zwangsvollstreckung."
+      },
       art: "mahnung", kopfzeile: "Letzte Mahnung · SchnellInkasso e.U.",
       teile: [
         { t: "Betreff: Offene Rechnung Nr. 2026-418 über 59,00 €." },
@@ -597,10 +693,16 @@
         { t: "Sollten Sie nicht zahlen, pfänden wir am nächsten Werktag sofort Ihr Gehalt und Ihre Wohnung – ganz ohne Gericht.", problem: true },
         { t: "Falls Sie bereits bezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos." }
       ],
-      ok: "Eine Pfändung ohne gerichtlichen Titel ist unzulässig.",
-      erkl: "Die Exekutionsordnung (EO) verlangt für jede Zwangsvollstreckung (wie Lohn- oder Fahrnispfändung) einen gerichtlichen Exekutionstitel, zum Beispiel ein rechtskräftiges Urteil oder einen Zahlungsbefehl. Ein Unternehmen oder Inkassobüro darf niemals selbst ohne Gericht pfänden; auch das Allgemeine Bürgerliche Gesetzbuch (ABGB) verbietet eigenmächtige Selbsthilfe." },
+      ok: { einfach: "Ohne Gericht darf niemand pfänden.", fach: "Eine Pfändung ohne gerichtlichen Exekutionstitel ist unzulässig." },
+      erkl: {
+        einfach: "Für eine Pfändung braucht man immer zuerst das Gericht – zum Beispiel ein Urteil oder einen Zahlungsbefehl (§ 1 EO). Ein Inkassobüro darf niemals selbst pfänden.",
+        fach: "Nach § 1 EO ist jede Zwangsvollstreckung nur aufgrund eines gerichtlichen Exekutionstitels zulässig. Private Gläubiger oder Inkassobüros dürfen keine eigenmächtige Pfändung vornehmen."
+      } },
     { id: "abo", titel: "Fitness-Abo-Vertrag", kurz: "Abo-Falle: Automatische Verlängerung ohne Hinweis?",
-      auftrag: "Tim B. liest seinen Fitnessstudio-Vertrag. Tippe die problematische Klausel an.",
+      auftrag: {
+        einfach: "Tim B. liest seinen Fitnessstudio-Vertrag. Tippe die problematische Klausel an.",
+        fach: "Tim B. prüft seinen Mitgliedschaftsvertrag. Markiere die unwirksame Verlängerungsklausel."
+      },
       art: "vertrag", kopfzeile: "FitPlus Studio · Mitgliedschaftsvertrag",
       teile: [
         { t: "1. Leistung: Die Mitgliedschaft umfasst die Nutzung aller Trainingsgeräte während der Öffnungszeiten." },
@@ -609,10 +711,16 @@
         { t: "4. Verlängerung: Kündigt das Mitglied nicht 3 Monate vorher, verlängert sich der Vertrag automatisch um weitere 12 Monate – ohne gesonderten Hinweis des Studios.", problem: true },
         { t: "5. Hausordnung: In den Trainingsräumen sind saubere Hallenschuhe zu tragen." }
       ],
-      ok: "Eine automatische Verlängerung ohne rechtzeitigen Hinweis ist unwirksam.",
-      erkl: "Das Konsumentenschutzgesetz (KSchG) bestimmt in § 6 Abs. 1 Z 2, dass eine stillschweigende Vertragsverlängerung nur gilt, wenn das Unternehmen die Verbraucherin oder den Verbraucher zu Beginn der Kündigungsfrist ausdrücklich und rechtzeitig auf die Bedeutung des Schweigens hinweist." },
+      ok: { einfach: "Eine automatische Verlängerung ohne rechtzeitigen Hinweis gilt nicht.", fach: "Eine stillschweigende Vertragsverlängerung ohne rechtzeitige Hinweispflicht ist unwirksam." },
+      erkl: {
+        einfach: "Das Studio muss dich rechtzeitig vor der Kündigungsfrist erinnern, dass sich der Vertrag sonst verlängert. Überraschende oder gröblich benachteiligende Klauseln im Kleingedruckten gelten nicht (§ 864a ABGB, § 879 ABGB).",
+        fach: "Verbraucherschutzrechtlich ist eine stillschweigende Verlängerung nur wirksam, wenn das Unternehmen zu Beginn der Kündigungsfrist gesondert darauf hinweist. Zudem sind überraschende und gröblich benachteiligende AGB-Klauseln nach § 864a ABGB und § 879 ABGB unwirksam."
+      } },
     { id: "bescheid", titel: "Behördenbescheid", kurz: "Verwaltungsverfahren: Wirklich nur 3 Tage Beschwerdefrist?",
-      auftrag: "Jonas P. bekommt einen Strafbescheid. Tippe die fehlerhafte Stelle an.",
+      auftrag: {
+        einfach: "Jonas P. bekommt einen Strafbescheid. Tippe die falsche Stelle an.",
+        fach: "Jonas P. erhält einen behördlichen Strafbescheid. Markiere die fehlerhafte Rechtsmittelbelehrung."
+      },
       art: "bescheid", kopfzeile: "Bezirkshauptmannschaft · Strafbescheid",
       teile: [
         { t: "Spruch: Sie haben am 4. November um 22:40 Uhr ungebührlich störenden Lärm erregt. Geldstrafe: 70 €." },
@@ -621,15 +729,20 @@
         { t: "Rechtsmittelbelehrung: Gegen diesen Bescheid können Sie binnen 3 Tagen Beschwerde an das Landesverwaltungsgericht erheben.", problem: true },
         { t: "Die Beschwerde ist schriftlich bei der Bezirkshauptmannschaft einzubringen." }
       ],
-      ok: "Die angegebene Rechtsmittelfrist ist zu kurz und daher falsch.",
-      erkl: "Das Verwaltungsgerichtsverfahrensgesetz (VwGVG) legt für die Bescheidbeschwerde eine Frist von vier Wochen fest, nicht 3 Tage. Das Allgemeine Verwaltungsverfahrensgesetz (AVG) schützt Bürgerinnen und Bürger bei einer unrichtigen, zu kurzen Rechtsmittelbelehrung: Die echte Vierwochenfrist bleibt voll erhalten." }
+      ok: { einfach: "Die Frist von 3 Tagen ist viel zu kurz und falsch.", fach: "Die angegebene Rechtsmittelfrist ist gesetzwidrig zu kurz." },
+      erkl: {
+        einfach: "Für eine Beschwerde gegen einen Bescheid hast du vier Wochen Zeit, nicht nur 3 Tage (§ 7 VwGVG). Eine falsche, zu kurze Angabe verkürzt deine echte Frist nicht.",
+        fach: "Nach § 7 VwGVG beträgt die Frist zur Erhebung einer Bescheidbeschwerde vier Wochen. Eine unrichtig zu kurz angegebene Rechtsmittelbelehrung verkürzt die gesetzliche Frist nicht."
+      } }
   ];
-  var EI = null;
+
+  var E = null;
   function renderEinspruchWahl() {
     ansichtStarten();
+    aktivModus = "einspruch-wahl";
     var s = laden();
     app.appendChild(kopf("„Einspruch!“ – Akten-Prüfung"));
-    app.appendChild(el("p", { class: "kz-lead", text: "Prüfe 6 Alltagsdokumente wie in einer echten Kanzlei. Tippe genau die Stelle an, die gegen das Gesetz verstößt." }));
+    app.appendChild(el("p", { class: "kz-lead", text: "Prüfe 6 echte Alltagssituationen: AGB, Chat, Vertrag, Mahnung, Abo und Bescheid. Tippe die rechtswidrige Stelle direkt im Dokument an!" }));
     var liste = el("div", { class: "kz-dok-liste" });
     DOKS.forEach(function (d, i) {
       var done = !!(s.einspruch && s.einspruch[d.id]);
@@ -641,95 +754,138 @@
     app.appendChild(liste);
     app.appendChild(fuss());
   }
-  function einspruchStart(i) { EI = { i: i, geloest: false, versuche: 0 }; renderEinspruch(); }
+
+  function einspruchStart(idx) {
+    E = { idx: idx, d: DOKS[idx], fehler: 0, geloest: false };
+    renderEinspruch();
+  }
   function renderEinspruch() {
     ansichtStarten("kz-einspruch-view");
-    var d = DOKS[EI.i];
-    app.appendChild(kopf("„Einspruch!“ · Akte " + (EI.i + 1) + " von " + DOKS.length, renderEinspruchWahl, "← Akten"));
-    app.appendChild(el("p", { class: "kz-auftrag", text: d.auftrag }));
-    var wrap = el("div", { class: "kz-einspruch-grid" });
+    aktivModus = "einspruch";
+    var d = E.d;
+    app.appendChild(kopf("Einspruch! · " + d.titel, renderEinspruchWahl, "← Alle Dokumente"));
+    app.appendChild(rich(el("p", { class: "kz-auftrag" }), d.auftrag));
+    var wrap = el("div", { class: "kz-einspruch-wrap" });
     var dok = el("section", { class: "kz-dokument " + d.art, "aria-label": d.titel });
     dok.appendChild(el("p", { class: "kz-dok-kopf", text: d.kopfzeile }));
     d.teile.forEach(function (teil, k) {
       var inhalt = [];
       if (teil.von) inhalt.push(el("span", { class: "kz-chat-von", text: teil.von }));
       inhalt.push(el("span", { class: "kz-teil-text", text: teil.t }));
-      dok.appendChild(el("button", { class: "kz-teil" + (teil.von === "Sara K." ? " ich" : ""), type: "button", "data-teil": k, "data-problem": teil.problem ? "1" : "0",
-        "aria-label": "Stelle " + (k + 1) + ": " + (teil.von ? teil.von + ": " : "") + teil.t,
-        onclick: function (ev) { einspruchTipp(teil, ev.currentTarget); } }, inhalt));
+      var btn = el("button", { class: "kz-teil" + (teil.von === "Sara K." ? " ich" : "") + (E.geloest && teil.problem ? " treffer" : ""), type: "button", "data-teil": k, "data-problem": teil.problem ? "1" : "0",
+        onclick: function (ev) { einspruchPruefen(teil, ev.currentTarget); } }, inhalt);
+      if (E.geloest) btn.disabled = true;
+      dok.appendChild(btn);
     });
     wrap.appendChild(dok);
-    wrap.appendChild(el("div", { class: "kz-feedback kz-einspruch-fb", id: "kz-feedback", "aria-live": "polite" }, [
-      el("p", { class: "muted", text: "Tippe im Dokument auf die verdächtige Stelle." })
-    ]));
+    var fb = el("div", { class: "kz-feedback kz-einspruch-fb", id: "kz-feedback", "aria-live": "polite" });
+    if (E.geloest) {
+      einspruchFeedbackFuellen(fb, d, false);
+    } else {
+      fb.appendChild(el("p", { class: "muted", text: "Tippe die verdächtige Stelle im Dokument an." }));
+    }
+    wrap.appendChild(fb);
     app.appendChild(wrap);
     app.appendChild(fuss());
   }
-  function einspruchTipp(teil, btn) {
-    if (EI.geloest) return;
-    var d = DOKS[EI.i];
+  function einspruchFeedbackFuellen(fb, d, fokusWeiter) {
+    while (fb.firstChild) fb.removeChild(fb.firstChild);
+    fb.className = "kz-feedback kz-einspruch-fb ok";
+    fb.appendChild(el("div", { class: "kz-stempel", role: "status", text: "EINSPRUCH STATTGEGEBEN!" }));
+    fb.appendChild(rich(el("p", { class: "kz-fb-kopf" }), d.ok));
+    fb.appendChild(rich(el("p", { class: "kz-fb-text" }), d.erkl));
+    var naechstes = E.idx + 1 < DOKS.length;
+    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: naechstes ? "Nächstes Dokument →" : "Zur Dokument-Übersicht", onclick: function () {
+      if (naechstes) einspruchStart(E.idx + 1); else renderEinspruchWahl();
+      oben();
+    } });
+    fb.appendChild(w);
+    if (fokusWeiter) w.focus({ preventScroll: true });
+  }
+  function einspruchPruefen(teil, btn) {
+    if (E.geloest) return;
     var fb = document.getElementById("kz-feedback");
     while (fb.firstChild) fb.removeChild(fb.firstChild);
     if (!teil.problem) {
-      EI.versuche++;
-      btn.classList.add("geprueft");
-      fb.className = "kz-feedback kz-einspruch-fb hinweis";
-      fb.appendChild(el("p", { class: "kz-fb-kopf", text: "Diese Stelle ist in Ordnung." }));
-      fb.appendChild(el("p", { class: "kz-fb-text", text: "Schau noch einmal genau hin: Wo werden Rechte gestrichen, Fristen verkürzt oder unzulässige Drohungen ausgesprochen?" }));
+      E.fehler++;
+      btn.classList.add("daneben");
+      btn.disabled = true;
+      fb.className = "kz-feedback kz-einspruch-fb nok";
+      fb.appendChild(el("p", { class: "kz-fb-kopf", text: "Diese Stelle ist rechtlich in Ordnung." }));
+      fb.appendChild(el("p", { class: "kz-fb-text", text: "Schau dir die übrigen Zeilen im Dokument genau an und tippe die problematische Stelle an." }));
       return;
     }
-    EI.geloest = true;
-    btn.classList.add("gefunden");
+    E.geloest = true;
+    btn.classList.add("treffer");
     Array.prototype.forEach.call(app.querySelectorAll(".kz-teil"), function (b) { b.disabled = true; });
-    var xp = EI.versuche === 0 ? 15 : 8;
-    plusXp(xp, function (s) { s.einspruch[d.id] = true; });
-    fb.className = "kz-feedback kz-einspruch-fb ok";
-    fb.appendChild(el("div", { class: "kz-stempel", role: "status", text: "EINSPRUCH STATTGEGEBEN!" }));
-    fb.appendChild(el("p", { class: "kz-fb-kopf", text: d.ok }));
-    fb.appendChild(el("p", { class: "kz-fb-text", text: d.erkl }));
-    fb.appendChild(el("p", { class: "kz-xp-klein", text: "+" + xp + " XP" }));
-    var letzte = EI.i === DOKS.length - 1;
-    fb.appendChild(el("button", { class: "btn primary kz-weiter", type: "button", text: letzte ? "Zur Akten-Übersicht" : "Nächste Akte", onclick: function () {
-      if (letzte) renderEinspruchWahl(); else einspruchStart(EI.i + 1);
-      oben();
-    } }));
+    plusXp(E.fehler === 0 ? 25 : 15, function (s) { s.einspruch[E.d.id] = true; });
+    einspruchFeedbackFuellen(fb, E.d, true);
   }
 
   /* ---------------- C. Blitz-Runde (14 Mini-Fälle mit Serien-Zähler) ---------------- */
   var BLITZ = [
-    { art: "w", text: "Daphne M. bestellt am 3. März Kopfhörer im Onlineshop. Das Paket kommt am 6. März. Am 15. März erklärt sie ohne Angabe von Gründen den Rücktritt.", frage: "Ihr Rücktritt vom Vertrag ist", richtig: "ja",
-      erkl: "Das Fern- und Auswärtsgeschäfte-Gesetz (FAGG) gewährt Verbraucherinnen und Verbrauchern bei Online-Käufen ein 14-tägiges Rücktrittsrecht ohne Angabe von Gründen ab Erhalt der Ware." },
-    { art: "w", text: "In den AGB eines Elektronik-Shops steht: „Gegenüber Verbraucherinnen und Verbrauchern ist die Gewährleistung ausgeschlossen.“", frage: "Diese AGB-Klausel ist", richtig: "nein",
-      erkl: "Das Konsumentenschutzgesetz (KSchG) verbietet es Unternehmen, Gewährleistungsrechte von Verbraucherinnen und Verbrauchern vor Kenntnis des Mangels auszuschließen." },
-    { art: "w", text: "Jonas P., 16 Jahre alt und Lehrling, kauft von seinem eigenen Lehrlingseinkommen Kopfhörer um 80 €.", frage: "Dieser Kaufvertrag ist", richtig: "ja",
-      erkl: "Das Allgemeine Bürgerliche Gesetzbuch (ABGB) erlaubt mündigen Minderjährigen ab 14 Jahren, über ihr eigenes Erwerbseinkommen frei zu verfügen, solange ihr Unterhalt nicht gefährdet ist." },
-    { art: "z", text: "Der Vermieter schreibt Sara K.: „Wenn die Miete morgen nicht da ist, tausche ich das Schloss deiner Wohnung aus.“", frage: "Dieses Vorgehen des Vermieters ist", richtig: "nein",
-      erkl: "Das Allgemeine Bürgerliche Gesetzbuch (ABGB) verbietet verbotene Eigenmacht. Ein Vermieter muss eine Räumung gerichtlich durchsetzen und darf niemals selbst das Schloss tauschen." },
-    { art: "w", text: "Ein Bescheid der Bezirkshauptmannschaft nennt fälschlich nur 3 Tage Beschwerdefrist. Mia R. bringt die Beschwerde nach drei Wochen ein.", frage: "Ihre Beschwerde ist fristgerecht und", richtig: "ja",
-      erkl: "Das Verwaltungsgerichtsverfahrensgesetz (VwGVG) sieht vier Wochen Beschwerdefrist vor. Eine zu kurze Belehrung verkürzt diese Frist nach dem Allgemeinen Verwaltungsverfahrensgesetz (AVG) nicht." },
-    { art: "w", text: "Tim B. vereinbart seinen Ferialjob nur mündlich per Handschlag. Einen schriftlichen Vertrag gibt es nicht.", frage: "Dieser Arbeitsvertrag ist", richtig: "ja",
-      erkl: "Das Allgemeine Bürgerliche Gesetzbuch (ABGB) kennt Formfreiheit: Auch mündliche Arbeitsverträge sind wirksam. Tim B. hat zusätzlich Anspruch auf einen schriftlichen Dienstzettel." },
-    { art: "w", text: "Eine Wohnung im Anwendungsbereich des Mietrechtsgesetzes wird schriftlich auf genau ein Jahr befristet vermietet.", frage: "Diese einjährige Befristung ist", richtig: "nein",
-      erkl: "Das Mietrechtsgesetz (MRG) schreibt für befristete Wohnungsmietverträge eine Mindestdauer von drei Jahren vor. Eine kürzere Befristung ist unwirksam; der Vertrag gilt als unbefristet." },
-    { art: "z", text: "Nina F. kauft im Geschäft eine Jacke. Nach fünf Tagen gefällt ihr die Farbe nicht mehr. Das Geschäft lehnt den Umtausch der mangelfreien Jacke ab.", frage: "Die Ablehnung des Geschäfts ist", richtig: "ja",
-      erkl: "Beim Kauf direkt im Geschäft gibt es kein allgemeines gesetzliches Rücktrittsrecht ohne Mangel. Das Fern- und Auswärtsgeschäfte-Gesetz (FAGG) gilt nur für Fernabsatz- oder Auswärtsgeschäfte." },
-    { art: "w", text: "Vor einer Online-Bestellung muss Tom R. anhaken: „Ich verzichte im Voraus auf mein 14-tägiges Rücktrittsrecht.“", frage: "Dieser pauschale Verzicht ist", richtig: "nein",
-      erkl: "Das Fern- und Auswärtsgeschäfte-Gesetz (FAGG) ist zugunsten von Verbraucherinnen und Verbrauchern zwingend: Ein pauschaler Verzicht im Voraus ist unwirksam." },
-    { art: "z", text: "Ein Arbeitgeber spricht gegenüber einer Angestellten während ihres Krankenstands eine ordentliche Kündigung aus.", frage: "Diese Kündigung im Krankenstand ist grundsätzlich", richtig: "ja",
-      erkl: "Das Angestelltengesetz (AngG) verbietet eine Kündigung während des Krankenstands nicht. Die gesetzlichen Fristen und Termine müssen eingehalten werden, und die Entgeltfortzahlung läuft weiter." },
-    { art: "w", text: "Ein 12-jähriger Schüler kauft ohne Zustimmung seiner Eltern ein gebrauchtes E-Bike um 950 € auf Raten.", frage: "Dieser Kaufvertrag ohne Zustimmung der Eltern ist", richtig: "nein",
-      erkl: "Das Allgemeine Bürgerliche Gesetzbuch (ABGB) beschränkt die Geschäftsfähigkeit unmündiger Minderjähriger (7 bis 14 Jahre) auf geringfügige Alltagsgeschäfte. Ein E-Bike-Kauf um 950 € braucht die Zustimmung der Eltern." },
-    { art: "z", text: "Ein Inkassobüro schreibt Markus P., es werde ohne Gerichtsurteil nächste Woche seinen Laptop abholen lassen.", frage: "Eine solche Pfändung ohne Gericht ist", richtig: "nein",
-      erkl: "Die Exekutionsordnung (EO) erlaubt Zwangsvollstreckungen nur aufgrund eines gerichtlichen Exekutionstitels und durch das Gericht bzw. Gerichtsvollzieher." },
-    { art: "w", text: "Ein Fitnessstudio verlängert das Jahresabo von Hannah K. automatisch um ein weiteres Jahr, ohne sie vorher auf die Kündigungsfrist hinzuweisen.", frage: "Diese automatische Verlängerung ist", richtig: "nein",
-      erkl: "Das Konsumentenschutzgesetz (KSchG) verlangt in § 6 Abs. 1 Z 2, dass Unternehmen zu Beginn der Kündigungsfrist ausdrücklich und rechtzeitig auf die automatische Verlängerung hinweisen." },
-    { art: "z", text: "Ein Geschäft an der Kassa verlangt von einem 17-jährigen Kunden beim Kauf von hochprozentigem Alkohol einen Ausweis und verweigert den Verkauf.", frage: "Die Verweigerung des Verkaufs ist", richtig: "ja",
-      erkl: "Die österreichischen Jugendschutzgesetze verbieten die Abgabe von gebranntem Alkohol an Personen unter 18 Jahren. Das Geschäft handelt daher rechtmäßig und pflichtgemäß." }
+    { art: "w",
+      text: { einfach: "In den AGB eines Onlineshops steht: „Für Verbraucher gibt es keine Gewährleistung.“", fach: "In den AGB eines Elektronik-Shops steht: „Gegenüber Verbraucherinnen und Verbrauchern ist die Gewährleistung ausgeschlossen.“" },
+      frage: "Diese AGB-Klausel ist", richtig: "nein",
+      erkl: { einfach: "Ein Shop darf deine Gewährleistung nicht einfach streichen (§ 3 VGG).", fach: "Nach § 3 VGG sind Gewährleistungsrechte von Verbraucherinnen und Verbrauchern vor Kenntnis des Mangels zwingend unabdingbar." } },
+    { art: "w",
+      text: { einfach: "Jonas P. (16, Lehrling) kauft von seinem eigenen Lehrlingsgeld Kopfhörer um 80 €.", fach: "Jonas P., 16 Jahre alt und Lehrling, erwirbt aus seinem eigenen Erwerbseinkommen Kopfhörer um 80 €." },
+      frage: "Dieser Kaufvertrag ist", richtig: "ja",
+      erkl: { einfach: "Ab 14 Jahren darfst du über dein eigenes verdientes Geld frei verfügen, solange dein Lebensunterhalt nicht gefährdet ist (§ 170 ABGB).", fach: "Nach § 170 ABGB können mündige Minderjährige ab 14 Jahren über eigenes Erwerbseinkommen frei verfügen, sofern die Befriedigung ihrer Lebensbedürfnisse nicht gefährdet ist." } },
+    { art: "z",
+      text: { einfach: "Der Vermieter schreibt Sara K.: „Wenn die Miete morgen nicht da ist, tausche ich dein Schloss aus.“", fach: "Der Vermieter droht Sara K. an, bei Ausbleiben der Miete am nächsten Tag eigenmächtig das Wohnungsschloss auszutauschen." },
+      frage: "Dieses Vorgehen des Vermieters ist", richtig: "nein",
+      erkl: { einfach: "Ein Vermieter darf das Schloss niemals selbst austauschen (§ 339 ABGB). Er muss den Weg über das Gericht gehen.", fach: "Nach § 339 ABGB ist jede eigenmächtige Besitzstörung (verbotene Eigenmacht) untersagt. Eine Räumung darf nur gerichtlich durchgesetzt werden." } },
+    { art: "w",
+      text: { einfach: "Auf einem Bescheid stehen fälschlich nur 3 Tage Beschwerdefrist. Mia R. schickt ihre Beschwerde nach drei Wochen ab.", fach: "Ein behördlicher Bescheid nennt in der Rechtsmittelbelehrung irrtümlich nur 3 Tage Beschwerdefrist. Mia R. bringt die Bescheidbeschwerde nach drei Wochen ein." },
+      frage: "Ihre Beschwerde ist fristgerecht und", richtig: "ja",
+      erkl: { einfach: "Für eine Beschwerde gegen einen Bescheid hast du vier Wochen Zeit (§ 7 VwGVG). Eine falsche Angabe verkürzt die Frist nicht.", fach: "Die gesetzliche Beschwerdefrist beträgt nach § 7 VwGVG vier Wochen; eine unrichtig zu kurze Rechtsmittelbelehrung verkürzt sie nicht." } },
+    { art: "w",
+      text: { einfach: "Tim B. macht seinen Ferialjob nur mündlich per Handschlag aus. Es gibt keinen schriftlichen Vertrag.", fach: "Tim B. schließt einen Arbeitsvertrag für seinen Ferialjob ausschließlich mündlich ab." },
+      frage: "Dieser Arbeitsvertrag ist", richtig: "ja",
+      erkl: { einfach: "Verträge gelten grundsätzlich auch mündlich (§ 883 ABGB). Zusätzlich hat Tim B. Anspruch auf einen schriftlichen Dienstzettel (§ 1151 ABGB).", fach: "Im österreichischen Zivilrecht gilt Formfreiheit (§ 883 ABGB): Auch mündliche Arbeitsverträge (§ 1151 ABGB) sind wirksam; daneben besteht Anspruch auf einen Dienstzettel." } },
+    { art: "w",
+      text: { einfach: "Eine Mietwohnung (MRG) wird schriftlich für genau ein Jahr befristet vermietet.", fach: "Eine Wohnung im Anwendungsbereich des MRG wird schriftlich auf eine befristete Dauer von einem Jahr vermietet." },
+      frage: "Diese einjährige Befristung ist", richtig: "nein",
+      erkl: { einfach: "Eine befristete Mietwohnung im MRG muss mindestens drei Jahre laufen (§ 29 MRG). Eine kürzere Befristung gilt nicht.", fach: "Nach § 29 MRG beträgt die gesetzliche Mindestbefristungsdauer für Wohnungsmietverträge drei Jahre; eine kürzere Befristung ist unwirksam." } },
+    { art: "z",
+      text: { einfach: "Nina F. kauft im Geschäft eine Jacke. Nach fünf Tagen gefällt ihr die Farbe nicht mehr. Das Geschäft tauscht die einwandfreie Jacke nicht um.", fach: "Nina F. begehrt fünf Tage nach dem Kauf im stationären Handel den Umtausch einer mangelfreien Jacke wegen Nichtgefallens. Das Geschäft lehnt ab." },
+      frage: "Die Ablehnung des Geschäfts ist", richtig: "ja",
+      erkl: { einfach: "Beim Kauf direkt im Geschäft gibt es kein allgemeines Rücktrittsrecht ohne Mangel. Das 14-tägige Rücktrittsrecht gilt nur bei Online- oder Haustürgeschäften (§ 11 FAGG).", fach: "Beim stationären Kauf besteht kein gesetzliches Rücktrittsrecht bei mangelfreier Ware. Das 14-tägige Rücktrittsrecht nach § 11 FAGG gilt nur für Fernabsatz- und Auswärtsgeschäfte." } },
+    { art: "w",
+      text: { einfach: "Vor einer Online-Bestellung muss Tom R. anhaken: „Ich verzichte im Voraus auf mein 14-tägiges Rücktrittsrecht.“", fach: "Ein Onlineshop verlangt vor Vertragsabschluss eine vorformulierte Verzichtserklärung auf das gesetzliche Rücktrittsrecht." },
+      frage: "Dieser pauschale Verzicht ist", richtig: "nein",
+      erkl: { einfach: "Das 14-tägige Rücktrittsrecht beim Online-Kauf kann man im Voraus nicht pauschal wegstreichen (§ 11 FAGG, § 1 FAGG).", fach: "Die Bestimmungen des FAGG über das Rücktrittsrecht (§ 11 FAGG) sind zugunsten von Verbrauchern zwingend (§ 1 FAGG); ein pauschaler Vorausverzicht ist unwirksam." } },
+    { art: "z",
+      text: { einfach: "Ein Chef kündigt eine Angestellte ordentlich, während sie im Krankenstand ist.", fach: "Ein Arbeitgeber spricht gegenüber einer Angestellten während ihres Krankenstands eine ordentliche Kündigung aus." },
+      frage: "Diese Kündigung im Krankenstand ist grundsätzlich", richtig: "ja",
+      erkl: { einfach: "Auch im Krankenstand ist eine ordentliche Kündigung erlaubt, solange Kündigungsfristen und Termine eingehalten werden (§ 20 AngG). Die Entgeltfortzahlung läuft weiter (§ 8 AngG).", fach: "Das Angestelltengesetz verbietet eine Kündigung im Krankenstand nicht; die Fristen und Termine (§ 20 AngG) sowie die Entgeltfortzahlung (§ 8 AngG) bleiben jedoch gewahrt." } },
+    { art: "w",
+      text: { einfach: "Ein 12-jähriger Schüler kauft ohne seine Eltern ein gebrauchtes E-Bike um 950 € auf Raten.", fach: "Ein unmündiger Minderjähriger (12 Jahre) schließt ohne Zustimmung der gesetzlichen Vertreter einen Ratenkaufvertrag über ein E-Bike um 950 € ab." },
+      frage: "Dieser Kaufvertrag ohne Zustimmung der Eltern ist", richtig: "nein",
+      erkl: { einfach: "Kinder unter 14 Jahren dürfen allein nur kleine Alltagsgeschäfte machen (§ 170 ABGB). Ein E-Bike um 950 € braucht die Zustimmung der Eltern.", fach: "Die Geschäftsfähigkeit unmündiger Minderjähriger (7 bis 14 Jahre) beschränkt sich nach § 170 ABGB auf altersübliche, geringfügige Geschäfte des täglichen Lebens." } },
+    { art: "z",
+      text: { einfach: "Ein Inkassobüro schreibt Markus P., es werde nächste Woche ohne Gericht seinen Laptop abholen lassen.", fach: "Ein Inkassobüro kündigt Markus P. die sofortige Sachpfändung seines Laptops ohne gerichtlichen Exekutionstitel an." },
+      frage: "Eine solche Pfändung ohne Gericht ist", richtig: "nein",
+      erkl: { einfach: "Pfänden darf nur das Gericht bzw. ein Gerichtsvollzieher mit gerichtlichem Titel (§ 1 EO).", fach: "Nach § 1 EO darf eine Zwangsvollstreckung ausschließlich aufgrund eines gerichtlichen Exekutionstitels durchgeführt werden." } },
+    { art: "w",
+      text: { einfach: "Ein Fitnessstudio verlängert das Jahresabo von Hannah K. automatisch um ein Jahr, ohne sie vorher zu erinnern.", fach: "Ein Fitnessstudio beruft sich auf eine automatische Vertragsverlängerung um ein Jahr, ohne die Verbraucherin zu Beginn der Kündigungsfrist darauf hinzuweisen." },
+      frage: "Diese automatische Verlängerung ist", richtig: "nein",
+      erkl: { einfach: "Ohne rechtzeitigen Hinweis vor der Kündigungsfrist gilt die automatische Verlängerung nicht (§ 864a ABGB, § 879 ABGB).", fach: "Eine stillschweigende Verlängerung ohne rechtzeitigen Hinweis ist gegenüber Verbrauchern unwirksam; überraschende oder gröblich benachteiligende Klauseln scheitern zudem an § 864a ABGB und § 879 ABGB." } },
+    { art: "z",
+      text: { einfach: "An der Kassa verlangt eine Verkäuferin von einem 17-Jährigen beim Kauf von Schnaps einen Ausweis und verkauft ihm keinen Alkohol.", fach: "Ein Handelsbetrieb verlangt von einem 17-jährigen Kunden beim Kauf gebrannter alkoholischer Getränke einen Altersnachweis und verweigert die Abgabe." },
+      frage: "Die Verweigerung des Verkaufs ist", richtig: "ja",
+      erkl: { einfach: "Harter Alkohol darf in Österreich erst ab 18 Jahren verkauft werden. Das Geschäft handelt genau richtig.", fach: "Nach den österreichischen Jugendschutzgesetzen ist die Abgabe gebrannter alkoholischer Getränke an Personen unter 18 Jahren verboten; die Verweigerung ist rechtmäßig und geboten." } },
+    { art: "z",
+      text: { einfach: "Ein Online-Shop schickt dir ein Paket, das du nie bestellt hast, und legt eine Rechnung über 49 € dazu.", fach: "Ein Unternehmer liefert einem Verbraucher unbestellte Ware samt Zahlungsaufforderung über 49 €." },
+      frage: "Eine Zahlungspflicht durch bloßes Schweigen ist", richtig: "nein",
+      erkl: { einfach: "Wenn du etwas nicht bestellt hast, musst du nichts zahlen und die Ware auch nicht zurückschicken (§ 861 ABGB).", fach: "Die Zusendung unbestellter Sachen begründet nach § 861 ABGB (und den Verbraucherschutzregeln) weder eine Zahlungs- noch eine Rücksendepflicht." } }
   ];
   var BL = null;
   function blitzStart() { BL = { i: 0, treffer: 0, serie: 0, besteSerie: 0, gewaehlt: null }; renderBlitz(); }
   function renderBlitz() {
     ansichtStarten("kz-blitz-view");
+    aktivModus = "blitz";
     var f = BLITZ[BL.i];
     var paar = f.art === "w" ? ["Wirksam", "Unwirksam"] : ["Zulässig", "Unzulässig"];
     app.appendChild(kopf("Blitz-Runde", zurStart));
@@ -739,15 +895,40 @@
       el("span", { class: "kz-serie" + (BL.serie >= 2 ? " heiss" : ""), "data-serie": String(BL.serie), text: "🔥 Serie: " + BL.serie })
     ]));
     var karte = el("section", { class: "kz-karte" });
-    karte.appendChild(el("p", { class: "kz-lage", text: f.text }));
-    karte.appendChild(el("p", { class: "kz-frage" }, [el("b", { text: f.frage + " … ?" })]));
+    karte.appendChild(rich(el("p", { class: "kz-lage" }), f.text));
+    var fP = el("p", { class: "kz-frage" });
+    var fB = el("b");
+    rich(fB, f.frage + " … ?");
+    fP.appendChild(fB);
+    karte.appendChild(fP);
     var zwei = el("div", { class: "kz-zwei" });
     [["ja", paar[0]], ["nein", paar[1]]].forEach(function (p) {
-      zwei.appendChild(el("button", { class: "kz-zwei-knopf", type: "button", "data-wert": p[0], text: p[1], onclick: function (ev) { blitzAntwort(p[0], ev.currentTarget, zwei, f); } }));
+      var b = el("button", { class: "kz-zwei-knopf", type: "button", "data-wert": p[0], text: p[1], onclick: function (ev) { blitzAntwort(p[0], ev.currentTarget, zwei, f); } });
+      if (BL.gewaehlt !== null) {
+        b.disabled = true;
+        if (p[0] === f.richtig) b.classList.add("right");
+        if (p[0] === BL.gewaehlt && BL.gewaehlt !== f.richtig) b.classList.add("wrong");
+      }
+      zwei.appendChild(b);
     });
     karte.appendChild(zwei);
-    karte.appendChild(el("div", { class: "kz-feedback", id: "kz-feedback", "aria-live": "polite" }));
+    var fb = el("div", { class: "kz-feedback", id: "kz-feedback", "aria-live": "polite" });
+    karte.appendChild(fb);
     app.appendChild(karte);
+    if (BL.gewaehlt !== null) blitzFeedbackFuellen(fb, BL.gewaehlt === f.richtig, f, false);
+  }
+  function blitzFeedbackFuellen(fb, ok, f, fokusWeiter) {
+    while (fb.firstChild) fb.removeChild(fb.firstChild);
+    fb.className = "kz-feedback " + (ok ? "ok" : "nok");
+    fb.appendChild(el("p", { class: "kz-fb-kopf", text: ok ? lob() : "Knapp daneben." }));
+    fb.appendChild(rich(el("p", { class: "kz-fb-text" }), f.erkl));
+    var letzte = BL.i + 1 >= BLITZ.length;
+    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: letzte ? "Ergebnis ansehen" : "Nächster Blitz-Fall →", onclick: function () {
+      if (letzte) renderBlitzEnde(); else { BL.i++; BL.gewaehlt = null; renderBlitz(); }
+      oben();
+    } });
+    fb.appendChild(w);
+    if (fokusWeiter) w.focus({ preventScroll: true });
   }
   function blitzAntwort(wert, btn, zwei, f) {
     if (BL.gewaehlt !== null) return;
@@ -762,35 +943,20 @@
       if (b.getAttribute("data-wert") === f.richtig) b.classList.add("right");
     });
     if (!ok) btn.classList.add("wrong");
-    var fb = document.getElementById("kz-feedback");
-    fb.className = "kz-feedback " + (ok ? "ok" : "nok");
-    fb.appendChild(el("p", { class: "kz-fb-kopf", text: ok ? lob() + (BL.serie >= 3 ? " (" + BL.serie + "er-Serie!)" : "") : "Leider nicht richtig." }));
-    fb.appendChild(el("p", { class: "kz-fb-text", text: f.erkl }));
-    var letzte = BL.i === BLITZ.length - 1;
-    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: letzte ? "Zur Auswertung" : "Weiter", onclick: function () {
-      BL.gewaehlt = null;
-      if (letzte) renderBlitzEnde(); else { BL.i++; renderBlitz(); }
-      oben();
-    } });
-    fb.appendChild(w);
-    w.focus({ preventScroll: true });
+    blitzFeedbackFuellen(document.getElementById("kz-feedback"), ok, f, true);
   }
   function renderBlitzEnde() {
     ansichtStarten();
-    var t = BL.treffer, n = BLITZ.length;
-    var sterne = t >= 12 ? 3 : t >= 8 ? 2 : t >= 4 ? 1 : 0;
-    var xp = t * 4 + (sterne === 3 ? 12 : 0);
-    plusXp(xp, function (s) { if (t > s.blitzBest) s.blitzBest = t; });
-    app.appendChild(kopf("Blitz-Runde"));
-    var st = el("p", { class: "kz-sterne", role: "img", "aria-label": sterne + " von 3 Sternen" });
-    for (var i = 0; i < 3; i++) st.appendChild(el("span", { class: "kz-stern" + (i < sterne ? " voll" : ""), "aria-hidden": "true", text: "★" }));
-    app.appendChild(el("section", { class: "kz-ende sieg kz-blitz-ende" }, [
-      st,
-      el("h2", { class: "kz-ende-titel", text: t + " von " + n + " richtig" }),
-      el("p", { text: "Längste Serie: " + BL.besteSerie + " Treffer hintereinander." }),
+    aktivModus = "blitz-ende";
+    var xp = BL.treffer * 3;
+    plusXp(xp, function (s) { if (BL.besteSerie > (s.blitzSerie || 0)) s.blitzSerie = BL.besteSerie; });
+    app.appendChild(kopf("Blitz-Runde", zurStart));
+    app.appendChild(el("section", { class: "kz-ende sieg" }, [
+      el("h2", { class: "kz-ende-titel", text: BL.treffer + " von " + BLITZ.length + " richtig!" }),
+      el("p", { text: "Beste Serie: 🔥 " + BL.besteSerie + " Treffer in Folge." }),
       el("p", { class: "kz-xp-pille", text: "+" + xp + " XP" }),
       el("div", { class: "kz-ende-knoepfe" }, [
-        el("button", { class: "btn primary", type: "button", text: "Nochmal spielen", onclick: function () { blitzStart(); oben(); } }),
+        el("button", { class: "btn primary", type: "button", text: "Neue Blitz-Runde", onclick: function () { blitzStart(); oben(); } }),
         el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
       ])
     ]));
@@ -802,123 +968,241 @@
       id: "escooter", titel: "Der E-Scooter-Kauf von Daphne M.", kurz: "Privatverkauf, Gewährleistungsverzicht und ein überraschender Chat.",
       schritte: [
         { rolle: "Mandantin beraten",
-          text: "Daphne M. kauft von Tom R. privat einen gebrauchten E-Scooter um 400 €. Über Gewährleistung reden sie nicht. Nach drei Tagen lädt der Akku nicht mehr. Tom R. sagt: „Privatverkauf, keine Gewährleistung.“",
+          text: {
+            einfach: "Daphne M. kauft von Tom R. privat einen gebrauchten E-Scooter um 400 €. Über Gewährleistung reden sie nicht. Nach drei Tagen lädt der Akku nicht mehr. Tom R. sagt: „Privatverkauf, keine Gewährleistung.“",
+            fach: "Daphne M. erwirbt von Tom R. im Privatverkauf einen gebrauchten E-Scooter um 400 €, ohne dass ein Gewährleistungsausschluss vereinbart wird. Nach drei Tagen versagt der Akku. Tom R. lehnt jede Gewährleistung ab."
+          },
           frage: "Kann Daphne M. Gewährleistung verlangen?",
           optionen: [
             { text: "Ja, denn auch beim Privatverkauf gilt Gewährleistung, wenn nichts anderes vereinbart wurde.", richtig: true,
-              fb: "Richtig. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) sieht die Gewährleistung bei jedem Kauf vor, auch zwischen Privatpersonen. Daphne M. kann Verbesserung oder Austausch verlangen." },
+              fb: {
+                einfach: "Richtig. Auch beim Privatverkauf gilt Gewährleistung, solange sie nicht ausgeschlossen wurde (§ 861 ABGB, § 883 ABGB). Daphne M. kann Verbesserung oder Austausch verlangen.",
+                fach: "Richtig. Auch bei einem formfrei geschlossenen Privatkauf (§ 883 ABGB) gilt das gesetzliche Gewährleistungsrecht, sofern kein wirksamer Ausschluss vereinbart wurde."
+              } },
             { text: "Nein, bei einem Privatverkauf gibt es nie Gewährleistung.", richtig: false,
-              fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) kennt Gewährleistung auch zwischen Privatpersonen, solange sie nicht wirksam ausgeschlossen wurde." },
+              fb: {
+                einfach: "Nein. Auch zwischen Privatpersonen gilt Gewährleistung, wenn nichts anderes ausgemacht wurde (§ 883 ABGB).",
+                fach: "Nein. Das ABGB sieht Gewährleistung grundsätzlich auch im Privatverkauf vor, solange sie nicht wirksam abbedungen wurde."
+              } },
             { text: "Nein, weil der Kauf nur mündlich abgeschlossen wurde.", richtig: false,
-              fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) erlaubt Kaufverträge formfrei; die mündliche Form ändert nichts an der Gewährleistung." }
+              fb: {
+                einfach: "Nein. Kaufverträge gelten auch mündlich (§ 883 ABGB). Das ändert nichts an der Gewährleistung.",
+                fach: "Nein. Aufgrund der Formfreiheit (§ 883 ABGB) ist auch ein mündlicher Kaufvertrag samt Gewährleistungsansprüchen wirksam."
+              } }
           ] },
         { rolle: "Gegenseite prüfen",
-          beweis: "Tom R. zeigt einen Chatverlauf vor dem Kauf. Darin schreibt Daphne M.: „Passt, ich nehme den Scooter wie gesehen – ohne Gewährleistung.“",
+          beweis: {
+            einfach: "Tom R. zeigt einen Chat vor dem Kauf. Daphne M. schrieb darin: „Passt, ich nehme den Scooter wie gesehen – ohne Gewährleistung.“",
+            fach: "Tom R. legt einen vorvertraglichen Chatverlauf vor, in dem Daphne M. erklärt: „Passt, ich nehme den Scooter wie gesehen – ohne Gewährleistung.“"
+          },
           frage: "Ist dieser Gewährleistungsausschluss wirksam?",
           optionen: [
             { text: "Ja, zwischen Privatpersonen darf die Gewährleistung ausgeschlossen werden.", richtig: true,
-              fb: "Richtig. Das Konsumentenschutzgesetz (KSchG) gilt nur zwischen Unternehmen und Verbraucherinnen. Zwischen Privatpersonen lässt das Allgemeine Bürgerliche Gesetzbuch (ABGB) den Ausschluss zu." },
+              fb: {
+                einfach: "Richtig. Das strenge Verbot gilt nur für Unternehmer (§ 1 KSchG, § 3 VGG). Zwischen Privatpersonen darf man die Gewährleistung ausschließen.",
+                fach: "Richtig. Das zwingende Verbraucherschutzrecht gilt nur im Unternehmer-Verbraucher-Geschäft (§ 1 KSchG, § 3 VGG). Zwischen Privatpersonen ist ein Ausschluss grundsätzlich zulässig."
+              } },
             { text: "Nein, Gewährleistung kann rechtlich niemals ausgeschlossen werden.", richtig: false,
-              fb: "Nein. Das Konsumentenschutzgesetz (KSchG) verbietet den Ausschluss nur bei Unternehmergeschäften. Privatpersonen dürfen ihn vereinbaren." },
+              fb: {
+                einfach: "Nein. Verboten ist der Ausschluss nur gegenüber Verbrauchern beim Kauf von einem Unternehmen (§ 1 KSchG, § 3 VGG). Privatpersonen dürfen ihn vereinbaren.",
+                fach: "Nein. Der zwingende Charakter des § 3 VGG greift nur bei Unternehmergeschäften (§ 1 KSchG); im Privatverkauf ist ein Verzicht zulässig."
+              } },
             { text: "Nein, ein Ausschluss gilt nur mit handschriftlicher Unterschrift.", richtig: false,
-              fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) verlangt hier keine Schriftform; auch eine klare Chat-Nachricht genügt." }
+              fb: {
+                einfach: "Nein. Für diese Vereinbarung braucht man keine Unterschrift – eine klare Chat-Nachricht reicht (§ 883 ABGB).",
+                fach: "Nein. Mangels gesetzlicher Formvorschrift genügt nach § 883 ABGB auch eine eindeutige Erklärung per Chat."
+              } }
           ] },
         { rolle: "Urteil fällen",
-          beweis: "Ein Werkstatt-Check fördert eine ältere Nachricht zutage: Tom R. hatte einem Freund geschrieben, dass der Akku seit Wochen beim Laden abbricht – Daphne M. hat er das verschwiegen.",
+          beweis: {
+            einfach: "Ein Werkstatt-Check deckt eine ältere Nachricht auf: Tom R. hatte einem Freund geschrieben, dass der Akku seit Wochen beim Laden abbricht – Daphne M. hat er das absichtlich verschwiegen.",
+            fach: "Im Beweisverfahren kommt eine frühere Nachricht von Tom R. hervor, wonach der Akkudefekt bereits seit Wochen bekannt war und gegenüber Daphne M. bewusst verschwiegen wurde."
+          },
           frage: "Wie entscheidest du den Fall?",
           optionen: [
             { text: "Daphne M. bekommt trotzdem Gewährleistung, weil Tom R. den Mangel arglistig verschwiegen hat.", richtig: true,
-              fb: "Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) darf sich nicht auf einen Gewährleistungsausschluss berufen, wer einen Mangel arglistig verschwiegen hat." },
+              fb: {
+                einfach: "Richtig. Wer einen bekannten Mangel arglistig verschweigt, kann sich nicht auf den Gewährleistungsausschluss berufen (§ 870 ABGB, § 879 ABGB).",
+                fach: "Richtig. Bei arglistigem Verschweigen eines bekannten Mangels ist eine Berufung auf den Gewährleistungsausschluss sittenwidrig und unwirksam (§ 870 ABGB, § 879 ABGB)."
+              } },
             { text: "Daphne M. geht leer aus, weil der Ausschluss im Chat endgültig gilt.", richtig: false,
-              fb: "Nein. Bei arglistigem Verschweigen greift der Ausschluss nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) nicht." },
+              fb: {
+                einfach: "Nein. Bei arglistigem Verschweigen gilt der Ausschluss nicht (§ 870 ABGB, § 879 ABGB).",
+                fach: "Nein. Arglistige Täuschung (§ 870 ABGB) bzw. Sittenwidrigkeit (§ 879 ABGB) durchbrechen einen privaten Gewährleistungsausschluss."
+              } },
             { text: "Daphne M. geht leer aus, weil sie den Akku vor dem Kauf testen hätte müssen.", richtig: false,
-              fb: "Nein. Ein versteckter Akkuschaden fällt bei einer kurzen Besichtigung nicht auf; arglistiges Verschweigen schützt das Allgemeine Bürgerliche Gesetzbuch (ABGB) nicht." }
+              fb: {
+                einfach: "Nein. Einen versteckten Akkuschaden erkennt man beim kurzen Anschauen nicht – arglistiges Verschweigen wird nicht geschützt (§ 870 ABGB).",
+                fach: "Nein. Ein verdeckter Defekt muss bei der Besichtigung nicht erkannt werden; arglistige List (§ 870 ABGB) genießt keinen rechtlichen Schutz."
+              } }
           ] }
       ],
-      fazit: "Trotz privatem Gewährleistungsverzicht haftet Tom R., weil er den bekannten Akkuschaden absichtlich verschwiegen hat."
+      fazit: {
+        einfach: "Trotz privatem Gewährleistungsverzicht haftet Tom R., weil er den bekannten Akkuschaden arglistig verschwiegen hat (§ 870 ABGB).",
+        fach: "Der private Gewährleistungsausschluss greift wegen arglistigen Verschweigens des Mangels nicht (§ 870 ABGB, § 879 ABGB)."
+      }
     },
     {
       id: "kaution", titel: "Die Kaution in der WG von Markus P.", kurz: "Auszug, abgewohnter Parkett und ein vergessenes Übergabeprotokoll.",
       schritte: [
         { rolle: "Mandanten beraten",
-          text: "Markus P. zieht nach vier Jahren ordentlich aus seiner Mietwohnung aus. Der Vermieter behält die gesamte Kaution von 1.500 € ein, weil der Parkettboden leichte Gebrauchsspuren zeigt.",
+          text: {
+            einfach: "Markus P. zieht nach vier Jahren aus seiner Mietwohnung aus. Der Vermieter behält die ganze Kaution von 1.500 €, weil der Parkettboden leichte Gebrauchsspuren hat.",
+            fach: "Markus P. stellt seine Mietwohnung nach vier Jahren ordnungsgemäß zurück. Der Vermieter behält die gesamte Kaution (1.500 €) unter Hinweis auf leichte Gebrauchsspuren am Parkett ein."
+          },
           frage: "Darf der Vermieter die Kaution wegen normaler Abnützung einbehalten?",
           optionen: [
             { text: "Nein, normale Abnützung ist durch die laufende Miete abgegolten.", richtig: true,
-              fb: "Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) muss der Mieter die Wohnung zwar zurückstellen, für gewöhnliche Abnützung haftet er aber nicht. Die Kaution deckt nur echte Schäden oder offene Forderungen." },
+              fb: {
+                einfach: "Richtig. Für normale Abnützung muss der Mieter beim Auszug nicht zahlen (§ 1109 ABGB). Die Kaution darf nur für echte Schäden oder offene Schulden verwendet werden (§ 16b MRG).",
+                fach: "Richtig. Nach § 1109 ABGB haftet der Mieter nicht für gewöhnliche Abnützung. Die Kaution dient nach § 16b MRG ausschließlich zur Sicherung berechtigter Forderungen oder echter Schäden."
+              } },
             { text: "Ja, die Wohnung muss beim Auszug wie neu aussehen.", richtig: false,
-              fb: "Nein. Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) muss die Wohnung nicht neuwertig zurückgegeben werden; normale Gebrauchsspuren sind zulässig." },
+              fb: {
+                einfach: "Nein. Die Wohnung muss beim Auszug nicht wie neu sein; normale Gebrauchsspuren sind erlaubt (§ 1109 ABGB).",
+                fach: "Nein. Nach § 1109 ABGB ist die Rückstellung unter Berücksichtigung der gewöhnlichen Abnützung geschuldet."
+              } },
             { text: "Ja, weil der Vermieter über die Kaution frei entscheiden darf.", richtig: false,
-              fb: "Nein. Das Mietrechtsgesetz (MRG) verpflichtet den Vermieter in § 16b, die Kaution nach Ende des Mietvertrags unverzüglich zurückzustellen, soweit kein berechtigter Anspruch besteht." }
+              fb: {
+                einfach: "Nein. Der Vermieter darf die Kaution nicht einfach frei behalten (§ 16b MRG).",
+                fach: "Nein. Die Kaution ist zweckgebunden und nach Ende des Mietvertrags samt Zinsen unverzüglich zurückzustellen (§ 16b MRG)."
+              } }
           ] },
         { rolle: "Gegenseite prüfen",
-          beweis: "Der Vermieter legt Fotos von einem tiefen Brandfleck im Teppich des Vorzimmers vor und verlangt dafür 400 € Schadenersatz aus der Kaution.",
+          beweis: {
+            einfach: "Der Vermieter zeigt Fotos von einem tiefen Brandfleck im Teppich des Vorzimmers und verlangt dafür 400 € aus der Kaution.",
+            fach: "Der Vermieter legt Lichtbilder eines tiefen Brandflecks im Vorzimmerteppich vor und begehrt 400 € Schadenersatz aus der Kaution."
+          },
           frage: "Darf der Vermieter für einen echten Schaden einen Teil der Kaution einbehalten?",
           optionen: [
             { text: "Ja, wenn Markus P. den Schaden verursacht hat, darf der konkrete Schaden abgezogen werden.", richtig: true,
-              fb: "Richtig. Ein Brandfleck geht über normale Abnützung hinaus. Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) und dem Mietrechtsgesetz (MRG) darf der Vermieter dafür den nachgewiesenen Schaden gegenrechnen." },
+              fb: {
+                einfach: "Richtig. Ein Brandfleck ist keine normale Abnützung. Wenn Markus P. ihn verursacht hat, darf der Vermieter den konkreten Schaden abziehen (§ 1295 ABGB, § 16b MRG).",
+                fach: "Richtig. Übermäßige Beschädigungen begründen Schadenersatz (§ 1295 ABGB) und dürfen nach § 16b MRG aus der Kaution gedeckt werden."
+              } },
             { text: "Nein, Kaution darf überhaupt nie für Schäden verwendet werden.", richtig: false,
-              fb: "Nein. Genau für echte, vom Mieter verursachte Schäden oder offene Mieten dient die Kaution nach dem Mietrechtsgesetz (MRG)." },
+              fb: {
+                einfach: "Nein. Genau für echte, vom Mieter verursachte Schäden oder offene Mieten gibt es die Kaution (§ 16b MRG).",
+                fach: "Nein. Die Kaution dient nach § 16b MRG gerade zur Sicherung berechtigter Schadenersatz- oder Mietzinsforderungen."
+              } },
             { text: "Ja, er darf dann gleich die gesamten 1.500 € als Strafe behalten.", richtig: false,
-              fb: "Nein. Einbehalten werden darf nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) nur der tatsächliche Schaden, der Rest der Kaution ist zurückzuzahlen." }
+              fb: {
+                einfach: "Nein. Der Vermieter darf nur den echten Schaden abziehen; den Rest der Kaution muss er zurückzahlen (§ 16b MRG).",
+                fach: "Nein. Einzubehalten ist nach § 16b MRG lediglich der konkret nachgewiesene Schaden; der Überschuss ist zurückzuerstatten."
+              } }
           ] },
         { rolle: "Urteil fällen",
-          beweis: "Markus P. findet das unterschriebene Einzugs-Übergabeprotokoll: Darin ist genau dieser Brandfleck im Vorzimmer schon bei seinem Einzug vermerkt.",
+          beweis: {
+            einfach: "Markus P. findet das unterschriebene Übergabeprotokoll vom Einzug: Genau dieser Brandfleck im Vorzimmer war schon damals eingetragen.",
+            fach: "Markus P. legt das beiderseits unterfertigte Einzugs-Übergabeprotokoll vor, in dem der Brandfleck bereits als Vorschaden dokumentiert ist."
+          },
           frage: "Wie entscheidest du über die Kaution?",
           optionen: [
             { text: "Markus P. bekommt die gesamten 1.500 € samt Zinsen zurück, weil der Schaden schon vorher da war.", richtig: true,
-              fb: "Nach dem Mietrechtsgesetz (MRG) muss der Vermieter die volle Kaution zurückzahlen, soweit ihm kein berechtigter Anspruch zusteht." },
+              fb: {
+                einfach: "Richtig. Für alte Schäden muss Markus P. nicht zahlen. Der Vermieter muss die ganze Kaution samt Zinsen zurückgeben (§ 16b MRG).",
+                fach: "Richtig. Da kein vom Mieter zu vertretender Schaden vorliegt, hat der Vermieter die gesamte Kaution samt Zinsen nach § 16b MRG unverzüglich zurückzustellen."
+              } },
             { text: "Markus P. muss die 400 € trotzdem zahlen, weil er vier Jahre dort gewohnt hat.", richtig: false,
-              fb: "Nein. Für Vorschäden haftet ein Mieter nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) nicht." },
+              fb: {
+                einfach: "Nein. Für Schäden, die schon vor dem Einzug da waren, haftet kein Mieter (§ 1295 ABGB).",
+                fach: "Nein. Mangels Verursachung besteht keine Schadenersatzpflicht nach § 1295 ABGB."
+              } },
             { text: "Beide teilen sich die 400 € automatisch zur Hälfte.", richtig: false,
-              fb: "Nein. Da der Schaden nachweislich bereits beim Einzug bestand, schuldet Markus P. gar keinen Ersatz." }
+              fb: {
+                einfach: "Nein. Der Schaden war schon beim Einzug da – Markus P. muss gar nichts zahlen (§ 16b MRG).",
+                fach: "Nein. Bei nachgewiesenem Vorschaden entfällt jeder Abzug; die volle Kaution ist nach § 16b MRG auszuzahlen."
+              } }
           ] }
       ],
-      fazit: "Normale Abnützung zahlt kein Mieter, und das Übergabeprotokoll bewahrt Markus P. vor dem Ersatz für einen Vorschaden."
+      fazit: {
+        einfach: "Normale Abnützung zahlt kein Mieter (§ 1109 ABGB), und das Übergabeprotokoll schützt Markus P. – er bekommt die ganze Kaution zurück (§ 16b MRG).",
+        fach: "Gewöhnliche Abnützung ist durch den Mietzins abgegolten (§ 1109 ABGB); wegen des dokumentierten Vorschadens besteht voller Rückzahlungsanspruch nach § 16b MRG."
+      }
     },
     {
       id: "praktikum", titel: "Das Ferialpraktikum von Hannah K.", kurz: "Unbezahlte Überstunden, Stempelliste und offener Urlaub.",
       schritte: [
         { rolle: "Mandantin beraten",
-          text: "Hannah K. arbeitet im Juli als Ferialangestellte im Büro. Am Monatsende zahlt die Firma nur das Grundgehalt, obwohl Hannah K. jede Woche 4 Überstunden geleistet hat. Der Chef meint: „Bei Ferialjobs gibt es keine Überstunden.“",
+          text: {
+            einfach: "Hannah K. arbeitet im Juli als Ferialangestellte im Büro. Am Monatsende zahlt die Firma nur das Grundgehalt, obwohl Hannah K. jede Woche 4 Überstunden gemacht hat. Der Chef sagt: „Bei Ferialjobs gibt es keine Überstunden.“",
+            fach: "Hannah K. ist im Juli im Rahmen eines befristeten Ferialarbeitsverhältnisses als Angestellte tätig und leistet wöchentlich 4 Überstunden. Der Arbeitgeber verweigert die Überstundenvergütung."
+          },
           frage: "Hat Hannah K. Anspruch auf Abgeltung ihrer Überstunden?",
           optionen: [
             { text: "Ja, auch für Ferialangestellte gelten die Regeln über Arbeitszeit und Überstunden.", richtig: true,
-              fb: "Richtig. Das Arbeitszeitgesetz (AZG) und das Angestelltengesetz (AngG) gelten auch für befristete Ferialarbeitsverhältnisse. Angeordnete Überstunden müssen bezahlt oder durch Zeitausgleich abgegolten werden." },
+              fb: {
+                einfach: "Richtig. Auch bei Ferialjobs müssen angeordnete Überstunden mit Zuschlag bezahlt oder durch Zeitausgleich abgegolten werden (§ 10 AZG).",
+                fach: "Richtig. Auch für befristete Ferialarbeitsverhältnisse gilt das Arbeitszeitgesetz: Geleistete Überstunden sind nach § 10 AZG mit Zuschlag abzugelten."
+              } },
             { text: "Nein, Ferialjobs sind immer vom Arbeitsrecht ausgenommen.", richtig: false,
-              fb: "Nein. Wer als Ferialangestellte arbeitet, steht in einem echten Arbeitsverhältnis nach dem Angestelltengesetz (AngG) und dem Arbeitszeitgesetz (AZG)." },
+              fb: {
+                einfach: "Nein. Wer als Ferialangestellte arbeitet, hat ein echtes Arbeitsverhältnis – inklusive Überstunden-Regeln (§ 10 AZG).",
+                fach: "Nein. Ein Ferialarbeitsverhältnis unterliegt voll dem Arbeitsrecht einschließlich § 10 AZG."
+              } },
             { text: "Nur wenn sie länger als ein halbes Jahr in der Firma bleibt.", richtig: false,
-              fb: "Nein. Der Anspruch auf Bezahlung geleisteter Überstunden besteht nach dem Arbeitszeitgesetz (AZG) ab der ersten Überstunde." }
+              fb: {
+                einfach: "Nein. Überstunden müssen ab der ersten Stunde abgegolten werden (§ 10 AZG).",
+                fach: "Nein. Der Anspruch auf Überstundenentlohnung nach § 10 AZG entsteht ab der ersten geleisteten Überstunde."
+              } }
           ] },
         { rolle: "Gegenseite prüfen",
-          beweis: "Die Firma legt den Dienstzettel vor: Dort steht „Keine Überstunden ohne Zustimmung“, und der Chef behauptet, Hannah K. sei freiwillig länger geblieben.",
+          beweis: {
+            einfach: "Die Firma zeigt den Dienstzettel: Dort steht „Keine Überstunden ohne Zustimmung“, und der Chef behauptet, Hannah K. sei freiwillig länger geblieben.",
+            fach: "Der Arbeitgeber verweist auf den Vermerk im Dienstzettel „Keine Überstunden ohne Zustimmung“ und wendet ein, Hannah K. habe ohne Anordnung länger gearbeitet."
+          },
           frage: "Kommt es darauf an, ob die Überstunden angeordnet oder geduldet wurden?",
           optionen: [
             { text: "Ja, Überstunden sind abzugelten, wenn sie angeordnet wurden oder die Arbeit sonst nicht schaffbar war.", richtig: true,
-              fb: "Richtig. Nach dem Arbeitszeitgesetz (AZG) und dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) müssen Überstunden bezahlt werden, wenn der Arbeitgeber sie anordnet oder weiß, dass die Arbeit nur so erledigt werden kann." },
+              fb: {
+                einfach: "Richtig. Wenn der Chef die Überstunden anordnet oder die Arbeit sonst nicht schaffbar ist, muss die Firma sie bezahlen (§ 10 AZG, § 1152 ABGB).",
+                fach: "Richtig. Angeordnete oder schlüssig geduldete Überstunden sind nach § 10 AZG und § 1152 ABGB abzugelten."
+              } },
             { text: "Nein, mit dem Satz im Dienstzettel verfallen Überstunden immer.", richtig: false,
-              fb: "Nein. Ein pauschaler Satz hebt das Arbeitszeitgesetz (AZG) nicht auf, wenn der Betrieb tatsächlich Mehrarbeit verlangt oder entgegennimmt." },
+              fb: {
+                einfach: "Nein. Ein Satz am Papier hebt das Gesetz nicht auf, wenn der Betrieb die Überstunden tatsächlich verlangt (§ 10 AZG).",
+                fach: "Nein. Ein pauschaler Ausschluss im Dienstzettel beseitigt den Anspruch nach § 10 AZG nicht, wenn Mehrarbeit tatsächlich angeordnet wird."
+              } },
             { text: "Nein, Überstunden werden nur bei Volljährigen bezahlt.", richtig: false,
-              fb: "Nein. Arbeitsleistung ist nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) und dem Arbeitszeitgesetz (AZG) unabhängig davon zu entlohnen." }
+              fb: {
+                einfach: "Nein. Geleistete Arbeit muss unabhängig vom Alter bezahlt werden (§ 1152 ABGB, § 10 AZG).",
+                fach: "Nein. Die Entgeltpflicht (§ 1152 ABGB, § 10 AZG) gilt unabhängig von der Volljährigkeit."
+              } }
           ] },
         { rolle: "Urteil fällen",
-          beweis: "Hannah K. legt E-Mails ihres Chefs vor: Mehrmals schrieb er um 16:45 Uhr „Bitte mach das heute noch fertig, bevor du gehst!“ – und ihren anteiligen Urlaub konnte sie bis Monatsende nicht nehmen.",
+          beweis: {
+            einfach: "Hannah K. zeigt E-Mails ihres Chefs: Mehrmals schrieb er um 16:45 Uhr „Bitte mach das heute noch fertig, bevor du gehst!“ – und ihren anteiligen Urlaub konnte sie bis Monatsende nicht nehmen.",
+            fach: "Hannah K. weist durch E-Mails ihres Vorgesetzten (16:45 Uhr: „Bitte mach das heute noch fertig!“) die ausdrückliche Anordnung nach; zudem blieb der anteilige Urlaub unverbraucht."
+          },
           frage: "Was steht Hannah K. am Ende des Ferialmonats zu?",
           optionen: [
             { text: "Die Bezahlung der angeordneten Überstunden und die Urlaubsersatzleistung für den nicht verbrauchten Urlaub.", richtig: true,
-              fb: "Richtig. Die E-Mails belegen die Anordnung nach dem Arbeitszeitgesetz (AZG). Zudem bestimmt das Urlaubsgesetz (UrlG) in § 10, dass nicht verbrauchter anteiliger Urlaub am Ende des Dienstverhältnisses als Urlaubsersatzleistung auszuzahlen ist." },
+              fb: {
+                einfach: "Richtig. Die E-Mails beweisen die angeordneten Überstunden (§ 10 AZG). Für den offenen anteiligen Urlaub bekommt sie außerdem die Urlaubsersatzleistung ausgezahlt (§ 10 UrlG).",
+                fach: "Richtig. Die E-Mails dokumentieren die Überstundenanordnung (§ 10 AZG); für den nicht verbrauchten aliquoten Urlaub gebührt nach § 10 UrlG die Urlaubsersatzleistung."
+              } },
             { text: "Nur die Überstunden, denn bei einem Monat gibt es keinen Urlaubsanspruch.", richtig: false,
-              fb: "Nein. Das Urlaubsgesetz (UrlG) lässt den Urlaub ab dem ersten Arbeitstag aliquot entstehen; bei Austritt gebührt eine Urlaubsersatzleistung." },
+              fb: {
+                einfach: "Nein. Urlaub entsteht ab dem ersten Arbeitstag anteilig und wird am Ende ausbezahlt, wenn er nicht verbraucht wurde (§ 10 UrlG).",
+                fach: "Nein. Der Urlaubsanspruch entsteht ab Beginn aliquot und ist bei Beendigung nach § 10 UrlG als Urlaubsersatzleistung abzugelten."
+              } },
             { text: "Weder Überstunden noch Urlaub, weil der Ferialjob befristet war.", richtig: false,
-              fb: "Nein. Sowohl das Arbeitszeitgesetz (AZG) als auch das Urlaubsgesetz (UrlG) gelten uneingeschränkt für befristete Ferialjobs." }
+              fb: {
+                einfach: "Nein. Auch bei einem befristeten Ferialjob gelten § 10 AZG und § 10 UrlG voll.",
+                fach: "Nein. Sowohl § 10 AZG als auch § 10 UrlG gelten uneingeschränkt für befristete Dienstverhältnisse."
+              } }
           ] }
       ],
-      fazit: "Die E-Mails beweisen die angeordneten Überstunden, und das Urlaubsgesetz (UrlG) sichert Hannah K. zusätzlich die Urlaubsersatzleistung."
+      fazit: {
+        einfach: "Die E-Mails beweisen die angeordneten Überstunden (§ 10 AZG), und für den offenen Urlaub bekommt Hannah K. zusätzlich die Urlaubsersatzleistung (§ 10 UrlG).",
+        fach: "Aufgrund der nachgewiesenen Überstundenanordnung (§ 10 AZG) und des unverbrauchten aliquoten Urlaubs (§ 10 UrlG) stehen Hannah K. beide Ansprüche zu."
+      }
     }
   ];
   var MU = null;
   function renderMusterWahl() {
     ansichtStarten();
+    aktivModus = "muster-wahl";
     var s = laden();
     app.appendChild(kopf("Story-Musterfälle"));
     app.appendChild(el("p", { class: "kz-lead", text: "3 Fälle in je 3 Schritten: Du wechselst die Rolle von der Beratung bis zum Urteil – und ab Schritt 2 dreht ein „Neuer Beweis!“ den Fall." }));
@@ -933,13 +1217,16 @@
     app.appendChild(liste);
     app.appendChild(fuss());
   }
-  function musterStart(idx) { MU = { m: MUSTER_LISTE[idx || 0], idx: idx || 0, i: 0, richtig: 0, beantwortet: false }; renderMuster(); }
+  function musterStart(idx) {
+    MU = { idx: idx, m: MUSTER_LISTE[idx], i: 0, richtig: 0, beantwortet: false, gewaehlt: null };
+    renderMuster();
+  }
   function renderMuster() {
     ansichtStarten("kz-muster-view");
+    aktivModus = "muster";
     var s = MU.m.schritte[MU.i];
-    MU.beantwortet = false;
     app.appendChild(kopf(MU.m.titel, renderMusterWahl, "← Story-Fälle"));
-    app.appendChild(el("div", { class: "kz-rollen" }, [
+    app.appendChild(el("div", { class: "kz-muster-meta" }, [
       el("span", { class: "kz-schritt", text: "Schritt " + (MU.i + 1) + " von 3" }),
       el("span", { class: "kz-rolle", "data-rolle": s.rolle, text: "Deine Rolle: " + s.rolle })
     ]));
@@ -947,51 +1234,68 @@
     if (s.beweis) {
       karte.appendChild(el("div", { class: "kz-beweis", role: "note" }, [
         el("span", { class: "kz-beweis-marke", text: "Neuer Beweis!" }),
-        el("span", { class: "kz-beweis-text", text: s.beweis })
+        rich(el("span", { class: "kz-beweis-text" }), s.beweis)
       ]));
     } else {
-      karte.appendChild(el("p", { class: "kz-lage", text: s.text }));
+      karte.appendChild(rich(el("p", { class: "kz-lage" }), s.text));
     }
-    karte.appendChild(el("p", { class: "kz-frage" }, [el("b", { text: s.frage })]));
+    var mFP = el("p", { class: "kz-frage" });
+    var mFB = el("b");
+    rich(mFB, s.frage);
+    mFP.appendChild(mFB);
+    karte.appendChild(mFP);
     var opts = el("div", { class: "kz-opts" });
     s.optionen.forEach(function (o) {
-      opts.appendChild(el("button", { class: "opt kz-opt", type: "button", "data-richtig": o.richtig ? "1" : "0", text: o.text, onclick: function (ev) { musterAntwort(o, ev.currentTarget, opts); } }));
+      var b = el("button", { class: "opt kz-opt", type: "button", "data-richtig": o.richtig ? "1" : "0", text: o.text, onclick: function (ev) { musterAntwort(o, ev.currentTarget, opts); } });
+      if (MU.beantwortet) {
+        b.disabled = true;
+        if (o.richtig) b.classList.add("right");
+        if (MU.gewaehlt === o && !o.richtig) b.classList.add("wrong");
+      }
+      opts.appendChild(b);
     });
     karte.appendChild(opts);
-    karte.appendChild(el("div", { class: "kz-feedback", id: "kz-feedback", "aria-live": "polite" }));
+    var fb = el("div", { class: "kz-feedback", id: "kz-feedback", "aria-live": "polite" });
+    karte.appendChild(fb);
     app.appendChild(karte);
     app.appendChild(fuss());
+    if (MU.beantwortet && MU.gewaehlt) musterFeedbackFuellen(fb, MU.gewaehlt, false);
+  }
+  function musterFeedbackFuellen(fb, o, fokusWeiter) {
+    while (fb.firstChild) fb.removeChild(fb.firstChild);
+    fb.className = "kz-feedback " + (o.richtig ? "ok" : "nok");
+    fb.appendChild(el("p", { class: "kz-fb-kopf", text: o.richtig ? lob() : "Leider nicht richtig." }));
+    fb.appendChild(rich(el("p", { class: "kz-fb-text" }), o.fb));
+    var letzte = MU.i === 2;
+    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: letzte ? "Zum Urteil" : "Weiter", onclick: function () {
+      if (letzte) renderMusterEnde(); else { MU.i++; MU.beantwortet = false; MU.gewaehlt = null; renderMuster(); }
+      oben();
+    } });
+    fb.appendChild(w);
+    if (fokusWeiter) w.focus({ preventScroll: true });
   }
   function musterAntwort(o, btn, opts) {
     if (MU.beantwortet) return;
     MU.beantwortet = true;
+    MU.gewaehlt = o;
     if (o.richtig) MU.richtig++;
     Array.prototype.forEach.call(opts.children, function (b) {
       b.disabled = true;
       if (b.getAttribute("data-richtig") === "1") b.classList.add("right");
     });
     if (!o.richtig) btn.classList.add("wrong");
-    var fb = document.getElementById("kz-feedback");
-    fb.className = "kz-feedback " + (o.richtig ? "ok" : "nok");
-    fb.appendChild(el("p", { class: "kz-fb-kopf", text: o.richtig ? lob() : "Leider nicht richtig." }));
-    fb.appendChild(el("p", { class: "kz-fb-text", text: o.fb }));
-    var letzte = MU.i === 2;
-    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: letzte ? "Zum Urteil" : "Weiter", onclick: function () {
-      if (letzte) renderMusterEnde(); else { MU.i++; renderMuster(); }
-      oben();
-    } });
-    fb.appendChild(w);
-    w.focus({ preventScroll: true });
+    musterFeedbackFuellen(document.getElementById("kz-feedback"), o, true);
   }
   function renderMusterEnde() {
     ansichtStarten();
+    aktivModus = "muster-ende";
     var xp = MU.richtig * 12;
     plusXp(xp, function (s) { s.muster[MU.m.id] = true; });
     app.appendChild(kopf(MU.m.titel, renderMusterWahl, "← Story-Fälle"));
     var naechster = MU.idx < MUSTER_LISTE.length - 1;
     app.appendChild(el("section", { class: "kz-ende sieg" }, [
       el("h2", { class: "kz-ende-titel", text: "Fall abgeschlossen: " + MU.richtig + " von 3 richtig" }),
-      el("p", { text: MU.m.fazit }),
+      rich(el("p"), MU.m.fazit),
       el("p", { class: "kz-xp-pille", text: "+" + xp + " XP" }),
       el("div", { class: "kz-ende-knoepfe" }, [
         naechster ? el("button", { class: "btn primary", type: "button", text: "Nächster Story-Fall", onclick: function () { musterStart(MU.idx + 1); oben(); } }) : null,
@@ -1000,6 +1304,17 @@
       ])
     ]));
   }
+
+  /* Live-Umschaltung der Sprachstufe mitten im Modus */
+  var aktivModus = null;
+  window.addEventListener("rq-sprache-geaendert", function () {
+    if (!app.classList.contains("kz-view")) return;
+    if (aktivModus === "duell" && D) renderDuell();
+    else if (aktivModus === "einspruch" && E) renderEinspruch();
+    else if (aktivModus === "blitz" && BL) renderBlitz();
+    else if (aktivModus === "muster" && MU) renderMuster();
+    else if (aktivModus === "muster-ende" && MU) renderMusterEnde();
+  });
 
   window.RQKanzlei = { nachStart: nachStart, zurStart: zurStart };
   if (app.querySelector("header.top.g-top") && app.querySelector(".g-grid") && !app.querySelector(".playhead")) nachStart();
