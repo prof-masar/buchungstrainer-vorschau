@@ -597,3 +597,412 @@
         { t: "Unsere Buchhaltung hat festgestellt, dass der offene Rechnungsbetrag noch nicht eingelangt ist." },
         { t: "Bitte überweisen Sie den offenen Betrag binnen 10 Tagen auf das unten angeführte Konto." },
         { t: "Sollten Sie nicht zahlen, pfänden wir am nächsten Werktag sofort Ihr Gehalt und Ihre Wohnung – ganz ohne Gericht.", problem: true },
+        { t: "Falls Sie bereits bezahlt haben, betrachten Sie dieses Schreiben bitte als gegenstandslos." }
+      ],
+      ok: "Eine Pfändung ohne gerichtlichen Titel ist unzulässig.",
+      erkl: "Die Exekutionsordnung (EO) verlangt für jede Zwangsvollstreckung (wie Lohn- oder Fahrnispfändung) einen gerichtlichen Exekutionstitel, zum Beispiel ein rechtskräftiges Urteil oder einen Zahlungsbefehl. Ein Unternehmen oder Inkassobüro darf niemals selbst ohne Gericht pfänden; auch das Allgemeine Bürgerliche Gesetzbuch (ABGB) verbietet eigenmächtige Selbsthilfe." },
+    { id: "abo", titel: "Fitness-Abo-Vertrag", kurz: "Abo-Falle: Automatische Verlängerung ohne Hinweis?",
+      auftrag: "Tim B. liest seinen Fitnessstudio-Vertrag. Tippe die problematische Klausel an.",
+      art: "vertrag", kopfzeile: "FitPlus Studio · Mitgliedschaftsvertrag",
+      teile: [
+        { t: "1. Leistung: Die Mitgliedschaft umfasst die Nutzung aller Trainingsgeräte während der Öffnungszeiten." },
+        { t: "2. Monatsbeitrag: Der vereinbarte Beitrag wird jeweils am Monatsersten abgebucht." },
+        { t: "3. Erstbindung: Die Erstbindung beträgt 12 Monate ab Vertragsbeginn." },
+        { t: "4. Verlängerung: Kündigt das Mitglied nicht 3 Monate vorher, verlängert sich der Vertrag automatisch um weitere 12 Monate – ohne gesonderten Hinweis des Studios.", problem: true },
+        { t: "5. Hausordnung: In den Trainingsräumen sind saubere Hallenschuhe zu tragen." }
+      ],
+      ok: "Eine automatische Verlängerung ohne rechtzeitigen Hinweis ist unwirksam.",
+      erkl: "Das Konsumentenschutzgesetz (KSchG) bestimmt in § 6 Abs. 1 Z 2, dass eine stillschweigende Vertragsverlängerung nur gilt, wenn das Unternehmen die Verbraucherin oder den Verbraucher zu Beginn der Kündigungsfrist ausdrücklich und rechtzeitig auf die Bedeutung des Schweigens hinweist." },
+    { id: "bescheid", titel: "Behördenbescheid", kurz: "Verwaltungsverfahren: Wirklich nur 3 Tage Beschwerdefrist?",
+      auftrag: "Jonas P. bekommt einen Strafbescheid. Tippe die fehlerhafte Stelle an.",
+      art: "bescheid", kopfzeile: "Bezirkshauptmannschaft · Strafbescheid",
+      teile: [
+        { t: "Spruch: Sie haben am 4. November um 22:40 Uhr ungebührlich störenden Lärm erregt. Geldstrafe: 70 €." },
+        { t: "Begründung: Der Sachverhalt wurde durch die Anzeige der Polizei festgestellt." },
+        { t: "Zahlung: Die Geldstrafe ist binnen zwei Wochen nach Rechtskraft einzuzahlen." },
+        { t: "Rechtsmittelbelehrung: Gegen diesen Bescheid können Sie binnen 3 Tagen Beschwerde an das Landesverwaltungsgericht erheben.", problem: true },
+        { t: "Die Beschwerde ist schriftlich bei der Bezirkshauptmannschaft einzubringen." }
+      ],
+      ok: "Die angegebene Rechtsmittelfrist ist zu kurz und daher falsch.",
+      erkl: "Das Verwaltungsgerichtsverfahrensgesetz (VwGVG) legt für die Bescheidbeschwerde eine Frist von vier Wochen fest, nicht 3 Tage. Das Allgemeine Verwaltungsverfahrensgesetz (AVG) schützt Bürgerinnen und Bürger bei einer unrichtigen, zu kurzen Rechtsmittelbelehrung: Die echte Vierwochenfrist bleibt voll erhalten." }
+  ];
+  var EI = null;
+  function renderEinspruchWahl() {
+    ansichtStarten();
+    var s = laden();
+    app.appendChild(kopf("„Einspruch!“ – Akten-Prüfung"));
+    app.appendChild(el("p", { class: "kz-lead", text: "Prüfe 6 Alltagsdokumente wie in einer echten Kanzlei. Tippe genau die Stelle an, die gegen das Gesetz verstößt." }));
+    var liste = el("div", { class: "kz-dok-liste" });
+    DOKS.forEach(function (d, i) {
+      var done = !!(s.einspruch && s.einspruch[d.id]);
+      liste.appendChild(el("button", { class: "kz-dok-wahl" + (done ? " erledigt" : ""), type: "button", "data-dok": d.id, onclick: function () { einspruchStart(i); oben(); } }, [
+        el("span", { class: "kz-dok-nr", "aria-hidden": "true", text: done ? "✓" : String(i + 1) }),
+        el("span", { class: "kz-dok-info" }, [el("span", { class: "kz-modus-titel", text: d.titel }), el("span", { class: "kz-modus-sub", text: d.kurz })])
+      ]));
+    });
+    app.appendChild(liste);
+    app.appendChild(fuss());
+  }
+  function einspruchStart(i) { EI = { i: i, geloest: false, versuche: 0 }; renderEinspruch(); }
+  function renderEinspruch() {
+    ansichtStarten("kz-einspruch-view");
+    var d = DOKS[EI.i];
+    app.appendChild(kopf("„Einspruch!“ · Akte " + (EI.i + 1) + " von " + DOKS.length, renderEinspruchWahl, "← Akten"));
+    app.appendChild(el("p", { class: "kz-auftrag", text: d.auftrag }));
+    var wrap = el("div", { class: "kz-einspruch-grid" });
+    var dok = el("section", { class: "kz-dokument " + d.art, "aria-label": d.titel });
+    dok.appendChild(el("p", { class: "kz-dok-kopf", text: d.kopfzeile }));
+    d.teile.forEach(function (teil, k) {
+      var inhalt = [];
+      if (teil.von) inhalt.push(el("span", { class: "kz-chat-von", text: teil.von }));
+      inhalt.push(el("span", { class: "kz-teil-text", text: teil.t }));
+      dok.appendChild(el("button", { class: "kz-teil" + (teil.von === "Sara K." ? " ich" : ""), type: "button", "data-teil": k, "data-problem": teil.problem ? "1" : "0",
+        "aria-label": "Stelle " + (k + 1) + ": " + (teil.von ? teil.von + ": " : "") + teil.t,
+        onclick: function (ev) { einspruchTipp(teil, ev.currentTarget); } }, inhalt));
+    });
+    wrap.appendChild(dok);
+    wrap.appendChild(el("div", { class: "kz-feedback kz-einspruch-fb", id: "kz-feedback", "aria-live": "polite" }, [
+      el("p", { class: "muted", text: "Tippe im Dokument auf die verdächtige Stelle." })
+    ]));
+    app.appendChild(wrap);
+    app.appendChild(fuss());
+  }
+  function einspruchTipp(teil, btn) {
+    if (EI.geloest) return;
+    var d = DOKS[EI.i];
+    var fb = document.getElementById("kz-feedback");
+    while (fb.firstChild) fb.removeChild(fb.firstChild);
+    if (!teil.problem) {
+      EI.versuche++;
+      btn.classList.add("geprueft");
+      fb.className = "kz-feedback kz-einspruch-fb hinweis";
+      fb.appendChild(el("p", { class: "kz-fb-kopf", text: "Diese Stelle ist in Ordnung." }));
+      fb.appendChild(el("p", { class: "kz-fb-text", text: "Schau noch einmal genau hin: Wo werden Rechte gestrichen, Fristen verkürzt oder unzulässige Drohungen ausgesprochen?" }));
+      return;
+    }
+    EI.geloest = true;
+    btn.classList.add("gefunden");
+    Array.prototype.forEach.call(app.querySelectorAll(".kz-teil"), function (b) { b.disabled = true; });
+    var xp = EI.versuche === 0 ? 15 : 8;
+    plusXp(xp, function (s) { s.einspruch[d.id] = true; });
+    fb.className = "kz-feedback kz-einspruch-fb ok";
+    fb.appendChild(el("div", { class: "kz-stempel", role: "status", text: "EINSPRUCH STATTGEGEBEN!" }));
+    fb.appendChild(el("p", { class: "kz-fb-kopf", text: d.ok }));
+    fb.appendChild(el("p", { class: "kz-fb-text", text: d.erkl }));
+    fb.appendChild(el("p", { class: "kz-xp-klein", text: "+" + xp + " XP" }));
+    var letzte = EI.i === DOKS.length - 1;
+    fb.appendChild(el("button", { class: "btn primary kz-weiter", type: "button", text: letzte ? "Zur Akten-Übersicht" : "Nächste Akte", onclick: function () {
+      if (letzte) renderEinspruchWahl(); else einspruchStart(EI.i + 1);
+      oben();
+    } }));
+  }
+
+  /* ---------------- C. Blitz-Runde (14 Mini-Fälle mit Serien-Zähler) ---------------- */
+  var BLITZ = [
+    { art: "w", text: "Lena M. bestellt am 3. März Kopfhörer im Onlineshop. Das Paket kommt am 6. März. Am 15. März erklärt sie ohne Angabe von Gründen den Rücktritt.", frage: "Ihr Rücktritt vom Vertrag ist", richtig: "ja",
+      erkl: "Das Fern- und Auswärtsgeschäfte-Gesetz (FAGG) gewährt Verbraucherinnen und Verbrauchern bei Online-Käufen ein 14-tägiges Rücktrittsrecht ohne Angabe von Gründen ab Erhalt der Ware." },
+    { art: "w", text: "In den AGB eines Elektronik-Shops steht: „Gegenüber Verbraucherinnen und Verbrauchern ist die Gewährleistung ausgeschlossen.“", frage: "Diese AGB-Klausel ist", richtig: "nein",
+      erkl: "Das Konsumentenschutzgesetz (KSchG) verbietet es Unternehmen, Gewährleistungsrechte von Verbraucherinnen und Verbrauchern vor Kenntnis des Mangels auszuschließen." },
+    { art: "w", text: "Jonas P., 16 Jahre alt und Lehrling, kauft von seinem eigenen Lehrlingseinkommen Kopfhörer um 80 €.", frage: "Dieser Kaufvertrag ist", richtig: "ja",
+      erkl: "Das Allgemeine Bürgerliche Gesetzbuch (ABGB) erlaubt mündigen Minderjährigen ab 14 Jahren, über ihr eigenes Erwerbseinkommen frei zu verfügen, solange ihr Unterhalt nicht gefährdet ist." },
+    { art: "z", text: "Der Vermieter schreibt Sara K.: „Wenn die Miete morgen nicht da ist, tausche ich das Schloss deiner Wohnung aus.“", frage: "Dieses Vorgehen des Vermieters ist", richtig: "nein",
+      erkl: "Das Allgemeine Bürgerliche Gesetzbuch (ABGB) verbietet verbotene Eigenmacht. Ein Vermieter muss eine Räumung gerichtlich durchsetzen und darf niemals selbst das Schloss tauschen." },
+    { art: "w", text: "Ein Bescheid der Bezirkshauptmannschaft nennt fälschlich nur 3 Tage Beschwerdefrist. Mia R. bringt die Beschwerde nach drei Wochen ein.", frage: "Ihre Beschwerde ist fristgerecht und", richtig: "ja",
+      erkl: "Das Verwaltungsgerichtsverfahrensgesetz (VwGVG) sieht vier Wochen Beschwerdefrist vor. Eine zu kurze Belehrung verkürzt diese Frist nach dem Allgemeinen Verwaltungsverfahrensgesetz (AVG) nicht." },
+    { art: "w", text: "Tim B. vereinbart seinen Ferialjob nur mündlich per Handschlag. Einen schriftlichen Vertrag gibt es nicht.", frage: "Dieser Arbeitsvertrag ist", richtig: "ja",
+      erkl: "Das Allgemeine Bürgerliche Gesetzbuch (ABGB) kennt Formfreiheit: Auch mündliche Arbeitsverträge sind wirksam. Tim B. hat zusätzlich Anspruch auf einen schriftlichen Dienstzettel." },
+    { art: "w", text: "Eine Wohnung im Anwendungsbereich des Mietrechtsgesetzes wird schriftlich auf genau ein Jahr befristet vermietet.", frage: "Diese einjährige Befristung ist", richtig: "nein",
+      erkl: "Das Mietrechtsgesetz (MRG) schreibt für befristete Wohnungsmietverträge eine Mindestdauer von drei Jahren vor. Eine kürzere Befristung ist unwirksam; der Vertrag gilt als unbefristet." },
+    { art: "z", text: "Nina F. kauft im Geschäft eine Jacke. Nach fünf Tagen gefällt ihr die Farbe nicht mehr. Das Geschäft lehnt den Umtausch der mangelfreien Jacke ab.", frage: "Die Ablehnung des Geschäfts ist", richtig: "ja",
+      erkl: "Beim Kauf direkt im Geschäft gibt es kein allgemeines gesetzliches Rücktrittsrecht ohne Mangel. Das Fern- und Auswärtsgeschäfte-Gesetz (FAGG) gilt nur für Fernabsatz- oder Auswärtsgeschäfte." },
+    { art: "w", text: "Vor einer Online-Bestellung muss Tom R. anhaken: „Ich verzichte im Voraus auf mein 14-tägiges Rücktrittsrecht.“", frage: "Dieser pauschale Verzicht ist", richtig: "nein",
+      erkl: "Das Fern- und Auswärtsgeschäfte-Gesetz (FAGG) ist zugunsten von Verbraucherinnen und Verbrauchern zwingend: Ein pauschaler Verzicht im Voraus ist unwirksam." },
+    { art: "z", text: "Ein Arbeitgeber spricht gegenüber einer Angestellten während ihres Krankenstands eine ordentliche Kündigung aus.", frage: "Diese Kündigung im Krankenstand ist grundsätzlich", richtig: "ja",
+      erkl: "Das Angestelltengesetz (AngG) verbietet eine Kündigung während des Krankenstands nicht. Die gesetzlichen Fristen und Termine müssen eingehalten werden, und die Entgeltfortzahlung läuft weiter." },
+    { art: "w", text: "Ein 12-jähriger Schüler kauft ohne Zustimmung seiner Eltern ein gebrauchtes E-Bike um 950 € auf Raten.", frage: "Dieser Kaufvertrag ohne Zustimmung der Eltern ist", richtig: "nein",
+      erkl: "Das Allgemeine Bürgerliche Gesetzbuch (ABGB) beschränkt die Geschäftsfähigkeit unmündiger Minderjähriger (7 bis 14 Jahre) auf geringfügige Alltagsgeschäfte. Ein E-Bike-Kauf um 950 € braucht die Zustimmung der Eltern." },
+    { art: "z", text: "Ein Inkassobüro schreibt Markus P., es werde ohne Gerichtsurteil nächste Woche seinen Laptop abholen lassen.", frage: "Eine solche Pfändung ohne Gericht ist", richtig: "nein",
+      erkl: "Die Exekutionsordnung (EO) erlaubt Zwangsvollstreckungen nur aufgrund eines gerichtlichen Exekutionstitels und durch das Gericht bzw. Gerichtsvollzieher." },
+    { art: "w", text: "Ein Fitnessstudio verlängert das Jahresabo von Hannah K. automatisch um ein weiteres Jahr, ohne sie vorher auf die Kündigungsfrist hinzuweisen.", frage: "Diese automatische Verlängerung ist", richtig: "nein",
+      erkl: "Das Konsumentenschutzgesetz (KSchG) verlangt in § 6 Abs. 1 Z 2, dass Unternehmen zu Beginn der Kündigungsfrist ausdrücklich und rechtzeitig auf die automatische Verlängerung hinweisen." },
+    { art: "z", text: "Ein Geschäft an der Kassa verlangt von einem 17-jährigen Kunden beim Kauf von hochprozentigem Alkohol einen Ausweis und verweigert den Verkauf.", frage: "Die Verweigerung des Verkaufs ist", richtig: "ja",
+      erkl: "Die österreichischen Jugendschutzgesetze verbieten die Abgabe von gebranntem Alkohol an Personen unter 18 Jahren. Das Geschäft handelt daher rechtmäßig und pflichtgemäß." }
+  ];
+  var BL = null;
+  function blitzStart() { BL = { i: 0, treffer: 0, serie: 0, besteSerie: 0, gewaehlt: null }; renderBlitz(); }
+  function renderBlitz() {
+    ansichtStarten("kz-blitz-view");
+    var f = BLITZ[BL.i];
+    var paar = f.art === "w" ? ["Wirksam", "Unwirksam"] : ["Zulässig", "Unzulässig"];
+    app.appendChild(kopf("Blitz-Runde", zurStart));
+    app.appendChild(el("div", { class: "kz-fortschritt" }, [
+      el("span", { class: "kz-fort-text", text: (BL.i + 1) + " von " + BLITZ.length }),
+      el("div", { class: "kz-rang-bar", "aria-hidden": "true" }, [el("span", { style: "width:" + Math.round(100 * BL.i / BLITZ.length) + "%" })]),
+      el("span", { class: "kz-serie" + (BL.serie >= 2 ? " heiss" : ""), "data-serie": String(BL.serie), text: "🔥 Serie: " + BL.serie })
+    ]));
+    var karte = el("section", { class: "kz-karte" });
+    karte.appendChild(el("p", { class: "kz-lage", text: f.text }));
+    karte.appendChild(el("p", { class: "kz-frage" }, [el("b", { text: f.frage + " … ?" })]));
+    var zwei = el("div", { class: "kz-zwei" });
+    [["ja", paar[0]], ["nein", paar[1]]].forEach(function (p) {
+      zwei.appendChild(el("button", { class: "kz-zwei-knopf", type: "button", "data-wert": p[0], text: p[1], onclick: function (ev) { blitzAntwort(p[0], ev.currentTarget, zwei, f); } }));
+    });
+    karte.appendChild(zwei);
+    karte.appendChild(el("div", { class: "kz-feedback", id: "kz-feedback", "aria-live": "polite" }));
+    app.appendChild(karte);
+  }
+  function blitzAntwort(wert, btn, zwei, f) {
+    if (BL.gewaehlt !== null) return;
+    BL.gewaehlt = wert;
+    var ok = wert === f.richtig;
+    if (ok) { BL.treffer++; BL.serie++; if (BL.serie > BL.besteSerie) BL.besteSerie = BL.serie; }
+    else { BL.serie = 0; }
+    var sEl = app.querySelector(".kz-serie");
+    if (sEl) { sEl.textContent = "🔥 Serie: " + BL.serie; sEl.setAttribute("data-serie", String(BL.serie)); sEl.classList.toggle("heiss", BL.serie >= 2); }
+    Array.prototype.forEach.call(zwei.children, function (b) {
+      b.disabled = true;
+      if (b.getAttribute("data-wert") === f.richtig) b.classList.add("right");
+    });
+    if (!ok) btn.classList.add("wrong");
+    var fb = document.getElementById("kz-feedback");
+    fb.className = "kz-feedback " + (ok ? "ok" : "nok");
+    fb.appendChild(el("p", { class: "kz-fb-kopf", text: ok ? lob() + (BL.serie >= 3 ? " (" + BL.serie + "er-Serie!)" : "") : "Leider nicht richtig." }));
+    fb.appendChild(el("p", { class: "kz-fb-text", text: f.erkl }));
+    var letzte = BL.i === BLITZ.length - 1;
+    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: letzte ? "Zur Auswertung" : "Weiter", onclick: function () {
+      BL.gewaehlt = null;
+      if (letzte) renderBlitzEnde(); else { BL.i++; renderBlitz(); }
+      oben();
+    } });
+    fb.appendChild(w);
+    w.focus({ preventScroll: true });
+  }
+  function renderBlitzEnde() {
+    ansichtStarten();
+    var t = BL.treffer, n = BLITZ.length;
+    var sterne = t >= 12 ? 3 : t >= 8 ? 2 : t >= 4 ? 1 : 0;
+    var xp = t * 4 + (sterne === 3 ? 12 : 0);
+    plusXp(xp, function (s) { if (t > s.blitzBest) s.blitzBest = t; });
+    app.appendChild(kopf("Blitz-Runde"));
+    var st = el("p", { class: "kz-sterne", role: "img", "aria-label": sterne + " von 3 Sternen" });
+    for (var i = 0; i < 3; i++) st.appendChild(el("span", { class: "kz-stern" + (i < sterne ? " voll" : ""), "aria-hidden": "true", text: "★" }));
+    app.appendChild(el("section", { class: "kz-ende sieg kz-blitz-ende" }, [
+      st,
+      el("h2", { class: "kz-ende-titel", text: t + " von " + n + " richtig" }),
+      el("p", { text: "Längste Serie: " + BL.besteSerie + " Treffer hintereinander." }),
+      el("p", { class: "kz-xp-pille", text: "+" + xp + " XP" }),
+      el("div", { class: "kz-ende-knoepfe" }, [
+        el("button", { class: "btn primary", type: "button", text: "Nochmal spielen", onclick: function () { blitzStart(); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+      ])
+    ]));
+  }
+
+  /* ---------------- D. 3 Story-Musterfälle mit „Neuer Beweis!“ & Rollen-Badge ---------------- */
+  var MUSTER_LISTE = [
+    {
+      id: "escooter", titel: "Der E-Scooter-Kauf von Lena M.", kurz: "Privatverkauf, Gewährleistungsverzicht und ein überraschender Chat.",
+      schritte: [
+        { rolle: "Mandantin beraten",
+          text: "Lena M. kauft von Tom R. privat einen gebrauchten E-Scooter um 400 €. Über Gewährleistung reden sie nicht. Nach drei Tagen lädt der Akku nicht mehr. Tom R. sagt: „Privatverkauf, keine Gewährleistung.“",
+          frage: "Kann Lena M. Gewährleistung verlangen?",
+          optionen: [
+            { text: "Ja, denn auch beim Privatverkauf gilt Gewährleistung, wenn nichts anderes vereinbart wurde.", richtig: true,
+              fb: "Richtig. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) sieht die Gewährleistung bei jedem Kauf vor, auch zwischen Privatpersonen. Lena M. kann Verbesserung oder Austausch verlangen." },
+            { text: "Nein, bei einem Privatverkauf gibt es nie Gewährleistung.", richtig: false,
+              fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) kennt Gewährleistung auch zwischen Privatpersonen, solange sie nicht wirksam ausgeschlossen wurde." },
+            { text: "Nein, weil der Kauf nur mündlich abgeschlossen wurde.", richtig: false,
+              fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) erlaubt Kaufverträge formfrei; die mündliche Form ändert nichts an der Gewährleistung." }
+          ] },
+        { rolle: "Gegenseite prüfen",
+          beweis: "Tom R. zeigt einen Chatverlauf vor dem Kauf. Darin schreibt Lena M.: „Passt, ich nehme den Scooter wie gesehen – ohne Gewährleistung.“",
+          frage: "Ist dieser Gewährleistungsausschluss wirksam?",
+          optionen: [
+            { text: "Ja, zwischen Privatpersonen darf die Gewährleistung ausgeschlossen werden.", richtig: true,
+              fb: "Richtig. Das Konsumentenschutzgesetz (KSchG) gilt nur zwischen Unternehmen und Verbraucherinnen. Zwischen Privatpersonen lässt das Allgemeine Bürgerliche Gesetzbuch (ABGB) den Ausschluss zu." },
+            { text: "Nein, Gewährleistung kann rechtlich niemals ausgeschlossen werden.", richtig: false,
+              fb: "Nein. Das Konsumentenschutzgesetz (KSchG) verbietet den Ausschluss nur bei Unternehmergeschäften. Privatpersonen dürfen ihn vereinbaren." },
+            { text: "Nein, ein Ausschluss gilt nur mit handschriftlicher Unterschrift.", richtig: false,
+              fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) verlangt hier keine Schriftform; auch eine klare Chat-Nachricht genügt." }
+          ] },
+        { rolle: "Urteil fällen",
+          beweis: "Ein Werkstatt-Check fördert eine ältere Nachricht zutage: Tom R. hatte einem Freund geschrieben, dass der Akku seit Wochen beim Laden abbricht – Lena M. hat er das verschwiegen.",
+          frage: "Wie entscheidest du den Fall?",
+          optionen: [
+            { text: "Lena M. bekommt trotzdem Gewährleistung, weil Tom R. den Mangel arglistig verschwiegen hat.", richtig: true,
+              fb: "Richtig. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) bestimmt in § 928, dass sich niemand auf einen Gewährleistungsausschluss berufen darf, der einen Mangel absichtlich verschwiegen hat." },
+            { text: "Lena M. geht leer aus, weil der Ausschluss im Chat endgültig gilt.", richtig: false,
+              fb: "Nein. Bei arglistigem Verschweigen greift der Ausschluss nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) nicht." },
+            { text: "Lena M. geht leer aus, weil sie den Akku vor dem Kauf testen hätte müssen.", richtig: false,
+              fb: "Nein. Ein versteckter Akkuschaden fällt bei einer kurzen Besichtigung nicht auf; arglistiges Verschweigen schützt das Allgemeine Bürgerliche Gesetzbuch (ABGB) nicht." }
+          ] }
+      ],
+      fazit: "Trotz privatem Gewährleistungsverzicht haftet Tom R., weil er den bekannten Akkuschaden absichtlich verschwiegen hat."
+    },
+    {
+      id: "kaution", titel: "Die Kaution in der WG von Markus P.", kurz: "Auszug, abgewohnter Parkett und ein vergessenes Übergabeprotokoll.",
+      schritte: [
+        { rolle: "Mandanten beraten",
+          text: "Markus P. zieht nach vier Jahren ordentlich aus seiner Mietwohnung aus. Der Vermieter behält die gesamte Kaution von 1.500 € ein, weil der Parkettboden leichte Gebrauchsspuren zeigt.",
+          frage: "Darf der Vermieter die Kaution wegen normaler Abnützung einbehalten?",
+          optionen: [
+            { text: "Nein, normale Abnützung ist durch die laufende Miete abgegolten.", richtig: true,
+              fb: "Richtig. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) bestimmt in § 1109, dass gewöhnliche Abnützung durch den Mietzins abgegolten ist. Die Kaution deckt nur echte Schäden oder offene Forderungen." },
+            { text: "Ja, die Wohnung muss beim Auszug wie neu aussehen.", richtig: false,
+              fb: "Nein. Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) muss die Wohnung nicht neuwertig zurückgegeben werden; normale Gebrauchsspuren sind zulässig." },
+            { text: "Ja, weil der Vermieter über die Kaution frei entscheiden darf.", richtig: false,
+              fb: "Nein. Das Mietrechtsgesetz (MRG) verpflichtet den Vermieter in § 16b, die Kaution nach Ende des Mietvertrags unverzüglich zurückzustellen, soweit kein berechtigter Anspruch besteht." }
+          ] },
+        { rolle: "Gegenseite prüfen",
+          beweis: "Der Vermieter legt Fotos von einem tiefen Brandfleck im Teppich des Vorzimmers vor und verlangt dafür 400 € Schadenersatz aus der Kaution.",
+          frage: "Darf der Vermieter für einen echten Schaden einen Teil der Kaution einbehalten?",
+          optionen: [
+            { text: "Ja, wenn Markus P. den Schaden verursacht hat, darf der konkrete Schaden abgezogen werden.", richtig: true,
+              fb: "Richtig. Ein Brandfleck geht über normale Abnützung hinaus. Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) und dem Mietrechtsgesetz (MRG) darf der Vermieter dafür den nachgewiesenen Schaden gegenrechnen." },
+            { text: "Nein, Kaution darf überhaupt nie für Schäden verwendet werden.", richtig: false,
+              fb: "Nein. Genau für echte, vom Mieter verursachte Schäden oder offene Mieten dient die Kaution nach dem Mietrechtsgesetz (MRG)." },
+            { text: "Ja, er darf dann gleich die gesamten 1.500 € als Strafe behalten.", richtig: false,
+              fb: "Nein. Einbehalten werden darf nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) nur der tatsächliche Schaden, der Rest der Kaution ist zurückzuzahlen." }
+          ] },
+        { rolle: "Urteil fällen",
+          beweis: "Markus P. findet das unterschriebene Einzugs-Übergabeprotokoll: Darin ist genau dieser Brandfleck im Vorzimmer schon bei seinem Einzug vermerkt.",
+          frage: "Wie entscheidest du über die Kaution?",
+          optionen: [
+            { text: "Markus P. bekommt die gesamten 1.500 € samt Zinsen zurück, weil der Schaden schon vorher da war.", richtig: true,
+              fb: "Richtig. Das Übergabeprotokoll beweist, dass Markus P. den Brandfleck nicht verursacht hat. Nach dem Mietrechtsgesetz (MRG) muss der Vermieter die volle Kaution samt Zinsen zurückzahlen." },
+            { text: "Markus P. muss die 400 € trotzdem zahlen, weil er vier Jahre dort gewohnt hat.", richtig: false,
+              fb: "Nein. Für Vorschäden haftet ein Mieter nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) nicht." },
+            { text: "Beide teilen sich die 400 € automatisch zur Hälfte.", richtig: false,
+              fb: "Nein. Da der Schaden nachweislich bereits beim Einzug bestand, schuldet Markus P. gar keinen Ersatz." }
+          ] }
+      ],
+      fazit: "Normale Abnützung zahlt kein Mieter, und das Übergabeprotokoll bewahrt Markus P. vor dem Ersatz für einen Vorschaden."
+    },
+    {
+      id: "praktikum", titel: "Das Ferialpraktikum von Hannah K.", kurz: "Unbezahlte Überstunden, Stempelliste und offener Urlaub.",
+      schritte: [
+        { rolle: "Mandantin beraten",
+          text: "Hannah K. arbeitet im Juli als Ferialangestellte im Büro. Am Monatsende zahlt die Firma nur das Grundgehalt, obwohl Hannah K. jede Woche 4 Überstunden geleistet hat. Der Chef meint: „Bei Ferialjobs gibt es keine Überstunden.“",
+          frage: "Hat Hannah K. Anspruch auf Abgeltung ihrer Überstunden?",
+          optionen: [
+            { text: "Ja, auch für Ferialangestellte gelten die Regeln über Arbeitszeit und Überstunden.", richtig: true,
+              fb: "Richtig. Das Arbeitszeitgesetz (AZG) und das Angestelltengesetz (AngG) gelten auch für befristete Ferialarbeitsverhältnisse. Angeordnete Überstunden müssen bezahlt oder durch Zeitausgleich abgegolten werden." },
+            { text: "Nein, Ferialjobs sind immer vom Arbeitsrecht ausgenommen.", richtig: false,
+              fb: "Nein. Wer als Ferialangestellte arbeitet, steht in einem echten Arbeitsverhältnis nach dem Angestelltengesetz (AngG) und dem Arbeitszeitgesetz (AZG)." },
+            { text: "Nur wenn sie länger als ein halbes Jahr in der Firma bleibt.", richtig: false,
+              fb: "Nein. Der Anspruch auf Bezahlung geleisteter Überstunden besteht nach dem Arbeitszeitgesetz (AZG) ab der ersten Überstunde." }
+          ] },
+        { rolle: "Gegenseite prüfen",
+          beweis: "Die Firma legt den Dienstzettel vor: Dort steht „Keine Überstunden ohne Zustimmung“, und der Chef behauptet, Hannah K. sei freiwillig länger geblieben.",
+          frage: "Kommt es darauf an, ob die Überstunden angeordnet oder geduldet wurden?",
+          optionen: [
+            { text: "Ja, Überstunden sind abzugelten, wenn sie angeordnet wurden oder die Arbeit sonst nicht schaffbar war.", richtig: true,
+              fb: "Richtig. Nach dem Arbeitszeitgesetz (AZG) und dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) müssen Überstunden bezahlt werden, wenn der Arbeitgeber sie anordnet oder weiß, dass die Arbeit nur so erledigt werden kann." },
+            { text: "Nein, mit dem Satz im Dienstzettel verfallen Überstunden immer.", richtig: false,
+              fb: "Nein. Ein pauschaler Satz hebt das Arbeitszeitgesetz (AZG) nicht auf, wenn der Betrieb tatsächlich Mehrarbeit verlangt oder entgegennimmt." },
+            { text: "Nein, Überstunden werden nur bei Volljährigen bezahlt.", richtig: false,
+              fb: "Nein. Arbeitsleistung ist nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) und dem Arbeitszeitgesetz (AZG) unabhängig davon zu entlohnen." }
+          ] },
+        { rolle: "Urteil fällen",
+          beweis: "Hannah K. legt E-Mails ihres Chefs vor: Mehrmals schrieb er um 16:45 Uhr „Bitte mach das heute noch fertig, bevor du gehst!“ – und ihren anteiligen Urlaub konnte sie bis Monatsende nicht nehmen.",
+          frage: "Was steht Hannah K. am Ende des Ferialmonats zu?",
+          optionen: [
+            { text: "Die Bezahlung der angeordneten Überstunden und die Urlaubsersatzleistung für den nicht verbrauchten Urlaub.", richtig: true,
+              fb: "Richtig. Die E-Mails belegen die Anordnung nach dem Arbeitszeitgesetz (AZG). Zudem bestimmt das Urlaubsgesetz (UrlG) in § 10, dass nicht verbrauchter anteiliger Urlaub am Ende des Dienstverhältnisses als Urlaubsersatzleistung auszuzahlen ist." },
+            { text: "Nur die Überstunden, denn bei einem Monat gibt es keinen Urlaubsanspruch.", richtig: false,
+              fb: "Nein. Das Urlaubsgesetz (UrlG) lässt den Urlaub ab dem ersten Arbeitstag aliquot entstehen; bei Austritt gebührt eine Urlaubsersatzleistung." },
+            { text: "Weder Überstunden noch Urlaub, weil der Ferialjob befristet war.", richtig: false,
+              fb: "Nein. Sowohl das Arbeitszeitgesetz (AZG) als auch das Urlaubsgesetz (UrlG) gelten uneingeschränkt für befristete Ferialjobs." }
+          ] }
+      ],
+      fazit: "Die E-Mails beweisen die angeordneten Überstunden, und das Urlaubsgesetz (UrlG) sichert Hannah K. zusätzlich die Urlaubsersatzleistung."
+    }
+  ];
+  var MU = null;
+  function renderMusterWahl() {
+    ansichtStarten();
+    var s = laden();
+    app.appendChild(kopf("Story-Musterfälle"));
+    app.appendChild(el("p", { class: "kz-lead", text: "3 Fälle in je 3 Schritten: Du wechselst die Rolle von der Beratung bis zum Urteil – und ab Schritt 2 dreht ein „Neuer Beweis!“ den Fall." }));
+    var liste = el("div", { class: "kz-dok-liste" });
+    MUSTER_LISTE.forEach(function (m, i) {
+      var done = !!(s.muster && s.muster[m.id]);
+      liste.appendChild(el("button", { class: "kz-dok-wahl" + (done ? " erledigt" : ""), type: "button", "data-muster": m.id, onclick: function () { musterStart(i); oben(); } }, [
+        el("span", { class: "kz-dok-nr muster", "aria-hidden": "true", text: done ? "✓" : String(i + 1) }),
+        el("span", { class: "kz-dok-info" }, [el("span", { class: "kz-modus-titel", text: m.titel }), el("span", { class: "kz-modus-sub", text: m.kurz })])
+      ]));
+    });
+    app.appendChild(liste);
+    app.appendChild(fuss());
+  }
+  function musterStart(idx) { MU = { m: MUSTER_LISTE[idx || 0], idx: idx || 0, i: 0, richtig: 0, beantwortet: false }; renderMuster(); }
+  function renderMuster() {
+    ansichtStarten("kz-muster-view");
+    var s = MU.m.schritte[MU.i];
+    MU.beantwortet = false;
+    app.appendChild(kopf(MU.m.titel, renderMusterWahl, "← Story-Fälle"));
+    app.appendChild(el("div", { class: "kz-rollen" }, [
+      el("span", { class: "kz-schritt", text: "Schritt " + (MU.i + 1) + " von 3" }),
+      el("span", { class: "kz-rolle", "data-rolle": s.rolle, text: "Deine Rolle: " + s.rolle })
+    ]));
+    var karte = el("section", { class: "kz-karte" });
+    if (s.beweis) {
+      karte.appendChild(el("div", { class: "kz-beweis", role: "note" }, [
+        el("span", { class: "kz-beweis-marke", text: "Neuer Beweis!" }),
+        el("span", { class: "kz-beweis-text", text: s.beweis })
+      ]));
+    } else {
+      karte.appendChild(el("p", { class: "kz-lage", text: s.text }));
+    }
+    karte.appendChild(el("p", { class: "kz-frage" }, [el("b", { text: s.frage })]));
+    var opts = el("div", { class: "kz-opts" });
+    s.optionen.forEach(function (o) {
+      opts.appendChild(el("button", { class: "opt kz-opt", type: "button", "data-richtig": o.richtig ? "1" : "0", text: o.text, onclick: function (ev) { musterAntwort(o, ev.currentTarget, opts); } }));
+    });
+    karte.appendChild(opts);
+    karte.appendChild(el("div", { class: "kz-feedback", id: "kz-feedback", "aria-live": "polite" }));
+    app.appendChild(karte);
+    app.appendChild(fuss());
+  }
+  function musterAntwort(o, btn, opts) {
+    if (MU.beantwortet) return;
+    MU.beantwortet = true;
+    if (o.richtig) MU.richtig++;
+    Array.prototype.forEach.call(opts.children, function (b) {
+      b.disabled = true;
+      if (b.getAttribute("data-richtig") === "1") b.classList.add("right");
+    });
+    if (!o.richtig) btn.classList.add("wrong");
+    var fb = document.getElementById("kz-feedback");
+    fb.className = "kz-feedback " + (o.richtig ? "ok" : "nok");
+    fb.appendChild(el("p", { class: "kz-fb-kopf", text: o.richtig ? lob() : "Leider nicht richtig." }));
+    fb.appendChild(el("p", { class: "kz-fb-text", text: o.fb }));
+    var letzte = MU.i === 2;
+    var w = el("button", { class: "btn primary kz-weiter", type: "button", text: letzte ? "Zum Urteil" : "Weiter", onclick: function () {
+      if (letzte) renderMusterEnde(); else { MU.i++; renderMuster(); }
+      oben();
+    } });
+    fb.appendChild(w);
+    w.focus({ preventScroll: true });
+  }
+  function renderMusterEnde() {
+    ansichtStarten();
+    var xp = MU.richtig * 12;
+    plusXp(xp, function (s) { s.muster[MU.m.id] = true; });
+    app.appendChild(kopf(MU.m.titel, renderMusterWahl, "← Story-Fälle"));
+    var naechster = MU.idx < MUSTER_LISTE.length - 1;
+    app.appendChild(el("section", { class: "kz-ende sieg" }, [
+      el("h2", { class: "kz-ende-titel", text: "Fall abgeschlossen: " + MU.richtig + " von 3 richtig" }),
+      el("p", { text: MU.m.fazit }),
+      el("p", { class: "kz-xp-pille", text: "+" + xp + " XP" }),
+      el("div", { class: "kz-ende-knoepfe" }, [
+        naechster ? el("button", { class: "btn primary", type: "button", text: "Nächster Story-Fall", onclick: function () { musterStart(MU.idx + 1); oben(); } }) : null,
+        el("button", { class: "btn ghost", type: "button", text: "Nochmal spielen", onclick: function () { musterStart(MU.idx); oben(); } }),
+        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+      ])
+    ]));
+  }
+
+  window.RQKanzlei = { nachStart: nachStart, zurStart: zurStart };
+  if (app.querySelector("header.top.g-top") && app.querySelector(".g-grid") && !app.querySelector(".playhead")) nachStart();
+})();
