@@ -136,13 +136,6 @@ window.GLOSSAR = [
   "erklaerung": "Arglistig handelt, wer jemanden absichtlich täuscht – etwa indem ein bekannter Mangel beim Verkauf bewusst verschwiegen wird."
  },
  {
-  "begriff": "ÄrzteG",
-  "varianten": [
-   "AerzteG"
-  ],
-  "erklaerung": "Das Ärztegesetz (ÄrzteG) enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
- },
- {
   "begriff": "ASGG",
   "varianten": [],
   "erklaerung": "Das Arbeits- und Sozialgerichtsgesetz (ASGG) legt fest, wann das Arbeits- und Sozialgericht zuständig ist. Das betrifft vor allem Streit aus dem Job und Ansprüche auf Sozialleistungen."
@@ -686,9 +679,7 @@ window.GLOSSAR = [
  },
  {
   "begriff": "Friedensmission",
-  "varianten": [
-   "UN-Friedensmission"
-  ],
+  "varianten": [],
   "erklaerung": "Eine Friedensmission ist ein internationaler Einsatz zur Friedenssicherung, oft der UNO. Ob Österreich teilnimmt, richtet sich nach besonderen Verfassungsregeln."
  },
  {
@@ -717,9 +708,7 @@ window.GLOSSAR = [
  },
  {
   "begriff": "Generalversammlung",
-  "varianten": [
-   "UN-Generalversammlung"
-  ],
+  "varianten": [],
   "erklaerung": "Die Generalversammlung ist die Versammlung aller UN-Mitgliedstaaten. Ihre Beschlüsse sind in der Regel nur Empfehlungen und wirken nicht wie ein Gesetz."
  },
  {
@@ -752,13 +741,6 @@ window.GLOSSAR = [
   "erklaerung": "Geschäftsfähigkeit ist die rechtliche Fähigkeit, selbst wirksame Verträge abzuschließen. Sie steigt in Österreich mit dem Alter (7, 14 und 18 Jahre)."
  },
  {
-  "begriff": "Gewährleistung",
-  "varianten": [
-   "Gewähr"
-  ],
-  "erklaerung": "Gewährleistung heißt: Die verkaufende Person haftet dafür, dass die Ware bei Übergabe in Ordnung ist. Möglich sind Reparatur, Austausch, weniger zahlen oder Rücktritt."
- },
- {
   "begriff": "Gewerbe",
   "varianten": [
    "Gewerbes",
@@ -767,9 +749,21 @@ window.GLOSSAR = [
   "erklaerung": "Ein Gewerbe ist eine selbständige Tätigkeit auf Dauer und Verdienst, die der Gewerbeordnung unterliegt. Viele freie Gewerbe muss man anmelden, bevor man sie ausüben darf."
  },
  {
+  "begriff": "Gewährleistung",
+  "varianten": [
+   "Gewähr"
+  ],
+  "erklaerung": "Gewährleistung heißt: Die verkaufende Person haftet dafür, dass die Ware bei Übergabe in Ordnung ist. Möglich sind Reparatur, Austausch, weniger zahlen oder Rücktritt."
+ },
+ {
   "begriff": "GKG",
   "varianten": [],
   "erklaerung": "Das Gerichtskommissärsgesetz (GKG) regelt, dass Notarinnen und Notare im Auftrag des Gerichts als Gerichtskommissäre arbeiten, vor allem im Verlassenschaftsverfahren. Stirbt jemand, erledigt daher meist eine Notarin oder ein Notar die Schritte bis zur Einantwortung."
+ },
+ {
+  "begriff": "GlBG",
+  "varianten": [],
+  "erklaerung": "Das Gleichbehandlungsgesetz (GlBG) schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
  },
  {
   "begriff": "Gläubiger",
@@ -777,11 +771,6 @@ window.GLOSSAR = [
    "Gläubigern"
   ],
   "erklaerung": "Gläubigerin oder Gläubiger ist, wer von einer anderen Person etwas verlangen kann, z. B. Geld. In der Insolvenz bekommen sie oft nur einen Teil ihrer Forderung."
- },
- {
-  "begriff": "GlBG",
-  "varianten": [],
-  "erklaerung": "Das Gleichbehandlungsgesetz (GlBG) schützt vor Diskriminierung, z. B. wegen Geschlecht, Herkunft oder Religion. Der Schutz gilt in der Arbeitswelt und in manchen Alltagssituationen."
  },
  {
   "begriff": "GmbH",
@@ -1020,11 +1009,6 @@ window.GLOSSAR = [
   "erklaerung": "Das Kontaktrecht ist das Recht, einander zu sehen, für Kind und den nicht betreuenden Elternteil. Bloßer Streit der Eltern erlaubt keine Verweigerung."
  },
  {
-  "begriff": "Körperverletzung",
-  "varianten": [],
-  "erklaerung": "Körperverletzung ist das Verletzen einer anderen Person, vorsätzlich oder wo vorgesehen auch fahrlässig. Wer wirksam zustimmt, z. B. zum Tattoo, ist oft nicht strafbar."
- },
- {
   "begriff": "Krisenpflegefamilie",
   "varianten": [],
   "erklaerung": "Eine Krisenpflegefamilie nimmt ein Kind vorübergehend auf, wenn es zu Hause nicht sicher bleiben kann. Die Jugendhilfe bringt das Kind dorthin, um es sofort zu schützen."
@@ -1038,6 +1022,20 @@ window.GLOSSAR = [
   "begriff": "KSE-BVG",
   "varianten": [],
   "erklaerung": "Das Bundesverfassungsgesetz über Kooperation und Solidarität bei der Entsendung von Einheiten und Einzelpersonen in das Ausland (KSE-BVG) ist ein Verfassungsgesetz über Einsätze im Ausland, z. B. Friedensmissionen. Dafür braucht es meist das Einvernehmen von Regierung und Hauptausschuss."
+ },
+ {
+  "begriff": "Kundmachung",
+  "varianten": [
+   "Kundmachungstages",
+   "kundgemacht",
+   "kundzumachen"
+  ],
+  "erklaerung": "Kundmachung heißt: Ein Gesetz wird amtlich veröffentlicht, Bundesgesetze im Bundesgesetzblatt, Landesgesetze im Landesgesetzblatt. Erst dann gilt es."
+ },
+ {
+  "begriff": "Körperverletzung",
+  "varianten": [],
+  "erklaerung": "Körperverletzung ist das Verletzen einer anderen Person, vorsätzlich oder wo vorgesehen auch fahrlässig. Wer wirksam zustimmt, z. B. zum Tattoo, ist oft nicht strafbar."
  },
  {
   "begriff": "Kündigung",
@@ -1058,15 +1056,6 @@ window.GLOSSAR = [
   "begriff": "Kündigungsschutz",
   "varianten": [],
   "erklaerung": "Kündigungsschutz heißt: In bestimmten Lagen gilt eine Kündigung nicht oder nur mit Zustimmung von Gericht oder Behörde. Wichtig ist der Schutz in der Schwangerschaft."
- },
- {
-  "begriff": "Kundmachung",
-  "varianten": [
-   "Kundmachungstages",
-   "kundgemacht",
-   "kundzumachen"
-  ],
-  "erklaerung": "Kundmachung heißt: Ein Gesetz wird amtlich veröffentlicht, Bundesgesetze im Bundesgesetzblatt, Landesgesetze im Landesgesetzblatt. Erst dann gilt es."
  },
  {
   "begriff": "Landesgericht",
@@ -1293,27 +1282,11 @@ window.GLOSSAR = [
   "erklaerung": "Das Bundesverfassungsgesetz über den Schutz der persönlichen Freiheit (PersFrG) schützt vor willkürlicher Festnahme und Anhaltung. Ohne richterlichen Befehl ist eine Festnahme nur in genannten Fällen und nur begrenzt erlaubt."
  },
  {
-  "begriff": "pfändbar",
-  "varianten": [
-   "pfändbare",
-   "pfändbaren"
-  ],
-  "erklaerung": "Pfändbar ist, was bei einer Pfändung genommen werden darf, z. B. ein Teil des Gehalts. Manche Sachen und Einkünfte nimmt das Gesetz davon aus."
- },
- {
   "begriff": "Pfandrecht",
   "varianten": [
    "Pfand"
   ],
   "erklaerung": "Ein Pfandrecht sichert eine Forderung; wird nicht gezahlt, darf die Sache verwertet werden. Bei Sachen braucht es meist die Übergabe, bei Grundstücken die Eintragung."
- },
- {
-  "begriff": "Pfändung",
-  "varianten": [
-   "pfänden",
-   "gepfändet"
-  ],
-  "erklaerung": "Pfändung heißt: Das Gericht greift auf Vermögen zu, etwa auf Gehalt oder Sachen. Bestimmte Dinge und ein Teil des Einkommens dürfen nicht gepfändet werden."
  },
  {
   "begriff": "Pflegefreistellung",
@@ -1342,9 +1315,20 @@ window.GLOSSAR = [
   "erklaerung": "Der Pflichtteil ist der gesetzliche Mindestanteil am Nachlass für enge Angehörige, z. B. Kinder und Ehepartner. Ein Testament kann ihn grundsätzlich nicht streichen."
  },
  {
-  "begriff": "Prämienarbeit",
-  "varianten": [],
-  "erklaerung": "Bei Prämienarbeit hängt die Bezahlung vom Tempo oder Ergebnis ab, etwa pro Stück. Jugendliche unter 16 und Lehrlinge dürfen das nicht machen, außer in Heimarbeit."
+  "begriff": "pfändbar",
+  "varianten": [
+   "pfändbare",
+   "pfändbaren"
+  ],
+  "erklaerung": "Pfändbar ist, was bei einer Pfändung genommen werden darf, z. B. ein Teil des Gehalts. Manche Sachen und Einkünfte nimmt das Gesetz davon aus."
+ },
+ {
+  "begriff": "Pfändung",
+  "varianten": [
+   "pfänden",
+   "gepfändet"
+  ],
+  "erklaerung": "Pfändung heißt: Das Gericht greift auf Vermögen zu, etwa auf Gehalt oder Sachen. Bestimmte Dinge und ein Teil des Einkommens dürfen nicht gepfändet werden."
  },
  {
   "begriff": "Preisminderung",
@@ -1367,16 +1351,14 @@ window.GLOSSAR = [
   "erklaerung": "Im Job können beide in der Probezeit leichter lösen. Im Strafrecht kann eine noch nicht angetretene Strafe bei neuer Verurteilung in dieser Zeit vollstreckt werden."
  },
  {
+  "begriff": "Prämienarbeit",
+  "varianten": [],
+  "erklaerung": "Bei Prämienarbeit hängt die Bezahlung vom Tempo oder Ergebnis ab, etwa pro Stück. Jugendliche unter 16 und Lehrlinge dürfen das nicht machen, außer in Heimarbeit."
+ },
+ {
   "begriff": "Quote",
   "varianten": [],
   "erklaerung": "Die Quote ist in der Insolvenz der Anteil, den Gläubiger auf ihre Forderungen bekommen. Für bestimmte Sanierungen gibt es gesetzliche Mindestquoten."
- },
- {
-  "begriff": "Räumungsklage",
-  "varianten": [
-   "Räumung"
-  ],
-  "erklaerung": "Mit einer Räumungsklage verlangt ein Vermieter über das Gericht, dass eine Wohnung geräumt und zurückgegeben wird."
  },
  {
   "begriff": "Rechtskraft",
@@ -1427,6 +1409,13 @@ window.GLOSSAR = [
   "erklaerung": "Eine EU-Richtlinie verpflichtet die Staaten zu einem Ziel, lässt ihnen aber Spielraum bei der Umsetzung. In Österreich gilt sie meist erst nach einem nationalen Gesetz."
  },
  {
+  "begriff": "Räumungsklage",
+  "varianten": [
+   "Räumung"
+  ],
+  "erklaerung": "Mit einer Räumungsklage verlangt ein Vermieter über das Gericht, dass eine Wohnung geräumt und zurückgegeben wird."
+ },
+ {
   "begriff": "Rücktritt",
   "varianten": [
    "Rücktrittsrecht",
@@ -1453,11 +1442,6 @@ window.GLOSSAR = [
   "erklaerung": "Ein Sanierungsverfahren ist ein Insolvenzverfahren mit dem Ziel, das Unternehmen zu retten. Den Gläubigern muss dafür ein gesetzlich bestimmter Anteil angeboten werden."
  },
  {
-  "begriff": "Säumnisbeschwerde",
-  "varianten": [],
-  "erklaerung": "Mit der Säumnisbeschwerde wendet man sich an das Verwaltungsgericht, weil eine Behörde in der Frist nicht entscheidet. Es geht gegen das Ausbleiben einer Entscheidung."
- },
- {
   "begriff": "Schaden",
   "varianten": [
    "Schäden"
@@ -1474,8 +1458,7 @@ window.GLOSSAR = [
  {
   "begriff": "Sicherheitsrat",
   "varianten": [
-   "Sicherheitsrats",
-   "UN-Sicherheitsrat"
+   "Sicherheitsrats"
   ],
   "erklaerung": "Der Sicherheitsrat ist das wichtigste Friedensorgan der UNO. Ein ausdrückliches Nein eines ständigen Mitglieds kann einen Beschluss verhindern; das nennt man Veto."
  },
@@ -1548,6 +1531,11 @@ window.GLOSSAR = [
   "erklaerung": "Die Straßenverkehrsordnung (StVO) enthält die Verkehrsregeln. Dazu gehört z. B. die Pflicht, den Gehsteig vor dem Haus bei Glätte zu streuen."
  },
  {
+  "begriff": "Säumnisbeschwerde",
+  "varianten": [],
+  "erklaerung": "Mit der Säumnisbeschwerde wendet man sich an das Verwaltungsgericht, weil eine Behörde in der Frist nicht entscheidet. Es geht gegen das Ausbleiben einer Entscheidung."
+ },
+ {
   "begriff": "Tagessatz",
   "varianten": [
    "Tagessätzen"
@@ -1572,27 +1560,23 @@ window.GLOSSAR = [
   "erklaerung": "Der Tilgungsplan ist ein Zahlungsplan in der Insolvenz für eine gesetzliche Dauer. Wird er erfüllt, kann die Restschuldbefreiung eintreten."
  },
  {
-  "begriff": "Übergabe",
-  "varianten": [
-   "übergeben",
-   "übergibt"
-  ],
-  "erklaerung": "Übergabe bedeutet, dass eine Sache tatsächlich an die neue Besitzerin oder den neuen Besitzer ausgehändigt wird. Bei beweglichen Sachen geht erst dadurch das Eigentum über."
- },
- {
-  "begriff": "Überstunden",
-  "varianten": [],
-  "erklaerung": "Überstunden liegen über der Normalarbeitszeit. Sie sind extra mit Geld oder Freizeit abzugelten; eine Pauschale gilt nur, wenn das erlaubt vereinbart ist."
- },
- {
   "begriff": "UbG",
   "varianten": [],
   "erklaerung": "Das Unterbringungsgesetz (UbG) regelt die Unterbringung gegen den Willen in der Psychiatrie. Das ist nur unter engen Voraussetzungen erlaubt und muss dem Gericht gemeldet werden."
  },
  {
+  "begriff": "UN",
+  "varianten": [
+   "UNO",
+   "Vereinte Nationen"
+  ],
+  "erklaerung": "UN (Vereinte Nationen / United Nations) – Internationaler Zusammenschluss fast aller Staaten der Welt (193 Mitgliedstaaten), der sich für Frieden, Menschenrechte und weltweite Zusammenarbeit einsetzt."
+ },
+ {
   "begriff": "UN-Charta",
   "varianten": [
-   "Satzung der Vereinten Nationen"
+   "Satzung der Vereinten Nationen",
+   "Charta"
   ],
   "erklaerung": "Die UN-Charta ist der Gründungsvertrag der UNO; amtlich heißt sie Satzung der Vereinten Nationen. Beschlüsse der Generalversammlung sind in der Regel nur Empfehlungen."
  },
@@ -1684,15 +1668,6 @@ window.GLOSSAR = [
   "erklaerung": "Vaterschaft ordnet ein Kind rechtlich einem Vater zu. Sie entsteht nicht durch eine private Nachricht, sondern durch gesetzliche Vermutung, Anerkennung oder ein Gericht."
  },
  {
-  "begriff": "Veräußerer",
-  "varianten": [
-   "Veräußerin",
-   "veräußern",
-   "veräußert"
-  ],
-  "erklaerung": "Veräußerer ist die Person, die eine Sache an jemand anderen weitergibt – meist die Verkäuferin oder der Verkäufer."
- },
- {
   "begriff": "Verbesserung",
   "varianten": [],
   "erklaerung": "Verbesserung heißt im Gewährleistungsrecht, dass eine mangelhafte Sache repariert oder nachgebessert wird."
@@ -1756,11 +1731,6 @@ window.GLOSSAR = [
   "erklaerung": "Eine Verordnung ist eine allgemein geltende Regel der Regierung oder einer Behörde, kein Gesetz. Sie muss sich ans Gesetz halten und gilt, bis sie aufgehoben wird."
  },
  {
-  "begriff": "Versäumungsurteil",
-  "varianten": [],
-  "erklaerung": "Ein Versäumungsurteil ergeht, wenn eine Seite etwas Wichtiges versäumt, z. B. die Klageantwort. Das Gericht kann den Anspruch dann ohne Verhandlung zusprechen."
- },
- {
   "begriff": "Verschwiegenheit",
   "varianten": [],
   "erklaerung": "Ärztliche Verschwiegenheit verpflichtet, über Patienten zu schweigen. Angehörige bekommen nicht schon deshalb Auskunft, weil sie verwandt sind oder zahlen."
@@ -1769,6 +1739,11 @@ window.GLOSSAR = [
   "begriff": "VersG",
   "varianten": [],
   "erklaerung": "Das Versammlungsgesetz (VersG) regelt Versammlungen und Demonstrationen. Eine behördliche Genehmigung ist meist nicht nötig, die Demo muss der Behörde aber rechtzeitig angezeigt werden."
+ },
+ {
+  "begriff": "Versäumungsurteil",
+  "varianten": [],
+  "erklaerung": "Ein Versäumungsurteil ergeht, wenn eine Seite etwas Wichtiges versäumt, z. B. die Klageantwort. Das Gericht kann den Anspruch dann ohne Verhandlung zusprechen."
  },
  {
   "begriff": "Verwaltungsgericht",
@@ -1787,6 +1762,15 @@ window.GLOSSAR = [
    "Lieferverzug"
   ],
   "erklaerung": "Verzug liegt vor, wenn jemand eine fällige Leistung – etwa eine Zahlung oder Lieferung – nicht rechtzeitig erbringt."
+ },
+ {
+  "begriff": "Veräußerer",
+  "varianten": [
+   "Veräußerin",
+   "veräußern",
+   "veräußert"
+  ],
+  "erklaerung": "Veräußerer ist die Person, die eine Sache an jemand anderen weitergibt – meist die Verkäuferin oder der Verkäufer."
  },
  {
   "begriff": "Veto",
@@ -1967,5 +1951,25 @@ window.GLOSSAR = [
    "Zwangsvollstreckungen"
   ],
   "erklaerung": "Zwangsvollstreckung (Exekution) ist die gerichtliche Durchsetzung einer offenen Forderung, zum Beispiel durch Lohn- oder Sachpfändung."
+ },
+ {
+  "begriff": "ÄrzteG",
+  "varianten": [
+   "AerzteG"
+  ],
+  "erklaerung": "Das Ärztegesetz (ÄrzteG) enthält die Berufspflichten von Ärztinnen und Ärzten. Dazu gehört vor allem, über Patientinnen und Patienten zu schweigen."
+ },
+ {
+  "begriff": "Übergabe",
+  "varianten": [
+   "übergeben",
+   "übergibt"
+  ],
+  "erklaerung": "Übergabe bedeutet, dass eine Sache tatsächlich an die neue Besitzerin oder den neuen Besitzer ausgehändigt wird. Bei beweglichen Sachen geht erst dadurch das Eigentum über."
+ },
+ {
+  "begriff": "Überstunden",
+  "varianten": [],
+  "erklaerung": "Überstunden liegen über der Normalarbeitszeit. Sie sind extra mit Geld oder Freizeit abzugelten; eine Pauschale gilt nur, wenn das erlaubt vereinbart ist."
  }
 ];

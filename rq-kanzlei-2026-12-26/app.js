@@ -141,8 +141,12 @@
         var vs = [e.begriff].concat(Array.isArray(e.varianten) ? e.varianten : []);
         vs.forEach(function (v) {
           if (typeof v !== "string" || !v.trim()) return;
-          var k = v.trim().toLowerCase();
-          if (glossIndex.map[k] === undefined) { glossIndex.map[k] = []; forms.push(v.trim()); }
+          var form = v.trim();
+          /* Zusammensetzungen mit „UN-“ nicht als ein Wort markieren: UN und der zweite Teil bleiben getrennt anklickbar. */
+          if (/^UN-/.test(form)) form = form.slice(3);
+          if (!form) return;
+          var k = form.toLowerCase();
+          if (glossIndex.map[k] === undefined) { glossIndex.map[k] = []; forms.push(form); }
           if (glossIndex.map[k].indexOf(idx) < 0) glossIndex.map[k].push(idx);
         });
       });
@@ -184,6 +188,8 @@
       while ((m = glossRe.exec(text)) !== null) {
         var cands = glossIndex.map[m[2].toLowerCase()];
         if (!cands || !cands.length) continue;
+        /* UN und UNO nur in genau dieser Schreibweise, nie in „und“, „uns“ oder „unser“. */
+        if (/^(un|uno)$/i.test(m[2]) && m[2] !== "UN" && m[2] !== "UNO") continue;
         var start = m.index + m[1].length;
         if (overlaps(start, start + m[2].length)) continue;
         var idx = undefined;
