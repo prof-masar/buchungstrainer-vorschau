@@ -90,3 +90,5 @@ html.bf-ruhig .kz-funken{display:none!important}
 html.bf-kontrast .rq-sprache-gruppe{border:2px solid #000!important;background:#fff!important}
 html.bf-kontrast .rq-sprache-btn{color:#000!important;background:#fff!important}
 html.bf-kontrast .rq-sprache-btn.aktiv{background:#0b3a8f!important;color:#fff!important}
+
+html.bf-kontrast .kz-duell{background:#fff!important;box-shadow:0 4px 14px rgba(0,0,0,.28)!important}
