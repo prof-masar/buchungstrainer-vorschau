@@ -699,7 +699,7 @@
 
   /* ---------------- C. Blitz-Runde (14 Mini-Fälle mit Serien-Zähler) ---------------- */
   var BLITZ = [
-    { art: "w", text: "Lena M. bestellt am 3. März Kopfhörer im Onlineshop. Das Paket kommt am 6. März. Am 15. März erklärt sie ohne Angabe von Gründen den Rücktritt.", frage: "Ihr Rücktritt vom Vertrag ist", richtig: "ja",
+    { art: "w", text: "Daphne M. bestellt am 3. März Kopfhörer im Onlineshop. Das Paket kommt am 6. März. Am 15. März erklärt sie ohne Angabe von Gründen den Rücktritt.", frage: "Ihr Rücktritt vom Vertrag ist", richtig: "ja",
       erkl: "Das Fern- und Auswärtsgeschäfte-Gesetz (FAGG) gewährt Verbraucherinnen und Verbrauchern bei Online-Käufen ein 14-tägiges Rücktrittsrecht ohne Angabe von Gründen ab Erhalt der Ware." },
     { art: "w", text: "In den AGB eines Elektronik-Shops steht: „Gegenüber Verbraucherinnen und Verbrauchern ist die Gewährleistung ausgeschlossen.“", frage: "Diese AGB-Klausel ist", richtig: "nein",
       erkl: "Das Konsumentenschutzgesetz (KSchG) verbietet es Unternehmen, Gewährleistungsrechte von Verbraucherinnen und Verbrauchern vor Kenntnis des Mangels auszuschließen." },
@@ -801,21 +801,21 @@
   /* ---------------- D. 3 Story-Musterfälle mit „Neuer Beweis!“ & Rollen-Badge ---------------- */
   var MUSTER_LISTE = [
     {
-      id: "escooter", titel: "Der E-Scooter-Kauf von Lena M.", kurz: "Privatverkauf, Gewährleistungsverzicht und ein überraschender Chat.",
+      id: "escooter", titel: "Der E-Scooter-Kauf von Daphne M.", kurz: "Privatverkauf, Gewährleistungsverzicht und ein überraschender Chat.",
       schritte: [
         { rolle: "Mandantin beraten",
-          text: "Lena M. kauft von Tom R. privat einen gebrauchten E-Scooter um 400 €. Über Gewährleistung reden sie nicht. Nach drei Tagen lädt der Akku nicht mehr. Tom R. sagt: „Privatverkauf, keine Gewährleistung.“",
-          frage: "Kann Lena M. Gewährleistung verlangen?",
+          text: "Daphne M. kauft von Tom R. privat einen gebrauchten E-Scooter um 400 €. Über Gewährleistung reden sie nicht. Nach drei Tagen lädt der Akku nicht mehr. Tom R. sagt: „Privatverkauf, keine Gewährleistung.“",
+          frage: "Kann Daphne M. Gewährleistung verlangen?",
           optionen: [
             { text: "Ja, denn auch beim Privatverkauf gilt Gewährleistung, wenn nichts anderes vereinbart wurde.", richtig: true,
-              fb: "Richtig. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) sieht die Gewährleistung bei jedem Kauf vor, auch zwischen Privatpersonen. Lena M. kann Verbesserung oder Austausch verlangen." },
+              fb: "Richtig. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) sieht die Gewährleistung bei jedem Kauf vor, auch zwischen Privatpersonen. Daphne M. kann Verbesserung oder Austausch verlangen." },
             { text: "Nein, bei einem Privatverkauf gibt es nie Gewährleistung.", richtig: false,
               fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) kennt Gewährleistung auch zwischen Privatpersonen, solange sie nicht wirksam ausgeschlossen wurde." },
             { text: "Nein, weil der Kauf nur mündlich abgeschlossen wurde.", richtig: false,
               fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) erlaubt Kaufverträge formfrei; die mündliche Form ändert nichts an der Gewährleistung." }
           ] },
         { rolle: "Gegenseite prüfen",
-          beweis: "Tom R. zeigt einen Chatverlauf vor dem Kauf. Darin schreibt Lena M.: „Passt, ich nehme den Scooter wie gesehen – ohne Gewährleistung.“",
+          beweis: "Tom R. zeigt einen Chatverlauf vor dem Kauf. Darin schreibt Daphne M.: „Passt, ich nehme den Scooter wie gesehen – ohne Gewährleistung.“",
           frage: "Ist dieser Gewährleistungsausschluss wirksam?",
           optionen: [
             { text: "Ja, zwischen Privatpersonen darf die Gewährleistung ausgeschlossen werden.", richtig: true,
@@ -826,14 +826,14 @@
               fb: "Nein. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) verlangt hier keine Schriftform; auch eine klare Chat-Nachricht genügt." }
           ] },
         { rolle: "Urteil fällen",
-          beweis: "Ein Werkstatt-Check fördert eine ältere Nachricht zutage: Tom R. hatte einem Freund geschrieben, dass der Akku seit Wochen beim Laden abbricht – Lena M. hat er das verschwiegen.",
+          beweis: "Ein Werkstatt-Check fördert eine ältere Nachricht zutage: Tom R. hatte einem Freund geschrieben, dass der Akku seit Wochen beim Laden abbricht – Daphne M. hat er das verschwiegen.",
           frage: "Wie entscheidest du den Fall?",
           optionen: [
-            { text: "Lena M. bekommt trotzdem Gewährleistung, weil Tom R. den Mangel arglistig verschwiegen hat.", richtig: true,
-              fb: "Richtig. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) bestimmt in § 928, dass sich niemand auf einen Gewährleistungsausschluss berufen darf, der einen Mangel absichtlich verschwiegen hat." },
-            { text: "Lena M. geht leer aus, weil der Ausschluss im Chat endgültig gilt.", richtig: false,
+            { text: "Daphne M. bekommt trotzdem Gewährleistung, weil Tom R. den Mangel arglistig verschwiegen hat.", richtig: true,
+              fb: "Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) darf sich nicht auf einen Gewährleistungsausschluss berufen, wer einen Mangel arglistig verschwiegen hat." },
+            { text: "Daphne M. geht leer aus, weil der Ausschluss im Chat endgültig gilt.", richtig: false,
               fb: "Nein. Bei arglistigem Verschweigen greift der Ausschluss nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) nicht." },
-            { text: "Lena M. geht leer aus, weil sie den Akku vor dem Kauf testen hätte müssen.", richtig: false,
+            { text: "Daphne M. geht leer aus, weil sie den Akku vor dem Kauf testen hätte müssen.", richtig: false,
               fb: "Nein. Ein versteckter Akkuschaden fällt bei einer kurzen Besichtigung nicht auf; arglistiges Verschweigen schützt das Allgemeine Bürgerliche Gesetzbuch (ABGB) nicht." }
           ] }
       ],
@@ -847,7 +847,7 @@
           frage: "Darf der Vermieter die Kaution wegen normaler Abnützung einbehalten?",
           optionen: [
             { text: "Nein, normale Abnützung ist durch die laufende Miete abgegolten.", richtig: true,
-              fb: "Richtig. Das Allgemeine Bürgerliche Gesetzbuch (ABGB) bestimmt in § 1109, dass gewöhnliche Abnützung durch den Mietzins abgegolten ist. Die Kaution deckt nur echte Schäden oder offene Forderungen." },
+              fb: "Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) muss der Mieter die Wohnung zwar zurückstellen, für gewöhnliche Abnützung haftet er aber nicht. Die Kaution deckt nur echte Schäden oder offene Forderungen." },
             { text: "Ja, die Wohnung muss beim Auszug wie neu aussehen.", richtig: false,
               fb: "Nein. Nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) muss die Wohnung nicht neuwertig zurückgegeben werden; normale Gebrauchsspuren sind zulässig." },
             { text: "Ja, weil der Vermieter über die Kaution frei entscheiden darf.", richtig: false,
@@ -869,7 +869,7 @@
           frage: "Wie entscheidest du über die Kaution?",
           optionen: [
             { text: "Markus P. bekommt die gesamten 1.500 € samt Zinsen zurück, weil der Schaden schon vorher da war.", richtig: true,
-              fb: "Richtig. Das Übergabeprotokoll beweist, dass Markus P. den Brandfleck nicht verursacht hat. Nach dem Mietrechtsgesetz (MRG) muss der Vermieter die volle Kaution samt Zinsen zurückzahlen." },
+              fb: "Nach dem Mietrechtsgesetz (MRG) muss der Vermieter die volle Kaution zurückzahlen, soweit ihm kein berechtigter Anspruch zusteht." },
             { text: "Markus P. muss die 400 € trotzdem zahlen, weil er vier Jahre dort gewohnt hat.", richtig: false,
               fb: "Nein. Für Vorschäden haftet ein Mieter nach dem Allgemeinen Bürgerlichen Gesetzbuch (ABGB) nicht." },
             { text: "Beide teilen sich die 400 € automatisch zur Hälfte.", richtig: false,
