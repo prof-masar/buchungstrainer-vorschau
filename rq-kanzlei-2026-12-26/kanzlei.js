@@ -849,7 +849,7 @@
       "kurz": "Fitnessstudio: Mitgliedschaftsvertrag prüfen",
       "auftrag": {
         "einfach": "Tim B. liest seinen Fitnessstudio-Vertrag. Tippe die problematische Klausel an.",
-        "fach": "Tim B. prüft seinen Mitgliedschaftsvertrag. Markiere die rechtlich unwirksame Bestimmung."
+        "fach": "Tim B. prüft seinen Mitgliedschaftsvertrag. Markiere die rechtlich problematische Bestimmung."
       },
       "art": "vertrag",
       "kopfzeile": "FitPlus Studio · Mitgliedschaftsvertrag",
@@ -984,7 +984,9 @@
     d.teile.forEach(function (teil, k) {
       var inhalt = [];
       if (teil.von) inhalt.push(el("span", { class: "kz-chat-von", text: teil.von }));
-      inhalt.push(rich(el("span", { class: "kz-teil-text" }), teil.t));
+      var teilText = el("span", { class: "kz-teil-text" });
+      if (E.geloest) rich(teilText, teil.t); else teilText.textContent = sp(teil.t);
+      inhalt.push(teilText);
       var btn = el("button", { class: "kz-teil" + (teil.von === "Sara K." ? " ich" : "") + (E.geloest && teil.problem ? " treffer" : ""), type: "button", "data-teil": k, "data-problem": teil.problem ? "1" : "0",
         onclick: function (ev) { einspruchPruefen(teil, ev.currentTarget); } }, inhalt);
       if (E.geloest) btn.disabled = true;
@@ -994,8 +996,8 @@
     var fb = el("div", { class: "kz-feedback kz-einspruch-fb", id: "kz-feedback", "aria-live": "polite" });
     if (E.geloest) {
       einspruchFeedbackFuellen(fb, d, false);
-      wrap.appendChild(fb);
     }
+    wrap.appendChild(fb);
     app.appendChild(wrap);
     app.appendChild(fuss());
   }
@@ -1030,7 +1032,10 @@
     btn.classList.add("treffer");
     Array.prototype.forEach.call(app.querySelectorAll(".kz-teil"), function (b) { b.disabled = true; });
     plusXp(E.fehler === 0 ? 25 : 15, function (s) { s.einspruch[E.d.id] = true; });
-    einspruchFeedbackFuellen(fb, E.d, true);
+    renderEinspruch();
+    var neu = document.getElementById("kz-feedback");
+    var weiter = neu && neu.querySelector(".kz-weiter");
+    if (weiter) weiter.focus({ preventScroll: true });
   }
 
   /* ---------------- C. Blitz-Runde (14 Mini-Fälle mit Serien-Zähler) ---------------- */

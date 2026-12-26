@@ -401,3 +401,5 @@ html.bf-ruhig .kz-herz.kz-herz-weg { animation: none !important; }
 @media (max-width: 420px) {
   .rq-sprache-btn { padding: 6px 9px; font-size: .82rem; }
 }
+
+.kz-einspruch-fb:empty { display: none; }
