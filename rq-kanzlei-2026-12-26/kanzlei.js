@@ -119,8 +119,7 @@
   function kopf(titel, zurueckFn, zurueckText) {
     return el("div", { class: "kz-kopf" }, [
       el("button", { class: "btn ghost kz-zurueck", type: "button", text: zurueckText || "← Startseite", onclick: zurueckFn || zurStart }),
-      el("h1", { class: "kz-titel", text: titel }),
-      el("button", { class: "kz-bf-mini", type: "button", "aria-label": "Barrierefreiheit und Ruhig-Modus öffnen", text: "Aa · Ansicht", onclick: oeffneBfDialog })
+      el("h1", { class: "kz-titel", text: titel })
     ]);
   }
   function fuss() {
@@ -278,7 +277,6 @@
     if (top && !top.querySelector(".kz-kopf-werkzeuge")) {
       var tools = el("div", { class: "kz-kopf-werkzeuge" }, [
         el("button", { class: "kz-tour-pille", type: "button", text: "So geht’s", onclick: starteTour }),
-        el("button", { class: "kz-bf-pille", type: "button", text: "Aa · Ansicht", "aria-label": "Barrierefreiheit und Ruhig-Modus öffnen", onclick: oeffneBfDialog }),
         el("a", { class: "kz-lehrer-link", href: "lehrerversion.html", text: "Lehrkraft / Beamer" })
       ]);
       top.appendChild(tools);
