@@ -110,7 +110,7 @@
 
   function zeichnePfad(wrap) {
     var svg = wrap.querySelector(".lw-svg");
-    var stations = wrap.querySelectorAll(".lw-station");
+    var stations = wrap.querySelectorAll(".lw-knoten");
     if (!svg || !stations.length) return;
     var box = wrap.getBoundingClientRect();
     var w = Math.max(1, Math.round(box.width));
@@ -121,19 +121,21 @@
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var pts = [];
     Array.prototype.forEach.call(stations, function (st) {
-      var dot = st.querySelector(".lw-nr") || st;
-      var r = dot.getBoundingClientRect();
+      var r = st.getBoundingClientRect();
       pts.push({ x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 });
     });
-    if (pts.length < 2) return;
-    var d = "M " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
+    if (!pts.length) return;
+    var d = "M " + pts[0].x.toFixed(1) + " " + Math.max(0, pts[0].y - 36).toFixed(1);
+    d += " L " + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i];
       var my = (a.y + b.y) / 2;
-      d += " C " + a.x.toFixed(1) + " " + my.toFixed(1) + ", " + b.x.toFixed(1) + " " + my.toFixed(1) + ", " + b.x.toFixed(1) + " " + b.y.toFixed(1);
+      var bend = (i % 2 ? 1 : -1) * Math.min(70, w * 0.18);
+      d += " C " + (a.x + bend).toFixed(1) + " " + my.toFixed(1) + ", " + (b.x - bend).toFixed(1) + " " + my.toFixed(1) + ", " + b.x.toFixed(1) + " " + b.y.toFixed(1);
     }
-    svg.appendChild(svgEl("path", { d: d, class: "lw-pfad-schatten" }));
+    svg.appendChild(svgEl("path", { d: d, class: "lw-pfad-rand" }));
     svg.appendChild(svgEl("path", { d: d, class: "lw-pfad" }));
+    svg.appendChild(svgEl("path", { d: d, class: "lw-pfad-mitte" }));
   }
 
   function statusText(aktiv, pos, aktuell) {
@@ -143,15 +145,105 @@
     return "Offen";
   }
 
+  var BILDER = ["staat", "familie", "laden", "gericht", "arbeit", "straf", "internet"];
+  var GEGNER = ["Fristen-Fuchs", "Justitia-Sphinx", "Kleingedruckt-Kobold", "Vertrags-Vampir", "Ausreden-Anwalt", "Paragrafen-Drache", "Klick-Krake"];
+
+  function avatarMarkup() {
+    var svg = document.querySelector(".kz-avatar-knopf .kz-avatar");
+    if (svg) return svg.outerHTML;
+    return '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#e8e3fb"/><ellipse cx="32" cy="36" rx="18" ry="19" fill="#7d5fc4"/></svg>';
+  }
+
+  function oeffneVerhandlung(idx) {
+    var btns = document.querySelectorAll(".kz-dez-duell");
+    if (btns[idx]) btns[idx].click();
+  }
+
+  function schliesseSheet() {
+    var sh = document.querySelector(".lw-sheet-hg");
+    if (sh) sh.remove();
+  }
+
+  function oeffneSheet(idx, pos, status) {
+    schliesseSheet();
+    var B = bereiche[idx] || { name: "Kapitel", zeile: "" };
+    var f = fortschritt(idx);
+    var hg = document.createElement("div");
+    hg.className = "lw-sheet-hg";
+    var sheet = document.createElement("div");
+    sheet.className = "lw-sheet";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-labelledby", "lw-sheet-h");
+    var zu = document.createElement("button");
+    zu.type = "button";
+    zu.className = "lw-sheet-zu";
+    zu.setAttribute("aria-label", "Schließen");
+    zu.textContent = "✕";
+    zu.addEventListener("click", schliesseSheet);
+    var h = document.createElement("h2");
+    h.id = "lw-sheet-h";
+    h.textContent = B.name;
+    var meta = document.createElement("p");
+    meta.className = "lw-sheet-meta";
+    meta.textContent = "Etappe " + (pos + 1) + " · " + status + " · " + f.d + " von " + f.n + " Fällen geschafft";
+    var geg = document.createElement("p");
+    geg.className = "lw-sheet-gegner";
+    geg.textContent = "Gegenseite: " + (GEGNER[idx] || "");
+    var akt = document.createElement("div");
+    akt.className = "lw-sheet-akt";
+    var faelle = document.createElement("button");
+    faelle.type = "button";
+    faelle.className = "lw-sheet-primary";
+    faelle.textContent = "Fälle spielen";
+    faelle.addEventListener("click", function () { schliesseSheet(); oeffneKapitel(idx); });
+    var duel = document.createElement("button");
+    duel.type = "button";
+    duel.className = "lw-sheet-sek";
+    duel.textContent = "Gerichtsverhandlung";
+    duel.addEventListener("click", function () { schliesseSheet(); oeffneVerhandlung(idx); });
+    akt.appendChild(faelle);
+    akt.appendChild(duel);
+    sheet.appendChild(zu);
+    sheet.appendChild(h);
+    sheet.appendChild(meta);
+    sheet.appendChild(geg);
+    sheet.appendChild(akt);
+    hg.appendChild(sheet);
+    hg.addEventListener("click", function (ev) { if (ev.target === hg) schliesseSheet(); });
+    hg.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { ev.preventDefault(); schliesseSheet(); } });
+    document.body.appendChild(hg);
+    faelle.focus();
+  }
+
+  function ring(anteil, fertig) {
+    var svg = svgEl("svg", { class: "lw-ring", viewBox: "0 0 64 64", "aria-hidden": "true" });
+    svg.appendChild(svgEl("circle", { cx: "32", cy: "32", r: "27", class: "lw-ring-bg" }));
+    var c = svgEl("circle", { cx: "32", cy: "32", r: "27", class: "lw-ring-fg" });
+    var umfang = 2 * Math.PI * 27;
+    c.setAttribute("stroke-dasharray", umfang.toFixed(2));
+    c.setAttribute("stroke-dashoffset", (umfang * (1 - anteil)).toFixed(2));
+    svg.appendChild(c);
+    return svg;
+  }
+
+  function versteckeDezernate() {
+    var intro = document.querySelector(".g-intro");
+    var grid = document.querySelector(".g-grid");
+    if (intro) intro.classList.add("lw-versteckt");
+    if (grid) grid.classList.add("lw-versteckt");
+  }
+
   function baueLernweg() {
     var intro = document.querySelector(".g-intro");
     if (!intro || document.querySelector(".lw-block")) return;
+    versteckeDezernate();
     var s = zustand;
     var aktiv = aktivVon(s);
     var aktuell = 0;
     for (var i = 0; i < aktiv.length; i++) {
-      var f = fortschritt(aktiv[i]);
-      if (!(f.n > 0 && f.d >= f.n)) { aktuell = i; break; }
+      var f0 = fortschritt(aktiv[i]);
+      if (!(f0.n > 0 && f0.d >= f0.n)) { aktuell = i; break; }
       if (i === aktiv.length - 1) aktuell = -1;
     }
 
@@ -163,7 +255,7 @@
     kopf.className = "lw-kopf";
     var h = document.createElement("h2");
     h.id = "lw-h";
-    h.textContent = "Dein Lernweg";
+    h.textContent = "Stadt des Rechts";
     kopf.appendChild(h);
     var anpassen = document.createElement("button");
     anpassen.type = "button";
@@ -197,7 +289,12 @@
     }
 
     var wrap = document.createElement("div");
-    wrap.className = "lw-pfad-wrap";
+    wrap.className = "lw-pfad-wrap lw-karte-land";
+    var deko = document.createElement("div");
+    deko.className = "lw-deko";
+    deko.setAttribute("aria-hidden", "true");
+    deko.innerHTML = '<span class="lw-huegel h1"></span><span class="lw-huegel h2"></span><span class="lw-baum b1"></span><span class="lw-baum b2"></span><span class="lw-baum b3"></span><span class="lw-busch u1"></span><span class="lw-busch u2"></span>';
+    wrap.appendChild(deko);
     var svg = svgEl("svg", { class: "lw-svg", "aria-hidden": "true", focusable: "false" });
     wrap.appendChild(svg);
     var liste = document.createElement("ol");
@@ -205,29 +302,48 @@
     aktiv.forEach(function (idx, pos) {
       var B = bereiche[idx] || { name: "Kapitel " + (idx + 1), zeile: "" };
       var status = statusText(idx, pos, aktuell);
+      var f = fortschritt(idx);
+      var anteil = f.n ? Math.min(1, f.d / f.n) : 0;
       var li = document.createElement("li");
       li.className = "lw-station " + (pos % 2 ? "rechts" : "links") + " lw-" + (status === "Erledigt" ? "fertig" : status === "Aktuell dran" ? "dran" : "offen");
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "lw-karte";
-      btn.setAttribute("aria-label", "Etappe " + (pos + 1) + ": " + B.name + ", " + status + ". Kapitel öffnen.");
+      btn.className = "lw-ort";
+      btn.setAttribute("aria-label", "Etappe " + (pos + 1) + ": " + B.name + ", " + status + ". Auswahl öffnen.");
+      var img = document.createElement("img");
+      img.className = "lw-haus";
+      img.src = "bilder/lernweg/" + (BILDER[idx] || "staat") + ".webp";
+      img.alt = "";
+      img.width = 140;
+      img.height = 140;
+      var knoten = document.createElement("span");
+      knoten.className = "lw-knoten";
+      knoten.appendChild(ring(status === "Erledigt" ? 1 : anteil, status === "Erledigt"));
       var nr = document.createElement("span");
       nr.className = "lw-nr";
-      nr.setAttribute("aria-hidden", "true");
-      nr.textContent = String(pos + 1);
-      var text = document.createElement("span");
-      text.className = "lw-text";
+      nr.textContent = status === "Erledigt" ? "✓" : String(pos + 1);
+      knoten.appendChild(nr);
+      var schild = document.createElement("span");
+      schild.className = "lw-schild";
       var name = document.createElement("span");
       name.className = "lw-name";
       name.textContent = B.name;
       var sub = document.createElement("span");
       sub.className = "lw-status";
       sub.textContent = status;
-      text.appendChild(name);
-      text.appendChild(sub);
-      btn.appendChild(nr);
-      btn.appendChild(text);
-      btn.addEventListener("click", function () { oeffneKapitel(idx); });
+      schild.appendChild(name);
+      schild.appendChild(sub);
+      btn.appendChild(img);
+      btn.appendChild(knoten);
+      btn.appendChild(schild);
+      if (pos === aktuell) {
+        var pin = document.createElement("span");
+        pin.className = "lw-avatar-pin";
+        pin.setAttribute("aria-hidden", "true");
+        pin.innerHTML = avatarMarkup();
+        btn.appendChild(pin);
+      }
+      btn.addEventListener("click", function () { oeffneSheet(idx, pos, status); });
       li.appendChild(btn);
       liste.appendChild(li);
     });
@@ -495,12 +611,24 @@
     });
   }
 
+  function aktualisiereAvatar() {
+    var pin = document.querySelector(".lw-avatar-pin");
+    var av = document.querySelector(".kz-avatar-knopf .kz-avatar");
+    if (!pin || !av) return;
+    var html = av.outerHTML;
+    if (pin.getAttribute("data-av") !== html) {
+      pin.innerHTML = html;
+      pin.setAttribute("data-av", html);
+    }
+  }
+
   function startBeobachten() {
     baueLernweg();
     var app = document.getElementById("app");
     if (!app || !window.MutationObserver) return;
     var mo = new MutationObserver(function () {
       if (document.querySelector(".kz-start") && !document.querySelector(".lw-block")) baueLernweg();
+      aktualisiereAvatar();
     });
     mo.observe(app, { childList: true, subtree: true });
     window.addEventListener("resize", function () {

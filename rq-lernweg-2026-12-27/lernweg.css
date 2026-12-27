@@ -79,3 +79,184 @@ html.bf-kontrast .lw-nr { background: #000; box-shadow: 0 0 0 2px #000; }
 @media (prefers-reduced-motion: reduce) {
   .lw-karte { transition: none; }
 }
+
+/* Stadt des Rechts – Erlebniskarte */
+.lw-versteckt { display: none !important; }
+.lw-karte-land {
+  position: relative;
+  margin-top: 12px;
+  border-radius: 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 40% at 50% -8%, #fff6d8 0%, rgba(255,246,216,0) 46%),
+    linear-gradient(180deg, #d7ebc4 0%, #c5dfb0 38%, #b7d4a4 72%, #a9c896 100%);
+  box-shadow: inset 0 0 0 1px rgba(90, 110, 70, .18), 0 14px 28px rgba(70, 84, 48, .12);
+  padding: 46px 8px 28px;
+}
+.lw-deko { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.lw-huegel { position: absolute; border-radius: 50%; background: rgba(126, 158, 104, .28); }
+.lw-huegel.h1 { width: 220px; height: 90px; left: -40px; top: 8%; }
+.lw-huegel.h2 { width: 260px; height: 110px; right: -70px; top: 46%; background: rgba(108, 146, 96, .22); }
+.lw-baum, .lw-busch { position: absolute; }
+.lw-baum::before, .lw-busch::before {
+  content: ""; display: block; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8fbf72, #4f7d45 70%);
+  box-shadow: 0 6px 8px rgba(40, 60, 30, .18);
+}
+.lw-baum::after {
+  content: ""; display: block; width: 6px; height: 16px; margin: -2px auto 0;
+  background: #8a6238; border-radius: 2px;
+}
+.lw-baum.b1 { left: 10px; top: 22%; } .lw-baum.b1::before { width: 28px; height: 28px; }
+.lw-baum.b2 { right: 14px; top: 68%; } .lw-baum.b2::before { width: 34px; height: 34px; }
+.lw-baum.b3 { left: 18px; bottom: 8%; } .lw-baum.b3::before { width: 24px; height: 24px; }
+.lw-busch.u1 { right: 18px; top: 12%; } .lw-busch.u1::before { width: 36px; height: 18px; border-radius: 18px; }
+.lw-busch.u2 { left: 28px; top: 54%; } .lw-busch.u2::before { width: 30px; height: 16px; border-radius: 16px; }
+.lw-karte-land .lw-svg { z-index: 1; }
+.lw-pfad-rand { fill: none; stroke: #8d6a3e; stroke-width: 28; stroke-linecap: round; opacity: .55; }
+.lw-pfad { fill: none; stroke: #e7c98a; stroke-width: 20; stroke-linecap: round; }
+.lw-pfad-mitte { fill: none; stroke: #f6e6c2; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 14; }
+.lw-karte-land .lw-liste { z-index: 2; gap: 8px; padding: 8px 0 4px; }
+.lw-karte-land .lw-station { display: block; padding: 0 !important; }
+.lw-ort {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  align-items: center;
+  width: 100%;
+  min-height: 168px;
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  color: #243044;
+  font: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.lw-haus {
+  width: min(132px, 34vw);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 6px rgba(50, 40, 20, .22));
+  pointer-events: none;
+}
+.lw-links .lw-haus, .lw-station.links .lw-haus { grid-column: 1; justify-self: center; }
+.lw-station.rechts .lw-haus { grid-column: 3; justify-self: center; grid-row: 1; }
+.lw-knoten {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  width: 58px;
+  height: 58px;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+.lw-ring { position: absolute; inset: 0; width: 58px; height: 58px; transform: rotate(-90deg); }
+.lw-ring-bg { fill: #fff8ea; stroke: #d9c49a; stroke-width: 5; }
+.lw-ring-fg { fill: none; stroke: #3f7d4e; stroke-width: 5; stroke-linecap: round; }
+.lw-nr {
+  position: relative;
+  z-index: 1;
+  width: 40px; height: 40px; flex: none;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  font-weight: 800; color: #fff;
+  background: #8a6a3b;
+  border: 2px solid #fff8ee;
+  box-shadow: 0 3px 0 #6d522c;
+}
+.lw-dran .lw-nr { background: #2f6f73; box-shadow: 0 3px 0 #1e4d50; }
+.lw-fertig .lw-nr { background: #3d7a4a; box-shadow: 0 3px 0 #2a5734; }
+.lw-dran .lw-knoten::after {
+  content: "";
+  position: absolute; inset: -7px;
+  border-radius: 50%;
+  border: 3px solid rgba(47, 111, 115, .45);
+  animation: lw-puls 2.2s ease-in-out infinite;
+}
+@keyframes lw-puls {
+  0%, 100% { transform: scale(1); opacity: .7; }
+  50% { transform: scale(1.08); opacity: .25; }
+}
+.lw-schild {
+  display: flex; flex-direction: column; gap: 1px;
+  justify-self: center;
+  max-width: 150px;
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: rgba(255, 252, 245, .92);
+  box-shadow: 0 3px 8px rgba(60, 48, 24, .12);
+  grid-row: 1;
+}
+.lw-station.links .lw-schild { grid-column: 3; }
+.lw-station.rechts .lw-schild { grid-column: 1; }
+.lw-schild .lw-name { font-weight: 800; font-size: .92rem; line-height: 1.2; }
+.lw-schild .lw-status { font-size: .78rem; }
+.lw-avatar-pin {
+  position: absolute;
+  z-index: 4;
+  width: 42px; height: 42px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -118%);
+  filter: drop-shadow(0 4px 3px rgba(40, 30, 16, .28));
+  pointer-events: none;
+}
+.lw-avatar-pin svg { width: 42px; height: 42px; display: block; }
+.lw-station.links .lw-avatar-pin { left: calc(50% - 46px); }
+.lw-station.rechts .lw-avatar-pin { left: calc(50% + 46px); }
+.lw-ort:focus-visible { outline: 3px solid #1d5f63; outline-offset: -3px; border-radius: 18px; }
+.lw-sheet-hg {
+  position: fixed; inset: 0; z-index: 85;
+  background: rgba(28, 24, 18, .42);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 12px;
+}
+.lw-sheet {
+  position: relative;
+  width: min(440px, 100%);
+  background: #fffdf8;
+  border-radius: 20px 20px 14px 14px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.22);
+}
+.lw-sheet h2 { margin: 0 36px 6px 0; font-size: 1.2rem; }
+.lw-sheet-meta, .lw-sheet-gegner { margin: 4px 0; color: #4d463c; font-weight: 650; }
+.lw-sheet-zu {
+  position: absolute; top: 8px; right: 8px;
+  width: 44px; height: 44px; border: 0; background: transparent;
+  font-size: 1.2rem; cursor: pointer; border-radius: 10px;
+}
+.lw-sheet-akt { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.lw-sheet-primary, .lw-sheet-sek {
+  min-height: 48px; border-radius: 14px; font: inherit; font-weight: 800; cursor: pointer; padding: 10px 14px;
+}
+.lw-sheet-primary { border: 0; background: #2f6f73; color: #fff; }
+.lw-sheet-sek { border: 2px solid #8a6a3b; background: #fff8ee; color: #3d3224; }
+.lw-sheet button:focus-visible { outline: 3px solid #1d5f63; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .lw-ort:hover .lw-haus { transform: translateY(-2px); }
+  .lw-sheet-primary:hover { background: #255c60; }
+}
+@media (min-width: 800px) {
+  .lw-karte-land { padding: 52px 28px 36px; }
+  .lw-ort { min-height: 210px; grid-template-columns: 1fr 72px 1fr; }
+  .lw-haus { width: 190px; }
+  .lw-knoten, .lw-ring { width: 68px; height: 68px; }
+  .lw-schild { max-width: 240px; }
+  .lw-schild .lw-name { font-size: 1.05rem; }
+  .lw-sheet-hg { align-items: center; }
+  .lw-sheet { border-radius: 20px; }
+}
+html.bf-gross .lw-schild .lw-name { font-size: 1.08rem; }
+html.bf-kontrast .lw-karte-land { background: #fff; box-shadow: inset 0 0 0 2px #000; }
+html.bf-kontrast .lw-schild { background: #fff; border: 2px solid #000; color: #000; }
+html.bf-kontrast .lw-pfad { stroke: #000; }
+html.bf-kontrast .lw-pfad-rand { stroke: #000; }
+html.bf-kontrast .lw-nr { background: #000; }
+@media (prefers-reduced-motion: reduce) {
+  .lw-dran .lw-knoten::after { animation: none; }
+  .lw-haus { transition: none; }
+}
