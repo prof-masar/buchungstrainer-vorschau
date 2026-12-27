@@ -220,7 +220,7 @@
     var box = el("span", { class: "kz-energie " + (cls || ""), role: "img", "aria-label": n + " von " + max + " Energiepunkten" });
     for (var i = 0; i < max; i++) {
       var weg = verloren && i === n;
-      box.appendChild(el("span", { class: "kz-blitz" + (i < n ? "" : " leer") + (weg ? " kz-blitz-weg" : ""), "aria-hidden": "true", text: "⚡" }));
+      box.appendChild(el("span", { class: "kz-para-pkt" + (i < n ? "" : " leer") + (weg ? " kz-para-weg" : ""), "aria-hidden": "true", text: "§" }));
     }
     return box;
   }

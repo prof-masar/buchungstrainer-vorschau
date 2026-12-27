@@ -409,7 +409,19 @@ html.bf-ruhig .kz-herz.kz-herz-weg { animation: none !important; }
 /* Stempel-Drehung darf die mobile Layoutbreite nicht vergrößern */
 .kz-einspruch-view { overflow-x: clip; }
 
-.kz-energie { display: inline-block; letter-spacing: 1px; font-size: 1.05rem; line-height: 1.2; white-space: nowrap; }
-.kz-blitz { color: #d4a017; }
-.kz-blitz.leer { color: #c8c2b6; opacity: .45; filter: grayscale(1); }
-.kz-blitz.kz-blitz-weg { display: inline-block; opacity: .35; }
+.kz-energie { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; vertical-align: middle; }
+.kz-para-pkt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: #1f4e79;
+  color: #fff;
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.kz-para-pkt.leer { background: #e4dfd4; color: #9a9488; }
+.kz-para-pkt.kz-para-weg { opacity: .45; }
