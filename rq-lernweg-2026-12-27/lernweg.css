@@ -337,7 +337,7 @@ html.bf-gross .lw-akte-t { font-size: 1.08rem; }
 /* Point-&-Click-Raum */
 .lw-innen-kopf { grid-template-columns: 72px 1fr; }
 .lw-innen-haus { width: 72px; }
-.lw-raum { position: relative; width: min(100%, 520px); margin: 12px auto 0; }
+.lw-raum { position: relative; width: min(100%, 520px); margin: 12px auto 0; overflow: hidden; border-radius: 22px; }
 .lw-raum-bild { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: 0 14px 28px rgba(70,52,28,.16); }
 .lw-raum-pin {
   position: absolute; transform: translate(-50%, -50%);
@@ -415,9 +415,9 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 .lw-szene-familie .lw-raum-duell { left: 76%; top: 62%; }
 .lw-szene-eigentum .lw-raum-faelle { left: 22%; top: 56%; }
 .lw-szene-eigentum .lw-raum-sonder { left: 84%; top: 46%; }
-.lw-szene-eigentum .lw-raum-sonder .lw-raum-pill { transform: translateX(-42px); }
+.lw-szene-eigentum .lw-raum-sonder .lw-raum-pill { margin-left: -42px; margin-right: 42px; }
 .lw-szene-eigentum .lw-raum-duell { left: 80%; top: 62%; }
-.lw-szene-eigentum .lw-raum-duell .lw-raum-pill { transform: translateX(-16px); }
+.lw-szene-eigentum .lw-raum-duell .lw-raum-pill { margin-left: -16px; margin-right: 16px; }
 .lw-szene-verfahren .lw-raum-faelle { left: 20%; top: 54%; }
 .lw-szene-verfahren .lw-raum-sonder { left: 66%; top: 28%; }
 .lw-szene-verfahren .lw-raum-duell { left: 70%; top: 48%; }
@@ -427,7 +427,7 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 .lw-szene-straf .lw-raum-duell { left: 76%; top: 80%; }
 .lw-szene-internet .lw-raum-faelle { left: 26%; top: 48%; }
 .lw-szene-internet .lw-raum-duell { left: 78%; top: 64%; }
-.lw-szene-internet .lw-raum-duell .lw-raum-pill { transform: translateX(-10px); }
+.lw-szene-internet .lw-raum-duell .lw-raum-pill { margin-left: -10px; margin-right: 10px; }
 @media (min-width: 800px) {
   .lw-innen-view {
     display: grid;
