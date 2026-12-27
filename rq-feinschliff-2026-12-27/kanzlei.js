@@ -898,8 +898,8 @@
         "fach": "Eine stillschweigende Vertragsverlängerung ohne Hinweispflicht im Vertrag ist unwirksam."
       },
       "erkl": {
-        "einfach": "Die Hinweispflicht muss schon im Vertrag stehen. Das Studio muss dich zu Beginn der Kündigungsfrist besonders deutlich darauf hinweisen, was passiert, wenn du nicht kündigst, und dir dafür eine angemessene Zeit zum Überlegen lassen (§ 6 Abs. 1 Z 2 KSchG).",
-        "fach": "Nach § 6 Abs. 1 Z 2 KSchG muss die Hinweispflicht bereits im Vertrag verankert sein. Der Unternehmer hat die Verbraucherin oder den Verbraucher zu Beginn der Kündigungsfrist besonders deutlich auf die Folgen des Nicht-Kündigens hinzuweisen, und zwar unter Einräumung einer angemessenen Erklärungsfrist."
+        "einfach": "Die Hinweispflicht muss schon im Vertrag stehen. Das Studio muss dich zu Beginn der Kündigungsfrist besonders deutlich darauf hinweisen, was passiert, wenn du nicht kündigst, und dir dafür eine angemessene Zeit zum Überlegen lassen (§ 6 Abs. 1 Z 2 KSchG). Das gilt für automatische Verlängerungen mit neuer Bindungsdauer (z. B. weitere 12 Monate) – nicht für unbefristete, monatlich kündbare Abos.",
+        "fach": "Nach § 6 Abs. 1 Z 2 KSchG muss die Hinweispflicht bereits im Vertrag verankert sein. Der Unternehmer hat die Verbraucherin oder den Verbraucher zu Beginn der Kündigungsfrist besonders deutlich auf die Folgen des Nicht-Kündigens hinzuweisen, und zwar unter Einräumung einer angemessenen Erklärungsfrist. Dies gilt für automatische Verlängerungen mit neuer Bindungsdauer (z. B. weitere 12 Monate) – nicht für unbefristete, monatlich kündbare Verträge."
       }
     },
     {
