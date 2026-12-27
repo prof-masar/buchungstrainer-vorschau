@@ -216,7 +216,9 @@
     marks.forEach(function (mk) {
       if (mk.start < last) return;
       if (mk.start > last) node.appendChild(document.createTextNode(text.slice(last, mk.start)));
-      node.appendChild(mk.para ? paraButton(text.slice(mk.start, mk.end), mk.para) : glossButton(mk.word, mk.gloss));
+      var lab = text.slice(mk.start, mk.end);
+      if (mk.para && !/^\s*(§|Art)/.test(lab)) lab = (mk.para.typ === "§" ? "§ " : "Art ") + lab;
+      node.appendChild(mk.para ? paraButton(lab, mk.para) : glossButton(mk.word, mk.gloss));
       last = mk.end;
     });
     if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
@@ -668,10 +670,9 @@
     q.schritte.forEach(function (_, i) {
       dots.appendChild(el("span", { class: "dot" + (step > i || step >= q.schritte.length ? " ok" : step === i ? " now" : "") }));
     });
-    var spr = (window.RQSprache && typeof window.RQSprache.umschalter === "function") ? el("div", { class: "rq-play-sprache" }, [window.RQSprache.umschalter()]) : null;
-    if (view === "urteil" || view === "ergebnis") return spr ? [head, spr] : [head];
-    if (isSingleStep()) return spr ? [head, spr, el("h2", { text: q.titel })] : [head, el("h2", { text: q.titel })];
-    return spr ? [head, spr, el("h2", { text: q.titel }), dots] : [head, el("h2", { text: q.titel }), dots];
+    if (view === "urteil" || view === "ergebnis") return [head];
+    if (isSingleStep()) return [head, el("h2", { text: q.titel })];
+    return [head, el("h2", { text: q.titel }), dots];
   }
 
   function isSingleStep() {

@@ -131,9 +131,6 @@
     node.textContent = s;
     return node;
   }
-  function spracheSchalter() {
-    return (window.RQSprache && typeof window.RQSprache.umschalter === "function") ? window.RQSprache.umschalter() : null;
-  }
   function svgAus(markup, cls) {
     var w = document.createElement("div");
     w.innerHTML = markup;
@@ -164,7 +161,6 @@
     return el("header", { class: "kz-kopf" }, [
       el("button", { class: "btn ghost kz-zurueck", type: "button", text: zurueckText || defText, onclick: zurueckFn || zurStart }),
       el("h1", { class: "kz-titel", text: titel }),
-      spracheSchalter()
     ]);
   }
   function fuss() {
@@ -293,8 +289,7 @@
   var TOUR_SCHRITTE = [
     { sel: ".lw-kopf", titel: "1 · Stadt des Rechts", text: "Wähle eines der 7 Rechtsgebiete-Gebäude aus – oder starte mit den Kapiteln, die deine Lehrkraft freigegeben hat." },
     { sel: ".lw-station", titel: "2 · Im Gebäude: 3 Wege", text: "In jedem Gebäude warten Fälle, Einspruch! & Blitz-Check sowie die Gerichtsverhandlung im Duell." },
-    { sel: ".rq-sprache-gruppe", titel: "3 · Einfache Sprache & Fachsprache", text: "Du kannst jederzeit zwischen Einfache Sprache und Fachsprache wechseln – genau so, wie es dir leichter fällt." },
-    { sel: ".kz-rang", titel: "4 · XP, Ränge & Orden", text: "Mit jedem gelösten Fall, Check und Duell sammelst du XP für deinen Avatar, steigst im Rang auf und schaltest Orden frei." }
+    { sel: ".kz-rang", titel: "3 · XP, Ränge & Orden", text: "Mit jedem gelösten Fall, Check und Duell sammelst du XP für deinen Avatar, steigst im Rang auf und schaltest Orden frei." }
   ];
   function starteTour() {
     var i = 0;
@@ -387,7 +382,6 @@
     var top = app.querySelector("header.top");
     if (top && !top.querySelector(".kz-kopf-werkzeuge")) {
       var tools = el("div", { class: "kz-kopf-werkzeuge" }, [
-        spracheSchalter(),
         el("button", { class: "kz-tour-pille", type: "button", text: "So geht’s", onclick: starteTour }),
         el("a", { class: "kz-lehrer-link", href: "lehrerversion.html", text: "Lehrkraft / Beamer" })
       ]);

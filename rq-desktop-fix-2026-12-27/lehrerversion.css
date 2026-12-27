@@ -777,3 +777,13 @@ body.bm .bm-nav { margin-top: 8px; }
   body.bm .bm-optionen { gap: 4px; }
   body.bm .bm-opt { padding: 4px 10px; }
 }
+
+/* Einheitliches Paragrafen-Popup wie in der Schülerversion */
+.bm-para-sheet { padding: 16px 20px 18px; }
+.bm-para-kopf { align-items: center; margin-bottom: 2px; }
+.bm-para-kopf h2 { font-weight: 850; }
+.bm-para-zu { width: 44px; height: 44px; border: 0; background: #eef2fb; font-size: 1.2rem; }
+.bm-para-sheet .lv-para-name { margin: 0 0 10px; color: #4a5368; font-weight: 500; }
+.bm-para-sheet .lv-para-stand a { color: #3b5bb5; font-weight: 700; }
+body.ls .bm-para-sheet, body.lv-seite:not(.bm) .bm-para-sheet { font-size: 1.05rem; }
+body.ls .bm-para-kopf h2, body.lv-seite:not(.bm) .bm-para-kopf h2 { font-size: 1.25rem; }

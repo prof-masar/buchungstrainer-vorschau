@@ -95,7 +95,9 @@
       if (it.start < last) return;
       if (it.start > last) p.appendChild(document.createTextNode(text.slice(last, it.start)));
       var quelle = bmQuelleFuer(f, it) || text;
-      p.appendChild(bmParaKnopf(text.slice(it.start, it.end), quelle, it));
+      var lab = text.slice(it.start, it.end);
+      if (!/^\s*(§|Art)/.test(lab)) lab = (it.typ === "§" ? "§ " : "Art ") + lab;
+      p.appendChild(bmParaKnopf(lab, quelle, it));
       last = it.end;
     });
     if (last < text.length) p.appendChild(document.createTextNode(text.slice(last)));
@@ -132,18 +134,19 @@
     var d = D.wortlaut(it);
     if (!d) return;
     var auswahl = D.absatzAuswahl(quelle, window.RQParagraphen.key(it), d);
-    var close = el("button", { type: "button", class: "bm-para-zu", "aria-label": "Schließen", text: "✕", onclick: schliesseBmPara });
+    var close = el("button", { type: "button", class: "bm-para-zu", "aria-label": "Schließen", text: "×", onclick: schliesseBmPara });
     var sheet = el("div", { class: "bm-para-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "bm-para-t" });
+    var titel = (it.typ === "§" ? "§ " : "Art. ") + it.nr + " " + it.gesetz;
     var head = el("div", { class: "bm-para-kopf" }, [
-      el("h2", { id: "bm-para-t", text: D.zitatText(quelle, it) }),
+      el("h2", { id: "bm-para-t", text: titel }),
       close
     ]);
     sheet.appendChild(head);
-    sheet.appendChild(el("p", { class: "lv-para-name", text: D.gesetzName(it) + (d.t ? " – " + d.t : "") }));
+    sheet.appendChild(el("p", { class: "lv-para-name", text: D.gesetzName(it) }));
     var inhalt = el("div", { class: "lv-para-inhalt" });
     (d.a || []).forEach(function (a) {
       if (auswahl.abs && !(a.n && auswahl.abs.indexOf(String(a.n)) >= 0)) return;
-      inhalt.appendChild(absatzKnoten(a));
+      inhalt.appendChild(absatzInline(a));
     });
     var P = D.paraData();
     if (d.l) {
@@ -174,6 +177,27 @@
   }
 
   /* ---------- Gesetzestexte ---------- */
+
+  function absatzInline(a) {
+    var box = el("div", { class: "lv-para-abs" });
+    var bloecke = a.b || [];
+    if (!bloecke.length && a.n) {
+      box.appendChild(el("p", { class: "lv-para-p", text: "(" + a.n + ")" }));
+      return box;
+    }
+    bloecke.forEach(function (bl, i) {
+      var pre = i === 0 && a.n && !a.u ? "(" + a.n + ") " : "";
+      if (bl.length < 2) {
+        box.appendChild(el("p", { class: "lv-para-p", text: pre + bl[0] }));
+        return;
+      }
+      var lvl = Math.min(Number(bl[2]) || 1, 4);
+      if (pre) box.appendChild(el("p", { class: "lv-para-p", text: pre.trim() }));
+      box.appendChild(el("p", { class: "lv-para-li lv-lvl" + lvl }, [bl[0] ? el("span", { class: "lv-para-sym", text: bl[0] + " " }) : null, bl[1]]));
+    });
+    return box;
+  }
+
   function absatzKnoten(a) {
     var box = el("div", { class: "lv-para-abs" });
     if (a.n) box.appendChild(el("p", { class: "lv-para-nr", text: "(" + a.n + ")" }));
@@ -363,7 +387,6 @@
     leeren(app);
     var F = bm.F, f = F.daten, T = F.thema, S = f.schritte[bm.s], n = f.schritte.length;
     var kopfRechts = el("div", { class: "bm-kopf-rechts" });
-    if (SP && SP.umschalter) kopfRechts.appendChild(SP.umschalter());
     var klapp = el("button", { type: "button", class: "bm-klapp", "aria-label": "Leiste ausblenden", "aria-expanded": "true", text: "▲" });
     klapp.addEventListener("click", function () { bm.leisteZu = true; bmZeichnen(); });
     kopfRechts.appendChild(klapp);
@@ -551,7 +574,7 @@
         if (S.theorie) st.appendChild(el("p", { class: "ls-text", text: S.theorie }));
         sec.appendChild(st);
       });
-      if (f.quellen && f.quellen.length) sec.appendChild(gesetzeListe(f));
+      if (f.quellen && f.quellen.length) sec.appendChild(bmParagrafenZeile(f));
       bmAbschluss(sec, f);
       app.appendChild(sec);
     });
