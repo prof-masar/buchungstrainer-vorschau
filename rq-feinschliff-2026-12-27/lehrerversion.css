@@ -670,3 +670,7 @@ html.bf-gross body.lv-seite { font-size: 1.12rem; }
   .lv-kopf-nav .rq-sprache-btn { font-size: .66rem; padding: 2px 5px; }
   .lv-kopf-nav .lv-kopf-link { font-size: .66rem; padding: 2px 6px; }
 }
+
+@media (max-width: 520px) {
+  .lv-kopf-nav .rq-sprache-btn { white-space: nowrap; }
+}
