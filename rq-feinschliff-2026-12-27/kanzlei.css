@@ -423,5 +423,5 @@ html.bf-ruhig .kz-herz.kz-herz-weg { animation: none !important; }
   font-weight: 800;
   line-height: 1;
 }
-.kz-para-pkt.leer { background: #e4dfd4; color: #9a9488; }
-.kz-para-pkt.kz-para-weg { opacity: .45; }
+.kz-para-pkt.leer { background: #ddd8cc; color: #6f6a60; border: 1px solid #b7b1a4; }
+.kz-para-pkt.kz-para-weg { opacity: 1; }
