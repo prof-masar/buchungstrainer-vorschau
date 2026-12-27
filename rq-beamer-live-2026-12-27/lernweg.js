@@ -979,51 +979,108 @@
     return mF ? "F" + mF[1] : (fall.muster ? "M" : "Fall");
   }
 
+  function aktenKnopf(fall, idx, zusatz) {
+    var done = window.RQQuest && RQQuest.erledigt(fall);
+    var zu = !!(window.RQQuest && RQQuest.gesperrt && RQQuest.gesperrt(fall));
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "lw-akte" + (done ? " erledigt" : "") + (zu ? " lw-akte-zu" : "") + (zusatz ? " " + zusatz : "");
+    var kenn = kennungVon(fall);
+    var stand = done ? "Erledigt" : (zu ? "Gesperrt" : "Offen");
+    b.setAttribute("aria-label", kenn + " " + fall.titel + ", " + stand);
+    var k = document.createElement("span");
+    k.className = "lw-akte-k";
+    k.textContent = kenn;
+    var t = document.createElement("span");
+    t.className = "lw-akte-t";
+    t.textContent = fall.titel;
+    var st = document.createElement("span");
+    st.className = "lw-akte-s";
+    st.textContent = zu && !done ? "🔒 Gesperrt" : stand;
+    b.appendChild(k); b.appendChild(t); b.appendChild(st);
+    b.addEventListener("click", function () {
+      schliesseRaumSheet();
+      merkeGebaeude(idx);
+      if (window.RQQuest) RQQuest.openFall(fall);
+    });
+    return b;
+  }
+
+  /* Schrumpfender Aktenstapel je Themengruppe: nur die oberste offene Akte liegt oben. */
   function fuelleFaelle(sheet, idx) {
     kapitelFaelle(idx).forEach(function (T) {
-      var det = document.createElement("details");
-      det.className = "lw-raum-thema";
       var themaZu = !!(window.RQQuest && RQQuest.themaGesperrt && T.thema && RQQuest.themaGesperrt(T.thema));
       if (!themaZu && window.RQQuest && RQQuest.gesperrt && T.faelle.length) {
         themaZu = T.faelle.every(function (f) { return RQQuest.gesperrt(f); });
       }
-      if (themaZu) det.classList.add("lw-thema-zu");
-      var sum = document.createElement("summary");
-      sum.textContent = T.name + " · " + T.faelle.length + " Fälle";
+      var stapel = document.createElement("section");
+      stapel.className = "lw-stapel" + (themaZu ? " lw-thema-zu" : "");
+      var kopf = document.createElement("h3");
+      kopf.className = "lw-stapel-thema";
+      kopf.textContent = T.name;
       if (themaZu) {
         var zm = document.createElement("span");
         zm.className = "lw-thema-zu-marke";
         zm.textContent = "🔒 Gesperrt";
-        sum.appendChild(zm);
+        kopf.appendChild(zm);
       }
-      det.appendChild(sum);
-      T.faelle.forEach(function (fall) {
-        var done = window.RQQuest && RQQuest.erledigt(fall);
-        var zu = !!(window.RQQuest && RQQuest.gesperrt && RQQuest.gesperrt(fall));
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "lw-akte" + (done ? " erledigt" : "") + (zu ? " lw-akte-zu" : "");
-        var kenn = kennungVon(fall);
-        var stand = done ? "Erledigt" : (zu ? "Gesperrt" : "Offen");
-        b.setAttribute("aria-label", kenn + " " + fall.titel + ", " + stand);
-        var k = document.createElement("span");
-        k.className = "lw-akte-k";
-        k.textContent = kenn;
-        var t = document.createElement("span");
-        t.className = "lw-akte-t";
-        t.textContent = fall.titel;
-        var st = document.createElement("span");
-        st.className = "lw-akte-s";
-        st.textContent = zu && !done ? "🔒 Gesperrt" : stand;
-        b.appendChild(k); b.appendChild(t); b.appendChild(st);
-        b.addEventListener("click", function () {
+      stapel.appendChild(kopf);
+
+      var offen = T.faelle.filter(function (f) { return !(window.RQQuest && RQQuest.erledigt(f)); });
+      var n = offen.length, gesamt = T.faelle.length;
+      var koerper = document.createElement("div");
+      var kanten = n >= 3 ? 2 : (n === 2 ? 1 : 0);
+      koerper.className = "lw-stapel-koerper kanten-" + kanten;
+      if (n > 0) {
+        var oben = offen[0];
+        var karte = document.createElement("div");
+        karte.className = "lw-stapel-oben";
+        var kz = document.createElement("span");
+        kz.className = "lw-akte-k";
+        kz.textContent = kennungVon(oben);
+        var tx = document.createElement("span");
+        tx.className = "lw-stapel-titel";
+        var kt = document.createElement("span");
+        kt.className = "lw-stapel-kicker";
+        kt.textContent = "Akte " + kennungVon(oben);
+        var tt = document.createElement("span");
+        tt.className = "lw-akte-t";
+        tt.textContent = oben.titel;
+        tx.appendChild(kt); tx.appendChild(tt);
+        var oeffnen = document.createElement("button");
+        oeffnen.type = "button";
+        oeffnen.className = "lw-stapel-oeffnen";
+        oeffnen.textContent = "Öffnen →";
+        var zu = !!(window.RQQuest && RQQuest.gesperrt && RQQuest.gesperrt(oben));
+        oeffnen.setAttribute("aria-label", "Akte " + kennungVon(oben) + " " + oben.titel + " öffnen" + (zu ? " (gesperrt)" : ""));
+        oeffnen.addEventListener("click", function () {
           schliesseRaumSheet();
           merkeGebaeude(idx);
-          if (window.RQQuest) RQQuest.openFall(fall);
+          if (window.RQQuest) RQQuest.openFall(oben);
         });
-        det.appendChild(b);
-      });
-      sheet.appendChild(det);
+        karte.appendChild(kz); karte.appendChild(tx); karte.appendChild(oeffnen);
+        var zahl = document.createElement("span");
+        zahl.className = "lw-stapel-zahl";
+        zahl.textContent = n === 1 ? "Noch 1 Akte" : "Noch " + n + " Akten";
+        karte.appendChild(zahl);
+        koerper.appendChild(karte);
+      } else {
+        koerper.classList.add("fertig");
+        var fertig = document.createElement("p");
+        fertig.className = "lw-stapel-fertig";
+        fertig.textContent = "Alle " + gesamt + (gesamt === 1 ? " Akte" : " Akten") + " erledigt ✓";
+        koerper.appendChild(fertig);
+      }
+      stapel.appendChild(koerper);
+
+      var alle = document.createElement("details");
+      alle.className = "lw-stapel-alle";
+      var sum = document.createElement("summary");
+      sum.textContent = "Alle " + gesamt + (gesamt === 1 ? " Akte" : " Akten") + " anzeigen";
+      alle.appendChild(sum);
+      T.faelle.forEach(function (fall) { alle.appendChild(aktenKnopf(fall, idx)); });
+      stapel.appendChild(alle);
+      sheet.appendChild(stapel);
     });
     var musterIds = MUSTER[idx] || [];
     if (musterIds.length) {
@@ -1163,10 +1220,10 @@
     var ziel = menu;
     if (art === "faelle") {
       var offen = null;
-      Array.prototype.forEach.call(menu.querySelectorAll("details.lw-raum-thema"), function (d) {
+      Array.prototype.forEach.call(menu.querySelectorAll(".lw-stapel"), function (d) {
         if (!offen && !d.classList.contains("lw-thema-zu")) offen = d;
       });
-      if (offen) offen.open = true;
+      if (offen) { var da = offen.querySelector("details.lw-stapel-alle"); if (da) da.open = true; }
       ziel = menu.querySelector("#lw-zimmer-menu-h") || menu;
     } else if (art === "modi") {
       ziel = menu.querySelector(".lw-zimmer-modi") || menu;
@@ -1192,7 +1249,7 @@
     menu.appendChild(h);
     fuelleFaelle(menu, idx);
     var opened = false;
-    Array.prototype.forEach.call(menu.querySelectorAll("details.lw-raum-thema"), function (d) {
+    Array.prototype.forEach.call(menu.querySelectorAll(".lw-stapel"), function (d) {
       if (!opened && !d.classList.contains("lw-thema-zu")) { d.open = true; opened = true; }
     });
 

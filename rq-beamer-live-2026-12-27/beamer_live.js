@@ -69,6 +69,11 @@
     var L = window.RQ_LEHRER;
     var S = {
       live: params().live !== "0",
+      demo: params().demo === "1",
+      echt: null,        // echte Runde: { runde_id, raum_code, host_token, key, status }
+      echtGesamt: 0,
+      echtStand: {},     // key -> { A, B, C, D, gesamt }
+      echtWartet: false,
       modus: ["gegner", "waage", "balken"].indexOf(params().modus) >= 0 ? params().modus : "gegner",
       runden: {},        // Schlüssel -> { stimmen:[..], abgegeben:n, fertig:bool }
       energie: {},       // Gegner-id -> verbleibende §
@@ -84,6 +89,106 @@
       var s = Math.max(0, Math.min(F.daten.schritte.length - 1, parseInt(q.s, 10) || 0));
       return { F: F, s: s, key: F.code + "#" + s };
     }
+    var API = "https://api.profmasar.at/lizenz/api/abstimmung.php";
+    function apiPost(daten) {
+      return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten), cache: "no-store", referrerPolicy: "no-referrer" }).then(function (r) { return r.json(); });
+    }
+    function apiGet(q) {
+      return fetch(API + "?" + q, { method: "GET", cache: "no-store", referrerPolicy: "no-referrer" }).then(function (r) { return r.json(); });
+    }
+    function klasseCodeLokal() {
+      try { var c = localStorage.getItem("rechtsquest:lizenz:klassencode") || ""; c = c.toUpperCase().replace(/[^A-Z0-9]/g, ""); return c.length === 8 ? c : null; } catch (e) { return null; }
+    }
+    function echtSpeichern() { try { sessionStorage.setItem("rq_abstimmung_host", JSON.stringify(S.echt)); } catch (e) { } }
+    function echtLaden() { try { return JSON.parse(sessionStorage.getItem("rq_abstimmung_host") || "null"); } catch (e) { return null; } }
+
+    function echtStarten(neu) {
+      if (S.demo || !S.live) return;
+      var a = aktuell();
+      if (!neu && S.echt && S.echt.runde_id) {
+        if (S.echt.key === a.key) { echtPollen(); return; }
+        // neuer Schritt/Fall: gleiche Runde, gleicher Raum-Code, Stimmen zurücksetzen
+        apiPost({ aktion: "status", runde_id: S.echt.runde_id, host_token: S.echt.host_token, fall_id: a.F.code, schritt: a.s }).then(function (j) {
+          if (j && j.ok) { S.echt.key = a.key; S.echt.status = "offen"; S.echtGesamt = 0; delete S.echtStand[a.key]; echtSpeichern(); echtAnzeigen(); echtPollen(); }
+          else { S.echt = null; echtStarten(true); }
+        }).catch(function () { echtFehler(); });
+        return;
+      }
+      var body = { aktion: "starten", fall_id: a.F.code, schritt: a.s };
+      var kc = klasseCodeLokal(); if (kc) body.klasse_code = kc;
+      apiPost(body).then(function (j) {
+        if (!j || !j.ok) { echtFehler(); return; }
+        S.echt = { runde_id: j.runde_id, raum_code: j.raum_code, host_token: j.host_token, key: a.key, status: "offen", klasse: j.klasse_code || null };
+        S.echtGesamt = 0; echtSpeichern(); baue(); echtPollen();
+      }).catch(function () { echtFehler(); });
+    }
+    function echtFehler() {
+      var z = d.getElementById("bl-zaehler");
+      if (z) z.textContent = "Keine Verbindung zum Abstimmungsserver";
+    }
+    var pollT = null;
+    function echtPollen() {
+      clearTimeout(pollT);
+      if (S.demo || !S.live || !S.echt) return;
+      pollT = setTimeout(function () {
+        if (d.visibilityState !== "visible" || !S.echt || !S.live) { echtPollen(); return; }
+        apiGet("aktion=stand&runde_id=" + S.echt.runde_id + "&host_token=" + encodeURIComponent(S.echt.host_token)).then(function (j) {
+          if (j && j.ok && S.echt) {
+            if (j.gesamt !== S.echtGesamt) { S.echtGesamt = j.gesamt; echtAnzeigen(); }
+          }
+        }).catch(function () { }).then(echtPollen);
+      }, 2000);
+    }
+    function echtAnzeigen() {
+      var z = d.getElementById("bl-zaehler");
+      if (z) z.textContent = S.echtGesamt + " abgestimmt";
+      var g = d.getElementById("bl-gross");
+      if (g) g.textContent = String(S.echtGesamt);
+      var rc = d.getElementById("bl-raum");
+      if (rc && S.echt) rc.textContent = S.echt.raum_code;
+    }
+    function echtAufloesen(key, fertig) {
+      if (!S.echt) { fertig(); return; }
+      apiPost({ aktion: "status", runde_id: S.echt.runde_id, host_token: S.echt.host_token, status: "aufgeloest" }).then(function (j) {
+        if (j && j.ok) {
+          var a = aktuell(), opt = a.F.daten.schritte[a.s].optionen;
+          var st = opt.map(function (o, i) { return j["ABCD"[i]] || 0; });
+          S.echtStand[key] = { stimmen: st, abgegeben: j.gesamt || 0, fertig: true };
+          S.runden[key] = S.echtStand[key];
+          S.echt.status = "aufgeloest";
+        }
+        fertig();
+      }).catch(function () { fertig(); });
+    }
+    function echtBeenden() {
+      clearTimeout(pollT);
+      if (S.echt) {
+        apiPost({ aktion: "status", runde_id: S.echt.runde_id, host_token: S.echt.host_token, status: "beendet" }).catch(function () { });
+        S.echt = null; echtSpeichern();
+      }
+    }
+    function qrOeffnen() {
+      if (!S.echt || d.querySelector(".bl-qr-root")) return;
+      var basis = location.href.replace(/beamer\.html.*$/, "");
+      var url = basis + "index.html?abstimmen=" + encodeURIComponent(S.echt.raum_code);
+      var root = el("div", { class: "bl-qr-root" });
+      var zu = function () { root.remove(); d.removeEventListener("keydown", onKey, true); };
+      function onKey(e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); zu(); } }
+      d.addEventListener("keydown", onKey, true);
+      var box = el("div", { class: "bl-qr", role: "dialog", "aria-modal": "true", "aria-label": "QR-Code zum Abstimmen" });
+      box.appendChild(el("button", { type: "button", class: "bl-handy-zu", "aria-label": "Schließen", text: "×", onclick: zu }));
+      box.appendChild(el("p", { class: "bl-qr-titel", text: "Mit dem Handy scannen und abstimmen" }));
+      var bild = el("div", { class: "bl-qr-bild" });
+      if (window.BT_QR && BT_QR.svg) bild.innerHTML = BT_QR.svg(url, { quiet: 3, label: "QR-Code zur Abstimmung" });
+      box.appendChild(bild);
+      box.appendChild(el("p", { class: "bl-qr-code" }, ["Raum-Code: ", el("strong", { text: S.echt.raum_code })]));
+      box.appendChild(el("p", { class: "bl-qr-url", text: url.replace(/^https?:\/\//, "") }));
+      root.appendChild(el("div", { class: "bl-handy-hg", onclick: zu }));
+      root.appendChild(box);
+      d.body.appendChild(root);
+      box.querySelector(".bl-handy-zu").focus();
+    }
+
     function runde(key, n) {
       if (!S.runden[key]) S.runden[key] = { stimmen: new Array(n).fill(0), abgegeben: 0, fertig: false };
       return S.runden[key];
@@ -170,6 +275,7 @@
 
     function setzeLive(an) {
       S.live = an; stopTimer();
+      if (!S.demo) { if (an) { baue(); echtStarten(false); return; } echtBeenden(); }
       baue();
     }
 
@@ -218,7 +324,7 @@
         if (mehrheit) { spruch = "„Autsch – euer Einspruch sitzt!“"; zustand = " getroffen"; }
         else { spruch = "„Abgewiesen! Der Paragraf sagt etwas anderes.“"; zustand = " abgewehrt"; }
       } else if (geloest) {
-        spruch = "Noch keine Stimmen. Mit „Simulieren“ kann die Klasse abstimmen.";
+        spruch = "Noch keine Stimmen.";
       }
       var b = el("section", { class: "bl-buehne bl-gegner" + zustand, "aria-label": "Klassen-Gegner " + g.name });
       var fig = el("div", { class: "bl-figur" }, [svgAus(g.svg, "bl-figur-bild")]);
@@ -296,13 +402,13 @@
       b.appendChild(el("p", { class: "bl-buehne-kicker", text: "Live-Abstimmung" }));
       if (!geloest) {
         var r = S.runden[a.key];
-        b.appendChild(el("p", { class: "bl-gross-zahl", id: "bl-gross", text: (r ? r.abgegeben : 0) + " / " + GESAMT }));
+        b.appendChild(el("p", { class: "bl-gross-zahl", id: "bl-gross", text: S.demo ? ((r ? r.abgegeben : 0) + " / " + GESAMT) : String(S.echtGesamt) }));
         b.appendChild(el("p", { class: "bl-spruch", text: "haben abgestimmt. Die Ergebnisse erscheinen erst beim Auflösen." }));
       } else if (erg && erg.gesamt > 0) {
         b.appendChild(el("p", { class: "bl-gross-zahl" + (erg.quote > 0.5 ? " gut" : " schwach"), text: Math.round(erg.quote * 100) + " %" }));
         b.appendChild(el("p", { class: "bl-spruch", text: "der Klasse haben richtig abgestimmt (" + erg.richtig + " von " + erg.gesamt + " Stimmen)." }));
       } else {
-        b.appendChild(el("p", { class: "bl-spruch", text: "Noch keine Stimmen. Mit „Simulieren“ kann die Klasse abstimmen." }));
+        b.appendChild(el("p", { class: "bl-spruch", text: "Noch keine Stimmen." }));
       }
       return b;
     }
@@ -337,11 +443,17 @@
         var st = el("div", { class: "bl-status", role: "status", "aria-live": "polite" }, [
           el("span", { class: "bl-status-punkt", "aria-hidden": "true" }),
           el("span", { text: "Live-Abstimmung läuft · " }),
-          el("strong", { id: "bl-zaehler", text: (r ? r.abgegeben : 0) + " / " + GESAMT + " abgestimmt" }),
-          el("span", { class: "bl-fortschritt", "aria-hidden": "true" }, [el("span", { class: "bl-fortschritt-fuell" })]),
-          el("span", { class: "bl-bereit", id: "bl-bereit", text: "Alle Stimmen da – bereit zum Auflösen (Leertaste)", hidden: !(r && r.fertig) })
+          el("strong", { id: "bl-zaehler", text: S.demo ? ((r ? r.abgegeben : 0) + " / " + GESAMT + " abgestimmt") : (S.echt ? S.echtGesamt + " abgestimmt" : "Runde wird gestartet …") })
         ]);
-        st.querySelector(".bl-fortschritt-fuell").style.width = Math.round((r ? r.abgegeben : 0) / GESAMT * 100) + "%";
+        if (S.demo) {
+          st.appendChild(el("span", { class: "bl-fortschritt", "aria-hidden": "true" }, [el("span", { class: "bl-fortschritt-fuell" })]));
+          st.appendChild(el("span", { class: "bl-bereit", id: "bl-bereit", text: "Alle Stimmen da – bereit zum Auflösen (Leertaste)", hidden: !(r && r.fertig) }));
+          st.querySelector(".bl-fortschritt-fuell").style.width = Math.round((r ? r.abgegeben : 0) / GESAMT * 100) + "%";
+        } else if (S.echt) {
+          st.appendChild(el("span", { class: "bl-raum" }, ["Raum-Code: ", el("strong", { id: "bl-raum", text: S.echt.raum_code })]));
+          st.appendChild(el("button", { type: "button", class: "bl-qr-knopf", text: "QR-Code", onclick: qrOeffnen }));
+          if (S.echt.klasse) st.appendChild(el("span", { class: "bl-klasse-hinweis", text: "Die Klasse sieht die Frage automatisch." }));
+        }
         art.querySelector(".bm-titel").after(st);
       }
 
@@ -392,7 +504,7 @@
 
     function testleiste() {
       var alt = d.querySelector(".bl-test"); if (alt) alt.remove();
-      if (!S.live) return;
+      if (!S.live || !S.demo) return;
       var t = el("aside", { class: "bl-test", "aria-label": "Vorschau-Testleiste" }, [
         el("span", { class: "bl-test-label", text: "Nur Vorschau:" }),
         el("button", { type: "button", class: "bl-test-btn", text: "Simulieren: 80 % richtig", onclick: function () { simuliere(0.8); } }),
@@ -431,7 +543,26 @@
       var a = aktuell();
       var geloest = !!art.querySelector(".bm-loesung");
       if (letzterKey === a.key && letzterGeloest === false && geloest === true) S.animieren = a.key;
-      if (letzterKey !== a.key) { stopTimer(); S.animieren = null; }
+      if (letzterKey !== a.key) { stopTimer(); S.animieren = null; if (!S.demo && S.live && S.echt) setTimeout(function () { echtStarten(false); }, 0); }
+      if (!S.demo && letzterKey === a.key && letzterGeloest === false && geloest === true && S.live && S.echt && !S.echtStand[a.key]) {
+        // Erst die echten Summen holen, dann Lösung samt Animation zeigen
+        var zu = d.getElementById("bm-loesung-zu");
+        if (zu && !S.echtWartet) {
+          S.echtWartet = true;
+          zu.click();
+          echtAufloesen(a.key, function () {
+            S.echtWartet = false;
+            var btn = d.getElementById("bm-loesung-btn");
+            if (btn) btn.click();
+          });
+          return;
+        }
+      }
+      if (!S.demo && letzterGeloest === true && geloest === false && S.echt && S.echt.status === "aufgeloest") {
+        // Lösung wieder ausgeblendet: gleiche Frage neu öffnen
+        delete S.echtStand[a.key]; delete S.runden[a.key]; delete S.verbucht[a.key];
+        apiPost({ aktion: "status", runde_id: S.echt.runde_id, host_token: S.echt.host_token, status: "offen" }).then(function () { S.echt.status = "offen"; echtSpeichern(); }).catch(function () { });
+      }
       letzterKey = a.key; letzterGeloest = geloest;
       var kopf = d.querySelector("header.bm-kopf");
       var fehlt = S.live ? !art.querySelector(".bl-buehne") : !d.body.classList.contains("bl-hand");
@@ -447,6 +578,18 @@
     // Kopfzeile: Vollbild/Barrierefreiheit werden nachträglich eingefügt
     setTimeout(pruefen, 0);
     setTimeout(pruefen, 300);
+    if (!S.demo && S.live) {
+      var gem = echtLaden();
+      setTimeout(function () {
+        if (gem && gem.runde_id && gem.key === aktuell().key) {
+          apiGet("aktion=stand&runde_id=" + gem.runde_id + "&host_token=" + encodeURIComponent(gem.host_token)).then(function (j) {
+            if (j && j.ok && j.runde.status !== "beendet") { S.echt = gem; S.echt.status = j.runde.status; S.echtGesamt = j.gesamt; baue(); echtPollen(); }
+            else echtStarten(true);
+          }).catch(function () { echtStarten(true); });
+        } else echtStarten(true);
+      }, 350);
+      window.addEventListener("pagehide", function () { /* Runde bleibt bis zum Ablauf (4 h) gültig */ });
+    }
   }
 
   /* ================= Schüler-Handy-Ansicht ================= */
@@ -462,7 +605,7 @@
     return SP && SP.fallText ? SP.fallText(f.kennung || "", s, feld, orig, oi) : (orig || "");
   }
 
-  function handyAnsicht(ziel, f, s, imRahmen) {
+  function handyAnsicht(ziel, f, s, imRahmen, senden) {
     ziel.textContent = "";
     var S = f.schritte[s] || f.schritte[0];
     var wrap = el("div", { class: "ha-wrap" + (imRahmen ? " im-rahmen" : "") });
@@ -483,8 +626,18 @@
       b.addEventListener("click", function () {
         gewaehlt = i;
         knoepfe.forEach(function (k, j) { k.classList.toggle("gewaehlt", j === i); k.setAttribute("aria-pressed", j === i ? "true" : "false"); });
-        meld.textContent = "Stimme anonym gezählt – du kannst sie bis zur Auflösung ändern.";
-        meld.classList.add("ok");
+        meld.classList.remove("fehler");
+        if (!senden) {
+          meld.textContent = "Stimme anonym gezählt – du kannst sie bis zur Auflösung ändern.";
+          meld.classList.add("ok");
+          return;
+        }
+        meld.textContent = "Stimme wird gesendet …";
+        senden(String.fromCharCode(65 + i)).then(function (j) {
+          if (j && j.ok) { meld.textContent = "Stimme anonym abgegeben – du kannst sie bis zur Auflösung ändern."; meld.classList.add("ok"); }
+          else if (j && j.fehler === "nicht_offen") { meld.textContent = "Die Abstimmung ist schon aufgelöst. Deine Stimme zählt nicht mehr."; meld.classList.add("fehler"); }
+          else { meld.textContent = "Das hat nicht geklappt. Bitte tippe noch einmal."; meld.classList.add("fehler"); }
+        }).catch(function () { meld.textContent = "Keine Verbindung. Bitte tippe noch einmal."; meld.classList.add("fehler"); });
       });
       knoepfe.push(b);
       liste.appendChild(b);
@@ -493,6 +646,110 @@
     wrap.appendChild(meld);
     wrap.appendChild(el("p", { class: "ha-fuss", text: "Kein Login, keine Namen. Gezählt wird nur, wie viele Stimmen jede Antwort bekommt." }));
     ziel.appendChild(wrap);
+  }
+
+  /* Echte Abstimmung am Schülergerät */
+  var API_S = "https://api.profmasar.at/lizenz/api/abstimmung.php";
+  function sPost(daten) { return fetch(API_S, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(daten), cache: "no-store", referrerPolicy: "no-referrer" }).then(function (r) { return r.json(); }); }
+  function sGet(q) { return fetch(API_S + "?" + q, { method: "GET", cache: "no-store", referrerPolicy: "no-referrer" }).then(function (r) { return r.json(); }); }
+  function voterId() {
+    var v = null;
+    try { v = sessionStorage.getItem("rq_abstimmung_voter"); } catch (e) { }
+    if (!v || !/^[A-Za-z0-9_-]{16,128}$/.test(v)) {
+      var b = new Uint8Array(18); crypto.getRandomValues(b);
+      v = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      try { sessionStorage.setItem("rq_abstimmung_voter", v); } catch (e) { }
+    }
+    return v;
+  }
+  function fallNachKennung(code) {
+    var alle = [].concat(window.KURZFAELLE || [], window.MUSTERFAELLE || []);
+    for (var i = 0; i < alle.length; i++) if (alle[i].kennung === code) return alle[i];
+    var m = /^F(\d+)$/.exec(code || "");
+    if (m && window.FAELLE) for (var j = 0; j < window.FAELLE.length; j++) if (window.FAELLE[j].id.indexOf("recht-fall" + m[1] + "-") === 0) return window.FAELLE[j];
+    return null;
+  }
+  function sender(rundeId) {
+    return function (wahl) { return sPost({ aktion: "stimme", runde_id: rundeId, voter_id: voterId(), wahl: wahl }); };
+  }
+
+  if (seite !== "beamer") {
+    var qp = params();
+    var raum = typeof qp.abstimmen === "string" && qp.abstimmen !== "demo" ? qp.abstimmen.toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
+    if (raum.length === 4) {
+      var zeigen = function () {
+        d.body.classList.add("ha-seite");
+        var app = d.getElementById("app");
+        var lade = function () {
+          sGet("aktion=aktiv&raum_code=" + encodeURIComponent(raum)).then(function (j) {
+            app.textContent = "";
+            if (!j || !j.ok) {
+              app.appendChild(el("div", { class: "ha-wrap" }, [el("h1", { class: "ha-titel", text: "Keine Abstimmung offen" }), el("p", { class: "ha-text", text: "Für den Raum-Code " + raum + " läuft gerade keine Abstimmung. Bitte schau auf den Beamer." }), el("button", { type: "button", class: "ha-opt", text: "Nochmal nachsehen", onclick: lade })]));
+              return;
+            }
+            var rd = j.runde, f = fallNachKennung(rd.fall_id);
+            if (!f) { app.appendChild(el("p", { class: "ha-wrap", text: "Diesen Fall gibt es nicht." })); return; }
+            var s = Math.max(0, Math.min(f.schritte.length - 1, rd.schritt | 0));
+            handyAnsicht(app, f, s, false, sender(rd.runde_id));
+            if (rd.status !== "offen") { var mm = app.querySelector(".ha-meldung"); if (mm) mm.textContent = "Die Abstimmung ist schon aufgelöst."; }
+            d.title = "Abstimmen: " + f.titel + " – Recht Quest";
+            var merk = rd.runde_id + "#" + rd.fall_id + "#" + rd.schritt;
+            var t = setInterval(function () {
+              if (d.visibilityState !== "visible") return;
+              sGet("aktion=aktiv&raum_code=" + encodeURIComponent(raum)).then(function (k) {
+                if (k && k.ok && (k.runde.runde_id + "#" + k.runde.fall_id + "#" + k.runde.schritt !== merk)) { clearInterval(t); lade(); }
+              }).catch(function () { });
+            }, 5000);
+          }).catch(function () {
+            app.textContent = "";
+            app.appendChild(el("div", { class: "ha-wrap" }, [el("p", { class: "ha-text", text: "Keine Verbindung. Bitte versuch es gleich noch einmal." }), el("button", { type: "button", class: "ha-opt", text: "Nochmal nachsehen", onclick: lade })]));
+          });
+        };
+        lade();
+        var n = 0; var iv = setInterval(function () { n++; if (!app.querySelector(".ha-wrap")) lade(); if (n > 8) clearInterval(iv); }, 300);
+      };
+      if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", zeigen); else zeigen();
+    } else if (qp.abstimmen !== "demo") {
+      var banner = null, bekannt = null, weggeklickt = null;
+      var klasseCode = function () { try { var c = localStorage.getItem("rechtsquest:lizenz:klassencode") || ""; c = c.toUpperCase().replace(/[^A-Z0-9]/g, ""); return c.length === 8 ? c : null; } catch (e) { return null; } };
+      var bannerWeg = function () { if (banner) { banner.remove(); banner = null; } };
+      var overlay = function (rd) {
+        if (d.querySelector(".ha-overlay-root")) return;
+        var f = fallNachKennung(rd.fall_id); if (!f) return;
+        var s = Math.max(0, Math.min(f.schritte.length - 1, rd.schritt | 0));
+        var root = el("div", { class: "ha-overlay-root" });
+        var zu = function () { root.remove(); };
+        root.appendChild(el("div", { class: "bl-handy-hg", onclick: zu }));
+        var box = el("div", { class: "ha-overlay", role: "dialog", "aria-modal": "true", "aria-label": "Frage am Beamer – jetzt abstimmen" });
+        box.appendChild(el("button", { type: "button", class: "bl-handy-zu ha-overlay-zu", "aria-label": "Schließen", text: "×", onclick: zu }));
+        var inhalt = el("div", { class: "ha-overlay-inhalt" });
+        handyAnsicht(inhalt, f, s, false, sender(rd.runde_id));
+        box.appendChild(inhalt);
+        root.appendChild(box);
+        d.body.appendChild(root);
+      };
+      var pruefeKlasse = function () {
+        var kc = klasseCode();
+        if (!kc || d.visibilityState !== "visible" || d.body.classList.contains("ha-seite")) { if (!kc) bannerWeg(); return; }
+        sGet("aktion=aktiv&klasse_code=" + encodeURIComponent(kc)).then(function (j) {
+          if (!j || !j.ok || j.runde.status !== "offen") { bannerWeg(); bekannt = null; return; }
+          bekannt = j.runde;
+          var key = j.runde.runde_id + "#" + j.runde.fall_id + "#" + j.runde.schritt;
+          if (weggeklickt === key) return;
+          if (banner && banner.getAttribute("data-key") === key) return;
+          bannerWeg();
+          banner = el("div", { class: "ha-banner", role: "status" }, [
+            el("button", { type: "button", class: "ha-banner-btn", onclick: function () { overlay(bekannt); } }, [el("span", { class: "ha-banner-punkt", "aria-hidden": "true" }), "Frage am Beamer – Jetzt abstimmen"]),
+            el("button", { type: "button", class: "ha-banner-zu", "aria-label": "Hinweis ausblenden", text: "×", onclick: function () { weggeklickt = key; bannerWeg(); } })
+          ]);
+          banner.setAttribute("data-key", key);
+          d.body.appendChild(banner);
+        }).catch(function () { });
+      };
+      setTimeout(pruefeKlasse, 1500);
+      setInterval(pruefeKlasse, 5000);
+      d.addEventListener("visibilitychange", function () { if (d.visibilityState === "visible") pruefeKlasse(); });
+    }
   }
 
   if (seite !== "beamer" && params().abstimmen === "demo") {

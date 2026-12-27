@@ -602,3 +602,26 @@ html.bf-kontrast .lw-akte-zu { opacity: 1; background: #fff; border-color: #000;
   .lw-innen-view:has(.lw-raum) > .lw-zimmer-menu { grid-row: 3; }
   .lw-innen-view:has(.lw-raum) > .lw-raum { grid-row: 1 / span 8; align-self: start; }
 }
+
+/* Schrumpfender Aktenstapel je Themengruppe */
+.lw-stapel { margin: 0 0 14px; }
+.lw-stapel-thema { margin: 0 0 6px; font-size: .95rem; font-weight: 850; color: #4a3f2c; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lw-stapel-koerper { position: relative; margin: 0 10px 12px 0; }
+.lw-stapel-koerper::before, .lw-stapel-koerper::after { content: ""; position: absolute; left: 0; right: 0; height: 100%; border-radius: 14px; background: #f3e7cf; border: 1px solid #dcc9a3; z-index: 0; display: none; }
+.lw-stapel-koerper.kanten-1::before, .lw-stapel-koerper.kanten-2::before { display: block; top: 5px; left: 5px; right: -5px; }
+.lw-stapel-koerper.kanten-2::after { display: block; top: 10px; left: 10px; right: -10px; background: #efe0c2; }
+.lw-stapel-oben { position: relative; z-index: 1; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fffaf0; border: 1.5px solid #d9c49a; box-shadow: 0 4px 12px rgba(90, 64, 20, .08); }
+.lw-stapel-titel { display: flex; flex-direction: column; min-width: 0; }
+.lw-stapel-kicker { font-size: .76rem; font-weight: 850; letter-spacing: .04em; text-transform: uppercase; color: #8a6414; }
+.lw-stapel-oeffnen { border: 0; border-radius: 999px; background: #1d5f63; color: #fff; font: inherit; font-weight: 800; padding: 8px 14px; min-height: 40px; cursor: pointer; white-space: nowrap; }
+.lw-stapel-oeffnen:focus-visible, .lw-stapel-alle > summary:focus-visible { outline: 3px solid #1d5f63; outline-offset: 2px; }
+.lw-stapel-zahl { grid-column: 2 / -1; font-size: .82rem; font-weight: 750; color: #6b6256; }
+.lw-stapel-koerper.fertig { margin-right: 0; }
+.lw-stapel-fertig { margin: 0; padding: 12px 14px; border-radius: 14px; background: #e5f0e4; border: 1.5px solid #9cc7a3; color: #215e30; font-weight: 850; }
+.lw-stapel-alle { margin-top: 2px; }
+.lw-stapel-alle > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; font-weight: 750; color: #5c5348; padding: 4px 2px; list-style: none; }
+.lw-stapel-alle > summary::-webkit-details-marker { display: none; }
+.lw-stapel-alle > summary::after { content: "▾"; }
+.lw-stapel-alle[open] > summary::after { content: "▴"; }
+.lw-stapel-alle .lw-akte { margin-top: 6px; width: 100%; }
+html.bf-kontrast .lw-stapel-oben { background: #fff; border-color: #000; }
