@@ -213,7 +213,8 @@
       || document.querySelector("header.bm-kopf")
       || document.querySelector("header.top")
       || document.querySelector(".kz-kopf")
-      || document.querySelector("header.lz-kopf");
+      || document.querySelector("header.lz-kopf")
+      || document.querySelector(".lw-innen-kopf");
     if (ziel) {
       var vorhanden = document.querySelector(".bf-knopf");
       if (!vorhanden) ziel.appendChild(knopf());

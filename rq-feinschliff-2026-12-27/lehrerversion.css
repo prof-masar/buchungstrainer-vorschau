@@ -664,3 +664,9 @@ html.bf-gross body.lv-seite { font-size: 1.12rem; }
   .bm-kopf-rechts .rq-sprache-btn { min-height: 30px; padding: 2px 7px; font-size: .72rem; }
   .bm-kopf-rechts .lv-kopf-link { min-height: 30px; padding: 2px 7px; font-size: .72rem; }
 }
+
+@media (max-width: 520px) {
+  .lv-kopf-nav .rq-sprache-gruppe, .bm-kopf-rechts .rq-sprache-gruppe { display: inline-flex; flex-wrap: nowrap; align-items: center; }
+  .lv-kopf-nav .rq-sprache-btn { font-size: .66rem; padding: 2px 5px; }
+  .lv-kopf-nav .lv-kopf-link { font-size: .66rem; padding: 2px 6px; }
+}

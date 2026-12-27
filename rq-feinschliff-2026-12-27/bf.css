@@ -124,3 +124,6 @@ header.top.g-top > .kz-kopf-werkzeuge { grid-column: 1 / -1; grid-row: 2; }
   .rq-sprache-puls { animation: none; background-color: #fff3c4; }
 }
 html.bf-ruhig .rq-sprache-puls { animation: none; background-color: #fff3c4; }
+
+.lw-innen-kopf { position: relative; }
+.lw-innen-kopf > .bf-knopf { position: absolute; right: 8px; top: 8px; z-index: 2; }
