@@ -409,20 +409,25 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 
 /* Pin-Lage je Raum, auf das jeweilige Möbelstück */
 .lw-szene-staat .lw-raum-faelle { left: 27%; top: 57%; }
-.lw-szene-staat .lw-raum-duell { left: 83%; top: 64%; }
-.lw-szene-familie .lw-raum-faelle { left: 26%; top: 54%; }
-.lw-szene-familie .lw-raum-sonder { left: 72%; top: 22%; }
-.lw-szene-familie .lw-raum-duell { left: 80%; top: 64%; }
-.lw-szene-eigentum .lw-raum-faelle { left: 27%; top: 55%; }
-.lw-szene-eigentum .lw-raum-sonder { left: 78%; top: 21%; }
-.lw-szene-eigentum .lw-raum-duell { left: 83%; top: 64%; }
-.lw-szene-verfahren .lw-raum-faelle { left: 27%; top: 55%; }
-.lw-szene-verfahren .lw-raum-sonder { left: 78%; top: 21%; }
-.lw-szene-verfahren .lw-raum-duell { left: 80%; top: 62%; }
-.lw-szene-straf .lw-raum-faelle { left: 28%; top: 55%; }
-.lw-szene-straf .lw-raum-duell { left: 83%; top: 64%; }
-.lw-szene-internet .lw-raum-faelle { left: 33%; top: 54%; }
-.lw-szene-internet .lw-raum-duell { left: 83%; top: 64%; }
+.lw-szene-staat .lw-raum-duell { left: 76%; top: 62%; }
+.lw-szene-familie .lw-raum-faelle { left: 22%; top: 58%; }
+.lw-szene-familie .lw-raum-sonder { left: 78%; top: 28%; }
+.lw-szene-familie .lw-raum-duell { left: 76%; top: 62%; }
+.lw-szene-eigentum .lw-raum-faelle { left: 22%; top: 56%; }
+.lw-szene-eigentum .lw-raum-sonder { left: 84%; top: 46%; }
+.lw-szene-eigentum .lw-raum-sonder .lw-raum-pill { transform: translateX(-42px); }
+.lw-szene-eigentum .lw-raum-duell { left: 80%; top: 62%; }
+.lw-szene-eigentum .lw-raum-duell .lw-raum-pill { transform: translateX(-16px); }
+.lw-szene-verfahren .lw-raum-faelle { left: 20%; top: 54%; }
+.lw-szene-verfahren .lw-raum-sonder { left: 66%; top: 28%; }
+.lw-szene-verfahren .lw-raum-duell { left: 70%; top: 48%; }
+.lw-szene-arbeit .lw-raum-sonder { left: 72%; top: 20%; }
+.lw-szene-arbeit .lw-raum-duell { left: 75%; top: 62%; }
+.lw-szene-straf .lw-raum-faelle { left: 30%; top: 56%; }
+.lw-szene-straf .lw-raum-duell { left: 76%; top: 80%; }
+.lw-szene-internet .lw-raum-faelle { left: 26%; top: 48%; }
+.lw-szene-internet .lw-raum-duell { left: 78%; top: 64%; }
+.lw-szene-internet .lw-raum-duell .lw-raum-pill { transform: translateX(-10px); }
 @media (min-width: 800px) {
   .lw-innen-view {
     display: grid;
