@@ -364,21 +364,34 @@
     var F = bm.F, f = F.daten, T = F.thema, S = f.schritte[bm.s], n = f.schritte.length;
     var kopfRechts = el("div", { class: "bm-kopf-rechts" });
     if (SP && SP.umschalter) kopfRechts.appendChild(SP.umschalter());
-    kopfRechts.appendChild(el("a", { class: "lv-kopf-link", href: "loesungen.html?fall=" + encodeURIComponent(F.code), text: "Lösungen" }));
+    var klapp = el("button", { type: "button", class: "bm-klapp", "aria-label": "Leiste ausblenden", "aria-expanded": "true", text: "▲" });
+    klapp.addEventListener("click", function () { bm.leisteZu = true; bmZeichnen(); });
+    kopfRechts.appendChild(klapp);
 
-    var kopf = el("header", { class: "bm-kopf" }, [
+    var pos = F.code + " · Fall " + F.nr + "/" + T.faelle.length + (n > 1 ? " · Schritt " + (bm.s + 1) + "/" + n : "");
+    var kopf = el("header", { class: "bm-kopf bm-kopf-flach" }, [
       el("img", { class: "kopf-logo", src: "profmasar_logo.svg", alt: "profmasar.at", width: "104", height: "26" }),
-      el("a", { class: "lv-kopf-link", href: "lehrerversion.html", text: "← Themenauswahl" }),
-      el("div", { class: "bm-ort" }, [
-        el("span", { text: T.bereich.name + " · " + T.name }),
-        el("span", { class: "bm-pos", text: "Fall " + F.nr + " von " + T.faelle.length + (n > 1 ? " · Schritt " + (bm.s + 1) + "/" + n : "") })
-      ]),
+      el("a", { class: "lv-kopf-link", href: "lehrerversion.html", text: "← Themen" }),
+      el("span", { class: "bm-pos", text: pos }),
       kopfRechts
     ]);
+    if (bm.leisteZu) {
+      kopf.hidden = true;
+      var reiter = el("button", { type: "button", class: "bm-reiter", "aria-label": "Leiste einblenden", "aria-expanded": "false", text: "▼" });
+      reiter.addEventListener("click", function () { bm.leisteZu = false; bmZeichnen(); });
+      app.appendChild(reiter);
+    }
     app.appendChild(kopf);
+    function klappAnsEnde() {
+      var k = kopf.querySelector(".bm-klapp");
+      if (k && kopf.lastElementChild !== k) kopf.appendChild(k);
+    }
+    requestAnimationFrame(klappAnsEnde);
+    setTimeout(klappAnsEnde, 60);
+    setTimeout(klappAnsEnde, 250);
+    if (window.MutationObserver) new MutationObserver(klappAnsEnde).observe(kopf, { childList: true });
 
     var art = el("article", { class: "bm-fall" });
-    art.appendChild(el("p", { class: "bm-art", text: artText(F) + (n > 1 ? " · Schritt " + (bm.s + 1) + " von " + n : "") }));
     art.appendChild(el("h1", { class: "bm-titel", text: f.titel }));
 
     var bild = bm.s === 0 ? f.bild : (S.bild || "");
