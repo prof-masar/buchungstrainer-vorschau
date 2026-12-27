@@ -950,7 +950,7 @@
     }
 
     var raum = document.createElement("div");
-    raum.className = "lw-raum";
+    raum.className = "lw-raum lw-szene-" + (RAEUME[idx] || "staat");
     var szene = document.createElement("img");
     szene.className = "lw-raum-bild";
     szene.src = "bilder/raeume/" + (RAEUME[idx] || "staat") + ".webp";

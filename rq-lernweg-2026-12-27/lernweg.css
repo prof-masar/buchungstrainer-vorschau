@@ -405,3 +405,24 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 @media (prefers-reduced-motion: reduce) {
   .lw-raum-med { animation: none; }
 }
+
+
+/* Pin-Lage je Raum, auf das jeweilige Möbelstück */
+.lw-szene-staat .lw-raum-faelle { left: 27%; top: 57%; }
+.lw-szene-staat .lw-raum-duell { left: 83%; top: 64%; }
+.lw-szene-familie .lw-raum-faelle { left: 26%; top: 54%; }
+.lw-szene-familie .lw-raum-sonder { left: 72%; top: 22%; }
+.lw-szene-familie .lw-raum-duell { left: 80%; top: 64%; }
+.lw-szene-eigentum .lw-raum-faelle { left: 27%; top: 55%; }
+.lw-szene-eigentum .lw-raum-sonder { left: 78%; top: 21%; }
+.lw-szene-eigentum .lw-raum-duell { left: 83%; top: 64%; }
+.lw-szene-verfahren .lw-raum-faelle { left: 27%; top: 55%; }
+.lw-szene-verfahren .lw-raum-sonder { left: 78%; top: 21%; }
+.lw-szene-verfahren .lw-raum-duell { left: 80%; top: 62%; }
+.lw-szene-straf .lw-raum-faelle { left: 28%; top: 55%; }
+.lw-szene-straf .lw-raum-duell { left: 83%; top: 64%; }
+.lw-szene-internet .lw-raum-faelle { left: 33%; top: 54%; }
+.lw-szene-internet .lw-raum-duell { left: 83%; top: 64%; }
+@media (min-width: 800px) {
+  .lw-raum { width: min(100%, 430px); }
+}
