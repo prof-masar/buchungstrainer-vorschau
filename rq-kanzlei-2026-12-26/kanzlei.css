@@ -405,3 +405,6 @@ html.bf-ruhig .kz-herz.kz-herz-weg { animation: none !important; }
 }
 
 .kz-einspruch-fb:empty { display: none; }
+
+/* Stempel-Drehung darf die mobile Layoutbreite nicht vergrößern */
+.kz-einspruch-view { overflow-x: clip; }
