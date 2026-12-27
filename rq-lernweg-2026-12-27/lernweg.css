@@ -1,0 +1,81 @@
+/* Lernweg – ruhiger Kanzlei-Look */
+.lw-block { margin: 8px 0 18px; }
+.lw-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lw-kopf h2 { margin: 0; font-size: 1.2rem; }
+.lw-anpassen, .lw-reset, .lw-dialog button, .lw-beamer button {
+  min-height: 44px; min-width: 44px; border-radius: 12px; border: 1px solid #d9d0c1;
+  background: #fffdf8; color: #2c3340; font: inherit; font-weight: 700; padding: 8px 12px; cursor: pointer;
+}
+.lw-anpassen { background: #f7f1e6; }
+.lw-klasse { margin: 8px 0 0; color: #5c5346; font-weight: 700; }
+.lw-reset { margin-top: 8px; background: transparent; border-color: transparent; color: #3d4c63; text-decoration: underline; font-weight: 600; }
+.lw-pfad-wrap { position: relative; margin-top: 12px; }
+.lw-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.lw-pfad { fill: none; stroke: #c4a46a; stroke-width: 7; stroke-linecap: round; }
+.lw-pfad-schatten { fill: none; stroke: #efe4d2; stroke-width: 14; stroke-linecap: round; }
+.lw-liste { list-style: none; margin: 0; padding: 6px 0 10px; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
+.lw-station { display: flex; }
+.lw-station.links { justify-content: flex-start; padding-right: 18%; }
+.lw-station.rechts { justify-content: flex-end; padding-left: 18%; }
+.lw-karte {
+  display: flex; align-items: center; gap: 10px; width: min(100%, 420px);
+  min-height: 64px; text-align: left; border: 1px solid #e4d9c8; border-radius: 18px;
+  background: #fffdf9; box-shadow: 0 6px 16px rgba(70, 52, 28, .08);
+  padding: 8px 12px 8px 8px; color: #243044; font: inherit; cursor: pointer;
+}
+.lw-nr {
+  flex: 0 0 46px; width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; color: #fff; background: #8a6a3b;
+  border: 3px solid #fff8ee; box-shadow: 0 0 0 2px #c4a46a;
+}
+.lw-dran .lw-nr { background: #2f6f73; box-shadow: 0 0 0 3px #d7ecec; }
+.lw-fertig .lw-nr { background: #3d7a4a; }
+.lw-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lw-name { font-weight: 800; line-height: 1.25; }
+.lw-status { font-size: .86rem; color: #6b6256; font-weight: 700; }
+.lw-dran .lw-status { color: #1f5c60; }
+.lw-fertig .lw-status { color: #2d6a3a; }
+.lw-karte:focus-visible, .lw-anpassen:focus-visible, .lw-reset:focus-visible, .lw-dialog button:focus-visible, .lw-dialog select:focus-visible, .lw-dialog input:focus-visible, .lw-beamer button:focus-visible {
+  outline: 3px solid #1d5f63; outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lw-karte:hover { border-color: #c4a46a; }
+  .lw-anpassen:hover { border-color: #8a6a3b; }
+}
+.lw-dialog-hg { position: fixed; inset: 0; background: rgba(28, 24, 18, .45); z-index: 80; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
+.lw-dialog { width: min(560px, 100%); max-height: min(92vh, 860px); overflow: auto; background: #fffdf8; border-radius: 18px 18px 12px 12px; padding: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.2); }
+.lw-dialog-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.lw-dialog h2 { margin: 0; font-size: 1.15rem; }
+.lw-feld { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; font-weight: 700; }
+.lw-feld select, .lw-feld input, .lw-linkbox input {
+  min-height: 44px; border: 1px solid #d9d0c1; border-radius: 10px; padding: 8px 10px; font: inherit; background: #fff;
+}
+.lw-edit { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lw-edit-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid #eadfce; border-radius: 12px; padding: 8px; background: #fff; }
+.lw-edit-zeile.aus { opacity: .72; }
+.lw-edit-name { font-weight: 700; }
+.lw-edit-akt { display: flex; flex-wrap: wrap; gap: 6px; }
+.lw-linkbox { margin-top: 12px; }
+.lw-link-label { margin: 0 0 4px; font-weight: 700; }
+.lw-linkbox input { width: 100%; }
+.lw-kopieren { margin-top: 8px; }
+.lw-kopiert { min-height: 1.2em; margin: 6px 0 0; color: #2d6a3a; font-weight: 700; }
+.lw-qr { display: flex; justify-content: center; margin-top: 10px; }
+.lw-qr svg { width: 168px; height: 168px; background: #fff; }
+.lw-qr-akt { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.lw-beamer { position: fixed; inset: 0; z-index: 90; background: #fbf7f0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 18px; text-align: center; }
+.lw-beamer-titel { margin: 0; font-size: clamp(1.3rem, 3vw, 2.2rem); font-weight: 800; }
+.lw-beamer-qr svg { width: min(72vw, 62vh, 520px); height: min(72vw, 62vh, 520px); }
+.lw-beamer-link { margin: 0; word-break: break-all; color: #4d463c; }
+html.bf-kontrast .lw-karte, html.bf-kontrast .lw-anpassen, html.bf-kontrast .lw-dialog { border-color: #000; background: #fff; color: #000; }
+html.bf-kontrast .lw-pfad { stroke: #000; }
+html.bf-kontrast .lw-nr { background: #000; box-shadow: 0 0 0 2px #000; }
+@media (min-width: 800px) {
+  .lw-dialog-hg { align-items: center; }
+  .lw-dialog { border-radius: 18px; }
+  .lw-station.links { padding-right: 28%; }
+  .lw-station.rechts { padding-left: 28%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lw-karte { transition: none; }
+}
