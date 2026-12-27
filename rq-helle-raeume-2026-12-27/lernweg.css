@@ -418,16 +418,16 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 .lw-szene-eigentum .lw-raum-sonder .lw-raum-pill { margin-left: -42px; margin-right: 42px; }
 .lw-szene-eigentum .lw-raum-duell { left: 80%; top: 62%; }
 .lw-szene-eigentum .lw-raum-duell .lw-raum-pill { margin-left: -16px; margin-right: 16px; }
-.lw-szene-verfahren .lw-raum-faelle { left: 24%; top: 52%; }
-.lw-szene-verfahren .lw-raum-sonder { left: 72%; top: 45%; }
-.lw-szene-verfahren .lw-raum-duell { left: 76%; top: 64%; }
+.lw-szene-verfahren .lw-raum-faelle { left: 22%; top: 58%; }
+.lw-szene-verfahren .lw-raum-sonder { left: 74%; top: 66%; }
+.lw-szene-verfahren .lw-raum-duell { left: 76%; top: 38%; }
 .lw-szene-verfahren .lw-raum-duell .lw-raum-pill { margin-left: -12px; margin-right: 12px; }
-.lw-szene-arbeit .lw-raum-faelle { left: 26%; top: 48%; }
-.lw-szene-arbeit .lw-raum-sonder { left: 74%; top: 34%; }
-.lw-szene-arbeit .lw-raum-duell { left: 76%; top: 58%; }
+.lw-szene-arbeit .lw-raum-faelle { left: 34%; top: 50%; }
+.lw-szene-arbeit .lw-raum-sonder { left: 46%; top: 38%; }
+.lw-szene-arbeit .lw-raum-duell { left: 74%; top: 54%; }
 .lw-szene-arbeit .lw-raum-duell .lw-raum-pill { margin-left: -10px; margin-right: 10px; }
-.lw-szene-straf .lw-raum-faelle { left: 28%; top: 64%; }
-.lw-szene-straf .lw-raum-duell { left: 84%; top: 28%; }
+.lw-szene-straf .lw-raum-faelle { left: 28%; top: 52%; }
+.lw-szene-straf .lw-raum-duell { left: 84%; top: 30%; }
 .lw-szene-straf .lw-raum-duell .lw-raum-pill { margin-left: -28px; margin-right: 28px; }
 .lw-szene-internet .lw-raum-faelle { left: 26%; top: 48%; }
 .lw-szene-internet .lw-raum-duell { left: 78%; top: 64%; }
