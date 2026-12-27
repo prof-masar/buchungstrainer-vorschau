@@ -424,5 +424,22 @@ html.bf-gross .lw-raum-pill strong { font-size: .95rem; }
 .lw-szene-internet .lw-raum-faelle { left: 33%; top: 54%; }
 .lw-szene-internet .lw-raum-duell { left: 83%; top: 64%; }
 @media (min-width: 800px) {
-  .lw-raum { width: min(100%, 430px); }
+  .lw-innen-view {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) auto;
+    align-content: start;
+    column-gap: 28px;
+  }
+  .lw-innen-view > .lw-innen-zurueck:not(.unten),
+  .lw-innen-view > .lw-innen-kopf,
+  .lw-innen-view > .lw-innen-sprache,
+  .lw-innen-view > .lw-innen-zurueck.unten { grid-column: 1; }
+  .lw-innen-view > .lw-innen-zurueck { justify-self: start; align-self: start; width: max-content; }
+  .lw-innen-view > .lw-raum {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    width: min(46vw, 500px);
+    margin: 4px 0 0;
+  }
+  .lw-innen-view > .lw-innen-zurueck.unten { margin-top: 14px; }
 }
