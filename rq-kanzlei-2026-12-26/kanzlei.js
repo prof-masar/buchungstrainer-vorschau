@@ -335,7 +335,7 @@
         "aria-label": "Dein Avatar: " + av.name + ". Antippen zum Wechseln.", onclick: function () { wahlOffen = !wahlOffen; zurStart(); } },
         [svgAus(av.svg, "kz-avatar"), el("span", { class: "kz-avatar-hint", text: "wechseln" })]),
       el("div", { class: "kz-rang-text" }, [
-        el("p", { class: "kz-rang-name" }, [el("b", { text: av.name }), " · ", el("span", { class: "kz-stufe-badge", text: st.name })]),
+        el("p", { class: "kz-rang-name" }, [el("b", { text: av.name }), el("span", { class: "kz-stufe-badge", text: st.name })]),
         el("div", { class: "kz-rang-bar", "aria-hidden": "true" }, [el("span", { style: "width:" + anteil + "%" })]),
         el("p", { class: "kz-rang-xp", text: s.xp + " XP" + (st.next ? " · noch " + (st.next.ab - s.xp) + " bis " + st.next.name : " · Höchster Rang erreicht") })
       ])
