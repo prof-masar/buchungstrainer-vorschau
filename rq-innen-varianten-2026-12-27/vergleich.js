@@ -266,7 +266,8 @@
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i];
       var my = (a.y + b.y) / 2;
-      d += " C " + a.x.toFixed(1) + " " + my.toFixed(1) + ", " + b.x.toFixed(1) + " " + my.toFixed(1) + ", " + b.x.toFixed(1) + " " + b.y.toFixed(1);
+      var bend = (i % 2 ? 1 : -1) * Math.min(46, w * 0.12);
+      d += " C " + (a.x + bend).toFixed(1) + " " + my.toFixed(1) + ", " + (b.x - bend).toFixed(1) + " " + my.toFixed(1) + ", " + b.x.toFixed(1) + " " + b.y.toFixed(1);
     }
     [["pfad-rand", d], ["pfad-linie", d]].forEach(function (p) {
       var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
