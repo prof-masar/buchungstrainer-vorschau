@@ -114,6 +114,8 @@
     if (code) q.push("code=" + encodeURIComponent(formatCode(code)));
     if (!lwIstStandard(lw)) {
       q.push("lw=" + lwAktiv(lw).map(function (i) { return String(i + 1); }).join(""));
+    } else {
+      q.push("lw=reset");
     }
     if (k.name) q.push("lt=" + encodeURIComponent(String(k.name).slice(0, 60)));
     return base + (code ? "freischalten.html" : "index.html") + (q.length ? "?" + q.join("&") : "");
