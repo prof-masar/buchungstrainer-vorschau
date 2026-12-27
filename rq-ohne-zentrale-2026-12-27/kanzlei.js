@@ -1545,7 +1545,7 @@
       el("div", { class: "kz-ende-knoepfe" }, [
         naechster ? el("button", { class: "btn primary", type: "button", text: "Nächster Story-Fall", onclick: function () { musterStart(MU.idx + 1); oben(); } }) : null,
         el("button", { class: "btn ghost", type: "button", text: "Nochmal spielen", onclick: function () { musterStart(MU.idx); oben(); } }),
-        el("button", { class: "btn ghost", type: "button", text: "Zur Startseite", onclick: zurStart })
+        el("button", { class: "btn ghost", type: "button", text: istKapitelGebaeude() ? "Zurück zum Gebäude" : "Zur Startseite", onclick: zurStart })
       ])
     ]));
   }
