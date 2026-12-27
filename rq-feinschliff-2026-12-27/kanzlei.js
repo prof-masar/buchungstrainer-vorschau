@@ -215,6 +215,16 @@
     return box;
   }
 
+  function energie(n, max, cls) {
+    var verloren = D && D.treffer && cls === "gegner" && D.treffer === "gegner";
+    var box = el("span", { class: "kz-energie " + (cls || ""), role: "img", "aria-label": n + " von " + max + " Energiepunkten" });
+    for (var i = 0; i < max; i++) {
+      var weg = verloren && i === n;
+      box.appendChild(el("span", { class: "kz-blitz" + (i < n ? "" : " leer") + (weg ? " kz-blitz-weg" : ""), "aria-hidden": "true", text: "⚡" }));
+    }
+    return box;
+  }
+
   /* ---------------- Barrierefreiheit-Dialog ---------------- */
   function oeffneBfDialog() {
     var alt = document.getElementById("kz-bf-overlay");
@@ -263,7 +273,7 @@
   /* ---------------- „So geht’s“-Tour ---------------- */
   var TOUR_SCHRITTE = [
     { sel: ".kz-rang", titel: "1 · Deine Kanzlei & dein Avatar", text: "Wähle deinen Avatar und steige mit XP von Praktikant:in bis Partner:in auf. Alles bleibt lokal auf deinem Gerät gespeichert." },
-    { sel: '[data-kz="duell"]', titel: "2 · Gerichtsverhandlung", text: "Tritt im Duell gegen 7 Rechts-Gegner an. Du hast 4 Herzen, die Gegenseite 5 – verhandelt wird bis zur Entscheidung." },
+    { sel: '[data-kz="duell"]', titel: "2 · Gerichtsverhandlung", text: "Tritt im Duell gegen 7 Rechts-Gegner an. Du hast 4 Herzen, die Gegenseite 5 Energiepunkte – verhandelt wird bis zur Entscheidung." },
     { sel: '[data-kz="einspruch"]', titel: "3 · „Einspruch!“ – Akten-Prüfung", text: "Prüfe 6 Alltagsdokumente (AGB, Chat, Vertrag, Mahnung, Abo, Bescheid) und tippe die rechtswidrige Stelle direkt an." },
     { sel: ".lw-zentrale", titel: "4 · Kanzlei-Zentrale", text: "In der Kanzlei-Zentrale findest du alle Sonder-Modi: Story-Musterfälle, Blitz-Runde Mix, alle 6 Einspruch!-Akten und die freie Gegnerwahl." },
     { sel: ".kz-kopf-werkzeuge", titel: "5 · Barrierefreiheit & Lehrerversion", text: "Hier stellst du Schriftgröße, Kontrast und den Ruhig-Modus ein – und Lehrkräfte öffnen direkt die Beamer- & Lösungsansicht." },
@@ -431,7 +441,7 @@
     aktivModus = "duell-wahl";
     var s = laden(), av = avatarVon(s.avatar);
     app.appendChild(kopf("Gerichtsverhandlung"));
-    app.appendChild(el("p", { class: "kz-lead", text: "Jede der 7 Gegenseiten vertritt genau einen Rechtsbereich. Du hast 4 Herzen, die Gegenseite hat 5. Das Duell läuft bis zur Entscheidung." }));
+    app.appendChild(el("p", { class: "kz-lead", text: "Jede der 7 Gegenseiten vertritt genau einen Rechtsbereich. Du hast 4 Herzen, die Gegenseite hat 5 Energiepunkte. Das Duell läuft bis zur Entscheidung." }));
     var grid = el("div", { class: "kz-gegner-grid" });
     GEGNER.forEach(function (g) {
       var gew = (s.siege && s.siege[g.id]) || 0;
@@ -472,7 +482,7 @@
       ]),
       el("span", { class: "kz-vs", "aria-hidden": "true", text: "VS" }),
       el("div", { class: "kz-duell-seite rechts" }, [
-        el("div", {}, [el("p", { class: "kz-duell-name", text: g.name }), herzen(D.gegner, 5, "gegner")]),
+        el("div", {}, [el("p", { class: "kz-duell-name", text: g.name }), energie(D.gegner, 5, "gegner")]),
         svgAus(g.svg, "kz-duell-bild")
       ])
     ]);
@@ -518,7 +528,7 @@
     var richtig = !!o.richtig;
     fb.className = "kz-feedback " + (richtig ? "ok" : "nok");
     fb.appendChild(el("p", { class: "kz-fb-kopf", text: richtig ? lob() : "Leider nicht richtig." }));
-    fb.appendChild(el("span", { class: "sr-only", text: richtig ? D.g.name + " verliert 1 Herz." : "Du verlierst 1 Herz." }));
+    fb.appendChild(el("span", { class: "sr-only", text: richtig ? D.g.name + " verliert 1 Energiepunkt." : "Du verlierst 1 Herz." }));
     fb.appendChild(rich(el("p", { class: "kz-fb-text" }), spFall(f.kennung, f.nr, "opt_feedback", o.feedback || "", o.origIdx)));
     var ende = D.spieler <= 0 || D.gegner <= 0;
     var weiter = el("button", { class: "btn primary kz-weiter", type: "button", text: ende ? "Zum Urteil" : "Nächste Frage", onclick: function () {
@@ -580,7 +590,7 @@
     ]);
     var figGegner = el("div", { class: "kz-ende-figur " + (sieg ? "gegner-ko" : "gegner-sieg") }, [
       svgAus(D.g.svg, "kz-ende-bild"),
-      herzen(D.gegner, 5)
+      energie(D.gegner, 5, "gegner")
     ]);
     buehne.appendChild(el("div", { class: "kz-ende-bilder" }, [figSpieler, figGegner]));
 
@@ -601,7 +611,7 @@
     }
 
     buehne.appendChild(el("h2", { class: "kz-ende-titel", text: sieg ? "Verhandlung gewonnen!" : "Diesmal hat die Gegenseite gewonnen." }));
-    buehne.appendChild(el("p", { text: sieg ? D.g.name + " hat keine Herzen mehr. Deine Kanzlei hat stark argumentiert!" : "Dein letztes Herz ist weg. Lies die Begründungen nach und geh sofort in die nächste Runde." }));
+    buehne.appendChild(el("p", { text: sieg ? D.g.name + " hat keine Energiepunkte mehr. Deine Kanzlei hat stark argumentiert!" : "Dein letztes Herz ist weg. Lies die Begründungen nach und geh sofort in die nächste Runde." }));
     buehne.appendChild(el("p", { class: "kz-xp-pille", text: D.richtig + " richtige " + (D.richtig === 1 ? "Antwort" : "Antworten") + " in " + D.frageNr + " Fragen · +" + xp + " XP" }));
 
     var knoepfe;

@@ -408,3 +408,8 @@ html.bf-ruhig .kz-herz.kz-herz-weg { animation: none !important; }
 
 /* Stempel-Drehung darf die mobile Layoutbreite nicht vergrößern */
 .kz-einspruch-view { overflow-x: clip; }
+
+.kz-energie { display: inline-block; letter-spacing: 1px; font-size: 1.05rem; line-height: 1.2; white-space: nowrap; }
+.kz-blitz { color: #d4a017; }
+.kz-blitz.leer { color: #c8c2b6; opacity: .45; filter: grayscale(1); }
+.kz-blitz.kz-blitz-weg { display: inline-block; opacity: .35; }
