@@ -68,6 +68,111 @@
     slot.appendChild(SP.umschalter());
   }
 
+
+  var bmParaOffen = null;
+  function bmQuelleFuer(f, it) {
+    var key = window.RQParagraphen.key(it);
+    var qs = (f && f.quellen) || [];
+    for (var i = 0; i < qs.length; i++) {
+      var hits = D.zitate(qs[i]);
+      for (var j = 0; j < hits.length; j++) if (window.RQParagraphen.key(hits[j]) === key) return qs[i];
+    }
+    return null;
+  }
+  function bmParaKnopf(label, quelle, it) {
+    var b = el("button", { type: "button", class: "bm-para", text: label });
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-label", label + ", Gesetzestext öffnen");
+    b.addEventListener("click", function (ev) { ev.stopPropagation(); oeffneBmPara(quelle, it, b); });
+    return b;
+  }
+  function bmRich(text, f) {
+    var p = el("p", { class: "bm-begruendung" });
+    text = String(text == null ? "" : text);
+    var hits = D.zitate(text);
+    var last = 0;
+    hits.forEach(function (it) {
+      if (it.start < last) return;
+      if (it.start > last) p.appendChild(document.createTextNode(text.slice(last, it.start)));
+      var quelle = bmQuelleFuer(f, it) || text;
+      p.appendChild(bmParaKnopf(text.slice(it.start, it.end), quelle, it));
+      last = it.end;
+    });
+    if (last < text.length) p.appendChild(document.createTextNode(text.slice(last)));
+    return p;
+  }
+  function bmParagrafenZeile(f) {
+    var zeile = el("p", { class: "bm-para-zeile" });
+    zeile.appendChild(document.createTextNode("Paragrafen: "));
+    var gesehen = {}, first = true;
+    (f.quellen || []).forEach(function (q) {
+      D.zitate(q).forEach(function (it) {
+        var key = window.RQParagraphen.key(it);
+        if (gesehen[key]) return;
+        gesehen[key] = true;
+        if (!D.wortlaut(it)) return;
+        if (!first) zeile.appendChild(document.createTextNode(" · "));
+        first = false;
+        var lab = D.zitatText(q, it);
+        if (lab.indexOf(it.gesetz) < 0) lab += " " + it.gesetz;
+        zeile.appendChild(bmParaKnopf(lab, q, it));
+      });
+    });
+    return zeile;
+  }
+  function schliesseBmPara() {
+    if (!bmParaOffen) return;
+    var o = bmParaOffen; bmParaOffen = null;
+    document.removeEventListener("keydown", o.onKey, true);
+    if (o.root.parentNode) o.root.parentNode.removeChild(o.root);
+    if (o.opener && document.body.contains(o.opener)) try { o.opener.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function oeffneBmPara(quelle, it, opener) {
+    schliesseBmPara();
+    var d = D.wortlaut(it);
+    if (!d) return;
+    var auswahl = D.absatzAuswahl(quelle, window.RQParagraphen.key(it), d);
+    var close = el("button", { type: "button", class: "bm-para-zu", "aria-label": "Schließen", text: "✕", onclick: schliesseBmPara });
+    var sheet = el("div", { class: "bm-para-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "bm-para-t" });
+    var head = el("div", { class: "bm-para-kopf" }, [
+      el("h2", { id: "bm-para-t", text: D.zitatText(quelle, it) }),
+      close
+    ]);
+    sheet.appendChild(head);
+    sheet.appendChild(el("p", { class: "lv-para-name", text: D.gesetzName(it) + (d.t ? " – " + d.t : "") }));
+    var inhalt = el("div", { class: "lv-para-inhalt" });
+    (d.a || []).forEach(function (a) {
+      if (auswahl.abs && !(a.n && auswahl.abs.indexOf(String(a.n)) >= 0)) return;
+      inhalt.appendChild(absatzKnoten(a));
+    });
+    var P = D.paraData();
+    if (d.l) {
+      inhalt.appendChild(el("p", { class: "lv-para-stand" }, [
+        "Stand: " + P.stand + " · ",
+        el("a", { href: d.l, target: "_blank", rel: "noopener noreferrer", text: d.q !== "EUR-Lex" ? "Im RIS ansehen" : "In EUR-Lex ansehen" })
+      ]));
+    }
+    sheet.appendChild(inhalt);
+    var root = el("div", { class: "bm-para-root" }, [
+      el("div", { class: "bm-para-hg", onclick: schliesseBmPara }),
+      sheet
+    ]);
+    function onKey(ev) {
+      if (ev.key === "Escape" || ev.key === "Esc") { ev.preventDefault(); ev.stopPropagation(); schliesseBmPara(); }
+      else if (ev.key === "Tab") {
+        var fcs = Array.prototype.slice.call(sheet.querySelectorAll("button, a[href], summary"));
+        if (!fcs.length) return;
+        var i = fcs.indexOf(document.activeElement);
+        ev.preventDefault();
+        fcs[(i + (ev.shiftKey ? fcs.length - 1 : 1)) % fcs.length].focus();
+      }
+    }
+    document.addEventListener("keydown", onKey, true);
+    document.body.appendChild(root);
+    bmParaOffen = { root: root, onKey: onKey, opener: opener };
+    try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); }
+  }
+
   /* ---------- Gesetzestexte ---------- */
   function absatzKnoten(a) {
     var box = el("div", { class: "lv-para-abs" });
@@ -334,15 +439,14 @@
         var rText = spText(F.code, bm.s, "opt_text", r.text, richtigIdx);
         var rFb = spText(F.code, bm.s, "opt_feedback", r.feedback, richtigIdx);
         lsg.appendChild(el("p", { class: "bm-richtig", text: String.fromCharCode(65 + richtigIdx) + ": " + rText }));
-        if (rFb) lsg.appendChild(el("p", { class: "bm-begruendung", text: rFb }));
+        if (rFb) lsg.appendChild(bmRich(rFb, f));
       }
       if (S.theorie) {
         lsg.appendChild(el("h3", { text: "Erklärung" }));
-        lsg.appendChild(el("p", { class: "bm-begruendung", text: S.theorie }));
+        lsg.appendChild(bmRich(S.theorie, f));
       }
       if (f.quellen && f.quellen.length) {
-        lsg.appendChild(el("h3", { text: "Paragrafen" }));
-        lsg.appendChild(gesetzeListe(f));
+        lsg.appendChild(bmParagrafenZeile(f));
       }
       if (bm.s === n - 1) bmAbschluss(lsg, f);
       art.appendChild(lsg);
@@ -381,6 +485,7 @@
       var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (e.key === "Escape") {
+        if (document.querySelector(".bm-para-root")) return;
         location.href = "lehrerversion.html";
       } else if (e.key === "l" || e.key === "L" || (e.code === "Space" && tag !== "BUTTON" && tag !== "A" && tag !== "SUMMARY")) {
         e.preventDefault();

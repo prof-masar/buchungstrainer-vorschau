@@ -680,3 +680,26 @@ html.bf-gross body.lv-seite { font-size: 1.12rem; }
   body.ls .lv-kopf-nav .lv-kopf-link { padding-left: 4px; padding-right: 4px; font-size: .62rem; }
   body.ls .lv-kopf-nav .rq-sprache-btn { padding-left: 4px; padding-right: 4px; }
 }
+
+/* Beamer: kompakte anklickbare Paragrafen statt Kartenstapel */
+.bm-para {
+  display: inline; cursor: pointer; padding: 0; margin: 0; border: 0; background: none;
+  color: #3b5bb5; font: inherit; text-decoration: underline dotted; text-underline-offset: 3px;
+}
+.bm-para:focus-visible { outline: 3px solid #1f2430; outline-offset: 2px; border-radius: 4px; }
+.bm-para-zeile { margin: 12px 0 4px; font-size: 1.05rem; line-height: 1.55; }
+.bm-para-root { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.bm-para-hg { position: absolute; inset: 0; background: rgba(20, 24, 36, .5); }
+.bm-para-sheet {
+  position: relative; z-index: 1; width: min(860px, 100%); max-height: 86vh; overflow: auto;
+  background: #fff; color: #1d2430; border-radius: 18px; padding: 22px 26px 24px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.28); font-size: 1.28rem; line-height: 1.5;
+}
+.bm-para-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.bm-para-kopf h2 { margin: 0; font-size: 1.55rem; line-height: 1.25; }
+.bm-para-zu {
+  flex: 0 0 auto; width: 48px; height: 48px; border-radius: 12px; border: 1px solid #c9d0dc;
+  background: #f4f6f8; font-size: 1.3rem; cursor: pointer;
+}
+.bm-para-sheet .lv-para-name { font-size: 1.15rem; }
+.bm-para-sheet .lv-para-stand { font-size: 1rem; }
