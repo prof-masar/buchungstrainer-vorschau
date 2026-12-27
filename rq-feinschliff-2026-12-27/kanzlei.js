@@ -483,6 +483,10 @@
     var f = duellFrage();
     if (!D.gemischtOpts) D.gemischtOpts = mischen(f.optionen);
     app.appendChild(kopf(D.g.name + " · " + D.bereich, function () { if (istKapitelGebaeude() && gebaeudeZurueck()) return; renderDuellWahl(); }, istKapitelGebaeude() ? "← Zurück zum Gebäude" : "← Gegenseite wählen"));
+    if (!(window.RQSprache && typeof RQSprache.hatZweiFassungen === "function" && RQSprache.hatZweiFassungen(f.kennung))) {
+      var sprachGruppe = app.querySelector(".kz-kopf .rq-sprache-gruppe");
+      if (sprachGruppe) sprachGruppe.remove();
+    }
     app.appendChild(duellLeiste());
     var karte = el("section", { class: "kz-karte" });
     var lageText = spFall(f.kennung, f.nr, f.nr === 1 ? "einleitung" : "zusatz", f.lage);
