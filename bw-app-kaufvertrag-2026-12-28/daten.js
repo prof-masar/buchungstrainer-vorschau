@@ -118,7 +118,7 @@ window.BW_DATEN = {
       fakten: ["Fixtermin 10.04.", "€ 480,00 offen", "§ 458 UGB (€ 40)"],
       lernziel: "Gewöhnliches Geschäft und Fixgeschäft unterscheiden und im B2B-Zahlungsverzug sauber stufenweise mahnen.",
       begriffe: [
-        ["Lieferverzug", "<strong>Gewöhnliches Geschäft:</strong> angemessene Nachfrist setzen, danach Rücktritt möglich.<br><strong>Fixgeschäft:</strong> Termin „fix“ – Vertrag <strong>zerfällt sofort</strong> ohne Nachfrist (§ 919 ABGB)."],
+        ["Lieferverzug", "<strong>Gewöhnliches Geschäft:</strong> angemessene Nachfrist setzen, danach Rücktritt möglich.<br><strong>Fixgeschäft:</strong> Termin „fix“ oder ergibt sich klar aus dem Anlass – Vertrag <strong>zerfällt sofort</strong> ohne Nachfrist (§ 919 ABGB)."],
         ["Zahlungsverzug", "Der Käufer zahlt eine fällige Rechnung nicht fristgerecht."],
         ["Mahnstufen", "<ol><li><strong>Zahlungserinnerung</strong> (freundlich)</li><li><strong>1. Mahnung</strong> (sachlich, klare Frist)</li><li><strong>2. / letzte Mahnung</strong> (letzte Frist, Inkasso/Klage)</li></ol>"],
         ["§ 458 UGB (B2B)", "Zwischen Unternehmen stehen dem Gläubiger zusätzlich <strong>€ 40,00</strong> Betreibungskostenpauschale zu."]

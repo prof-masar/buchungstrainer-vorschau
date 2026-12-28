@@ -288,11 +288,11 @@
     if (a.fakten && a.fakten.length) {
       h += '<div class="fakten-reihe">' + a.fakten.map(f => '<span class="fakt-chip">' + esc(f) + '</span>').join('') + '</div>';
     }
-    h += '<div class="situation"><h2>Ausgangssituation</h2>' + a.situation.map(p => "<p>" + p + "</p>").join("") + "</div>";
-    h += '<p class="lernziel"><strong>Ziel:</strong> ' + a.lernziel + "</p>";
-    h += '<details class="begriffe"><summary>Begriffs-Check vorab (' + a.begriffe.length + ' Begriffe)</summary><div class="begriffe-inhalt"><dl>';
+    h += '<details class="begriffe" open><summary>Begriffs-Check vorab (' + a.begriffe.length + ' Begriffe)</summary><div class="begriffe-inhalt"><dl>';
     a.begriffe.forEach(([t, d]) => { h += "<dt>" + t + "</dt><dd>" + d + "</dd>"; });
     h += "</dl></div></details>";
+    h += '<div class="situation"><h2>Ausgangssituation</h2>' + a.situation.map(p => "<p>" + p + "</p>").join("") + "</div>";
+    h += '<p class="lernziel"><strong>Ziel:</strong> ' + a.lernziel + "</p>";
     h += '<div class="einstieg-aktion"><button type="button" class="knopf knopf-primaer knopf-gross" id="btn-los-gehts">Mit Schritt 1 starten →</button></div>';
     h += '<div id="werkzeug"></div>';
     h += '<div id="abschluss"></div>';
@@ -473,7 +473,7 @@
     A: '<div class="dok-kopf"><p class="firma">Kaffeerösterei Donauperle GmbH · Handelskai 88, 1200 Wien</p></div>' +
       "<p><strong>FRÜHLINGSAKTION FÜR ALLE KAFFEELIEBHABER!</strong></p>" +
       "<p>Bio-Espresso „Wiener Mischung“ – 1 kg Packung nur <strong>€ 21,90</strong> (statt € 25,90)!</p>" +
-      "<p>Direkt in unserem Abholmarkt oder einfach vorbeikommen.</p>" +
+      "<p>In unserem Abholmarkt – komm einfach vorbei!</p>" +
       '<p class="klein"><em>Aktion gültig in allen Filialen. Druckfehler vorbehalten.</em></p>',
     B: '<div class="dok-kopf"><p><strong>Von:</strong> verkauf@espressotechnik-wien.at (Wiener Espressotechnik GmbH, 1150 Wien)</p>' +
       "<p><strong>An:</strong> miriam.gruber@lindenhof-wien.at</p><p><strong>Datum:</strong> 12.03.2027</p>" +
@@ -719,7 +719,7 @@
     '<div class="balken-zeile"><span class="balken-label">Angebot B · Südhang</span><div class="balken-spur"><div class="balken-wert balken-b" style="width:96.8%">€ 892,40 ✓</div></div></div>' +
     '</div>';
     h += schrittHtml(1, "Bezugspreisrechner", tab, "a2-s1");
-    h += schrittHtml(2, "Qualitativer Vergleich", "<p>Miriam möchte nicht nur auf den Euro schauen. Welcher <strong>qualitative Vorteil</strong> spricht in diesem Fall <em>trotzdem</em> für Angebot A (Alpenbohne)?</p>", "a2-s2");
+    h += schrittHtml(2, "Qualitativer Vergleich", "<p>Miriam möchte nicht nur auf den Euro schauen. Welcher <strong>qualitative Vorteil</strong> spricht in diesem Fall für Angebot A (Alpenbohne)?</p>", "a2-s2");
     h += schrittHtml(3, "Entscheidung &amp; Vertragsabschluss", "<p>Miriam entscheidet sich nach ihrem Vergleich für <strong>eines der beiden Angebote</strong>. <span class=\"a2-s3-ergebnis\" id=\"a2-s3-ergebnis\" hidden>Das ist <strong>Angebot B (Südhang Kaffeehandels GmbH)</strong> – es ist rechnerisch um € 29,36 günstiger, liefert in 2 Werktagen und hat Bio + Fairtrade.</span> Sie schickt am 15.03.2027 per E-Mail die Bestellung für 40 kg genau zu den angebotenen Bedingungen<span class=\"a2-s3-zusatz\"> des gewählten Angebots</span>. Wann kommt der Kaufvertrag rechtlich zustande?</p>", "a2-s3");
     w.innerHTML = h;
 
@@ -809,7 +809,7 @@
     auswahl($("#a2-s3", w), {
       optionen: [
         { k: "A", text: "Erst wenn die Kaffeebohnen physisch im Café ankommen." },
-        { k: "B", text: "Sobald Miriams unveränderte Bestellung innerhalb der Angebotsfrist bei Südhang einlangt." },
+        { k: "B", text: "Sobald Miriams unveränderte Bestellung rechtzeitig bei Südhang einlangt." },
         { k: "C", text: "Erst wenn Miriam die Rechnung bezahlt hat." }],
       loesung: "B",
       fb: { A: "Die Lieferung ist bereits die <em>Erfüllung</em> des Vertrags – geschlossen wurde der Vertrag schon vorher durch übereinstimmende Willenserklärungen.", C: "Die Zahlung ist die Erfüllung durch die Käuferin, nicht der Vertragsabschluss." },
@@ -1003,7 +1003,7 @@
       "<p><strong>Kunde:</strong> Agentur Stadtpark OG · Marxergasse 12, 1030 Wien <em>(Unternehmen → B2B)</em></p>" +
       "<p><strong>Bisheriger Verlauf:</strong> 20.04.2027 freundliche Zahlungserinnerung (Frist bis 25.04.) · 26.04.2027 1. Mahnung (Frist bis 03.05.) · Heute: <strong>04.05.2027</strong> (noch immer kein Zahlungseingang).</p></div></div>";
 
-    h += schrittHtml(1, "Lieferverzug – Fixgeschäft erkennen", "<p>Um 08:15 Uhr am Eröffnungssamstag sind die Brioches noch nicht da. Muss Miriam der Bäckerei zuerst eine 3-tägige Nachfrist setzen, bevor sie sich bei einem anderen Bäcker Ersatz besorgt?</p>", "a4-s1");
+    h += schrittHtml(1, "Lieferverzug – Brioches für die Eröffnung", "<p>Um 08:15 Uhr am Eröffnungssamstag sind die Brioches noch nicht da. Muss Miriam der Bäckerei zuerst eine 3-tägige Nachfrist setzen, bevor sie sich bei einem anderen Bäcker Ersatz besorgt?</p>", "a4-s1");
     h += schrittHtml(2, "Kontrast – gewöhnliches Geschäft", "<p>Vier Tage später verzögert sich eine Nachbestellung von 500 Papierservietten mit Liefertermin <em>„ca. 14.04.2027“</em>. Was ist hier der erste rechtlich richtige Schritt?</p>", "a4-s2");
     h += schrittHtml(3, "Mahnstufen ordnen", '<p>Bringe die 3 Stufen des kaufmännischen Mahnwesens in die sinnvolle zeitliche Reihenfolge (von mild nach streng). Nutze die Pfeile.</p><ol class="sortier" id="sortier"></ol><div class="weiter-reihe"><button type="button" class="knopf knopf-primaer" id="sortier-pruefen">Reihenfolge prüfen</button>' + (fortschritt.beamer ? '<button type="button" class="knopf knopf-messing" id="sortier-aufloesen">Lösung &amp; Begründung einblenden</button>' : "") + "</div>", "a4-s3");
     h += schrittHtml(4, "Mahnbrief-Baukasten – letzte Mahnung an Agentur Stadtpark OG (04.05.2027)", '<p>Wähle die <strong>3 fachlich und kommunikativ richtigen Bausteine</strong> für Miriams letzte Mahnung aus.</p><div class="bausteine" id="mahn-bausteine"></div><div class="weiter-reihe"><button type="button" class="knopf knopf-primaer" id="mahn-pruefen">Mahnbrief prüfen</button>' + (fortschritt.beamer ? '<button type="button" class="knopf knopf-messing" id="mahn-aufloesen">Lösung &amp; Begründung einblenden</button>' : "") + '</div><div class="dokument brief-vorschau" id="mahn-brief" aria-live="off"><p class="firma">Vorschau: Letzte Mahnung</p><p class="leer">Wähle Bausteine aus – sie erscheinen hier im Brief.</p></div>', "a4-s4");
@@ -1177,7 +1177,7 @@
     h += '<div class="dokument" id="fall-panel" role="tabpanel" aria-labelledby="fall-b2b" tabindex="0"></div>';
 
     h += schrittHtml(1, "B2B-Fall Kaffeemühle – Mangelart &amp; § 377 UGB", "<p>Welche Art von Mangel liegt bei der Kaffeemühle vor, und wie muss Miriam als Unternehmerin reagieren?</p>", "a5-s1");
-    h += schrittHtml(2, "Mängelrüge-Baukasten – richtigen Gewährleistungsbehelf fordern", '<p>Miriam schreibt noch am 22.04.2027 die Mängelrüge an die Wiener Espressotechnik GmbH. Fülle das Formular aus. Welchen Anspruch kann sie im <strong>ersten Schritt (primärer Behelf)</strong> rechtlich einfordern?</p>' +
+    h += schrittHtml(2, "Mängelrüge-Baukasten – Mängelrüge ausfüllen", '<p>Miriam schreibt noch am 22.04.2027 die Mängelrüge an die Wiener Espressotechnik GmbH. Fülle das Formular aus. Welchen Anspruch kann sie im <strong>ersten Schritt (primärer Behelf)</strong> rechtlich einfordern?</p>' +
       '<div class="dokument" id="ruege-brief"><p class="firma">Mängelrüge · Grätzl-Café &amp; Greißlerei Lindenhof</p><p>An die Wiener Espressotechnik GmbH · Wien, 22.04.2027</p>' +
       '<div class="formular-raster">' +
       '<div><label class="feld-label" for="rg-art">Art des Mangels</label><select class="eingabe" id="rg-art"><option value="">Bitte wählen</option><option value="offen">offener Mangel (sofort sichtbar)</option><option value="versteckt">versteckter Mangel (erst im Gebrauch erkennbar)</option><option value="verschleiss">normaler Verschleiß</option></select></div>' +
@@ -1278,7 +1278,7 @@
 
   /* ================= Auftrag 6: Online-Shop-Check ================= */
   werkzeuge[6] = function (w, z) {
-    let h = "<h2>Werkzeug: Online-Shop-Check (Checkout- &amp; Widerrufs-Prüfer)</h2>";
+    let h = "<h2>Werkzeug: Online-Shop-Check (Checkout- &amp; Rücktritts-Prüfer)</h2>";
     h += '<div class="shop"><div class="shop-kopf"><span>AlpenPack Outdoor GmbH · Kassa</span><span>Privatbestellung</span></div><div class="shop-inhalt">' +
       '<div class="shop-produkt"><svg class="rucksack" viewBox="0 0 72 84" aria-hidden="true"><path d="M22 14 q14 -16 28 0" fill="none" stroke="#4a2f23" stroke-width="4"/><rect x="10" y="14" width="52" height="64" rx="14" fill="#5f7a5a" stroke="#3f5a3b" stroke-width="2"/><rect x="20" y="44" width="32" height="26" rx="6" fill="#7d9c6a" stroke="#3f5a3b" stroke-width="2"/><rect x="30" y="24" width="12" height="8" rx="2" fill="#b08a3e"/></svg>' +
       '<div><p><strong>Freizeit-Rucksack „Alpenweg 28“</strong></p><p>€ 89,90 brutto · Lieferung: Mittwoch, 12.05.2027</p></div></div>' +
@@ -1288,7 +1288,7 @@
       '<div class="dokument"><p class="firma">Fall 2 · für das Café (B2B)</p><p>200 Papiertüten mit aufgedrucktem Lindenhof-Logo bei der PackWien Handels GmbH, € 170,00 netto + 20 % USt = <strong>€ 204,00 brutto</strong>. Die Farbe hätte Miriam doch lieber anders.</p></div></div>';
 
     h += schrittHtml(1, "Checkout-Prüfer – Button-Lösung", "<p>Schau dir den Bestell-Button im Online-Shop an. Welche Beschriftung erfüllt die österreichische <strong>Button-Lösung (§ 8 Abs. 2 FAGG)</strong>? Wähle den passenden Button oben im Shop oder hier.</p>", "a6-s1");
-    h += schrittHtml(2, "Widerrufs-Rechner – B2C Rucksack", "<p>Der privat bestellte Rucksack (€ 89,90) kommt am <strong>Mittwoch, 12.05.2027</strong> an. Bis zu welchem Datum kann Miriam spätestens ohne Angabe von Gründen vom Online-Kauf zurücktreten?</p>", "a6-s2");
+    h += schrittHtml(2, "Rücktritts-Rechner – B2C Rucksack", "<p>Der privat bestellte Rucksack (€ 89,90) kommt am <strong>Mittwoch, 12.05.2027</strong> an. Bis zu welchem Datum kann Miriam spätestens ohne Angabe von Gründen vom Online-Kauf zurücktreten?</p>", "a6-s2");
     h += schrittHtml(3, "B2B-Check – 200 bedruckte Papiertüten", "<p>Kann Miriam die <strong>200 Papiertüten mit Lindenhof-Logo</strong> (€ 204,00 brutto) nach dem FAGG innerhalb von 14 Tagen ohne Begründung zurückschicken?</p>", "a6-s3");
     h += schrittHtml(4, "Ausnahmen-Schnellcheck für B2C-Onlinekäufe", '<p>Bei welchen dieser 3 privaten Online-Bestellungen gilt das <strong>14-tägige Rücktrittsrecht</strong>?</p><div class="karten3" id="schnell"></div><div class="weiter-reihe"><button type="button" class="knopf knopf-primaer" id="schnell-pruefen">Schnellcheck prüfen</button>' + (fortschritt.beamer ? '<button type="button" class="knopf knopf-messing" id="schnell-aufloesen">Lösung &amp; Begründung einblenden</button>' : "") + "</div>", "a6-s4");
     w.innerHTML = h;
@@ -1331,7 +1331,7 @@
       optionen: [{ k: "A", text: "19.05.2027 (7 Tage)" }, { k: "B", text: "26.05.2027 (14 Kalendertage ab Erhalt)" }, { k: "C", text: "12.06.2027 (1 Monat)" }],
       loesung: "B",
       fb: { A: "Im österreichischen FAGG beträgt die Rücktrittsfrist nicht 7, sondern <strong>14 Kalendertage</strong> ab dem Tag, an dem die Ware übernommen wurde.", C: "Die gesetzliche Frist beträgt 14 Tage, nicht einen Monat (einige Shops bieten freiwillig mehr an, gesetzlich sind es 14 Tage)." },
-      fbRichtig: "Exakt! 12.05. + 14 Kalendertage = <strong>Mittwoch, 26.05.2027</strong>. Es genügt, wenn Miriam die Rücktrittserklärung (z. B. per E-Mail oder Widerrufsformular) spätestens am 26.05.2027 absendet."
+      fbRichtig: "Exakt! 12.05. + 14 Kalendertage = <strong>Mittwoch, 26.05.2027</strong>. Es genügt, wenn Miriam die Rücktrittserklärung (z. B. per E-Mail oder Muster-Formular) spätestens am 26.05.2027 absendet."
     }, z, "s2", pruefen);
 
     auswahl($("#a6-s3", w), {
