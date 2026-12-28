@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#4a2f23">
-<title>BW-App · Bereich 2 Kaufvertrag – Grätzl-Café Lindenhof (Vorschau)</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>☕</text></svg>">
+<meta name="theme-color" content="#2e1e16">
+<title>BW-App · Kaufvertrag – Grätzl-Café Lindenhof (Vorschau)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23235b41%22/><text x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-size=%2238%22>☕</text></svg>">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
@@ -15,39 +15,39 @@
 <header class="kopf">
   <div class="kopf-innen">
     <div class="marke">
-      <span class="marke-icon" aria-hidden="true">☕</span>
-      <div>
-        <p class="marke-klein">BW-App · Bereich 2 · Kaufvertrag</p>
-        <p class="marke-titel">Grätzl-Café &amp; Greißlerei Lindenhof</p>
+      <span class="marke-icon" id="marke-icon" aria-hidden="true"></span>
+      <div class="marke-texte">
+        <p class="marke-klein">BW-App · Kaufvertrag</p>
+        <p class="marke-titel">Grätzl-Café Lindenhof</p>
       </div>
     </div>
     <nav class="kopf-nav" aria-label="App-Funktionen">
-      <button type="button" class="knopf knopf-hell" id="btn-start">Übersicht</button>
-      <button type="button" class="knopf knopf-hell" id="btn-glossar" aria-haspopup="dialog">Glossar</button>
-      <button type="button" class="knopf knopf-hell" id="btn-beamer" aria-pressed="false">Beamer-Modus</button>
+      <button type="button" class="knopf knopf-kopf" id="btn-start">Übersicht</button>
+      <button type="button" class="knopf knopf-kopf" id="btn-glossar" aria-haspopup="dialog">Glossar</button>
+      <button type="button" class="knopf knopf-kopf" id="btn-beamer" aria-pressed="false">Beamer</button>
     </nav>
   </div>
-  <p class="vorschau-band">Vorschau zum Durchklicken · Stand 28.12.2026</p>
 </header>
 
 <main id="inhalt" tabindex="-1">
   <section class="szene-bereich" aria-labelledby="szene-titel">
     <div class="szene-kopf">
-      <div>
-        <p class="szene-titel" id="szene-titel">Dein Grätzl-Betrieb</p>
-        <p class="szene-stufe" id="szene-stufe-text">Stufe 0 von 6</p>
+      <div class="szene-meta">
+        <p class="szene-titel" id="szene-titel">Grätzl-Café Lindenhof</p>
+        <span class="szene-stufe" id="szene-stufe-text">Stufe 0 von 6</span>
       </div>
       <button type="button" class="knopf knopf-hell szene-klapp" id="btn-szene-klapp" aria-expanded="true" aria-controls="szene-inhalt">Café ausblenden</button>
     </div>
     <div id="szene-inhalt">
       <div class="szene-bild" id="szene-bild"></div>
       <p class="szene-beschreibung" id="szene-beschreibung"></p>
-      <ol class="stufen-leiste" id="stufen-leiste" aria-label="Ausbaustufen ansehen"></ol>
-      <div class="szene-aktionen">
-        <button type="button" class="knopf knopf-klein" id="btn-zurueck-fortschritt" hidden>Zurück zu meinem Fortschritt</button>
-        <button type="button" class="knopf knopf-klein knopf-gefahr" id="btn-reset">Fortschritt zurücksetzen</button>
+      <div class="szene-steuerung">
+        <ol class="stufen-leiste" id="stufen-leiste" aria-label="Ausbaustufen ansehen"></ol>
+        <div class="szene-aktionen">
+          <button type="button" class="knopf knopf-klein" id="btn-zurueck-fortschritt" hidden>Zurück zu meinem Fortschritt</button>
+          <button type="button" class="knopf knopf-klein knopf-gefahr" id="btn-reset">Zurücksetzen</button>
+        </div>
       </div>
-      <p class="szene-hinweis">Mit den Stufen-Knöpfen kannst du dir jede Ausbaustufe ansehen. Dein Fortschritt bleibt dabei erhalten.</p>
     </div>
   </section>
 
@@ -56,7 +56,7 @@
 
 <footer class="fuss">
   <div class="fuss-innen">
-    <p>BW-App · Bereich 2: Kaufvertrag und Geschäftsfall · Lindengasse 42, 1070 Wien</p>
+    <p>BW-App · Bereich 2: Kaufvertrag · Lindengasse 42, 1070 Wien · Vorschau 28.12.2026</p>
     <nav aria-label="Rechtliches">
       <button type="button" class="link-knopf" id="btn-datenschutz" aria-haspopup="dialog">Datenschutz</button>
     </nav>
@@ -88,24 +88,23 @@
     <h2 id="datenschutz-titel">Datenschutz</h2>
     <button type="button" class="knopf knopf-hell" data-schliessen>Schließen</button>
   </div>
-  <p>Diese Lernapp braucht kein Konto und fragt keine Namen oder andere persönliche Daten ab.</p>
-  <p>Dein Fortschritt (erledigte Aufträge und die Ausbaustufe des Cafés) wird nur lokal in deinem Browser gespeichert (<code>localStorage</code>). Er wird nicht an einen Server geschickt.</p>
-  <p>Die App verwendet kein Tracking, keine Analyse-Dienste, keine Werbung und keine externen Schriftarten oder Skripte. Mit „Fortschritt zurücksetzen“ löschst du den gespeicherten Stand auf diesem Gerät.</p>
+  <p>Diese Lernapp speichert keine personenbezogenen Daten und verwendet kein Tracking, keine Cookies und keine externen Dienste.</p>
+  <p>Dein Lernfortschritt bleibt ausschließlich lokal im Browser dieses Geräts (localStorage) und lässt sich jederzeit zurücksetzen.</p>
 </dialog>
 
 <dialog id="dlg-reset" class="dialog dialog-klein" aria-labelledby="reset-titel">
   <div class="dialog-kopf">
     <h2 id="reset-titel">Fortschritt zurücksetzen?</h2>
   </div>
-  <p>Alle erledigten Aufträge werden gelöscht, und das Café beginnt wieder bei Stufe 0.</p>
+  <p>Alle erledigten Aufträge werden wieder auf offen gesetzt und dein Café startet wieder bei Stufe 0.</p>
   <div class="dialog-aktionen">
-    <button type="button" class="knopf" id="reset-nein">Abbrechen</button>
-    <button type="button" class="knopf knopf-gefahr" id="reset-ja">Ja, zurücksetzen</button>
+    <button type="button" class="knopf knopf-hell" id="reset-nein" data-schliessen>Abbrechen</button>
+    <button type="button" class="knopf knopf-gefahr-voll" id="reset-ja">Ja, zurücksetzen</button>
   </div>
 </dialog>
 
-<script src="szene.js"></script>
 <script src="daten.js"></script>
+<script src="szene.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

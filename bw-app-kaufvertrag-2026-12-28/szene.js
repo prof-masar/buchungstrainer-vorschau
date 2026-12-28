@@ -1,310 +1,287 @@
-/* Grätzl-Szene: Wiener Ecklokal „Café & Greißlerei Lindenhof“, Ausbaustufen 0–6 */
-(function () {
+/* Wiener Grätzl-Café & Greißlerei Lindenhof – Inline-SVG (Stufen 0–6) + Stations-Icons */
+window.GraetzlSzene = window.BW_SZENE = (function () {
   const STUFEN = [
-    { titel: "Stufe 0", text: "Willkommen im Lindenhof! Hilf Miriam bei den ersten Einkäufen für die Eröffnung." },
-    { titel: "Stufe 1", text: "Stark! Die ersten Angebote sind sortiert – das Schild hängt schon über dem Eingang." },
-    { titel: "Stufe 2", text: "Der beste Lieferant ist gewählt – die Kaffeebar im Lindenhof steht!" },
-    { titel: "Stufe 3", text: "Belege sauber geprüft und richtig bezahlt – die Regale sind gut gefüllt." },
-    { titel: "Stufe 4", text: "Verzug souverän gelöst – der Schanigarten vor dem Lindenhof ist bereit!" },
-    { titel: "Stufe 5", text: "Mangel professionell geklärt – drinnen läuft jetzt alles wie am Schnürchen." },
-    { titel: "Stufe 6", text: "Geschafft! Das Grätzl-Café Lindenhof blüht auf – du hast Bereich 2 komplett gemeistert." }
+    { nr: 0, titel: "Leeres Lokal", text: "Lindengasse 42 wartet auf die Eröffnung. Hilf Miriam bei den ersten Einkäufen!" },
+    { nr: 1, titel: "Markise & Schild", text: "Das Messingschild hängt und die Wiener Markise leuchtet – die Angebote sind geprüft." },
+    { nr: 2, titel: "Espressomaschine", text: "Frischer Bio-Espresso dampft im Schaufenster – das beste Angebot ist bestellt!" },
+    { nr: 3, titel: "Gebäckvitrine & Tresen", text: "Rechnung geprüft, Skonto genützt: Kipferl und Gugelhupf füllen die Vitrine." },
+    { nr: 4, titel: "Wiener Schanigarten", text: "Tischchen, grüne Stühle und Olivenbäumchen laden im Grätzl zum Verweilen ein." },
+    { nr: 5, titel: "Qualitätssiegel & Gäste", text: "Bio & Fair geprüft, die Kreidetafel steht draußen – die ersten Stammgäste sitzen schon." },
+    { nr: 6, titel: "Volles Grätzl-Café", text: "Lichterkette, Blumenkästen und Online-Abholung: Der Lindenhof blüht auf!" }
   ];
 
-  function fensterOben(x, y) {
+  const ICONS = {
+    logo: '<svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" fill="none">' +
+      '<path d="M6 12h15v7a7.5 7.5 0 0 1-15 0v-7z" fill="#f7ead6" stroke="#e2b96f" stroke-width="1.8"/>' +
+      '<path d="M21 14h2.5a3 3 0 0 1 0 6H21" stroke="#e2b96f" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M10.5 8.5c0-1.5 1.5-1.8 1.5-3.2M15 8.5c0-1.5 1.5-1.8 1.5-3.2" stroke="#e2b96f" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M4.5 27.5h18" stroke="#e2b96f" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    1: '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none">' +
+      '<rect x="9" y="6" width="24" height="32" rx="4" fill="#fffaf2" stroke="#235b41" stroke-width="2.2"/>' +
+      '<path d="M15 15h12M15 21h12M15 27h7" stroke="#7a5c47" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="33" cy="33" r="8" fill="#e8c88a" stroke="#8c5811" stroke-width="2"/>' +
+      '<path d="M29.8 33.2l2.1 2.2 4.3-4.6" stroke="#2b1d14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    2: '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none">' +
+      '<path d="M24 9v28M14 37h20" stroke="#2b1d14" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M10 17l28-4" stroke="#8c5811" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M10 17l-4 10h8l-4-10z" fill="#e8c88a" stroke="#8c5811" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M38 13l-4 10h8l-4-10z" fill="#cde3d6" stroke="#235b41" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<circle cx="24" cy="15" r="3" fill="#235b41"/></svg>',
+    3: '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none">' +
+      '<path d="M10 8h22v32l-3.5-2.5L25 40l-3.5-2.5L18 40l-3.5-2.5L10 40V8z" fill="#fffaf2" stroke="#235b41" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M15 15h12M15 21h9M15 27h12" stroke="#7a5c47" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="24" y="25" width="16" height="11" rx="2.5" fill="#235b41"/>' +
+      '<path d="M27 30.5h10M27 33.5h5" stroke="#fffaf2" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    4: '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none">' +
+      '<circle cx="21" cy="23" r="13" fill="#fffaf2" stroke="#a05425" stroke-width="2.2"/>' +
+      '<path d="M21 15v8.5l5.5 3.2" stroke="#2b1d14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<rect x="27" y="27" width="15" height="11" rx="2" fill="#f7e2d4" stroke="#a05425" stroke-width="1.8"/>' +
+      '<path d="M28 28.5l6.5 4.8 6.5-4.8" stroke="#a05425" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    5: '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none">' +
+      '<path d="M24 7l13 5v11c0 8.5-5.5 14.2-13 17-7.5-2.8-13-8.5-13-17V12l13-5z" fill="#e2f0e8" stroke="#235b41" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<circle cx="23" cy="22" r="5.5" fill="#fffaf2" stroke="#8c5811" stroke-width="2"/>' +
+      '<path d="M27.2 26.2l4 4" stroke="#8c5811" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    6: '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none">' +
+      '<path d="M10 17l14-7 14 7v16l-14 7-14-7V17z" fill="#f6e6cf" stroke="#8c5811" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M10 17l14 7 14-7M24 24v16" stroke="#8c5811" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M17 13.5l14 7" stroke="#235b41" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="36" cy="34" r="7" fill="#235b41"/>' +
+      '<path d="M33.5 34h5m-5 0l2-2m-2 2l2 2" stroke="#fffaf2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+
+  function bistroTisch(x, y, gast) {
     return '<g>' +
-      '<rect x="' + (x - 5) + '" y="' + (y - 8) + '" width="50" height="8" rx="2" fill="#efe2cc" stroke="#b89a72"/>' +
-      '<rect x="' + x + '" y="' + y + '" width="40" height="64" rx="3" fill="#f7f0e2" stroke="#b89a72" stroke-width="2"/>' +
-      '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="32" height="56" fill="#9fb8c9"/>' +
-      '<rect x="' + (x + 4) + '" y="' + (y + 4) + '" width="14" height="56" fill="#b7ccda"/>' +
-      '<line x1="' + (x + 20) + '" y1="' + (y + 4) + '" x2="' + (x + 20) + '" y2="' + (y + 60) + '" stroke="#f7f0e2" stroke-width="2"/>' +
-      '<line x1="' + (x + 4) + '" y1="' + (y + 32) + '" x2="' + (x + 36) + '" y2="' + (y + 32) + '" stroke="#f7f0e2" stroke-width="2"/>' +
-      '<rect x="' + (x - 4) + '" y="' + (y + 64) + '" width="48" height="5" fill="#efe2cc" stroke="#b89a72"/>' +
+      (gast ? '<g transform="translate(' + (x - 24) + ' ' + (y - 26) + ')"><circle cx="0" cy="6" r="7" fill="#f1c5a4"/><path d="M-7 5Q-6-3 0-3Q6-3 7 5Q3 0 0 0Q-3 0-7 5Z" fill="#4c3123"/><rect x="-8" y="14" width="16" height="18" rx="6" fill="' + gast + '"/></g>' : '') +
+      '<g stroke="#2a5740" stroke-width="2.2" fill="none">' +
+      '<path d="M' + (x - 32) + ' ' + (y + 3) + 'q0-14 7-14q7 0 7 14"/>' +
+      '<line x1="' + (x - 31) + '" y1="' + (y + 3) + '" x2="' + (x - 33) + '" y2="' + (y + 19) + '"/>' +
+      '<line x1="' + (x - 19) + '" y1="' + (y + 3) + '" x2="' + (x - 17) + '" y2="' + (y + 19) + '"/>' +
+      '<path d="M' + (x + 18) + ' ' + (y + 3) + 'q0-14 7-14q7 0 7 14"/>' +
+      '<line x1="' + (x + 19) + '" y1="' + (y + 3) + '" x2="' + (x + 17) + '" y2="' + (y + 19) + '"/>' +
+      '<line x1="' + (x + 31) + '" y1="' + (y + 3) + '" x2="' + (x + 33) + '" y2="' + (y + 19) + '"/>' +
+      '</g>' +
+      '<ellipse cx="' + (x - 25) + '" cy="' + (y + 3) + '" rx="8" ry="2.6" fill="#5e8a71"/>' +
+      '<ellipse cx="' + (x + 25) + '" cy="' + (y + 3) + '" rx="8" ry="2.6" fill="#5e8a71"/>' +
+      '<ellipse cx="' + x + '" cy="' + y + '" rx="23" ry="5.5" fill="#fffaf2" stroke="#9d7748" stroke-width="1.8"/>' +
+      '<line x1="' + x + '" y1="' + (y + 4) + '" x2="' + x + '" y2="' + (y + 24) + '" stroke="#4a382b" stroke-width="2.6"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y + 25) + '" rx="11" ry="2.8" fill="#4a382b"/>' +
+      '<rect x="' + (x - 8) + '" y="' + (y - 8) + '" width="7" height="6" rx="1.5" fill="#fff" stroke="#8c5811" stroke-width="1.2"/>' +
+      '<rect x="' + (x + 2) + '" y="' + (y - 8) + '" width="7" height="6" rx="1.5" fill="#fff" stroke="#8c5811" stroke-width="1.2"/>' +
+      '<path class="sz-dampf" d="M' + (x - 4.5) + ' ' + (y - 10) + 'q-2-4 1-7M' + (x + 5.5) + ' ' + (y - 10) + 'q2-4-1-7" stroke="#b98a52" stroke-width="1.4" fill="none" stroke-linecap="round"/>' +
       '</g>';
   }
 
-  function person(x, y, farbe, haut, haar, skala) {
-    const s = skala || 1;
-    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
-      '<ellipse cx="0" cy="62" rx="16" ry="4" fill="rgba(60,40,20,.18)"/>' +
-      '<rect x="-11" y="26" width="22" height="34" rx="8" fill="' + farbe + '"/>' +
-      '<rect x="-8" y="56" width="6" height="8" rx="2" fill="#3b2a22"/>' +
-      '<rect x="2" y="56" width="6" height="8" rx="2" fill="#3b2a22"/>' +
-      '<circle cx="0" cy="14" r="11" fill="' + haut + '"/>' +
-      '<path d="M-11 13 Q-10 -1 0 -1 Q10 -1 11 13 Q6 6 0 6 Q-6 6 -11 13Z" fill="' + haar + '"/>' +
-      '</g>';
-  }
-
-  function sitzendePerson(x, y, farbe, haut, haar) {
+  function pflanze(x, y) {
     return '<g transform="translate(' + x + ' ' + y + ')">' +
-      '<rect x="-10" y="18" width="20" height="22" rx="7" fill="' + farbe + '"/>' +
-      '<rect x="-10" y="36" width="22" height="6" rx="3" fill="#3b2a22"/>' +
-      '<circle cx="0" cy="8" r="9" fill="' + haut + '"/>' +
-      '<path d="M-9 7 Q-8 -4 0 -4 Q8 -4 9 7 Q5 1 0 1 Q-5 1 -9 7Z" fill="' + haar + '"/>' +
+      '<path d="M-11 0h22l-3 18h-16z" fill="#b46238" stroke="#7d3f20" stroke-width="1.4"/>' +
+      '<rect x="-13" y="-4" width="26" height="5" rx="2" fill="#c77246" stroke="#7d3f20" stroke-width="1.2"/>' +
+      '<circle cx="0" cy="-18" r="14" fill="#3a7555"/>' +
+      '<circle cx="-9" cy="-12" r="9" fill="#4f8f6b"/>' +
+      '<circle cx="9" cy="-13" r="9" fill="#2c5e44"/>' +
+      '<circle cx="2" cy="-26" r="8" fill="#5da17a"/>' +
       '</g>';
   }
 
-  function bistroStuhl(x, y) {
-    return '<g stroke="#3f5a3b" stroke-width="2.5" fill="none">' +
-      '<path d="M' + x + ' ' + y + ' q0 -16 8 -16 q8 0 8 16"/>' +
-      '<line x1="' + (x + 1) + '" y1="' + y + '" x2="' + (x - 1) + '" y2="' + (y + 18) + '"/>' +
-      '<line x1="' + (x + 15) + '" y1="' + y + '" x2="' + (x + 17) + '" y2="' + (y + 18) + '"/>' +
-      '<line x1="' + x + '" y1="' + (y + 8) + '" x2="' + (x + 16) + '" y2="' + (y + 8) + '"/>' +
-      '</g><ellipse cx="' + (x + 8) + '" cy="' + y + '" rx="9" ry="3" fill="#6f8a66" stroke="#3f5a3b" stroke-width="1.5"/>';
-  }
-
-  function bistroTisch(x, y) {
-    return '<g>' +
-      '<ellipse cx="' + x + '" cy="' + y + '" rx="26" ry="6" fill="#f4ead8" stroke="#8a6a45" stroke-width="2"/>' +
-      '<line x1="' + x + '" y1="' + (y + 4) + '" x2="' + x + '" y2="' + (y + 34) + '" stroke="#5a4636" stroke-width="3"/>' +
-      '<ellipse cx="' + x + '" cy="' + (y + 35) + '" rx="12" ry="3" fill="#5a4636"/>' +
-      '<rect x="' + (x - 5) + '" y="' + (y - 10) + '" width="8" height="7" rx="2" fill="#fff" stroke="#8a6a45"/>' +
+  function altbauFenster(x, y, blumen) {
+    return '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<rect x="-4" y="-6" width="56" height="5" rx="1.5" fill="#e5d3b5"/>' +
+      '<rect x="0" y="0" width="48" height="56" rx="2" fill="#fffdf8" stroke="#b89f7c" stroke-width="1.6"/>' +
+      '<rect x="4" y="4" width="18" height="22" fill="#d3e3ea"/>' +
+      '<rect x="26" y="4" width="18" height="22" fill="#d3e3ea"/>' +
+      '<rect x="4" y="30" width="18" height="22" fill="#c4d9e2"/>' +
+      '<rect x="26" y="30" width="18" height="22" fill="#c4d9e2"/>' +
+      '<rect x="-3" y="55" width="54" height="5" rx="1.5" fill="#dfcaa8"/>' +
+      (blumen ? '<rect x="1" y="48" width="46" height="9" rx="2" fill="#a85a32"/><circle cx="10" cy="46" r="4.5" fill="#3e7d5a"/><circle cx="20" cy="45" r="5" fill="#4f946e"/><circle cx="31" cy="46" r="4.5" fill="#3e7d5a"/><circle cx="39" cy="46" r="4" fill="#4f946e"/><circle cx="14" cy="44" r="2.6" fill="#e2674a"/><circle cx="26" cy="43" r="2.6" fill="#f2b84b"/><circle cx="35" cy="44" r="2.5" fill="#e2674a"/>' : '') +
       '</g>';
   }
 
-  function blumenkasten(x, y, w) {
-    let blumen = "";
-    for (let i = 8; i < w - 4; i += 12) {
-      blumen += '<circle cx="' + (x + i) + '" cy="' + (y - 4) + '" r="6" fill="#6f8f5f"/>' +
-        '<circle cx="' + (x + i + 3) + '" cy="' + (y - 9) + '" r="3.5" fill="' + (i % 24 === 8 ? "#d9667a" : "#f0b84a") + '"/>';
-    }
-    return '<g>' + blumen + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="14" rx="2" fill="#9a6a3e" stroke="#6e4726" stroke-width="1.5"/></g>';
-  }
+  function render(stufe) {
+    const s = Math.max(0, Math.min(6, Number(stufe) || 0));
+    const an = n => s >= n;
+    const warmLicht = an(1);
+    const fensterBg = warmLicht ? "url(#innen-warm)" : "#4c392d";
 
-  function svg() {
-    let o = "";
-    o += '<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="szene-svg-titel" id="szene-svg">';
-    o += '<title id="szene-svg-titel">Straßenansicht des Grätzl-Cafés und der Greißlerei Lindenhof in der Lindengasse, 1070 Wien</title>';
-    o += '<defs>' +
-      '<linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9cf"/><stop offset="1" stop-color="#f6d9b0"/></linearGradient>' +
-      '<linearGradient id="fassade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dcb8"/><stop offset="1" stop-color="#e6c99c"/></linearGradient>' +
-      '<linearGradient id="innen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a36"/><stop offset="1" stop-color="#4a3124"/></linearGradient>' +
-      '<linearGradient id="innenHell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcb2"/><stop offset="1" stop-color="#d9b585"/></linearGradient>' +
-      '<pattern id="markise" width="28" height="10" patternUnits="userSpaceOnUse"><rect width="14" height="10" fill="#5f7a5a"/><rect x="14" width="14" height="10" fill="#fbf5ea"/></pattern>' +
-      '<clipPath id="schaufensterLinks"><rect x="118" y="262" width="196" height="128" rx="3"/></clipPath>' +
-      '<clipPath id="schaufensterRechts"><rect x="486" y="262" width="196" height="128" rx="3"/></clipPath>' +
+    let svg = '<svg viewBox="0 0 800 310" role="img" aria-label="Grätzl-Café &amp; Greißlerei Lindenhof, Ausbaustufe ' + s + ' von 6" xmlns="http://www.w3.org/2000/svg">';
+    svg += '<defs>' +
+      '<linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fdf1db"/><stop offset="100%" stop-color="#f6dec0"/></linearGradient>' +
+      '<linearGradient id="innen-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffecc2"/><stop offset="100%" stop-color="#f0c884"/></linearGradient>' +
+      '<linearGradient id="fassade" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5e7cf"/><stop offset="100%" stop-color="#ead4b2"/></linearGradient>' +
       '</defs>';
 
-    // Himmel, Nachbarhäuser
-    o += '<rect width="800" height="520" fill="url(#himmel)"/>';
-    o += '<circle cx="720" cy="60" r="30" fill="#f7cf7a" opacity=".8"/>';
-    o += '<g fill="#e9d3b3" opacity=".9"><rect x="0" y="70" width="80" height="360"/><rect x="720" y="50" width="80" height="380"/></g>';
-    o += '<g fill="#cdb38c">' +
-      '<rect x="14" y="100" width="22" height="40"/><rect x="46" y="100" width="22" height="40"/><rect x="14" y="170" width="22" height="40"/><rect x="46" y="170" width="22" height="40"/>' +
-      '<rect x="734" y="84" width="22" height="40"/><rect x="766" y="84" width="22" height="40"/><rect x="734" y="154" width="22" height="40"/><rect x="766" y="154" width="22" height="40"/></g>';
+    /* Himmel, Sonne & sanfte Wolken */
+    svg += '<rect width="800" height="310" fill="url(#himmel)"/>';
+    svg += '<circle cx="718" cy="46" r="26" fill="#fbd793" opacity="0.72"/>';
+    svg += '<g fill="#fffaf0" opacity="0.75"><ellipse cx="148" cy="36" rx="44" ry="11"/><ellipse cx="176" cy="31" rx="26" ry="9"/><ellipse cx="592" cy="42" rx="38" ry="9"/></g>';
 
-    // Altbau-Fassade
-    o += '<rect x="80" y="34" width="640" height="396" fill="url(#fassade)" stroke="#b08d5e" stroke-width="2"/>';
-    o += '<rect x="70" y="22" width="660" height="20" rx="3" fill="#efe0c4" stroke="#b08d5e" stroke-width="2"/>';
-    o += '<rect x="76" y="42" width="648" height="6" fill="#d9bb8c"/>';
-    // Gesimse
-    o += '<rect x="80" y="128" width="640" height="7" fill="#e0c294"/>';
-    o += '<rect x="80" y="222" width="640" height="9" fill="#dcbd8e"/>';
-    // Fenster 1. und 2. Stock
-    [120, 220, 320, 440, 540, 640].forEach(function (x) { o += fensterOben(x, 56); o += fensterOben(x, 146); });
-    // Fassaden-Ornamente
-    o += '<g fill="#d8b888" opacity=".7"><circle cx="400" cy="92" r="9"/><circle cx="400" cy="182" r="9"/></g>';
+    /* Nachbarhäuser (Wiener Gründerzeit) */
+    svg += '<rect x="0" y="34" width="106" height="240" fill="#e6d3b7"/>';
+    svg += '<rect x="694" y="42" width="106" height="232" fill="#e2cdb0"/>';
+    svg += '<g fill="#cdb695"><rect x="18" y="64" width="24" height="34" rx="2"/><rect x="58" y="64" width="24" height="34" rx="2"/><rect x="18" y="122" width="24" height="34" rx="2"/><rect x="58" y="122" width="24" height="34" rx="2"/><rect x="716" y="72" width="24" height="34" rx="2"/><rect x="756" y="72" width="24" height="34" rx="2"/><rect x="716" y="130" width="24" height="34" rx="2"/><rect x="756" y="130" width="24" height="34" rx="2"/></g>';
 
-    // Erdgeschoß-Sockel
-    o += '<rect x="80" y="231" width="640" height="199" fill="#5a3b2a"/>';
-    o += '<rect x="86" y="236" width="628" height="8" fill="#6e4a35"/>';
+    /* Haupthaus Lindengasse 42 */
+    svg += '<rect x="96" y="16" width="608" height="258" fill="url(#fassade)" stroke="#cbb28f" stroke-width="1.5"/>';
+    /* Stuckgesims */
+    svg += '<rect x="88" y="10" width="624" height="12" rx="2" fill="#e3cca8" stroke="#bfa27a" stroke-width="1.2"/>';
+    svg += '<rect x="96" y="104" width="608" height="7" fill="#dfcaa7"/>';
+    /* Obergeschoss-Fenster (Blumenkästen ab Stufe 6) */
+    [130, 224, 318, 434, 528, 622].forEach(x => { svg += altbauFenster(x, 36, an(6)); });
 
-    // Schaufenster-Rahmen
-    o += '<rect x="110" y="254" width="212" height="144" rx="4" fill="#3e6b5a" stroke="#2c4d40" stroke-width="2"/>';
-    o += '<rect x="478" y="254" width="212" height="144" rx="4" fill="#3e6b5a" stroke="#2c4d40" stroke-width="2"/>';
-    // Innenraum (Grundzustand dunkel-warm)
-    o += '<rect x="118" y="262" width="196" height="128" fill="url(#innen)"/>';
-    o += '<rect x="486" y="262" width="196" height="128" fill="url(#innen)"/>';
+    /* Erdgeschoss-Lokalfront (dunkles Wiener Kaffeehaus-Holz) */
+    svg += '<rect x="108" y="114" width="584" height="160" rx="3" fill="#3a241a"/>';
+    svg += '<rect x="108" y="114" width="584" height="6" fill="#c79b52"/>';
 
-    // Stufe 5: warmes Licht im Innenraum
-    o += '<g class="ebene" data-ab="5"><rect x="118" y="262" width="196" height="128" fill="url(#innenHell)"/><rect x="486" y="262" width="196" height="128" fill="url(#innenHell)"/></g>';
+    /* Linkes & rechtes Schaufenster */
+    svg += '<rect x="128" y="142" width="208" height="114" rx="6" fill="' + fensterBg + '" stroke="#235b41" stroke-width="5"/>';
+    svg += '<rect x="464" y="142" width="208" height="114" rx="6" fill="' + fensterBg + '" stroke="#235b41" stroke-width="5"/>';
 
-    // Boden innen
-    o += '<rect x="118" y="370" width="196" height="20" fill="#7a5436"/>';
-    o += '<rect x="486" y="370" width="196" height="20" fill="#7a5436"/>';
-
-    // Stufe 0: Umzugskartons
-    o += '<g class="ebene nur0" data-nur="0" clip-path="url(#schaufensterLinks)">' +
-      '<rect x="140" y="330" width="46" height="40" fill="#c69a63" stroke="#8a6536" stroke-width="2"/>' +
-      '<line x1="163" y1="330" x2="163" y2="370" stroke="#e8d3a8" stroke-width="4"/>' +
-      '<rect x="190" y="342" width="38" height="28" fill="#d2a872" stroke="#8a6536" stroke-width="2"/>' +
-      '<rect x="150" y="304" width="34" height="26" fill="#d2a872" stroke="#8a6536" stroke-width="2"/>' +
-      '</g>';
-    o += '<g class="ebene nur0" data-nur="0" clip-path="url(#schaufensterRechts)">' +
-      '<rect x="560" y="326" width="50" height="44" fill="#c69a63" stroke="#8a6536" stroke-width="2"/>' +
-      '<line x1="585" y1="326" x2="585" y2="370" stroke="#e8d3a8" stroke-width="4"/>' +
-      '<rect x="614" y="344" width="36" height="26" fill="#d2a872" stroke="#8a6536" stroke-width="2"/>' +
-      '</g>';
-
-    // Stufe 2: Espressomaschine + Kaffeesäcke (linkes Fenster)
-    o += '<g class="ebene" data-ab="2" clip-path="url(#schaufensterLinks)">' +
-      '<rect x="126" y="338" width="186" height="12" rx="2" fill="#8a5a34"/>' +
-      '<rect x="130" y="350" width="178" height="22" fill="#6e4527"/>' +
-      '<g>' +
-      '<rect x="150" y="300" width="70" height="38" rx="4" fill="#c9ced3" stroke="#7c858c" stroke-width="2"/>' +
-      '<rect x="150" y="296" width="70" height="8" rx="2" fill="#9aa3aa"/>' +
-      '<rect x="160" y="312" width="12" height="10" rx="2" fill="#3b2a22"/>' +
-      '<rect x="196" y="312" width="12" height="10" rx="2" fill="#3b2a22"/>' +
-      '<circle cx="185" cy="308" r="4" fill="#b08a3e"/>' +
-      '<rect x="162" y="324" width="9" height="7" fill="#fff"/>' +
-      '<rect x="198" y="324" width="9" height="7" fill="#fff"/>' +
-      '<circle cx="185" cy="290" r="16" fill="#ffe6a3" opacity=".55"/>' +
-      '</g>' +
-      '<g class="dampf" stroke="#fff" stroke-width="2" fill="none" opacity=".7"><path d="M166 292 q-3 -6 0 -10"/><path d="M203 292 q3 -6 0 -10"/></g>' +
-      // Kaffeesäcke
-      '<path d="M236 370 q-4 -30 14 -34 q18 4 14 34Z" fill="#b58a52" stroke="#7a5436" stroke-width="2"/>' +
-      '<path d="M266 370 q-4 -26 12 -30 q16 4 12 30Z" fill="#c69a63" stroke="#7a5436" stroke-width="2"/>' +
-      '<ellipse cx="250" cy="338" rx="10" ry="4" fill="#8a6536"/>' +
-      '<circle cx="250" cy="356" r="5" fill="#5a3b2a"/>' +
-      '</g>';
-
-    // Stufe 3: Feinkost-Vitrine & Regale (rechtes Fenster) + erster Gast
-    o += '<g class="ebene" data-ab="3" clip-path="url(#schaufensterRechts)">' +
-      // Regal
-      '<rect x="560" y="272" width="116" height="98" fill="#8a5a34" stroke="#5e3b20" stroke-width="2"/>' +
-      '<rect x="564" y="276" width="108" height="90" fill="#a9744a"/>' +
-      '<line x1="564" y1="306" x2="672" y2="306" stroke="#5e3b20" stroke-width="3"/>' +
-      '<line x1="564" y1="336" x2="672" y2="336" stroke="#5e3b20" stroke-width="3"/>' +
-      // Gläser
-      '<rect x="570" y="284" width="12" height="20" rx="2" fill="#e8b44a"/><rect x="586" y="286" width="12" height="18" rx="2" fill="#c9533f"/><rect x="602" y="282" width="12" height="22" rx="2" fill="#d98b3a"/>' +
-      // Kaffeepackungen
-      '<rect x="622" y="282" width="14" height="22" rx="2" fill="#4a2f23"/><rect x="640" y="282" width="14" height="22" rx="2" fill="#5f7a5a"/><rect x="656" y="284" width="12" height="20" rx="2" fill="#b08a3e"/>' +
-      '<rect x="570" y="312" width="14" height="22" rx="2" fill="#5f7a5a"/><rect x="588" y="314" width="14" height="20" rx="2" fill="#4a2f23"/><rect x="606" y="312" width="14" height="22" rx="2" fill="#b08a3e"/>' +
-      '<rect x="626" y="316" width="12" height="18" rx="2" fill="#c9533f"/><rect x="642" y="312" width="12" height="22" rx="2" fill="#e8b44a"/><rect x="658" y="314" width="12" height="20" rx="2" fill="#fbf5ea"/>' +
-      '<rect x="570" y="344" width="14" height="20" rx="2" fill="#b08a3e"/><rect x="588" y="342" width="14" height="22" rx="2" fill="#5f7a5a"/><rect x="606" y="346" width="14" height="18" rx="2" fill="#4a2f23"/>' +
-      // Vitrine mit Gebäck
-      '<rect x="492" y="326" width="62" height="44" rx="3" fill="#d7ecf0" stroke="#7c9aa3" stroke-width="2" opacity=".95"/>' +
-      '<path d="M498 346 q6 -8 12 0Z" fill="#d9a04a"/><path d="M514 346 q6 -8 12 0Z" fill="#c98a3a"/><path d="M530 346 q6 -8 12 0Z" fill="#d9a04a"/>' +
-      '<circle cx="506" cy="358" r="5" fill="#e8c27a"/><circle cx="522" cy="358" r="5" fill="#b5651d"/><circle cx="538" cy="358" r="5" fill="#e8c27a"/>' +
-      '<line x1="492" y1="350" x2="554" y2="350" stroke="#7c9aa3" stroke-width="1.5"/>' +
-      '</g>';
-    o += '<g class="ebene" data-ab="3" clip-path="url(#schaufensterLinks)">' + person(290, 306, "#7a5a8a", "#f1c9a5", "#3b2a22", 0.9) + '</g>';
-
-    // Stufe 5: Pendelleuchten, Kreidetafel, Tobias
-    o += '<g class="ebene" data-ab="5" clip-path="url(#schaufensterLinks)">' +
-      '<line x1="160" y1="262" x2="160" y2="280" stroke="#2e1d15" stroke-width="2"/><path d="M148 280 h24 l-5 10 h-14Z" fill="#b08a3e"/><circle cx="160" cy="294" r="4" fill="#ffe08a"/>' +
-      '<line x1="230" y1="262" x2="230" y2="276" stroke="#2e1d15" stroke-width="2"/><path d="M218 276 h24 l-5 10 h-14Z" fill="#b08a3e"/><circle cx="230" cy="290" r="4" fill="#ffe08a"/>' +
-      '<circle cx="160" cy="294" r="18" fill="#ffe6a3" opacity=".35"/><circle cx="230" cy="290" r="18" fill="#ffe6a3" opacity=".35"/>' +
-      '</g>';
-    o += '<g class="ebene" data-ab="5" clip-path="url(#schaufensterRechts)">' +
-      '<line x1="520" y1="262" x2="520" y2="276" stroke="#2e1d15" stroke-width="2"/><path d="M508 276 h24 l-5 10 h-14Z" fill="#b08a3e"/><circle cx="520" cy="290" r="4" fill="#ffe08a"/>' +
-      '<circle cx="520" cy="290" r="18" fill="#ffe6a3" opacity=".35"/>' +
-      // Kreidetafel
-      '<rect x="494" y="270" width="58" height="46" rx="2" fill="#2f3b33" stroke="#8a5a34" stroke-width="3"/>' +
-      '<text x="523" y="286" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#f7f0e2">Heute</text>' +
-      '<line x1="502" y1="294" x2="544" y2="294" stroke="#f7f0e2" stroke-width="1.5"/>' +
-      '<line x1="502" y1="301" x2="538" y2="301" stroke="#f7f0e2" stroke-width="1.5"/>' +
-      '<line x1="502" y1="308" x2="542" y2="308" stroke="#f7f0e2" stroke-width="1.5"/>' +
-      // Tobias hinter der Theke, winkt
-      '<g transform="translate(628 300)">' +
-      '<rect x="-12" y="22" width="24" height="30" rx="7" fill="#fbf5ea" stroke="#b9a483"/>' +
-      '<rect x="-12" y="30" width="24" height="22" rx="4" fill="#5f7a5a"/>' +
-      '<circle cx="0" cy="12" r="10" fill="#e8b88f"/>' +
-      '<path d="M-10 10 Q-9 -2 0 -2 Q9 -2 10 10 Q5 4 0 4 Q-5 4 -10 10Z" fill="#5a3a22"/>' +
-      '<path d="M11 26 Q22 18 20 6" stroke="#e8b88f" stroke-width="6" stroke-linecap="round" fill="none"/>' +
-      '<circle cx="20" cy="5" r="4" fill="#e8b88f"/>' +
-      '<text x="0" y="66" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#3e2a1c">Tobias</text>' +
-      '</g>' +
-      '</g>';
-
-    // Spiegelungen in den Scheiben
-    o += '<g fill="#fff" opacity=".18"><polygon points="124,262 160,262 124,330"/><polygon points="492,262 528,262 492,330"/></g>';
-
-    // Eingangstür
-    o += '<rect x="336" y="254" width="128" height="176" rx="4" fill="#3e6b5a" stroke="#2c4d40" stroke-width="2"/>';
-    o += '<rect x="346" y="264" width="108" height="166" fill="#2f5547"/>';
-    o += '<rect x="354" y="272" width="42" height="92" rx="2" fill="#a9c3cf" stroke="#d9e6ea" stroke-width="2"/>';
-    o += '<rect x="404" y="272" width="42" height="92" rx="2" fill="#a9c3cf" stroke="#d9e6ea" stroke-width="2"/>';
-    o += '<rect x="354" y="372" width="42" height="50" rx="2" fill="#3e6b5a" stroke="#d9e6ea" stroke-width="1.5"/>';
-    o += '<rect x="404" y="372" width="42" height="50" rx="2" fill="#3e6b5a" stroke="#d9e6ea" stroke-width="1.5"/>';
-    o += '<circle cx="394" cy="372" r="3" fill="#d8b45a"/><circle cx="406" cy="372" r="3" fill="#d8b45a"/>';
-    o += '<rect x="330" y="428" width="140" height="6" fill="#cfc3b0"/>';
-
-    // Stufe 0: Schildfläche leer (angedeutet)
-    o += '<g class="ebene nur0" data-nur="0"><rect x="318" y="196" width="164" height="34" rx="3" fill="none" stroke="#b08d5e" stroke-width="2" stroke-dasharray="6 5"/></g>';
-
-    // Stufe 1: Markise + Holzschild
-    o += '<g class="ebene" data-ab="1">' +
-      '<path d="M100 236 L700 236 L716 262 L84 262 Z" fill="url(#markise)" stroke="#4a6346" stroke-width="2"/>' +
-      '<path d="M84 262 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0 q10 14 20 0" fill="#fbf5ea" stroke="#4a6346" stroke-width="1.5"/>' +
-      '<rect x="312" y="192" width="176" height="40" rx="4" fill="#8a5a34" stroke="#5e3b20" stroke-width="3"/>' +
-      '<rect x="318" y="197" width="164" height="30" rx="2" fill="none" stroke="#c69a63" stroke-width="1.5"/>' +
-      '<text x="400" y="209" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#fbe9cf">Café &amp; Greißlerei</text>' +
-      '<text x="400" y="224" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fbe9cf" letter-spacing="1">Lindenhof</text>' +
-      '</g>';
-
-    // Stufe 6: Wimpelkette
-    o += '<g class="ebene" data-ab="6">';
-    o += '<path d="M96 170 Q400 214 704 170" fill="none" stroke="#5a4636" stroke-width="2"/>';
-    const farben = ["#d9667a", "#f0b84a", "#5f7a5a", "#fbf5ea", "#b08a3e"];
-    for (let i = 0; i < 20; i++) {
-      const x = 110 + i * 30;
-      const t = (x - 96) / 608;
-      const y = 170 + 44 * (1 - Math.pow(2 * t - 1, 2)) * 0.98 + 0;
-      o += '<polygon points="' + x + ',' + y.toFixed(1) + ' ' + (x + 20) + ',' + (y + 1).toFixed(1) + ' ' + (x + 10) + ',' + (y + 22).toFixed(1) + '" fill="' + farben[i % farben.length] + '" stroke="#5a4636" stroke-width=".8"/>';
+    /* Warme Deckenlampen im Schaufenster ab Stufe 1 */
+    if (warmLicht) {
+      svg += '<g fill="#f6c667" opacity="0.9">' +
+        '<line x1="196" y1="145" x2="196" y2="158" stroke="#8c5811" stroke-width="2"/><path d="M184 158h24l-4 9h-16z" fill="#c8933f"/>' +
+        '<line x1="274" y1="145" x2="274" y2="158" stroke="#8c5811" stroke-width="2"/><path d="M262 158h24l-4 9h-16z" fill="#c8933f"/>' +
+        '<line x1="532" y1="145" x2="532" y2="158" stroke="#8c5811" stroke-width="2"/><path d="M520 158h24l-4 9h-16z" fill="#c8933f"/>' +
+        '<line x1="606" y1="145" x2="606" y2="158" stroke="#8c5811" stroke-width="2"/><path d="M594 158h24l-4 9h-16z" fill="#c8933f"/>' +
+        '</g>';
     }
-    o += '</g>';
 
-    // Gehsteig und Straße
-    o += '<rect x="0" y="430" width="800" height="46" fill="#d8cfc2"/>';
-    o += '<g stroke="#c3b8a8" stroke-width="1.5"><line x1="0" y1="452" x2="800" y2="452"/><line x1="60" y1="430" x2="60" y2="452"/><line x1="160" y1="452" x2="160" y2="476"/><line x1="260" y1="430" x2="260" y2="452"/><line x1="360" y1="452" x2="360" y2="476"/><line x1="460" y1="430" x2="460" y2="452"/><line x1="560" y1="452" x2="560" y2="476"/><line x1="660" y1="430" x2="660" y2="452"/><line x1="760" y1="452" x2="760" y2="476"/></g>';
-    o += '<rect x="0" y="476" width="800" height="44" fill="#8d8a86"/>';
-    o += '<rect x="0" y="476" width="800" height="4" fill="#b5b0a8"/>';
-    // Straßenbahnschienen
-    o += '<g stroke="#6f6c68" stroke-width="2"><line x1="0" y1="494" x2="800" y2="494"/><line x1="0" y1="506" x2="800" y2="506"/></g>';
+    /* Stufe 0: Umzugskartons & "Bald eröffnet!" Zettel */
+    if (!an(2)) {
+      svg += '<g fill="#c99c68" stroke="#8a6239" stroke-width="1.4">' +
+        '<rect x="148" y="214" width="44" height="36" rx="2"/><line x1="170" y1="214" x2="170" y2="250"/>' +
+        '<rect x="196" y="226" width="34" height="24" rx="2"/>' +
+        '<rect x="160" y="188" width="32" height="26" rx="2"/></g>';
+    }
+    if (!an(1)) {
+      svg += '<g><rect x="524" y="176" width="90" height="44" rx="3" fill="#fffaf2" stroke="#8a6239" stroke-width="1.4"/>' +
+        '<text x="569" y="196" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#4a2f23">Bald eröffnet!</text>' +
+        '<text x="569" y="211" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#7a5c47">Lindengasse 42</text></g>';
+    }
 
-    // Linde links
-    o += '<g><rect x="40" y="330" width="12" height="104" rx="3" fill="#6e4a2c"/>' +
-      '<circle cx="46" cy="300" r="40" fill="#6f8f5f"/><circle cx="22" cy="322" r="26" fill="#7d9c6a"/><circle cx="70" cy="320" r="28" fill="#63824f"/>' +
-      '<circle cx="46" cy="280" r="24" fill="#83a370"/></g>';
-    // Hausnummer
-    o += '<rect x="470" y="262" width="0" height="0"/>';
-    o += '<g><rect x="92" y="404" width="0" height="0"/></g>';
-    o += '<g transform="translate(326 262)"><rect x="-2" y="0" width="0" height="0"/></g>';
-    o += '<g><rect x="338" y="240" width="0" height="0"/></g>';
+    /* Stufe 2: Espressomaschine, Mühle & Bio-Kaffeesäcke links */
+    if (an(2)) {
+      svg += '<g>' +
+        '<rect x="136" y="224" width="192" height="28" fill="#6b452d"/>' +
+        /* Espressomaschine */
+        '<rect x="150" y="188" width="70" height="36" rx="4" fill="#d9d2c5" stroke="#5d4b3f" stroke-width="1.6"/>' +
+        '<rect x="156" y="194" width="58" height="10" rx="2" fill="#8c5811"/>' +
+        '<rect x="164" y="210" width="14" height="12" rx="2" fill="#fff" stroke="#5d4b3f" stroke-width="1.2"/>' +
+        '<rect x="192" y="210" width="14" height="12" rx="2" fill="#fff" stroke="#5d4b3f" stroke-width="1.2"/>' +
+        '<path class="sz-dampf" d="M171 206q-2-6 2-11M199 206q2-6-2-11" stroke="#fffaf2" stroke-width="1.8" fill="none" stroke-linecap="round"/>' +
+        /* Kaffeemühle */
+        '<rect x="230" y="198" width="24" height="26" rx="3" fill="#2b1d14"/><path d="M233 198l-4-15h26l-4 15z" fill="#69462f"/>' +
+        /* Bio-Kaffeesack */
+        '<path d="M266 224c0-18 6-28 24-28s24 10 24 28z" fill="#caa472" stroke="#8a6239" stroke-width="1.5"/>' +
+        '<text x="290" y="216" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="800" fill="#3a241a">BIO</text>' +
+        '</g>';
+    }
 
-    // Stufe 4: Schanigarten
-    o += '<g class="ebene" data-ab="4">' +
-      '<rect x="96" y="436" width="236" height="38" rx="4" fill="#cdbfa6" opacity=".7"/>' +
-      '<rect x="470" y="436" width="236" height="38" rx="4" fill="#cdbfa6" opacity=".7"/>' +
-      blumenkasten(100, 440, 70) + blumenkasten(262, 440, 66) +
-      blumenkasten(474, 440, 66) + blumenkasten(632, 440, 70) +
-      bistroStuhl(150, 440) + bistroTisch(196, 446) + bistroStuhl(226, 440) +
-      bistroStuhl(524, 440) + bistroTisch(570, 446) + bistroStuhl(600, 440) +
-      '</g>';
+    /* Stufe 3: Gebäckvitrine & Tresen rechts */
+    if (an(3)) {
+      svg += '<g>' +
+        '<rect x="472" y="224" width="192" height="28" fill="#6b452d"/>' +
+        '<rect x="486" y="184" width="114" height="40" rx="5" fill="#fffdf8" fill-opacity="0.72" stroke="#9d7748" stroke-width="1.8"/>' +
+        '<line x1="488" y1="204" x2="598" y2="204" stroke="#9d7748" stroke-width="1.4"/>' +
+        /* Kipferl & Gugelhupf */
+        '<path d="M500 198q8-9 16 0" stroke="#c88232" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<path d="M524 198q8-9 16 0" stroke="#c88232" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<path d="M558 200c0-10 8-13 15-13s15 3 15 13z" fill="#7c4728"/>' +
+        '<ellipse cx="514" cy="217" rx="12" ry="5" fill="#d99444"/>' +
+        '<ellipse cx="548" cy="217" rx="12" ry="5" fill="#b45a3c"/>' +
+        '<ellipse cx="580" cy="217" rx="11" ry="5" fill="#e4b45c"/>' +
+        /* Kassa */
+        '<rect x="610" y="200" width="38" height="24" rx="3" fill="#235b41"/><rect x="616" y="205" width="26" height="8" rx="1.5" fill="#d8efe3"/>' +
+        '</g>';
+    }
 
-    // Stufe 6: Gäste im Schanigarten
-    o += '<g class="ebene" data-ab="6">' +
-      sitzendePerson(158, 420, "#c9533f", "#f1c9a5", "#3b2a22") +
-      sitzendePerson(234, 420, "#3f6b8a", "#c68b62", "#1f1a17") +
-      sitzendePerson(532, 420, "#d9a04a", "#f1c9a5", "#8a5a2a") +
-      sitzendePerson(608, 420, "#6f8f5f", "#8d5a3b", "#2b2118") +
-      person(400, 392, "#b08a3e", "#f1c9a5", "#4a2f23", 0.95) +
-      '</g>';
+    /* Stufe 6: Click & Collect Abholschild im rechten Fenster */
+    if (an(6)) {
+      svg += '<g><rect x="614" y="154" width="50" height="32" rx="4" fill="#235b41" stroke="#e2b96f" stroke-width="1.5"/>' +
+        '<text x="639" y="168" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" font-weight="800" fill="#fffaf2">ONLINE</text>' +
+        '<text x="639" y="179" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" fill="#f5deb0">ABHOLUNG</text></g>';
+    }
 
-    // Stufe 6: Abzeichen
-    o += '<g class="ebene" data-ab="6" transform="translate(716 392)">' +
-      '<circle r="44" fill="#b08a3e" stroke="#7a5d24" stroke-width="3"/>' +
-      '<circle r="36" fill="#f3e6c4" stroke="#7a5d24" stroke-width="1.5" stroke-dasharray="3 3"/>' +
-      '<text y="-8" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#4a2f23">Kaufvertrag-</text>' +
-      '<text y="8" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#4a2f23">Profi</text>' +
-      '<text y="24" text-anchor="middle" font-size="13" fill="#7a5d24">★</text>' +
-      '</g>';
+    /* Eingangstür */
+    svg += '<rect x="352" y="142" width="96" height="132" rx="4" fill="#235b41" stroke="#18402d" stroke-width="2"/>';
+    svg += '<rect x="362" y="152" width="34" height="68" rx="2" fill="' + (warmLicht ? "#fbe5b5" : "#89a5b2") + '"/>';
+    svg += '<rect x="404" y="152" width="34" height="68" rx="2" fill="' + (warmLicht ? "#fbe5b5" : "#89a5b2") + '"/>';
+    svg += '<rect x="362" y="228" width="34" height="36" rx="2" fill="#1c4a35"/>';
+    svg += '<rect x="404" y="228" width="34" height="36" rx="2" fill="#1c4a35"/>';
+    svg += '<circle cx="393" cy="216" r="3" fill="#e2b96f"/><circle cx="407" cy="216" r="3" fill="#e2b96f"/>';
 
-    o += '</svg>';
-    return o;
+    /* Stufe 6: Miriam winkend in der Tür mit Papiertüte */
+    if (an(6)) {
+      svg += '<g transform="translate(400 184)">' +
+        '<circle cx="0" cy="8" r="9" fill="#f1c5a4"/>' +
+        '<path d="M-9 7Q-8-4 0-4Q8-4 9 7Q5 1 0 1Q-5 1-9 7Z" fill="#5b3421"/>' +
+        '<rect x="-10" y="18" width="20" height="26" rx="7" fill="#a05425"/>' +
+        '<rect x="9" y="24" width="12" height="15" rx="2" fill="#f5e6cc" stroke="#8c5811" stroke-width="1.2"/>' +
+        '</g>';
+    }
+
+    /* Stufe 1: Wiener Markise & Messing-Schild "Lindenhof" */
+    if (an(1)) {
+      /* Gestreifte Markise über beiden Fenstern */
+      for (let i = 0; i < 10; i++) {
+        const col = i % 2 === 0 ? "#235b41" : "#faf3e6";
+        svg += '<rect x="' + (122 + i * 22) + '" y="124" width="22" height="20" fill="' + col + '"/>';
+        svg += '<path d="M' + (122 + i * 22) + ' 144q11 9 22 0z" fill="' + col + '"/>';
+        svg += '<rect x="' + (458 + i * 22) + '" y="124" width="22" height="20" fill="' + col + '"/>';
+        svg += '<path d="M' + (458 + i * 22) + ' 144q11 9 22 0z" fill="' + col + '"/>';
+      }
+      /* Messingschild */
+      svg += '<rect x="292" y="102" width="216" height="32" rx="6" fill="#2b1d14" stroke="#d8ab5b" stroke-width="2.2"/>' +
+        '<text x="400" y="120" text-anchor="middle" font-family="Georgia,serif" font-size="14.5" font-weight="700" fill="#f9e6be">Grätzl-Café Lindenhof</text>' +
+        '<text x="400" y="130" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" letter-spacing="1.4" fill="#d8ab5b">KAFFEE · GREISSLEREI · 1070 WIEN</text>';
+    }
+
+    /* Stufe 6: Warme Lichterkette unter der Markise */
+    if (an(6)) {
+      svg += '<path d="M126 146q106 12 212 0M462 146q106 12 212 0" stroke="#5a402e" stroke-width="1.2" fill="none"/>';
+      [148, 184, 220, 256, 292, 326, 482, 518, 554, 590, 626, 660].forEach(x => {
+        svg += '<circle class="sz-licht" cx="' + x + '" cy="151" r="3.6" fill="#ffe184" stroke="#d8972c" stroke-width="1"/>';
+      });
+    }
+
+    /* Gehsteig & Pflaster */
+    svg += '<rect x="0" y="274" width="800" height="36" fill="#dfd2be"/>';
+    svg += '<rect x="0" y="274" width="800" height="4" fill="#c7b59a"/>';
+    svg += '<rect x="0" y="298" width="800" height="12" fill="#a59a8d"/>';
+
+    /* Lindenbaum links & Wiener Straßenlaterne rechts */
+    svg += '<g><rect x="52" y="220" width="12" height="58" rx="3" fill="#6f4c35"/>' +
+      '<circle cx="58" cy="196" r="30" fill="#4f8865"/><circle cx="40" cy="208" r="21" fill="#3c7051"/><circle cx="76" cy="208" r="20" fill="#5e9b76"/></g>';
+    svg += '<g><rect x="744" y="168" width="6" height="108" fill="#3c332e"/><rect x="738" y="268" width="18" height="8" rx="2" fill="#3c332e"/>' +
+      '<path d="M736 168l4-20h14l4 20z" fill="' + (an(6) ? "#ffe596" : "#d9e3e8") + '" stroke="#3c332e" stroke-width="1.8"/>' +
+      '<path d="M734 148h26l-13-10z" fill="#3c332e"/></g>';
+
+    /* Stufe 4: Schanigarten (Tische, Stühle & Topfpflanzen) */
+    if (an(4)) {
+      svg += pflanze(122, 260);
+      svg += pflanze(678, 260);
+      svg += bistroTisch(218, 256, an(5) ? "#235b41" : "");
+      svg += bistroTisch(582, 256, an(5) ? "#a05425" : "");
+    }
+
+    /* Stufe 5: Qualitäts-Plakette & Kreidetafel */
+    if (an(5)) {
+      svg += '<g transform="translate(318 242)">' +
+        '<path d="M-16 32L-10 0h20l6 32" fill="#5d3f2b" stroke="#3a241a" stroke-width="1.6"/>' +
+        '<rect x="-11" y="4" width="22" height="22" rx="1.5" fill="#2b2d2b"/>' +
+        '<line x1="-7" y1="10" x2="7" y2="10" stroke="#f5e6cc" stroke-width="1.5"/>' +
+        '<line x1="-7" y1="15" x2="5" y2="15" stroke="#e2b96f" stroke-width="1.4"/>' +
+        '<line x1="-7" y1="20" x2="6" y2="20" stroke="#f5e6cc" stroke-width="1.4"/>' +
+        '</g>';
+      svg += '<g transform="translate(454 198)">' +
+        '<circle cx="0" cy="0" r="14" fill="#235b41" stroke="#e2b96f" stroke-width="2"/>' +
+        '<path d="M-5 0.5l3.5 3.5 6.5-7" stroke="#fffaf2" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</g>';
+    }
+
+    svg += '</svg>';
+    return svg;
   }
 
-  function setzen(stufe) {
-    const root = document.getElementById("szene-svg");
-    if (!root) return;
-    root.querySelectorAll(".ebene").forEach(function (g) {
-      let sichtbar;
-      if (g.hasAttribute("data-nur")) sichtbar = stufe === 0;
-      else sichtbar = stufe >= Number(g.getAttribute("data-ab"));
-      g.classList.toggle("aus", !sichtbar);
-    });
-    root.setAttribute("data-stufe", String(stufe));
-  }
-
-  window.GraetzlSzene = { STUFEN: STUFEN, svg: svg, setzen: setzen };
+  function svg() { return render(0); }
+  function setzen(stufe) { const el = document.getElementById("szene-bild"); if (el) el.innerHTML = render(stufe); }
+  return { STUFEN, ICONS, render, svg, setzen };
 })();

@@ -116,17 +116,19 @@
   }
 
 
-  /* ---------- Beamer-Modus: Schritt für Schritt ---------- */
-  let beamerPos = {}; // je Auftrag die aktuelle Beamer-Seite
+  /* ---------- Schritt-für-Schritt-Navigation (Normal & Beamer) ---------- */
+  let beamerPos = {}; // je Auftrag die aktuelle Seite (0 = Einstieg, 1..n = Schritte, letzte = Geschafft)
   function beamerNavHtml() {
-    return '<nav class="beamer-nav" aria-label="Schritte im Beamer-Modus">' +
-      '<button type="button" class="knopf" data-bn="zurueck">← Zurück</button>' +
+    return '<nav class="beamer-nav" aria-label="Schritt-Navigation">' +
+      '<div class="bn-balken" aria-hidden="true"><span class="bn-fuellung"></span></div>' +
+      '<div class="bn-zeile">' +
+      '<button type="button" class="knopf knopf-klein" data-bn="zurueck">← Zurück</button>' +
       '<span class="bn-stand" aria-live="polite"></span>' +
-      '<button type="button" class="knopf knopf-primaer" data-bn="weiter">Weiter →</button>' +
+      '<button type="button" class="knopf knopf-klein knopf-primaer" data-bn="weiter">Weiter →</button>' +
+      '</div>' +
       '<span class="bn-punkte"></span></nav>';
   }
   function beamerSeiten(art) {
-    // Seite 0 = Einstieg (Lernziel, Begriffs-Check, Ausgangssituation), dann je Schritt eine Seite, zuletzt der Abschluss
     const seiten = [{ name: "Einstieg", el: null }];
     $$("#werkzeug .schritt", art).forEach((sec, i) => seiten.push({ name: "Schritt " + (i + 1), el: sec }));
     const ab = $("#abschluss", art);
@@ -135,13 +137,8 @@
   }
   function beamerAnwenden() {
     const art = $("article.karte");
-    if (!art) return;
+    if (!art || !aktuell) return;
     let nav = $(".beamer-nav", art);
-    if (!fortschritt.beamer || !aktuell) {
-      if (nav) nav.remove();
-      $$(".beamer-versteckt", art).forEach(e => e.classList.remove("beamer-versteckt"));
-      return;
-    }
     if (!nav) {
       art.insertAdjacentHTML("afterbegin", beamerNavHtml());
       nav = $(".beamer-nav", art);
@@ -154,7 +151,7 @@
     beamerPos[aktuell] = pos;
 
     const werkzeug = $("#werkzeug", art);
-    const einstiegsTeile = [".lernziel", "details.begriffe", ".situation"].map(q => $(q, art)).filter(Boolean);
+    const einstiegsTeile = [".fakten-reihe", ".lernziel", "details.begriffe", ".situation", ".einstieg-aktion"].map(q => $(q, art)).filter(Boolean);
     const werkzeugKopf = Array.from(werkzeug.children).filter(c => !c.classList.contains("schritt"));
     const schritte = $$("#werkzeug .schritt", art);
     const ab = $("#abschluss", art);
@@ -170,11 +167,44 @@
     art.classList.toggle("beamer-einstieg", istEinstieg);
     const sid = aktuellEl && aktuellEl.id ? aktuellEl.id : (aktuellEl === ab ? "abschluss" : "");
     werkzeug.dataset.bschritt = sid;
-    // A3: Lieferschein und Rechnung nur dort zeigen, wo sie gebraucht werden (Schritt 1 und 3)
-    const belege = $(".belege", werkzeug);
-    if (belege && aktuell === 3) belege.classList.toggle("beamer-versteckt", sid === "a3-s2");
-    // Auf einer Schritt-Seite den oberen Trennstrich des ersten sichtbaren Schritts sparen
 
+    // Kontextbezogene Dokument-Anzeige je Schritt (damit jeder Screen aufgeräumt bleibt)
+    if (aktuell === 1) {
+      const dokHide = sid === "a1-s3" || sid === "a1-s4" || sid === "abschluss";
+      [".dok-tabs", "#dok-panel", "#dok-hinweis"].forEach(q => zeige($(q, werkzeug), !dokHide));
+      if (sid === "a1-s2" && !$("#dok-panel .zeile-klick", werkzeug)) {
+        const tc = $("#tab-C", werkzeug);
+        if (tc) tc.click();
+      }
+    }
+    if (aktuell === 2) {
+      const ang = $(".angebote", werkzeug);
+      if (ang) zeige(ang, sid === "a2-s1" || sid === "a2-s2");
+    }
+    if (aktuell === 3) {
+      const belege = $(".belege", werkzeug);
+      if (belege) zeige(belege, sid === "a3-s1" || sid === "a3-s3");
+    }
+    if (aktuell === 4) {
+      const dok = $(":scope > .dokument", werkzeug);
+      if (dok) zeige(dok, sid === "a4-s3" || sid === "a4-s4");
+    }
+    if (aktuell === 5) {
+      const hide5 = sid === "abschluss";
+      [".dok-tabs", "#fall-panel"].forEach(q => zeige($(q, werkzeug), !hide5));
+      if (sid === "a5-s1" || sid === "a5-s2") { const tb = $("#fall-b2b", werkzeug); if (tb && tb.getAttribute("aria-selected") !== "true") tb.click(); }
+      if (sid === "a5-s3" || sid === "a5-s4") { const tc = $("#fall-b2c", werkzeug); if (tc && tc.getAttribute("aria-selected") !== "true") tc.click(); }
+    }
+    if (aktuell === 6) {
+      const shop = $(".shop", werkzeug);
+      const faelle = $(".angebote", werkzeug);
+      if (shop) zeige(shop, sid === "a6-s1");
+      if (faelle) zeige(faelle, sid === "a6-s2" || sid === "a6-s3");
+    }
+
+    const pct = Math.round(((pos + 1) / seiten.length) * 100);
+    const fuell = $(".bn-fuellung", nav);
+    if (fuell) fuell.style.width = pct + "%";
     $(".bn-stand", nav).textContent = seiten[pos].name + " · Seite " + (pos + 1) + " von " + seiten.length;
     const bz = $("[data-bn=zurueck]", nav), bw = $("[data-bn=weiter]", nav);
     bz.disabled = pos === 0 && aktuell === 1;
@@ -215,52 +245,62 @@
   /* ---------- Übersicht ---------- */
   function uebersicht() {
     aktuell = 0;
+    if (!fortschritt.beamer) szeneKlappen(true);
     const n = stufeVon();
-    let h = '<section class="karte" aria-labelledby="start-titel">';
-    h += '<p class="brotkrume">Betriebswirtschaft · II. Jahrgang · Kaufvertrag und Geschäftsfall</p>';
-    h += '<h1 id="start-titel">Willkommen im Grätzl-Café Lindenhof!</h1>';
-    h += '<p>Miriam Gruber eröffnet in der Lindengasse 42 in 1070 Wien ihr kleines Nachbarschafts-Café mit regionaler Bio-Feinkost. Lehrling Tobias hilft bei Warenübernahme und Büro. Du begleitest die beiden durch einen ganzen Geschäftsfall – vom ersten Angebot bis zum Online-Einkauf.</p>';
-    h += '<p class="intro-gruss">' + esc(SZ.STUFEN[n].text) + "</p>";
-    h += '<p class="fortschritt-text">' + n + " von 6 Aufträgen erledigt · Café-Stufe " + n + "</p>";
-    h += '<h2>Die 6 Aufträge</h2><p class="hinweis-klein">Du kannst in der empfohlenen Reihenfolge oder frei wählen. Jeder Auftrag beginnt mit einem kurzen Begriffs-Check.</p>';
+    let h = '<section class="karte uebersicht-karte" aria-labelledby="start-titel">';
+    h += '<div class="uebersicht-kopf"><div><p class="brotkrume">BW · Bereich 2 · Kaufvertrag</p>';
+    h += '<h1 id="start-titel">Dein Kaufvertrag-Weg</h1></div>';
+    h += '<span class="fortschritt-pill">' + n + ' / 6 erledigt</span></div>';
+    h += '<p class="uebersicht-unter">Begleite Miriam &amp; Tobias durch 6 Praxis-Fälle für ihr Grätzl-Café in 1070 Wien.</p>';
+    h += '<h2 class="abschnitt-titel">Wähle eine Station</h2>';
     h += '<ul class="auftragsliste">';
     D.auftraege.forEach(a => {
       const ok = istErledigt(a.id);
       h += '<li><button type="button" class="auftrag-karte' + (ok ? " erledigt" : "") + '" data-auftrag="' + a.id + '">' +
-        '<span class="nr" aria-hidden="true">' + (ok ? "✓" : a.id) + "</span>" +
-        '<span class="titel">Auftrag ' + a.id + ": " + esc(a.titel) + "</span>" +
-        '<span class="werkzeug">Werkzeug: ' + esc(a.werkzeug) + "</span>" +
-        '<span class="status ' + (ok ? "ok" : "offen") + '">' + (ok ? "✓ Erledigt" : "○ Noch offen") + "</span>" +
-        "</button></li>";
+        '<span class="station-icon" aria-hidden="true">' + (SZ.ICONS[a.id] || a.id) + '</span>' +
+        '<span class="station-text">' +
+        '<span class="station-meta"><span class="station-nr">Auftrag ' + a.id + '</span>' +
+        '<span class="status ' + (ok ? "ok" : "offen") + '">' + (ok ? "✓ Erledigt" : "Offen") + '</span></span>' +
+        '<span class="titel">' + esc(a.kurztitel || a.titel) + '</span>' +
+        '<span class="werkzeug">' + esc(a.unterzeile || a.werkzeug) + '</span>' +
+        '</span>' +
+        '</button></li>';
     });
     h += "</ul></section>";
     $("#ansicht").innerHTML = h;
-    $$("[data-auftrag]").forEach(b => b.addEventListener("click", () => auftragOeffnen(Number(b.dataset.auftrag))));
-    document.title = "BW-App · Bereich 2 Kaufvertrag – Grätzl-Café Lindenhof (Vorschau)";
+    $$("[data-auftrag]").forEach(b => b.addEventListener("click", () => { beamerPos[Number(b.dataset.auftrag)] = 0; auftragOeffnen(Number(b.dataset.auftrag)); }));
+    document.title = "BW-App · Kaufvertrag – Grätzl-Café Lindenhof (Vorschau)";
   }
 
   /* ---------- Auftrag ---------- */
   function auftragOeffnen(id, fokus) {
     aktuell = id;
+    szeneKlappen(false);
     if (!sitzung[id]) sitzung[id] = {};
     const a = D.auftraege[id - 1];
-    let h = '<article class="karte" aria-labelledby="auftrag-titel">';
+    let h = '<article class="karte auftrag-ansicht" aria-labelledby="auftrag-titel">';
     if (fortschritt.beamer) {
-      h += '<div class="beamer-leiste"><p>Beamer-Modus: Die Klasse stimmt ab. Lösungen bleiben verdeckt, bis du sie einblendest.</p></div>';
+      h += '<div class="beamer-leiste"><p>Beamer-Modus aktiv · Lösungen bleiben bis zum Klick verdeckt.</p></div>';
     }
-    h += '<div class="auftrag-kopf"><p class="brotkrume">Auftrag ' + id + " von 6 · " + esc(a.werkzeug) + "</p>" +
+    h += '<div class="auftrag-kopf"><p class="brotkrume">Auftrag ' + id + ' von 6 · ' + esc(a.werkzeug) + '</p>' +
       '<button type="button" class="knopf knopf-klein" data-zur-uebersicht>← Zur Übersicht</button></div>';
-    h += '<h1 id="auftrag-titel">Auftrag ' + id + ": " + esc(a.titel) + "</h1>";
-    h += '<p class="lernziel"><strong>Lernziel:</strong> ' + a.lernziel + "</p>";
-    h += '<details class="begriffe" open><summary>Begriffs-Check vorab</summary><div class="begriffe-inhalt"><dl>';
+    h += '<h1 id="auftrag-titel">' + id + '. ' + esc(a.titel) + '</h1>';
+    if (a.fakten && a.fakten.length) {
+      h += '<div class="fakten-reihe">' + a.fakten.map(f => '<span class="fakt-chip">' + esc(f) + '</span>').join('') + '</div>';
+    }
+    h += '<div class="situation"><h2>Ausgangssituation</h2>' + a.situation.map(p => "<p>" + p + "</p>").join("") + "</div>";
+    h += '<p class="lernziel"><strong>Ziel:</strong> ' + a.lernziel + "</p>";
+    h += '<details class="begriffe"><summary>Begriffs-Check vorab (' + a.begriffe.length + ' Begriffe)</summary><div class="begriffe-inhalt"><dl>';
     a.begriffe.forEach(([t, d]) => { h += "<dt>" + t + "</dt><dd>" + d + "</dd>"; });
     h += "</dl></div></details>";
-    h += '<div class="situation"><h2>Ausgangssituation</h2>' + a.situation.map(p => "<p>" + p + "</p>").join("") + "</div>";
+    h += '<div class="einstieg-aktion"><button type="button" class="knopf knopf-primaer knopf-gross" id="btn-los-gehts">Mit Schritt 1 starten →</button></div>';
     h += '<div id="werkzeug"></div>';
     h += '<div id="abschluss"></div>';
     h += "</article>";
     $("#ansicht").innerHTML = begriffeVerlinken(h);
     $("[data-zur-uebersicht]").addEventListener("click", () => { uebersicht(); fokusSetzen("#start-titel"); });
+    const los = $("#btn-los-gehts");
+    if (los) los.addEventListener("click", () => beamerGehen(1));
     werkzeuge[id]($("#werkzeug"), sitzung[id]);
     abschlussZeigen(id);
     beamerAnwenden();
@@ -304,7 +344,7 @@
     vorschauStufe = null;
     szeneZeichnen();
     abschlussZeigen(id);
-    if (fortschritt.beamer && aktuell === id) {
+    if (aktuell === id) {
       const art = $("article.karte");
       if (art) beamerPos[id] = beamerSeiten(art).length - 1;
       beamerAnwenden();
@@ -332,6 +372,13 @@
     sec.classList.add("geloest");
     $(".schritt-nr", sec).textContent = "✓";
     $(".schritt-status", sec).hidden = false;
+    const art = $("article.karte");
+    if (art && $(".bn-punkte", art)) {
+      const seiten = beamerSeiten(art);
+      $$(".bn-punkte button", art).forEach((b, i) => {
+        if (seiten[i] && seiten[i].el && seiten[i].el.classList.contains("geloest")) b.classList.add("geloest");
+      });
+    }
   }
   function beamerKnopf(sec, loesungHtml, beiAufloesen) {
     if (!fortschritt.beamer) return;
@@ -502,7 +549,7 @@
       });
     });
     const s1Fertig = () => ["A", "B", "C"].every(k => z["s1" + k] && z["s1" + k].geloest);
-    const schritt2Aktiv = () => s1Fertig() && !(z.s2 && z.s2.geloest);
+    const schritt2Aktiv = () => (s1Fertig() || (w.dataset.bschritt === "a1-s2")) && !(z.s2 && z.s2.geloest);
 
     function zeilenBinden() {
       const sec = $("#a1-s2", w);
@@ -666,6 +713,11 @@
     tab += '</tbody></table></div><div class="weiter-reihe"><button type="button" class="knopf knopf-primaer" id="rechner-pruefen">Kalkulation prüfen</button>';
     if (fortschritt.beamer) tab += '<button type="button" class="knopf knopf-messing" id="rechner-aufloesen">Lösung &amp; Begründung einblenden</button>';
     tab += "</div>";
+    tab += '<div class="preis-balken" id="a2-balken" hidden>' +
+    '<p class="balken-titel">Bezugspreis-Vergleich <span class="stempel stempel-gruen">GÜNSTIGER · −€ 29,36</span></p>' +
+    '<div class="balken-zeile"><span class="balken-label">Angebot A · Alpenbohne</span><div class="balken-spur"><div class="balken-wert balken-a" style="width:100%">€ 921,76</div></div></div>' +
+    '<div class="balken-zeile"><span class="balken-label">Angebot B · Südhang</span><div class="balken-spur"><div class="balken-wert balken-b" style="width:96.8%">€ 892,40 ✓</div></div></div>' +
+    '</div>';
     h += schrittHtml(1, "Bezugspreisrechner", tab, "a2-s1");
     h += schrittHtml(2, "Qualitativer Vergleich", "<p>Miriam möchte nicht nur auf den Euro schauen. Welcher <strong>qualitative Vorteil</strong> spricht in diesem Fall <em>trotzdem</em> für Angebot A (Alpenbohne)?</p>", "a2-s2");
     h += schrittHtml(3, "Entscheidung &amp; Vertragsabschluss", "<p>Miriam entscheidet sich nach ihrem Vergleich für <strong>eines der beiden Angebote</strong>. <span class=\"a2-s3-ergebnis\" id=\"a2-s3-ergebnis\" hidden>Das ist <strong>Angebot B (Südhang Kaffeehandels GmbH)</strong> – es ist rechnerisch um € 29,36 günstiger, liefert in 2 Werktagen und hat Bio + Fairtrade.</span> Sie schickt am 15.03.2027 per E-Mail die Bestellung für 40 kg genau zu den angebotenen Bedingungen<span class=\"a2-s3-zusatz\"> des gewählten Angebots</span>. Wann kommt der Kaufvertrag rechtlich zustande?</p>", "a2-s3");
@@ -767,8 +819,10 @@
     function pruefen() {
       // Ergebnis des Angebotsvergleichs erst zeigen, wenn der Bezugspreisrechner gelöst ist
       const erg = $("#a2-s3-ergebnis", w);
+      const blk = $("#a2-balken", w);
       const geloest = !!(z.s1 && z.s1.geloest);
       if (erg) erg.hidden = !geloest;
+      if (blk) blk.hidden = !geloest;
       const zus = $(".a2-s3-zusatz", w);
       if (zus) zus.hidden = geloest;
       if (z.s1 && z.s1.geloest && z.s2 && z.s2.geloest && z.s3 && z.s3.geloest) auftragAbschliessen(2);
@@ -1398,11 +1452,12 @@
     document.body.classList.toggle("beamer", an);
     const b = $("#btn-beamer");
     b.setAttribute("aria-pressed", String(an));
-    b.textContent = an ? "Übungsmodus" : "Beamer-Modus";
+    b.textContent = an ? "Übung" : "Beamer";
     szeneKlappen(!an);
   }
 
   function init() {
+    const mi = $("#marke-icon"); if (mi && SZ.ICONS && SZ.ICONS.logo) mi.innerHTML = SZ.ICONS.logo;
     $("#szene-bild").innerHTML = SZ.svg();
     stufenLeisteBauen();
     szeneZeichnen();
@@ -1449,7 +1504,7 @@
       szeneKlappen(klapp.getAttribute("aria-expanded") !== "true");
     });
     document.addEventListener("keydown", e => {
-      if (!fortschritt.beamer || !aktuell || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (!aktuell || e.altKey || e.ctrlKey || e.metaKey) return;
       if ($("dialog[open]")) return;
       const t = e.target;
       if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA")) return;

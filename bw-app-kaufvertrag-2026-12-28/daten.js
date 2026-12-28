@@ -50,88 +50,124 @@ window.BW_DATEN = {
   auftraege: [
     {
       id: 1,
+      kurztitel: "Anpreisung vs. Angebot",
+      unterzeile: "3 Schriftstücke prüfen & Bindungsfrist finden",
       titel: "Anpreisung oder verbindliches Angebot?",
       werkzeug: "Vertrags-Prüfer",
-      lernziel: "Du kannst eine unverbindliche Anpreisung von einem verbindlichen Angebot unterscheiden, Freizeichnungsklauseln erkennen, Bindungsfristen je nach Übermittlungsform richtig einschätzen und die Mindestbestandteile eines Kaufvertrags prüfen.",
+      fakten: ["3 Schriftstücke", "Bindungsfrist", "Mindestbestandteile"],
+      lernziel: "Unverbindliche Anpreisung und verbindliches Angebot unterscheiden, Freizeichnungsklauseln und Bindungsfristen sicher prüfen.",
       begriffe: [
-        ["Anpreisung", "Eine Werbung an die Allgemeinheit (z. B. Flugblatt, Schaufenster, Online-Katalog, Plakat). Sie ist <strong>rechtlich unverbindlich</strong> – der Verkäufer bindet sich noch nicht, sondern lädt interessierte Personen ein, selbst ein Angebot abzugeben."],
-        ["Verbindliches Angebot (Offert)", "Eine Erklärung des Verkäufers an eine <strong>bestimmte Person</strong> mit klarem Bindungswillen und allen wesentlichen Angaben. Nimmt der Käufer rechtzeitig an, kommt der Kaufvertrag zustande."],
-        ["Freizeichnungsklausel", "Ein Zusatz wie <em>„freibleibend“</em>, <em>„unverbindlich“</em>, <em>„solange der Vorrat reicht“</em> oder <em>„Preisänderungen vorbehalten“</em>. Er hebt die Bindungswirkung eines Angebots auf."],
-        ["Bindungsfrist", "<em>Mündlich / am Telefon (unter Anwesenden):</em> Nur <strong>sofort</strong> – das Angebot muss im selben Gespräch angenommen werden.<br><em>Schriftlich (Brief, E-Mail – unter Abwesenden):</em> So lange, wie bei ordnungsgemäßer Beförderung eine Antwort erwartet werden darf (Postlaufzeit + angemessene Überlegungsfrist), oder bis zu einem ausdrücklich genannten Datum (<em>befristetes Angebot</em>)."],
-        ["Mindestbestandteile eines Kaufvertrags", "Käufer, Verkäufer, Ware (Art/Qualität), Menge und Preis (und beiderseitige Willensübereinstimmung)."]
+        ["Anpreisung", "Werbung an die Allgemeinheit (Flugblatt, Schaufenster, Katalog). <strong>Rechtlich unverbindlich</strong>."],
+        ["Verbindliches Angebot (Offert)", "Erklärung an eine <strong>bestimmte Person</strong> mit Bindungswillen und allen wesentlichen Angaben."],
+        ["Freizeichnungsklausel", "Zusatz wie <em>„freibleibend“</em> oder <em>„solange der Vorrat reicht“</em> – hebt die Bindung auf."],
+        ["Bindungsfrist", "<em>Mündlich / Telefon:</em> nur <strong>sofort</strong>.<br><em>Schriftlich / E-Mail:</em> vereinbarte Frist (<em>befristetes Angebot</em>) oder angemessene Antwortzeit."],
+        ["Mindestbestandteile", "Käufer, Verkäufer, Ware (Art/Qualität), Menge, Preis und Willensübereinstimmung."]
       ],
-      situation: ["Miriam Gruber bereitet die Eröffnung ihres <strong>Grätzl-Cafés &amp; Greißlerei Lindenhof</strong> vor. Auf ihrem Schreibtisch liegen drei Schriftstücke rund um Kaffeebohnen und Espressomaschinen. Bevor sie etwas bestellt, muss sie wissen: Welches Schreiben bindet den Verkäufer wirklich – und welches nicht?"],
+      situation: [
+        "Auf Miriams Schreibtisch liegen <strong>drei Schriftstücke</strong> für die Café-Eröffnung.",
+        "Prüfe vor der Bestellung: Welches Schreiben bindet den Verkäufer wirklich – und welches nicht?"
+      ],
       merksatz: "Werbung an alle ist eine unverbindliche <strong>Anpreisung</strong>. Erst ein persönlich adressiertes Angebot ohne Freizeichnungsklausel bindet den Verkäufer – am Telefon nur sofort, schriftlich für die vereinbarte oder angemessene Frist."
     },
     {
       id: 2,
+      kurztitel: "Angebote vergleichen",
+      unterzeile: "Bezugspreis rechnen & richtig bestellen",
       titel: "Angebote vergleichen & richtig bestellen",
-      werkzeug: "Angebots-Vergleichsrechner & Bestell-Check",
-      lernziel: "Du kannst zwei Lieferantenangebote rechnerisch über den Bezugspreis vergleichen (Rabatt, Skonto, Versandkosten), qualitative Kriterien abwägen und die Wirkung von Bestellung und Auftragsbestätigung sicher unterscheiden.",
+      werkzeug: "Angebots-Vergleichsrechner",
+      fakten: ["40 kg Bio-Espresso", "2 Lieferanten", "Bezugspreis netto"],
+      lernziel: "Zwei Angebote über den Bezugspreis vergleichen, qualitative Kriterien abwägen und die Bestellung rechtlich einordnen.",
       begriffe: [
-        ["Angebotsvergleich", "Vor der Bestellung vergleicht ein Betrieb Angebote <strong>quantitativ</strong> (nach Zahlen → <strong>Bezugspreis</strong>) und <strong>qualitativ</strong> (nach nicht direkt in Euro messbaren Faktoren wie Qualität, Lieferzeit, Zuverlässigkeit, Regionalität, Zahlungsziel)."],
-        ["Schema der Bezugspreiskalkulation (netto)", "<ol><li><strong>Listenpreis</strong> (Menge × Einzelpreis)</li><li>− <strong>Rabatt</strong> (Preisnachlass z. B. wegen großer Menge) = <strong>Zielpreis</strong></li><li>− <strong>Skonto</strong> (Preisnachlass bei rascher Zahlung innerhalb der Skontofrist) = <strong>Barpreis</strong></li><li>+ <strong>Bezugskosten</strong> (z. B. Versand, Verpackung; bei <em>„frei Haus“</em> sind sie € 0,00) = <strong>Bezugspreis</strong></li></ol>"],
-        ["Bestellung", "Verbindliche Willenserklärung des Käufers. Stimmt sie exakt mit einem verbindlichen Angebot überein, ist der Vertrag bereits abgeschlossen."],
-        ["Auftragsbestätigung", "Schriftliche Bestätigung des Verkäufers, dass die Bestellung zu den genannten Bedingungen angenommen wurde – besonders wichtig, wenn vorher ein unverbindliches Angebot vorlag oder die Bestellung vom Angebot abweicht."]
+        ["Angebotsvergleich", "<strong>Quantitativ</strong> (Zahlen → Bezugspreis) und <strong>qualitativ</strong> (Qualität, Lieferzeit, Zuverlässigkeit, Zahlungsziel)."],
+        ["Bezugspreiskalkulation (netto)", "<ol><li><strong>Listenpreis</strong> (Menge × Einzelpreis)</li><li>− <strong>Rabatt</strong> = <strong>Zielpreis</strong></li><li>− <strong>Skonto</strong> = <strong>Barpreis</strong></li><li>+ <strong>Bezugskosten</strong> (bei <em>„frei Haus“</em> € 0,00) = <strong>Bezugspreis</strong></li></ol>"],
+        ["Bestellung", "Verbindliche Willenserklärung. Stimmt sie genau mit einem verbindlichen Angebot überein, gilt der Vertrag sofort."],
+        ["Auftragsbestätigung", "Schriftliche Annahme des Verkäufers – nötig bei unverbindlichem Angebot oder abweichender Bestellung."]
       ],
-      situation: ["Für den Start der Kaffeebar braucht Miriam <strong>40 kg Bio-Espressobohnen</strong>. Sie hat zwei verbindliche Angebote eingeholt: von der <strong>Alpenbohne Rösterei KG</strong> (Angebot A) und von der <strong>Südhang Kaffeehandels GmbH</strong> (Angebot B). Auf den ersten Blick wirkt Angebot A günstiger (€ 24,00/kg statt € 25,00/kg) – stimmt das auch nach allen Abzügen und Versandkosten?"],
+      situation: [
+        "Miriam braucht <strong>40 kg Bio-Espressobohnen</strong> und hat zwei verbindliche Angebote: <strong>Alpenbohne (A)</strong> und <strong>Südhang (B)</strong>.",
+        "Angebot A wirkt mit € 24,00/kg günstiger als B (€ 25,00/kg) – stimmt das auch nach Rabatt, Skonto und Versand?"
+      ],
       merksatz: "Nie nur den Listenpreis vergleichen! Erst der <strong>Bezugspreis</strong> (Listenpreis − Rabatt − Skonto + Versand) gemeinsam mit qualitativen Kriterien (Qualität, Lieferzeit, Zahlungsziel) zeigt das wirklich beste Angebot."
     },
     {
       id: 3,
+      kurztitel: "Lieferung & SEPA",
+      unterzeile: "Belege scannen, Fehler finden & mit Skonto zahlen",
       titel: "Lieferung prüfen – Lieferschein, Rechnung & Zahlung",
-      werkzeug: "Beleg-Scanner & SEPA-Formular",
-      lernziel: "Du kannst Lieferschein und Rechnung klar unterscheiden, Abweichungen bei Menge, Rabatt und Lieferkosten am Beleg erkennen und ein SEPA-Überweisungsformular unter Berücksichtigung von Skonto korrekt ausfüllen.",
+      werkzeug: "Beleg-Scanner & SEPA",
+      fakten: ["22.03.2027", "38 kg statt 40 kg", "3 % Skonto"],
+      lernziel: "Lieferschein und Rechnung abgleichen, Fehler am Beleg erkennen und die SEPA-Überweisung mit Skonto korrekt ausfüllen.",
       begriffe: [
-        ["Lieferschein", "Das <strong>Warenbegleitdokument</strong>. Er zeigt, <em>welche Ware in welcher Menge</em> tatsächlich geliefert wurde. Er enthält in der Regel <strong>keine Preise</strong> und ist keine Zahlungsaufforderung."],
-        ["Rechnung (Faktura)", "Die <strong>Zahlungsaufforderung</strong> des Verkäufers und ein wichtiger Buchungsbeleg. Sie muss exakt mit der tatsächlichen Lieferung (Lieferschein) und den vereinbarten Konditionen (Bestellung/Angebot) übereinstimmen."],
-        ["Umsatzsteuer (USt) in Österreich", "Der Normalsteuersatz beträgt <strong>20 %</strong> (z. B. Geräte, Elektronik, Verpackung), der ermäßigte Steuersatz für die meisten Lebensmittel – auch Kaffeebohnen – beträgt <strong>10 %</strong>."],
-        ["SEPA-Überweisung", "Bargeldlose Zahlung von Konto zu Konto im europäischen Zahlungsraum mit <strong>IBAN</strong>, Empfängername, Betrag und <strong>Zahlungsreferenz</strong> (Rechnungsnummer)."]
+        ["Lieferschein", "<strong>Warenbegleitdokument</strong>: zeigt Art und tatsächliche Menge. Meist ohne Preise, keine Zahlungsaufforderung."],
+        ["Rechnung (Faktura)", "<strong>Zahlungsaufforderung</strong> und Buchungsbeleg – muss zu Lieferschein und Bestellung passen."],
+        ["Umsatzsteuer (Österreich)", "Normalsteuersatz <strong>20 %</strong>, ermäßigter Satz für die meisten Lebensmittel (auch Kaffeebohnen): <strong>10 %</strong>."],
+        ["SEPA-Überweisung", "Überweisung mit <strong>IBAN</strong>, Empfängername, Betrag und <strong>Zahlungsreferenz</strong> (Rechnungsnummer)."]
       ],
-      situation: ["Am Montag, <strong>22.03.2027</strong>, liefert die <strong>Südhang Kaffeehandels GmbH</strong> die bestellten Bio-Espressobohnen. Tobias zählt die Packungen nach und unterschreibt den Lieferschein: Statt 40 kg wurden nur <strong>38 kg</strong> geliefert (2 kg waren nicht lagernd; Miriam vereinbart telefonisch, dass es bei 38 kg bleibt). Am Nachmittag trifft die Rechnung per E-Mail ein. Miriam stutzt: <em>„Der Betrag kommt mir viel zu hoch vor!“</em>"],
+      situation: [
+        "Am <strong>22.03.2027</strong> liefert Südhang statt 40 kg nur <strong>38 kg</strong> (2 kg nicht lagernd, es bleibt bei 38 kg).",
+        "Am Nachmittag kommt die Rechnung per E-Mail – und der Betrag wirkt viel zu hoch. Finde die Fehler!"
+      ],
       merksatz: "Der <strong>Lieferschein</strong> zeigt, was wirklich angekommen ist. Die <strong>Rechnung</strong> fordert das Geld. Vor jeder Überweisung gilt: Lieferschein, Bestellung und Rechnung Zeile für Zeile abgleichen – und bei rascher Zahlung den Skonto nicht vergessen!"
     },
     {
       id: 4,
+      kurztitel: "Verzug & Mahnung",
+      unterzeile: "Fixgeschäft erkennen & Mahnbrief bauen",
       titel: "Wenn es hakt – Lieferverzug & Zahlungsverzug",
-      werkzeug: "Verzugs-Entscheider & Mahnbrief-Baukasten",
-      lernziel: "Du kannst beim Lieferverzug zwischen gewöhnlichem Geschäft und Fixgeschäft unterscheiden, die passenden rechtlichen Schritte wählen und beim Zahlungsverzug ein professionelles kaufmännisches Mahnschreiben (inkl. § 458 UGB im B2B-Bereich) aufbauen.",
+      werkzeug: "Verzugs-Entscheider & Mahnbrief",
+      fakten: ["Fixtermin 10.04.", "€ 480,00 offen", "§ 458 UGB (€ 40)"],
+      lernziel: "Gewöhnliches Geschäft und Fixgeschäft unterscheiden und im B2B-Zahlungsverzug sauber stufenweise mahnen.",
       begriffe: [
-        ["Lieferverzug", "Der Verkäufer liefert nicht rechtzeitig am vereinbarten Termin.<br><strong>Gewöhnliches Geschäft</strong> (z. B. <em>„Lieferung bis ca. 14.04.“</em>): Der Käufer muss eine <strong>angemessene Nachfrist</strong> setzen. Liefert der Verkäufer auch dann nicht, kann der Käufer auf Erfüllung bestehen oder <strong>vom Vertrag zurücktreten</strong> (bei Verschulden zusätzlich Schadenersatz).<br><strong>Fixgeschäft</strong> (Termin ist ausdrücklich als <em>„fix“</em> vereinbart oder ergibt sich eindeutig aus dem Anlass, z. B. Catering für eine Feier an einem bestimmten Tag): Der Vertrag <strong>zerfällt automatisch</strong> ohne Nachfrist. Will der Käufer die Ware doch noch, muss er das sofort mitteilen."],
+        ["Lieferverzug", "<strong>Gewöhnliches Geschäft:</strong> angemessene Nachfrist setzen, danach Rücktritt möglich.<br><strong>Fixgeschäft:</strong> Termin „fix“ – Vertrag <strong>zerfällt sofort</strong> ohne Nachfrist (§ 919 ABGB)."],
         ["Zahlungsverzug", "Der Käufer zahlt eine fällige Rechnung nicht fristgerecht."],
-        ["Kaufmännisches Mahnwesen (übliche Stufen)", "<ol><li><strong>Zahlungserinnerung</strong> (freundlich, kurze Nachfrist – oft wurde die Rechnung nur übersehen)</li><li><strong>1. Mahnung</strong> (sachlich-bestimmt, klare neue Frist)</li><li><strong>2. / letzte Mahnung</strong> (deutlicher Ton, letzte Frist, Ankündigung von Inkasso oder gerichtlicher Klage)</li></ol>"],
-        ["B2B-Betreibungskostenpauschale (§ 458 UGB)", "Bei Zahlungsverzug zwischen Unternehmen darf der Gläubiger zusätzlich zu den Verzugszinsen einen pauschalen Betrag von <strong>€ 40,00</strong> als Entschädigung für Betreibungskosten verlangen (gilt nicht gegenüber Privatkundinnen und Privatkunden!)."]
+        ["Mahnstufen", "<ol><li><strong>Zahlungserinnerung</strong> (freundlich)</li><li><strong>1. Mahnung</strong> (sachlich, klare Frist)</li><li><strong>2. / letzte Mahnung</strong> (letzte Frist, Inkasso/Klage)</li></ol>"],
+        ["§ 458 UGB (B2B)", "Zwischen Unternehmen stehen dem Gläubiger zusätzlich <strong>€ 40,00</strong> Betreibungskostenpauschale zu."]
       ],
-      situation: ["Gleich zwei Hürden im Eröffnungsmonat April 2027:", "<strong>1. Lieferverzug:</strong> Für das große Eröffnungsfrühstück am <strong>Samstag, 10.04.2027 um 09:00 Uhr</strong> hat Miriam bei der <em>Bäckerei Kornfeld GmbH</em> 120 frische Bio-Brioches bestellt – ausdrücklich <strong>„fix am 10.04.2027 bis spätestens 07:30 Uhr“</strong>. Um 08:15 Uhr ist der Lieferwagen noch immer nicht da!", "<strong>2. Zahlungsverzug:</strong> Gleichzeitig wartet Miriam auf Geld eines Firmenkunden: Die <strong>Agentur Stadtpark OG</strong> hat am 02.04.2027 ein Frühstücks-Catering über <strong>€ 480,00 brutto</strong> (Zahlungsziel 14 Tage → fällig am <strong>16.04.2027</strong>) erhalten, aber auch nach einer freundlichen Zahlungserinnerung am 20.04.2027 noch nicht bezahlt."],
+      situation: [
+        "<strong>1. Lieferverzug:</strong> 120 Bio-Brioches waren <em>fix bis 10.04.2027, 07:30 Uhr</em> bestellt – um 08:15 Uhr ist niemand da.",
+        "<strong>2. Zahlungsverzug:</strong> Die <em>Agentur Stadtpark OG</em> schuldet <strong>€ 480,00 brutto</strong> (fällig am 16.04.2027) trotz Erinnerung."
+      ],
       merksatz: "Beim Lieferverzug gilt: <strong>Gewöhnliches Geschäft = Nachfrist setzen</strong>, <strong>Fixgeschäft = Vertrag zerfällt sofort</strong>. Beim Zahlungsverzug mahnt man stufenweise und sachlich – im B2B-Geschäft stehen dir zusätzlich <strong>€ 40,00 Betreibungskostenpauschale (§ 458 UGB)</strong> zu."
     },
     {
       id: 5,
+      kurztitel: "Mängel & Garantie",
+      unterzeile: "B2B-Mängelrüge & B2C-Gewährleistung prüfen",
       titel: "Defekte Ware – Mängelrüge, Gewährleistung & Garantie",
-      werkzeug: "Mängel-Prüfer & Mängelrüge-Baukasten",
-      lernziel: "Du kannst offene und versteckte Mängel unterscheiden, die B2B-Rügepflicht (§ 377 UGB) anwenden, die wichtigsten Regeln der gesetzlichen Gewährleistung (inkl. VGG im B2C-Bereich) sicher einsetzen und sie von einer freiwilligen Garantie abgrenzen.",
+      werkzeug: "Mängel-Prüfer & Mängelrüge",
+      fakten: ["Kaffeemühle B2B", "Stabmixer B2C", "§ 377 UGB · VGG"],
+      lernziel: "Offene und versteckte Mängel unterscheiden, die B2B-Rügepflicht anwenden und Gewährleistung von Garantie abgrenzen.",
       begriffe: [
-        ["Offener vs. versteckter Mangel", "Ein <em>offener Mangel</em> ist bei Übergabe sofort sichtbar (z. B. gesprungener Glasbehälter). Ein <em>versteckter Mangel</em> zeigt sich erst später im Gebrauch (z. B. defektes Motorlager)."],
-        ["B2B-Untersuchungs- und Rügepflicht (§ 377 UGB)", "Kauft ein Unternehmen von einem anderen Unternehmen, muss es die Ware prüfen und Mängel <strong>binnen angemessener Frist schriftlich rügen</strong> (Mängelrüge) – bei offenen Mängeln sofort nach Lieferung, bei versteckten Mängeln sofort nach Entdeckung. Sonst verliert es Gewährleistungs- und Schadenersatzansprüche!"],
-        ["Gesetzliche Gewährleistung (gegenüber dem Verkäufer)", "<em>Frist:</em> <strong>2 Jahre</strong> ab Übergabe bei beweglichen Sachen (3 Jahre bei unbeweglichen Sachen). Der Mangel muss bei Übergabe zumindest angelegt gewesen sein.<br><em>Beweislastumkehr im B2C (VGG):</em> In den ersten <strong>12 Monaten</strong> wird gesetzlich vermutet, dass der Mangel schon bei Übergabe vorhanden war (im allgemeinen ABGB: 6 Monate).<br><em>Behelfe (2 Stufen):</em> <strong>Primär (1. Stufe):</strong> <strong>Verbesserung</strong> (Reparatur) oder <strong>Austausch</strong>. <strong>Sekundär (2. Stufe</strong> – erst wenn 1. Stufe unmöglich, unverhältnismäßig oder verweigert/verzögert): <strong>Preisminderung</strong> oder <strong>Vertragsauflösung (Wandlung)</strong> <em>(Vertragsauflösung nicht bei bloß geringfügigem Mangel)</em>."],
-        ["Garantie", "Eine <strong>freiwillige</strong> Zusatzleistung (meist vom Hersteller), deren Dauer und Bedingungen der Garantiegeber selbst festlegt. Sie schränkt die gesetzliche Gewährleistung niemals ein."]
+        ["Offener vs. versteckter Mangel", "<em>Offen:</em> sofort bei Übergabe sichtbar. <em>Versteckt:</em> zeigt sich erst später im Gebrauch."],
+        ["B2B-Rügepflicht (§ 377 UGB)", "Unternehmen müssen Ware prüfen und Mängel <strong>binnen angemessener Frist schriftlich rügen</strong> – sonst gehen Ansprüche verloren."],
+        ["Gewährleistung (gegen Verkäufer)", "<strong>2 Jahre</strong> (beweglich). Im <strong>B2C (VGG)</strong>: <strong>12 Monate Beweislastumkehr</strong>.<br><em>1. Stufe (primär):</em> Verbesserung oder Austausch. <em>2. Stufe (sekundär):</em> Preisminderung oder Vertragsauflösung."],
+        ["Garantie", "<strong>Freiwilliges</strong> Extra (meist vom Hersteller) – schränkt die gesetzliche Gewährleistung nie ein."]
       ],
-      situation: ["Am <strong>19.04.2027</strong> liefert die <em>Wiener Espressotechnik GmbH</em> eine neue gewerbliche Kaffeemühle (<em>GrindMaster Pro</em>, € 550,00 netto + 20 % USt = <strong>€ 660,00 brutto</strong>). Bei der Übergabe sieht alles einwandfrei aus. Doch nach 3 Tagen im Einsatz (<strong>22.04.2027</strong>) blockiert plötzlich das Mahlwerk – das Motorlager ist defekt.", "Gleichzeitig erzählt Miriam ihrer Freundin von einem zweiten Fall aus ihrem <strong>Privatleben</strong>: Ihr privat gekaufter Stabmixer (€ 79,00) gibt nach 5 Monaten den Geist auf, und der Verkäufer sagt: <em>„Tut mir leid, schicken Sie das direkt an den Hersteller!“</em>"],
+      situation: [
+        "<strong>Fall 1 (B2B):</strong> Neue Kaffeemühle <em>GrindMaster Pro</em> (€ 660,00 brutto, geliefert 19.04.2027) – nach 3 Tagen blockiert das Motorlager.",
+        "<strong>Fall 2 (B2C):</strong> Miriams privater Stabmixer (€ 79,00) streikt nach 5 Monaten – der Verkäufer verweist an den Hersteller."
+      ],
       merksatz: "Im <strong>B2B</strong> gilt § 377 UGB: Mängel sofort schriftlich rügen! Im <strong>B2C (VGG)</strong> gelten <strong>2 Jahre Gewährleistung</strong> gegenüber dem Verkäufer mit <strong>12 Monaten Beweislastumkehr</strong>. Zuerst Verbesserung oder Austausch (primär), danach Preisminderung oder Vertragsauflösung (sekundär) – und <strong>Garantie</strong> ist immer nur ein freiwilliges Extra."
     },
     {
       id: 6,
+      kurztitel: "Online-Shop & FAGG",
+      unterzeile: "Button-Lösung, 14 Tage Frist & Ausnahmen",
       titel: "Online-Einkauf & Konsumentenschutz",
       werkzeug: "Online-Shop-Check",
-      lernziel: "Du kannst das 14-tägige Rücktrittsrecht im Online-Handel (FAGG) samt Fristberechnung und Button-Lösung sicher anwenden, gesetzliche Ausnahmen erkennen und B2C- von B2B-Onlinekäufen klar abgrenzen.",
+      fakten: ["14 Tage FAGG", "Button-Lösung", "B2C vs. B2B"],
+      lernziel: "Rücktrittsrecht im Online-Handel (FAGG), Button-Lösung, Fristberechnung, Ausnahmen und B2C vs. B2B sicher anwenden.",
       begriffe: [
-        ["Fernabsatz (FAGG – Fern- und Auswärtsgeschäfte-Gesetz)", "Verträge, die zwischen einem <strong>Unternehmer</strong> und einer <strong>Verbraucherin / einem Verbraucher (B2C)</strong> ohne gleichzeitige körperliche Anwesenheit geschlossen werden – vor allem im <strong>Online-Shop (E-Commerce)</strong>."],
-        ["Rücktrittsrecht (Widerruf)", "Verbraucherinnen und Verbraucher können binnen <strong>14 Kalendertagen</strong> ab Erhalt der Ware <strong>ohne Angabe von Gründen</strong> vom Online-Kauf zurücktreten (Absendung der Erklärung am letzten Tag genügt)."],
-        ["Button-Lösung (§ 8 Abs. 2 FAGG)", "Der Bestell-Button im Online-Shop muss eindeutig auf die Zahlungspflicht hinweisen (z. B. <em>„zahlungspflichtig bestellen“</em> oder <em>„Jetzt kaufen“</em> – ein bloßes <em>„Weiter“</em> oder <em>„Bestellung abschließen“</em> genügt nicht!)."],
-        ["Wichtige Ausnahmen (§ 18 FAGG)", "Kein 14-tägiges Rücktrittsrecht besteht u. a. bei <strong>Sonderanfertigungen nach Kundenspezifikation</strong> (z. B. individuell bedruckte Artikel), <strong>schnell verderblichen Waren</strong> (z. B. frische Lebensmittel) sowie <strong>versiegelten Hygieneartikeln</strong>, wenn das Siegel entfernt wurde."],
-        ["Wichtig – B2C vs. B2B", "Das FAGG schützt <strong>nur Privatpersonen (B2C)</strong>. Bestellt ein Betrieb geschäftlich (<strong>B2B</strong>), gibt es kein gesetzliches 14-Tage-Rücktrittsrecht!"]
+        ["Fernabsatz (FAGG)", "Online-Verträge zwischen <strong>Unternehmer</strong> und <strong>Privatperson (B2C)</strong>."],
+        ["Rücktrittsrecht", "<strong>14 Kalendertage</strong> ab Erhalt der Ware <strong>ohne Grund</strong> (Absendung am letzten Tag genügt)."],
+        ["Button-Lösung (§ 8 Abs. 2 FAGG)", "Bestell-Button muss klar auf Zahlungspflicht hinweisen (z. B. <em>„zahlungspflichtig bestellen“</em>)."],
+        ["Ausnahmen (§ 18 FAGG)", "Kein Rücktritt bei <strong>Sonderanfertigungen</strong>, <strong>schnell verderblichen Waren</strong> oder entsiegelten <strong>Hygieneartikeln</strong>."],
+        ["B2C vs. B2B", "Das FAGG schützt <strong>nur Privatpersonen (B2C)</strong> – nicht geschäftliche Einkäufe (B2B)."]
       ],
-      situation: ["Miriam tätigt am selben Abend zwei Online-Bestellungen am Laptop:", "<strong>1. Privat (B2C):</strong> Sie bestellt für sich privat bei der <em>AlpenPack Outdoor GmbH</em> einen Freizeit-Rucksack um <strong>€ 89,90 brutto</strong>. Das Paket wird am <strong>Mittwoch, 12.05.2027</strong> geliefert. Leider passt der Rucksack nicht.", "<strong>2. Für das Café (B2B):</strong> Sie bestellt auf Rechnung des <em>Grätzl-Cafés Lindenhof</em> bei der <em>PackWien Handels GmbH</em> <strong>200 Papiertüten mit aufgedrucktem Lindenhof-Logo</strong> (€ 170,00 netto + 20 % USt = <strong>€ 204,00 brutto</strong>). Nach der Lieferung merkt sie, dass sie die Farbe doch lieber anders hätte."],
+      situation: [
+        "<strong>1. Privat (B2C):</strong> Freizeit-Rucksack (€ 89,90 brutto), geliefert am <strong>Mittwoch, 12.05.2027</strong> – passt leider nicht.",
+        "<strong>2. Fürs Café (B2B):</strong> <strong>200 bedruckte Papiertüten</strong> mit Lindenhof-Logo (€ 204,00 brutto) – Farbe gefällt Miriam doch nicht."
+      ],
       merksatz: "Im <strong>B2C-Onlinehandel</strong> schützt dich das <strong>FAGG</strong>: 14 Kalendertage Rücktrittsrecht ohne Grund ab Erhalt und klare Button-Lösung („zahlungspflichtig bestellen“). Im <strong>B2B-Geschäft</strong> und bei <strong>Sonderanfertigungen, verderblichen Waren oder entsiegelten Hygieneartikeln</strong> gilt das Rücktrittsrecht nicht."
     }
   ]
