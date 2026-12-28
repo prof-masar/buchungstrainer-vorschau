@@ -248,7 +248,7 @@
     if (!fortschritt.beamer) szeneKlappen(true);
     const n = stufeVon();
     let h = '<section class="karte uebersicht-karte" aria-labelledby="start-titel">';
-    h += '<div class="uebersicht-kopf"><div><p class="brotkrume">BW · Bereich 2 · Kaufvertrag</p>';
+    h += '<div class="uebersicht-kopf"><div><p class="brotkrume">BW-Praxis · Bereich 2 · Kaufvertrag</p>';
     h += '<h1 id="start-titel">Dein Kaufvertrag-Weg</h1></div>';
     h += '<span class="fortschritt-pill">' + n + ' / 6 erledigt</span></div>';
     h += '<p class="uebersicht-unter">Begleite Miriam &amp; Tobias durch 6 Praxis-Fälle für ihr Grätzl-Café in 1070 Wien.</p>';
@@ -269,7 +269,7 @@
     h += "</ul></section>";
     $("#ansicht").innerHTML = h;
     $$("[data-auftrag]").forEach(b => b.addEventListener("click", () => { beamerPos[Number(b.dataset.auftrag)] = 0; auftragOeffnen(Number(b.dataset.auftrag)); }));
-    document.title = "BW-App · Kaufvertrag – Grätzl-Café Lindenhof (Vorschau)";
+    document.title = "BW-Praxis · Kaufvertrag – Grätzl-Café Lindenhof (Vorschau)";
   }
 
   /* ---------- Auftrag ---------- */
@@ -304,7 +304,7 @@
     werkzeuge[id]($("#werkzeug"), sitzung[id]);
     abschlussZeigen(id);
     beamerAnwenden();
-    document.title = "Auftrag " + id + ": " + a.titel + " · BW-App Kaufvertrag";
+    document.title = "Auftrag " + id + ": " + a.titel + " · BW-Praxis Kaufvertrag";
     if (fokus !== false) fokusSetzen("#auftrag-titel");
   }
   function fokusSetzen(sel) {
