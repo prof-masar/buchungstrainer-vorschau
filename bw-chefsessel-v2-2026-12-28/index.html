@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BW-Praxis · Chefsessel – Dein eigenes Unternehmen</title>
+  <meta name="description" content="Interaktive österreichische BWL-Lernapp für HAK, HLW und FW: Führe dein eigenes Unternehmen durch echte Praxis-Fälle nach ABGB, UGB und FAGG.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Direkt zum Inhalt springen</a>
+
+  <!-- Top Utility Bar (always clean & compact) -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="3"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            <path d="M2 13h20"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-title">BW-Praxis · Chefsessel</span>
+          <span class="brand-sub">Dein eigenes Unternehmen</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls" role="group" aria-label="Ansichts- und Schwierigkeitsoptionen">
+        <div class="segmented" role="group" aria-label="Schwierigkeitsgrad">
+          <button type="button" id="btn-mode-basis" class="seg-btn is-active" aria-pressed="true" title="Basis: Begriffs-Erklärungen direkt geöffnet">Basis</button>
+          <button type="button" id="btn-mode-profi" class="seg-btn" aria-pressed="false" title="Profi: Selbstständig entscheiden + Paragrafen-Vertiefung">Profi</button>
+        </div>
+
+        <button type="button" id="btn-beamer" class="beamer-toggle" aria-pressed="false" title="Beamer-Modus für die gemeinsame Klassen-Abstimmung">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 18v3"></path>
+          </svg>
+          <span>Beamer</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Company KPI Header (visible during Week 1 gameplay) -->
+  <section id="kpi-bar" class="kpi-bar is-hidden" aria-label="Unternehmens-Kennzahlen">
+    <div class="kpi-bar-inner">
+      <div class="kpi-company-row">
+        <div class="kpi-company-id">
+          <img id="kpi-thumb" class="kpi-thumb" src="assets/velobite.webp" alt="" width="34" height="34">
+          <div class="kpi-company-meta">
+            <span id="kpi-firm-name" class="kpi-firm-name">VeloBite</span>
+            <span id="kpi-progress-label" class="kpi-progress-label">Fall 1 von 5 · Montag</span>
+          </div>
+        </div>
+        <button type="button" id="btn-back-start" class="btn-ghost-sm" title="Zur Unternehmenswahl zurückkehren">Branche</button>
+      </div>
+
+      <div class="kpi-metrics" role="status" aria-live="polite">
+        <div class="kpi-pill" data-kpi="cash">
+          <span class="kpi-label">Konto</span>
+          <span id="kpi-cash-val" class="kpi-val">€ 10.000</span>
+          <span id="kpi-cash-delta" class="kpi-delta" aria-hidden="true"></span>
+        </div>
+        <div class="kpi-pill" data-kpi="trust">
+          <span class="kpi-label">Kunden</span>
+          <span id="kpi-trust-val" class="kpi-val">3,5 ★</span>
+          <span id="kpi-trust-delta" class="kpi-delta" aria-hidden="true"></span>
+        </div>
+        <div class="kpi-pill" data-kpi="legal">
+          <span class="kpi-label">Recht</span>
+          <span id="kpi-legal-val" class="kpi-val">100 %</span>
+          <span id="kpi-legal-delta" class="kpi-delta" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-label="Fortschritt in Woche 1">
+        <div id="kpi-progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <!-- SCREEN 1: START / GRÜNDUNG -->
+    <section id="screen-start" class="screen" aria-labelledby="start-heading">
+      <div class="hero-card">
+        <div class="hero-eyebrow">Kapitel 1 · Gründung &amp; Kaufvertrag (ABGB · UGB · FAGG)</div>
+        <h1 id="start-heading" class="hero-title">Setz dich auf den Chefsessel.</h1>
+        <p class="hero-lead">
+          Du startest mit <strong>€ 10.000 Startkapital</strong> in deine erste Unternehmer-Woche.
+          Jeden Tag landet ein echter Fall in deinem Posteingang – deine Entscheidungen verändern sofort
+          <strong>Kontostand</strong>, <strong>Kunden-Vertrauen</strong> und <strong>Rechtssicherheit</strong>.
+        </p>
+
+        <div class="start-stats" aria-label="Startbedingungen">
+          <div class="start-stat">
+            <span class="start-stat-val">€ 10.000</span>
+            <span class="start-stat-lbl">Startkapital</span>
+          </div>
+          <div class="start-stat">
+            <span class="start-stat-val">3,5 ★</span>
+            <span class="start-stat-lbl">Kunden-Vertrauen</span>
+          </div>
+          <div class="start-stat">
+            <span class="start-stat-val">100 %</span>
+            <span class="start-stat-lbl">Rechtssicherheit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 class="section-title">1. Wähle dein Unternehmen</h2>
+        <p class="section-sub">Alle Fälle, Waren und Lieferanten passen sich an deine Branche an.</p>
+      </div>
+
+      <div id="branch-grid" class="branch-grid" role="radiogroup" aria-label="Branche auswählen">
+        <!-- Rendered by app.js -->
+      </div>
+
+      <div class="launch-panel">
+        <div class="firm-input-group">
+          <label for="input-firm-name" class="field-label">2. Dein Firmenname (optional anpassbar)</label>
+          <input id="input-firm-name" class="text-input" type="text" maxlength="32" value="VeloBite" autocomplete="off" placeholder="z. B. VeloBite Wien">
+        </div>
+        <button type="button" id="btn-start-week" class="btn-primary btn-lg">
+          <span>Woche 1 am Chefsessel starten</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="info-strip" aria-label="Hinweise für Lehrkräfte und Schülerinnen und Schüler">
+        <div class="info-chip">
+          <strong>Basis &amp; Profi:</strong> Oben jederzeit umschaltbar – im Basis-Modus sind Erklärungen direkt offen.
+        </div>
+        <div class="info-chip">
+          <strong>Beamer-Modus:</strong> Größere Schrift &amp; Klassen-Abstimmung ohne vorzeitige Lösung.
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CHEFSESSEL / CASE PLAY -->
+    <section id="screen-play" class="screen is-hidden" aria-live="polite">
+      <div id="beamer-banner" class="beamer-banner is-hidden" role="note">
+        <span class="beamer-dot" aria-hidden="true"></span>
+        <span><strong>Beamer-Modus aktiv:</strong> Zuerst gemeinsam in der Klasse abstimmen, dann mit <em>„Entscheidung auflösen“</em> prüfen.</span>
+      </div>
+
+      <article id="case-card" class="case-card">
+        <!-- Rendered dynamically by app.js -->
+      </article>
+    </section>
+
+    <!-- SCREEN 3: WOCHENBERICHT -->
+    <section id="screen-summary" class="screen is-hidden" aria-labelledby="summary-heading">
+      <!-- Rendered dynamically by app.js -->
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p>
+        <strong>BW-Praxis · Chefsessel</strong> (Prototyp Kapitel 1) · Österreichischer Lehrplan HAK / HLW / FW ·
+        100 % lokal im Browser, keine Tracker, werbefrei, tastatur- &amp; screenreader-optimiert (BAFG).
+      </p>
+      <p class="footer-meta">
+        <span>Datenschutz: Alle Spielstände bleiben ausschließlich lokal auf deinem Gerät.</span> ·
+        <span>Entwickelt für profmasar.at &amp; OeAD-Marktplatz LernApps</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
