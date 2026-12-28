@@ -51,7 +51,7 @@ button,input,select{font:inherit;color:inherit}
 .knopf-primaer:hover{background:#324a2f}
 .knopf-messing{background:var(--messing);border-color:#8d6c2c;color:#2a1d08}
 .knopf-messing:hover{background:#c39c4d}
-.knopf-klein{min-height:40px;padding:6px 12px;font-size:.92rem}
+.knopf-klein{min-height:44px;padding:6px 12px;font-size:.92rem}
 .knopf-gefahr{border-color:var(--beere);color:var(--beere)}
 .knopf-gefahr:hover{background:var(--beere-hell)}
 .knopf[aria-pressed="true"]{background:var(--messing-hell);color:var(--kaffee);border-color:var(--messing)}
@@ -294,3 +294,212 @@ select.eingabe{appearance:auto}
 }
 
 [hidden]{display:none!important}
+
+/* Nachbesserung 28.12.2026 */
+.szene-titel{font-size:1.3rem;line-height:1.25;color:var(--kaffee);font-weight:700;margin:0 0 .4em}
+.knopf-klein{min-height:44px}
+.sepa-uebernehmen button,.chip{min-height:44px}
+.a2-s3-ergebnis{font-weight:600}
+
+/* Beamer-Modus: Café kompakt, Schritt für Schritt */
+body.beamer .szene-klapp{display:inline-flex;border-color:var(--kaffee2);color:var(--kaffee);background:var(--papier)}
+body.beamer .beamer-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:6px 10px;border:2px solid var(--linie);border-radius:12px;background:var(--creme)}
+body.beamer .beamer-nav .bn-stand{font-weight:750;color:var(--kaffee);min-width:12em;text-align:center}
+body.beamer .beamer-nav .bn-punkte{display:flex;gap:6px;margin-left:auto}
+body.beamer .beamer-nav .bn-punkte button{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--linie);background:var(--papier);font-weight:700;color:var(--kaffee);cursor:pointer}
+body.beamer .beamer-nav .bn-punkte button[aria-current="step"]{border-color:var(--kaffee);background:var(--messing-hell)}
+body.beamer .beamer-nav .bn-punkte button.geloest{background:var(--salbei-hell);border-color:var(--salbei)}
+body.beamer .beamer-versteckt{display:none!important}
+@media (min-width:1000px){
+  body.beamer main{grid-template-columns:minmax(0,1fr);max-width:1800px;padding:10px 16px}
+  body.beamer.cafe-offen main{grid-template-columns:380px minmax(0,1fr)}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer{--schrift:20px}
+  body.beamer .kopf-innen{padding:6px 16px}
+  body.beamer .vorschau-band{display:none}
+  body.beamer .fuss{display:none}
+  body.beamer .karte{padding:12px 18px}
+  body.beamer .karte h1{font-size:1.45rem;margin-bottom:.25em}
+  body.beamer .lernziel{padding:6px 12px;margin-bottom:.4em}
+  body.beamer .lernziel, body.beamer .situation, body.beamer details.begriffe{margin-top:6px;margin-bottom:6px}
+  body.beamer .situation{padding:8px 12px}
+  body.beamer details.begriffe > summary{padding:8px 14px}
+  body.beamer .schritt{margin-top:8px;padding-top:8px}
+  body.beamer .schritt h3{margin:2px 0 4px}
+  body.beamer .option{min-height:44px;padding:7px 12px}
+  body.beamer .optionen{gap:6px;margin:6px 0}
+  body.beamer .dokument{padding:10px 14px}
+  body.beamer .dokument p{margin:0 0 .3em}
+  body.beamer .beamer-leiste{display:none}
+  body.beamer .auftragsliste{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+  body.beamer .auftrag-karte{padding:10px 12px}
+  body.beamer p{margin-bottom:.45em}
+  body.beamer .szene-bereich{padding:10px 14px}
+}
+
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer main{padding:6px 16px;gap:8px}
+  body.beamer .szene-bereich{padding:4px 14px}
+  body.beamer .szene-kopf{align-items:center}
+  body.beamer .szene-kopf > div{display:flex;gap:14px;align-items:baseline}
+  body.beamer .szene-titel{margin:0;font-size:1.1rem}
+  body.beamer .szene-klapp{min-height:44px}
+  body.beamer .beamer-nav{margin-bottom:6px;padding:4px 10px}
+  body.beamer .auftrag-kopf{margin-bottom:2px}
+  body.beamer .karte h1{margin-bottom:.15em}
+  body.beamer #werkzeug > h2{font-size:1.05rem;margin-bottom:.2em}
+  body.beamer .schritt{margin-top:6px;padding-top:6px}
+  body.beamer .feedback{margin-top:6px;padding:6px 12px}
+  body.beamer .dokument{padding:8px 12px}
+  body.beamer .dokument ul{margin:.1em 0 .3em}
+
+  /* Einstieg: Begriffs-Check und Ausgangssituation nebeneinander */
+  body.beamer article.beamer-einstieg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:16px;align-items:start}
+  body.beamer article.beamer-einstieg > *{grid-column:1 / -1}
+  body.beamer article.beamer-einstieg > details.begriffe{grid-column:1;margin:6px 0}
+  body.beamer article.beamer-einstieg > .situation{grid-column:2;margin:6px 0}
+
+  /* Auftrag 1, Schritt 1: die drei Zuordnungen nebeneinander */
+  body.beamer #a1-s1{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
+  body.beamer #a1-s1 > :not(.zuordnung){grid-column:1 / -1}
+  body.beamer #a1s1 .option{padding:6px 10px}
+
+  /* Auftrag 2, Schritt 1: Angebote links, Rechner rechts */
+  body.beamer #werkzeug[data-bschritt="a2-s1"]{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);column-gap:16px;align-items:start}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] > h2{grid-column:1 / -1}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] > .angebote{grid-template-columns:minmax(0,1fr)}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .schritt{margin-top:0;border-top:none;padding-top:0}
+
+  /* Auftrag 3, Schritt 3: Belege links, SEPA rechts */
+  body.beamer #werkzeug[data-bschritt="a3-s3"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start}
+  body.beamer #werkzeug[data-bschritt="a3-s3"] > h2{grid-column:1 / -1}
+  body.beamer #werkzeug[data-bschritt="a3-s3"] .belege{grid-template-columns:minmax(0,1fr)}
+  body.beamer #werkzeug[data-bschritt="a3-s3"] .schritt{margin-top:0;border-top:none;padding-top:0}
+  body.beamer #a3-s3 .sepa-feld{margin-bottom:6px}
+  body.beamer #a3-s3 .feld-label{margin:4px 0 2px}
+
+  /* Auftrag 4, Schritt 4: Bausteine links, Briefvorschau rechts */
+  body.beamer #a4-s4{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:16px;align-items:start}
+  body.beamer #a4-s4 > *{grid-column:1 / -1}
+  body.beamer #a4-s4 > .bausteine{grid-column:1}
+  body.beamer #a4-s4 > .brief-vorschau{grid-column:2;margin-top:8px}
+  body.beamer #a4-s4 .baustein{padding:6px 12px;min-height:44px}
+  body.beamer #a4-s4 .bausteine{gap:6px}
+
+  /* Auftrag 6: Fälle kompakter */
+  body.beamer #a6-s1 .option, body.beamer #a6-s2 .option, body.beamer #a6-s3 .option{padding:5px 12px}
+}
+
+@media (min-width:1500px) and (min-height:800px){
+  /* A3 Schritt 3: nur die Rechnung (mit IBAN) neben dem SEPA-Formular */
+  body.beamer #werkzeug[data-bschritt="a3-s3"] .belege > .dokument:first-child{display:none}
+  /* A4 Schritt 4: Dokumente weglassen, der offene Posten steht in der Briefvorschau */
+  body.beamer #werkzeug[data-bschritt="a4-s4"] > .angebote{display:none}
+  body.beamer #a4-s4 > .weiter-reihe{grid-column:1}
+  /* A6: Shop nur bei Schritt 1 (Button-Lösung) */
+  body.beamer #werkzeug:not([data-bschritt="a6-s1"]) > .shop{display:none}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer{line-height:1.4}
+  body.beamer .kopf-innen{padding:4px 16px}
+  body.beamer .karte{padding:10px 18px}
+  body.beamer main{padding:4px 16px;gap:6px}
+  body.beamer .szene-bereich{margin:0}
+  body.beamer details.begriffe dd{margin-bottom:0}
+  body.beamer table.rechner th, body.beamer table.rechner td{padding:3px 8px}
+  body.beamer table.rechner .eingabe{min-height:44px}
+  body.beamer .zone{padding:4px 8px}
+  body.beamer #a4-s4 .baustein{padding:4px 12px}
+  body.beamer .lernziel{padding:4px 12px}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a3-s1"] .belege{align-items:start}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] .zone{min-height:44px;padding:2px 8px}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] table.positionen td{padding:2px}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] .dokument{padding:6px 12px}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] .dokument li{margin:0}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer .schritt-status{display:none}
+  body.beamer #a2-s1.geloest .chips, body.beamer #a2-s1.geloest #chips-label{display:none}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] .feedback ul{columns:3;margin:.2em 0;padding-left:1.1em}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] .feedback li{break-inside:avoid}
+  body.beamer #a4-s4 > .feedback{grid-column:2}
+  body.beamer #a3-s3 .feedback{margin-top:4px}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #a4-s4 > .schritt-titel{grid-row:1}
+  body.beamer #a4-s4 > p{grid-row:2}
+  body.beamer #a4-s4 > .bausteine{grid-row:3}
+  body.beamer #a4-s4 > .weiter-reihe{grid-row:4}
+  body.beamer #a4-s4 > .brief-vorschau{grid-row:3}
+  body.beamer #a4-s4 > .feedback{grid-row:4;align-self:start}
+  /* A3 Schritt 1: Belege links, Aufgabe und Rückmeldung rechts */
+  body.beamer #werkzeug[data-bschritt="a3-s1"]{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:16px;align-items:start}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] > h2{grid-column:1 / -1}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] > .belege{grid-column:1}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] > #a3-s1{grid-column:2;margin-top:0;border-top:none;padding-top:0}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] .feedback ul{columns:1}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a3-s1"]{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+  body.beamer #werkzeug[data-bschritt="a3-s1"] .zone{min-height:44px}
+}
+@media (min-width:1500px) and (min-height:800px){
+  /* A1 Schritt 1: Dokument links, die drei Zuordnungen rechts untereinander */
+  body.beamer #werkzeug[data-bschritt="a1-s1"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:16px;align-items:start}
+  body.beamer #werkzeug[data-bschritt="a1-s1"] > h2{grid-column:1 / -1}
+  body.beamer #werkzeug[data-bschritt="a1-s1"] > .dok-tabs{grid-column:1;grid-row:2}
+  body.beamer #werkzeug[data-bschritt="a1-s1"] > #dok-panel{grid-column:1;grid-row:3}
+  body.beamer #werkzeug[data-bschritt="a1-s1"] > #dok-hinweis{grid-column:1;grid-row:4}
+  body.beamer #werkzeug[data-bschritt="a1-s1"] > #a1-s1{grid-column:2;grid-row:2 / span 3;margin-top:0;border-top:none;padding-top:0}
+  body.beamer #a1-s1{grid-template-columns:minmax(0,1fr)}
+  body.beamer #a1-s1 .zuordnung h4{margin:4px 0}
+  body.beamer #a1-s1 .optionen{grid-template-columns:repeat(3,minmax(0,1fr));display:grid}
+  body.beamer #a1-s1 .option{padding:4px 8px}
+}
+body.beamer .szene-bereich{padding:2px 14px}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a3-s3"] .sepa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+  body.beamer #werkzeug[data-bschritt="a3-s3"] .sepa > h4, body.beamer #werkzeug[data-bschritt="a3-s3"] .sepa > p, body.beamer #werkzeug[data-bschritt="a3-s3"] .sepa > .weiter-reihe{grid-column:1 / -1}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a1-s2"] .zeile-klick{padding:3px 8px;margin:2px 0}
+  body.beamer #werkzeug[data-bschritt="a1-s2"] .dokument p{margin:0 0 .2em}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a1-s2"] .dok-tabs{margin:4px 0}
+  body.beamer #werkzeug[data-bschritt="a1-s2"] .dokument{padding:6px 12px}
+  body.beamer #werkzeug[data-bschritt="a1-s2"] .schritt{margin-top:4px;padding-top:4px}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .angebot li{margin:0}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .chips{margin:3px 0}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .chip{min-height:44px;padding:4px 12px}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .tabelle-wrap{margin:4px 0}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .weiter-reihe{margin-top:4px}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a2-s1"] table.rechner th, body.beamer #werkzeug[data-bschritt="a2-s1"] table.rechner td{padding:1px 8px}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .eingabe{min-height:44px;padding:4px 10px}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] #a2-s1 > p{margin-bottom:.25em}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .angebot{padding:4px 12px}
+  body.beamer #werkzeug[data-bschritt="a2-s1"] .feedback{margin-top:4px;padding:4px 12px}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="abschluss"] > .belege, body.beamer #werkzeug[data-bschritt="abschluss"] > .angebote, body.beamer #werkzeug[data-bschritt="abschluss"] > .shop{display:none}
+  body.beamer #abschluss .abschluss{margin-top:8px}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #werkzeug[data-bschritt="a1-s3"] > .dok-tabs, body.beamer #werkzeug[data-bschritt="a1-s3"] > .dokument, body.beamer #werkzeug[data-bschritt="a1-s3"] > #dok-hinweis,
+  body.beamer #werkzeug[data-bschritt="a1-s4"] > .dok-tabs, body.beamer #werkzeug[data-bschritt="a1-s4"] > .dokument, body.beamer #werkzeug[data-bschritt="a1-s4"] > #dok-hinweis{display:none}
+}
+@media (min-width:1500px) and (min-height:800px){
+  body.beamer #a1-s1 .feedback{margin-top:3px;padding:3px 10px}
+  body.beamer #a1-s1 .feedback p{margin:.1em 0}
+  body.beamer #a1-s1 .feedback-aktionen{margin-top:3px}
+  body.beamer #a1-s1 .zuordnung h4{margin:2px 0}
+}

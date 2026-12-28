@@ -93,7 +93,7 @@
       b.classList.toggle("erreicht", s <= echt);
       b.setAttribute("aria-pressed", String(s === gezeigt));
     });
-    $("#btn-zurueck-fortschritt").hidden = vorschauStufe === null;
+    $("#btn-zurueck-fortschritt").hidden = vorschauStufe === null || vorschauStufe === echt;
   }
   function stufenLeisteBauen() {
     const ol = $("#stufen-leiste");
@@ -113,6 +113,103 @@
       li.appendChild(b);
       ol.appendChild(li);
     }
+  }
+
+
+  /* ---------- Beamer-Modus: Schritt für Schritt ---------- */
+  let beamerPos = {}; // je Auftrag die aktuelle Beamer-Seite
+  function beamerNavHtml() {
+    return '<nav class="beamer-nav" aria-label="Schritte im Beamer-Modus">' +
+      '<button type="button" class="knopf" data-bn="zurueck">← Zurück</button>' +
+      '<span class="bn-stand" aria-live="polite"></span>' +
+      '<button type="button" class="knopf knopf-primaer" data-bn="weiter">Weiter →</button>' +
+      '<span class="bn-punkte"></span></nav>';
+  }
+  function beamerSeiten(art) {
+    // Seite 0 = Einstieg (Lernziel, Begriffs-Check, Ausgangssituation), dann je Schritt eine Seite, zuletzt der Abschluss
+    const seiten = [{ name: "Einstieg", el: null }];
+    $$("#werkzeug .schritt", art).forEach((sec, i) => seiten.push({ name: "Schritt " + (i + 1), el: sec }));
+    const ab = $("#abschluss", art);
+    if (ab && ab.children.length) seiten.push({ name: "Geschafft", el: ab });
+    return seiten;
+  }
+  function beamerAnwenden() {
+    const art = $("article.karte");
+    if (!art) return;
+    let nav = $(".beamer-nav", art);
+    if (!fortschritt.beamer || !aktuell) {
+      if (nav) nav.remove();
+      $$(".beamer-versteckt", art).forEach(e => e.classList.remove("beamer-versteckt"));
+      return;
+    }
+    if (!nav) {
+      art.insertAdjacentHTML("afterbegin", beamerNavHtml());
+      nav = $(".beamer-nav", art);
+      $("[data-bn=zurueck]", nav).addEventListener("click", () => beamerGehen(-1));
+      $("[data-bn=weiter]", nav).addEventListener("click", () => beamerGehen(1));
+    }
+    const seiten = beamerSeiten(art);
+    let pos = beamerPos[aktuell] || 0;
+    if (pos >= seiten.length) pos = seiten.length - 1;
+    beamerPos[aktuell] = pos;
+
+    const werkzeug = $("#werkzeug", art);
+    const einstiegsTeile = [".lernziel", "details.begriffe", ".situation"].map(q => $(q, art)).filter(Boolean);
+    const werkzeugKopf = Array.from(werkzeug.children).filter(c => !c.classList.contains("schritt"));
+    const schritte = $$("#werkzeug .schritt", art);
+    const ab = $("#abschluss", art);
+
+    const zeige = (el, an) => { if (el) el.classList.toggle("beamer-versteckt", !an); };
+    const istEinstieg = pos === 0;
+    const aktuellEl = seiten[pos].el;
+    einstiegsTeile.forEach(e => zeige(e, istEinstieg));
+    zeige(werkzeug, !istEinstieg);
+    werkzeugKopf.forEach(e => zeige(e, !istEinstieg && aktuellEl !== ab));
+    schritte.forEach(sec => zeige(sec, sec === aktuellEl));
+    if (ab) zeige(ab, aktuellEl === ab);
+    art.classList.toggle("beamer-einstieg", istEinstieg);
+    const sid = aktuellEl && aktuellEl.id ? aktuellEl.id : (aktuellEl === ab ? "abschluss" : "");
+    werkzeug.dataset.bschritt = sid;
+    // A3: Lieferschein und Rechnung nur dort zeigen, wo sie gebraucht werden (Schritt 1 und 3)
+    const belege = $(".belege", werkzeug);
+    if (belege && aktuell === 3) belege.classList.toggle("beamer-versteckt", sid === "a3-s2");
+    // Auf einer Schritt-Seite den oberen Trennstrich des ersten sichtbaren Schritts sparen
+
+    $(".bn-stand", nav).textContent = seiten[pos].name + " · Seite " + (pos + 1) + " von " + seiten.length;
+    const bz = $("[data-bn=zurueck]", nav), bw = $("[data-bn=weiter]", nav);
+    bz.disabled = pos === 0 && aktuell === 1;
+    bw.disabled = pos === seiten.length - 1 && !D.auftraege.find(x => x.id > aktuell);
+    const pk = $(".bn-punkte", nav);
+    pk.innerHTML = "";
+    seiten.forEach((st, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = i === 0 ? "E" : (st.el === ab ? "★" : String(i));
+      b.setAttribute("aria-label", st.name + " anzeigen");
+      if (i === pos) b.setAttribute("aria-current", "step");
+      if (st.el && st.el.classList.contains("geloest")) { b.classList.add("geloest"); }
+      b.addEventListener("click", () => { beamerPos[aktuell] = i; beamerAnwenden(); });
+      pk.appendChild(b);
+    });
+  }
+  function beamerGehen(richtung) {
+    const art = $("article.karte");
+    if (!art) return;
+    const seiten = beamerSeiten(art);
+    let pos = (beamerPos[aktuell] || 0) + richtung;
+    if (pos < 0) {
+      if (aktuell > 1) { const v = aktuell - 1; auftragOeffnen(v, false); beamerPos[v] = beamerSeiten($("article.karte")).length - 1; beamerAnwenden(); window.scrollTo(0, 0); }
+      return;
+    }
+    if (pos >= seiten.length) {
+      if (aktuell < 6) { const n = aktuell + 1; beamerPos[n] = 0; auftragOeffnen(n, false); }
+      return;
+    }
+    beamerPos[aktuell] = pos;
+    beamerAnwenden();
+    window.scrollTo(0, 0);
+    const st = $(".bn-stand");
+    if (st) ansage(st.textContent);
   }
 
   /* ---------- Übersicht ---------- */
@@ -166,6 +263,7 @@
     $("[data-zur-uebersicht]").addEventListener("click", () => { uebersicht(); fokusSetzen("#start-titel"); });
     werkzeuge[id]($("#werkzeug"), sitzung[id]);
     abschlussZeigen(id);
+    beamerAnwenden();
     document.title = "Auftrag " + id + ": " + a.titel + " · BW-App Kaufvertrag";
     if (fokus !== false) fokusSetzen("#auftrag-titel");
   }
@@ -206,6 +304,11 @@
     vorschauStufe = null;
     szeneZeichnen();
     abschlussZeigen(id);
+    if (fortschritt.beamer && aktuell === id) {
+      const art = $("article.karte");
+      if (art) beamerPos[id] = beamerSeiten(art).length - 1;
+      beamerAnwenden();
+    }
     const stufe = stufeVon();
     ansage("Auftrag " + id + " geschafft. Das Café steht jetzt auf Stufe " + stufe + ". " + SZ.STUFEN[stufe].text);
     const t = $("#abschluss h3");
@@ -242,8 +345,10 @@
       b.remove();
     });
     f.className = "feedback info";
-    f.innerHTML = "";
-    f.appendChild(b);
+    const reihe = document.createElement("div");
+    reihe.className = "feedback-aktionen";
+    reihe.appendChild(b);
+    f.appendChild(reihe);
   }
 
   /* Auswahlfrage mit Einzelwahl. cfg: {optionen:[{k,text}], loesung, fb:{k:text}, fbRichtig, nachRichtig} */
@@ -291,6 +396,7 @@
         feedback(sec, "info", "<p>Gewählt: " + k + ". Besprecht gemeinsam, warum.</p>");
         if (!$(".beamer-aufloesen", sec)) {
           beamerKnopf(sec, "", () => {
+            const k = (zustand[key] && zustand[key].wahl) || "";
             if (k === cfg.loesung) loesen(k);
             else { markiere(cfg.loesung, true); feedback(sec, "info", "<p><strong>Lösung: " + cfg.loesung + ".</strong> " + cfg.fbRichtig + "</p>"); zustand[key] = { geloest: true }; schrittGeloest(sec); buttons.forEach(x => x.setAttribute("aria-disabled", "true")); if (cfg.nachRichtig) cfg.nachRichtig(); pruefeFertig(); }
           });
@@ -562,7 +668,7 @@
     tab += "</div>";
     h += schrittHtml(1, "Bezugspreisrechner", tab, "a2-s1");
     h += schrittHtml(2, "Qualitativer Vergleich", "<p>Miriam möchte nicht nur auf den Euro schauen. Welcher <strong>qualitative Vorteil</strong> spricht in diesem Fall <em>trotzdem</em> für Angebot A (Alpenbohne)?</p>", "a2-s2");
-    h += schrittHtml(3, "Entscheidung &amp; Vertragsabschluss", "<p>Miriam entscheidet sich für <strong>Angebot B (Südhang Kaffeehandels GmbH)</strong> – es ist rechnerisch um € 29,36 günstiger, liefert in 2 Werktagen und hat Bio + Fairtrade. Sie schickt am 15.03.2027 per E-Mail die Bestellung für 40 kg genau zu den angebotenen Bedingungen. Wann kommt der Kaufvertrag rechtlich zustande?</p>", "a2-s3");
+    h += schrittHtml(3, "Entscheidung &amp; Vertragsabschluss", "<p>Miriam entscheidet sich nach ihrem Vergleich für <strong>eines der beiden Angebote</strong>. <span class=\"a2-s3-ergebnis\" id=\"a2-s3-ergebnis\" hidden>Das ist <strong>Angebot B (Südhang Kaffeehandels GmbH)</strong> – es ist rechnerisch um € 29,36 günstiger, liefert in 2 Werktagen und hat Bio + Fairtrade.</span> Sie schickt am 15.03.2027 per E-Mail die Bestellung für 40 kg genau zu den angebotenen Bedingungen<span class=\"a2-s3-zusatz\"> des gewählten Angebots</span>. Wann kommt der Kaufvertrag rechtlich zustande?</p>", "a2-s3");
     w.innerHTML = h;
 
     const s1 = $("#a2-s1", w);
@@ -659,6 +765,12 @@
     }, z, "s3", pruefen);
 
     function pruefen() {
+      // Ergebnis des Angebotsvergleichs erst zeigen, wenn der Bezugspreisrechner gelöst ist
+      const erg = $("#a2-s3-ergebnis", w);
+      const geloest = !!(z.s1 && z.s1.geloest);
+      if (erg) erg.hidden = !geloest;
+      const zus = $(".a2-s3-zusatz", w);
+      if (zus) zus.hidden = geloest;
       if (z.s1 && z.s1.geloest && z.s2 && z.s2.geloest && z.s3 && z.s3.geloest) auftragAbschliessen(2);
     }
     pruefen();
@@ -704,7 +816,7 @@
       '<tr><td><strong>Rechnungsbetrag</strong></td><td class="zahl"><strong>?</strong></td></tr></tbody></table>' +
       '<p class="klein"><em>Zahlungsbedingungen: 3 % Skonto bei Zahlung bis 29.03.2027, sonst bis 05.04.2027 ohne Abzug.</em></p></div>' +
       "<p>Südhang schickt sofort die berichtigte Rechnung <code>RE-2027-0889-K</code> für 38 kg. Welcher <strong>Bruttobetrag</strong> (inkl. 10 % USt) stimmt jetzt?</p>" +
-      '<details class="begriffe"><summary>Tipp: Rechenweg anzeigen</summary><div class="begriffe-inhalt"><p>38 kg × € 25,00 = € 950,00 − 8 % Rabatt (€ 76,00) = <strong>€ 874,00 netto</strong> + 10 % USt (€ 87,40) = <strong>€ 961,40 brutto</strong>.</p></div></details>', "a3-s2");
+      '<details class="begriffe"><summary>Tipp: Rechenweg anzeigen</summary><div class="begriffe-inhalt"><p>38 kg × € 25,00 = € 950,00 − 8 % Rabatt (€ 76,00) = <strong>€ 874,00 netto</strong> + 10 % USt (€ 87,40) = <strong>? brutto</strong>. Rechne den letzten Schritt selbst zu Ende.</p></div></details>', "a3-s2");
     h += schrittHtml(3, "SEPA-Überweisungsformular ausfüllen", '<p>Miriam überweist am Freitag, <strong>26.03.2027</strong> – also <strong>innerhalb der 7-tägigen Skontofrist</strong> (bis 29.03.2027). Fülle die 4 Felder des SEPA-Formulars aus.</p>' +
       '<div class="sepa"><h4>SEPA-ZAHLUNGSANWEISUNG</h4>' +
       '<div class="sepa-feld"><label class="feld-label" for="sepa-empf">Empfänger</label><input class="eingabe" id="sepa-empf" autocomplete="off" list="liste-empf"><datalist id="liste-empf"><option value="Südhang Kaffeehandels GmbH"><option value="Grätzl-Café &amp; Greißlerei Lindenhof"></datalist></div>' +
@@ -1272,6 +1384,14 @@
   }
   function dialogOeffnen(d) { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); }
 
+  function szeneKlappen(offen) {
+    const klapp = $("#btn-szene-klapp");
+    klapp.setAttribute("aria-expanded", String(offen));
+    $("#szene-inhalt").hidden = !offen;
+    klapp.textContent = offen ? "Café ausblenden" : "Café anzeigen";
+    document.body.classList.toggle("cafe-offen", offen);
+  }
+
   function beamerSetzen(an) {
     fortschritt.beamer = an;
     speichern();
@@ -1279,6 +1399,7 @@
     const b = $("#btn-beamer");
     b.setAttribute("aria-pressed", String(an));
     b.textContent = an ? "Übungsmodus" : "Beamer-Modus";
+    szeneKlappen(!an);
   }
 
   function init() {
@@ -1325,10 +1446,15 @@
 
     const klapp = $("#btn-szene-klapp");
     klapp.addEventListener("click", () => {
-      const offen = klapp.getAttribute("aria-expanded") === "true";
-      klapp.setAttribute("aria-expanded", String(!offen));
-      $("#szene-inhalt").hidden = offen;
-      klapp.textContent = offen ? "Café anzeigen" : "Café ausblenden";
+      szeneKlappen(klapp.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", e => {
+      if (!fortschritt.beamer || !aktuell || e.altKey || e.ctrlKey || e.metaKey) return;
+      if ($("dialog[open]")) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA")) return;
+      if (e.key === "PageDown") { e.preventDefault(); beamerGehen(1); }
+      if (e.key === "PageUp") { e.preventDefault(); beamerGehen(-1); }
     });
   }
 
