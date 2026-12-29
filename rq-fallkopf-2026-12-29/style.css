@@ -868,3 +868,28 @@ html.bf-ruhig .fallkopf-fuellung { transition: none !important; animation: none 
   .fallkopf-fortschritt { border: 1px solid CanvasText; }
   .fallkopf-fuellung { background: Highlight; forced-color-adjust: none; }
 }
+
+/* Barrierefreiheit auch im Kopf der Fallansicht */
+.app .playhead.fallkopf .headright { margin-left: auto; }
+.app .playhead.fallkopf > .bf-knopf {
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0;
+  margin: 0;
+  border-radius: 10px;
+}
+.app .playhead.fallkopf > .bf-knopf .bf-knopf-txt { display: none; }
+.app .playhead.fallkopf > .rq-vollbild { flex: 0 0 auto; }
+@media (max-width: 520px) {
+  .app .playhead.fallkopf { gap: 3px; }
+  .app .playhead.fallkopf .headright { gap: 3px; }
+  .app .playhead.fallkopf > .btn { padding-right: 2px; font-size: .95rem; }
+  .app .playhead.fallkopf .xpcount { padding: 2px 5px; font-size: .78rem; }
+  .app .playhead.fallkopf .tag { padding: 2px 5px; font-size: .75rem; }
+}
