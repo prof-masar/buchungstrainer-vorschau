@@ -694,3 +694,123 @@ html.bf-kontrast .bl .ruecksende, html.bf-kontrast .bl.ka .kfuss {
   #sk-ov, #sk-ov .sk-dlg { animation: none !important; }
 }
 html.bf-ruhig #sk-ov, html.bf-ruhig #sk-ov .sk-dlg { animation: none !important; }
+
+/* ===== Runde 2: Spielwelt-Stil in Übung, Ergebnis, Theorie-Duell und Kontenplan (nur Schüleransicht) ===== */
+body[data-sw-biom="1"]{--bk-akzent:#235c2b;--bk-dunkel:#173f1e;--bk-hell:#e4efd5;--bk-holz:#79502a;--bk-holzhell:#c69a58;--sw-grund:#f3f1df;--sw-bild:url("biome/biom-1-markt-bg-480.webp")}
+body[data-sw-biom="2"]{--bk-akzent:#0a527d;--bk-dunkel:#073754;--bk-hell:#dceef5;--bk-holz:#28617a;--bk-holzhell:#c6ad7b;--sw-grund:#e6f0f6;--sw-bild:url("biome/biom-2-hafen-bg-480.webp")}
+body[data-sw-biom="3"]{--bk-akzent:#075c60;--bk-dunkel:#054044;--bk-hell:#dcefed;--bk-holz:#476d69;--bk-holzhell:#e4d4a9;--sw-grund:#e9f1ec;--sw-bild:url("biome/biom-3-bank-bg-480.webp")}
+body[data-sw-biom="4"]{--bk-akzent:#943b16;--bk-dunkel:#65280f;--bk-hell:#f7dfc1;--bk-holz:#94552c;--bk-holzhell:#e3b77b;--sw-grund:#f8efe0;--sw-bild:url("biome/biom-4-mahnung-bg-480.webp")}
+body[data-sw-biom="5"]{--bk-akzent:#344c73;--bk-dunkel:#223351;--bk-hell:#e0e7f1;--bk-holz:#46556c;--bk-holzhell:#b8c2ce;--sw-grund:#edf0f5;--sw-bild:url("biome/biom-5-amt-bg-480.webp")}
+body[data-sw-biom="6"]{--bk-akzent:#75450c;--bk-dunkel:#4e2d08;--bk-hell:#f1dfb8;--bk-holz:#80501f;--bk-holzhell:#d6aa60;--sw-grund:#f7f0dc;--sw-bild:url("biome/biom-6-lager-bg-480.webp")}
+body[data-sw-biom="7"]{--bk-akzent:#5c2d91;--bk-dunkel:#3d1c65;--bk-hell:#eadff5;--bk-holz:#50366f;--bk-holzhell:#d4b0ef;--sw-grund:#f1ebf7;--sw-bild:url("biome/biom-7-zitadelle-bg-480.webp")}
+@media (min-width:700px){
+ body[data-sw-biom="1"]{--sw-bild:url("biome/biom-1-markt-bg-960.webp")}
+ body[data-sw-biom="2"]{--sw-bild:url("biome/biom-2-hafen-bg-960.webp")}
+ body[data-sw-biom="3"]{--sw-bild:url("biome/biom-3-bank-bg-960.webp")}
+ body[data-sw-biom="4"]{--sw-bild:url("biome/biom-4-mahnung-bg-960.webp")}
+ body[data-sw-biom="5"]{--sw-bild:url("biome/biom-5-amt-bg-960.webp")}
+ body[data-sw-biom="6"]{--sw-bild:url("biome/biom-6-lager-bg-960.webp")}
+ body[data-sw-biom="7"]{--sw-bild:url("biome/biom-7-zitadelle-bg-960.webp")}
+}
+
+/* Hintergrund: vorgerendert gedimmt und weichgezeichnet, kein Live-Blur */
+body[data-sw-biom]:not(.beamer){
+ background-color:var(--sw-grund);
+ background-image:var(--sw-bild);
+ background-size:cover;
+ background-position:center top;
+ background-repeat:no-repeat;
+ background-attachment:scroll;
+}
+html.bf-kontrast body[data-sw-biom]:not(.beamer),
+html.bf-an body[data-sw-biom]:not(.beamer){background-image:none;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer){background-color:#ffffff;}
+
+/* Kopfzeile: Pergament mit Holzleiste */
+body[data-sw-biom]:not(.beamer) header.top{
+ background:#fff8e8;
+ border-bottom:3px solid var(--bk-holz);
+ box-shadow:0 2px 0 var(--bk-holzhell);
+}
+
+/* Karten: heller, klarer Grund mit Holzrahmen */
+body[data-sw-biom]:not(.beamer) #app .card,
+body[data-sw-biom]:not(.beamer) #app .lw-bar,
+body[data-sw-biom]:not(.beamer) #app .tf-karte,
+body[data-sw-biom]:not(.beamer) #app .tf-gegner{
+ background-color:#fffdf7;
+ border:2.5px solid var(--bk-holz);
+ box-shadow:0 0 0 1.5px var(--bk-holzhell),0 4px 12px rgba(35,22,10,.14);
+}
+body[data-sw-biom]:not(.beamer) #app .lw-bar{border-radius:16px;}
+body[data-sw-biom]:not(.beamer) #app #buchung,
+body[data-sw-biom]:not(.beamer) #app .bs-auftrag-karte,
+body[data-sw-biom]:not(.beamer) #app #aufgabe.card{background-color:#fffefb;}
+
+/* Knöpfe */
+body[data-sw-biom]:not(.beamer) .btn.primary:not(:disabled),
+body[data-sw-biom]:not(.beamer) .kpzu{
+ background:linear-gradient(180deg,var(--bk-akzent) 0%,var(--bk-dunkel) 100%);
+ border-color:var(--bk-dunkel);
+ color:#fff;
+ box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18);
+}
+body[data-sw-biom]:not(.beamer) #app .hilfknopf{
+ background:#fff8e8;
+ border-color:var(--bk-holz);
+ color:#302417;
+}
+body[data-sw-biom]:not(.beamer) #app .hilfknopf.an{background:var(--bk-hell);}
+
+/* Untere Leiste ohne Weichzeichner */
+body[data-sw-biom]:not(.beamer) .sticky{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fffaf0;border-top:3px solid var(--bk-holz);}
+
+/* Ergebnis- und Stern-Karte */
+body[data-sw-biom]:not(.beamer) .lw-ende-ov{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(30,22,12,.5);}
+body[data-sw-biom]:not(.beamer) .lw-ende-ov .lw-ende{
+ background:
+  radial-gradient(ellipse at 20% 10%,#fffdf3 0%,transparent 70%),
+  linear-gradient(180deg,#fff9e9 0%,#f8eaca 65%,#efdcb4 100%);
+ border:4px solid var(--bk-holz);
+ box-shadow:0 0 0 2px var(--bk-holzhell),0 0 0 4px var(--bk-dunkel),0 20px 50px rgba(35,22,10,.4);
+ color:#302417;
+}
+body[data-sw-biom]:not(.beamer) .lw-ende-ov .lw-ende-kicker{color:var(--bk-dunkel);}
+
+/* Kontenplan */
+body[data-sw-biom]:not(.beamer) .kpview{background:#fbf6ea;}
+body[data-sw-biom]:not(.beamer) .kpview .kpkopf{background:#fff8e8;border-bottom:3px solid var(--bk-holz);box-shadow:0 2px 0 var(--bk-holzhell);}
+body[data-sw-biom]:not(.beamer) .kpview .kpliste{color:#1d2430;}
+
+/* Hochkontrast: klare Schwarz-Weiß-Darstellung, keine Holzfarben */
+html.bf-kontrast body[data-sw-biom]:not(.beamer) header.top,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .kpview .kpkopf{background:#ffffff;border-bottom:2px solid #000;box-shadow:none;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .card,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .lw-bar,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .tf-karte,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .tf-gegner,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .lw-ende-ov .lw-ende{background:#ffffff;background-image:none;border:2px solid #000;box-shadow:none;color:#000;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .btn.primary:not(:disabled),
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .kpzu{background:#000;background-image:none;border-color:#000;color:#fff;box-shadow:none;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .hilfknopf{background:#fff;border-color:#000;color:#000;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .sticky{background:#fff;border-top:2px solid #000;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .kpview{background:#fff;}
+@media (forced-colors:active){
+ body[data-sw-biom]:not(.beamer){background-image:none;}
+}
+
+/* „Fehler melden“ liegt direkt auf dem Biom-Hintergrund: heller Grund für AA */
+body[data-sw-biom]:not(.beamer) .fehler-melden,
+body[data-sw-biom]:not(.beamer) .fehler-melden a{
+ background:#fffaf0;
+ color:#302417;
+}
+body[data-sw-biom]:not(.beamer) .fehler-melden{
+ width:max-content;
+ margin-left:auto;
+ padding:2px 8px;
+ border-radius:8px;
+ border:1px solid var(--bk-holz);
+}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .fehler-melden,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .fehler-melden a{background:#fff;color:#000;border-color:#000;}
