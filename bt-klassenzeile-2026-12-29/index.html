@@ -4950,6 +4950,7 @@ const SDV = (() => {
   const WELLE = [[-14, 14, -10, 14], [12, -14, 14, -10]];
   function themenHtml(gr, akt, neu) {
     let i = 0, h = "", dirR = false, rNr = 0;
+    const tfWeg = typeof TF === "object" && TF.lernwegHtml ? TF.lernwegHtml(gr) : null;
     gr.forEach(g => {
       if (!(g.etappe && g.etappe.dyn)) h += `<div class="sd-etappe" data-seite="${dirR ? "r" : "l"}" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
       reihenTeilen(g.themen).forEach(reihe => {
@@ -4967,9 +4968,12 @@ const SDV = (() => {
       });
       /* 20.12.2026: im Klassen-Lernweg Boss nur, wenn mindestens so viele Themen freigegeben sind, wie der Boss Belege hat */
       const hatBoss = g.etappe && !g.etappe.ohneBoss && typeof BOSS === "object" && (!g.klasse || g.etappe.abschnitt || g.themen.length >= (g.etappe.belege || 4));
+      if (tfWeg) h += tfWeg.etappe(g, dirR ? "rtl" : "ltr", ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3));
       if (hatBoss) { h += BOSS.karteHtml(g.etappe, !!(akt && akt.istBoss && akt.id === g.etappe.id)); dirR = !dirR; }
     });
-    { const sb = (typeof BOSS === "object" && gr.some(g => g.etappe)) ? btSuperboss() : null; if (sb) h += BOSS.karteHtml(sb, !!(akt && akt.istBoss && akt.id === sb.id)); }
+    { const sb = (typeof BOSS === "object" && gr.some(g => g.etappe)) ? btSuperboss() : null;
+      if (tfWeg) h += tfWeg.ende();
+      if (sb) h += BOSS.karteHtml(sb, !!(akt && akt.istBoss && akt.id === sb.id)); }
     const profiHtml = (() => {
       const pk = qsKachel("qs-36");
       if (!pk) return "";
@@ -4999,7 +5003,7 @@ const SDV = (() => {
           return { art: "boss", x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, bt: r.bottom - b.top, auf: !el.classList.contains("gesperrt") };
         }
         const reihe = el.closest(".sd-reihe");
-        return { art: "dot", x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, reihe, dir: reihe ? reihe.dataset.dir : "ltr", auf: !el.closest(".zu") };
+        return { art: "dot", x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, reihe, dir: reihe ? reihe.dataset.dir : "ltr", auf: !el.closest(".zu"), tf: !!el.closest(".sd-tf") };
       });
       const bogen = (x1, y1, x2, y2, rechts) => {
         const xOut = rechts ? Math.max(b.width - 26, Math.max(x1, x2) + 64) : Math.min(26, Math.min(x1, x2) - 64);
@@ -5013,11 +5017,23 @@ const SDV = (() => {
           if (!j) return "M" + F(p.x) + " " + F(p.y);
           const q = l[j - 1];
           if (q.art === "dot" && p.art === "dot") {
+            if (p.tf) {
+              return bogen(q.x, q.y, p.x, p.y, q.dir === "ltr");
+            }
+            if (q.tf) {
+              const my = (q.y + p.y) / 2;
+              return bogen(q.x, q.y, p.x, p.y, p.dir === "rtl");
+            }
             if (q.reihe && q.reihe === p.reihe) {
               const mx = (q.x + p.x) / 2;
               return "C" + F(mx) + " " + F(q.y) + " " + F(mx) + " " + F(p.y) + " " + F(p.x) + " " + F(p.y);
             }
             return bogen(q.x, q.y, p.x, p.y, q.dir === "ltr");
+          }
+          if (q.tf && p.art === "boss") {
+            outSide = q.dir === "ltr" ? "left" : "right";
+            const my = (q.y + p.t) / 2;
+            return "C" + F(q.x) + " " + F(my) + " " + F(p.x) + " " + F(my) + " " + F(p.x) + " " + F(p.t) + " L" + F(p.x) + " " + F(p.y);
           }
           if (q.art === "dot" && p.art === "boss") {
             const rechts = q.dir === "ltr";
@@ -5627,23 +5643,116 @@ const TF = (() => {
     runde = null;
     renderStart({ oben: true });
   }
-  function einstiegsHtml() {
-    const frei = klassenFreiListe();
-    const klAktiv = Array.isArray(frei);
-    const n = erlaubteFragen().length;
-    if (!n && !klAktiv) return "";
-    /* Einstieg als Challenge-Karte (Live 28.12.2026): Leviathan im Glow-Emblem, Eyebrow + Titel, goldener Los-Pill – alles im selben Button */
-    const hinweis = (klAktiv && !n) ? " Noch keine Themen freigegeben." : "";
-    return '<button type="button" class="tf-einstieg tf-challenge" id="tf-auf" aria-label="Wissens-Duell: Theorie-Monster besiegen.' + hinweis + '">'
-      + '<span class="tf-einstieg-ic tf-ch-emblem" aria-hidden="true">' + tfMonsterSvg("leviathan", 58, false) + '</span>'
-      + '<span class="tf-einstieg-tx tf-ch-tx"><span class="tf-ch-kicker">Wissens-Duell</span><b>Theorie-Monster besiegen</b></span>'
-      + '<span class="tf-einstieg-pf tf-ch-los" aria-hidden="true">Los <span class="tf-ch-pf">&#8250;</span></span></button>';
+  /* 29.12.2026: freiwillige Theorie-Stationen im Lernweg, nach den Themen und vor dem Boss.
+     Freischaltung ausschließlich über die bestehenden Funktionen etappeErreicht und bossOffen. */
+  function lernwegPlan(gr) {
+    const et = etappenUebersicht();
+    const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : [];
+    const plan = gr.map(() => []);
+    const ids = gr.map(g => new Set((g.themen || []).map(k => k.id)));
+    et.forEach(e => {
+      let gi = gr.findIndex(g => g.etappe && !g.etappe.dyn && !g.etappe.eigen && Number(g.nr) === Number(e.nr)
+        && E.some(x => x.id === g.etappe.id));
+      if (gi < 0) {
+        const le = E.find(x => Number(x.nr) === Number(e.nr));
+        const letzte = liste => {
+          for (let j = gr.length - 1; j >= 0; j--) if (liste.some(id => ids[j].has(id))) return j;
+          return -1;
+        };
+        gi = letzte((le && le.themen) || []);
+        if (gi < 0) gi = letzte(etappeThemen(e.nr));
+      }
+      if (gi >= 0) plan[gi].push(String(e.nr));
+    });
+    /* Klassen mit eigener Einteilung: auch die übrigen Abschnitte bekommen eine passende Theorie-Station. */
+    gr.forEach((g, gi) => {
+      if (plan[gi].length || !(g.etappe && g.etappe.dyn)) return;
+      const kandidaten = [];
+      (g.themen || []).forEach(k => {
+        const le = E.find(x => x.themen.includes(k.id));
+        if (le && et.some(e => Number(e.nr) === Number(le.nr))) kandidaten.push(String(le.nr));
+      });
+      if (kandidaten.length) plan[gi].push(kandidaten[kandidaten.length - 1]);
+    });
+    return plan;
+  }
+  function stationFrei(key) {
+    const et = etappenUebersicht();
+    if (key === "alle") return et.length >= 2 && bossOffen();
+    return et.some(e => String(e.nr) === String(key)) && etappeErreicht(key);
+  }
+  function stationHtml(key, themen, dir, x) {
+    const frei = stationFrei(key), hat = !!besiegtLaden()[String(key)];
+    const m = TF_MONSTER[monsterFuer(key)];
+    const bereit = frei && !hat && themen.length > 0 && themen.every(k => SD.mt(k).sterne >= 1);
+    const cls = ["qs-kachel", "sd-stn", "sd-tf", frei ? "offen" : "zu kette", frei && hat ? "voll" : "", bereit ? "sd-tf-bereit" : ""].filter(Boolean).join(" ");
+    const code = !frei && key !== "alle" && themen.length > 0 && themen.every(k => SD.zustand(k).art === "zu");
+    let sperre = "";
+    if (!frei) {
+      sperre = key === "alle" ? "Ab 2 freigespielten Etappen."
+        : code ? "Gesperrt · Klassencode deiner Lehrkraft eingeben"
+        : "Erst ein Thema der Etappe " + key + " freispielen.";
+    }
+    const kicker = key === "alle" ? "Theorie-Endgegner · freiwillig" : "Theorie · freiwillig";
+    const status = !frei ? '<span class="qs-zu">' + SD.SCHLOSS + '<span>' + esc(sperre) + '</span></span>'
+      : hat ? '<span class="sd-tf-sieg"><span aria-hidden="true">✓</span> Besiegt</span>'
+      : bereit ? '<span class="sd-tf-tipp">Lust auf ein Wissens-Duell?</span>' : "";
+    const label = kicker + ": " + m.name + (key === "alle" ? "" : ", Etappe " + key) + ". "
+      + (!frei ? sperre : (hat ? "Besiegt. Noch einmal spielen" : "Duell starten"));
+    return '<div class="sd-reihe sd-tf-reihe" data-dir="' + (dir || "ltr") + '"><div class="' + cls + '" data-tf-station="' + esc(key) + '" style="--x:' + (x == null ? "0.5" : x) + ';--vy:0px">'
+      + '<button type="button" class="qs-kachel-wahl" data-tf-lw="' + esc(key) + '"' + (code ? ' data-tf-code="1"' : '')
+      + (frei ? '' : ' aria-disabled="true"') + ' aria-label="' + esc(label) + '">'
+      + '<span class="sd-dot">' + tfMonsterSvg(m.svg, 48, false)
+      + (!frei ? '<span class="sd-dot-zu">' + SD.SCHLOSS + '</span>' : hat ? '<span class="sd-tf-haken" aria-hidden="true">✓</span>' : '') + '</span>'
+      + '<span class="sd-txt"><span class="sd-tf-kicker">' + kicker + '</span><h3>' + esc(m.name) + '</h3>' + status + '</span>'
+      + '</button></div></div>';
+  }
+  function lernwegHtml(gr) {
+    const plan = lernwegPlan(gr);
+    return {
+      etappe(g, dir, x) {
+        const gi = gr.indexOf(g);
+        if (gi < 0) return "";
+        return plan[gi].map(key => {
+          let themen = g.themen || [];
+          const le = window.BT_BOSS && window.BT_BOSS.ETAPPEN.find(e => String(e.nr) === String(key));
+          if (!g.etappe || g.etappe.dyn || Number(g.nr) !== Number(key)) {
+            const alle = gr.reduce((r, q) => r.concat(q.themen || []), []);
+            const passend = alle.filter(k => le && le.themen.includes(k.id));
+            themen = passend.length ? passend : alle.filter(k => etappeThemen(key).includes(k.id));
+          }
+          return stationHtml(key, themen, dir, x);
+        }).join("");
+      },
+      ende() {
+        if (etappenUebersicht().length < 2) return "";
+        return stationHtml("alle", gr.reduce((r, q) => r.concat(q.themen || []), []), "ltr", "0.5");
+      }
+    };
   }
   function einstiegsBinden() {
-    const b = document.getElementById("tf-auf");
-    if (b) b.onclick = oeffnen;
+    document.querySelectorAll("[data-tf-lw]").forEach(b => {
+      b.onclick = () => {
+        const key = b.dataset.tfLw;
+        if (!stationFrei(key)) {
+          if (b.dataset.tfCode && typeof FG === "object" && FG.zuKlick) { FG.zuKlick(); return; }
+          const t = b.closest(".sd-tf"), z = t && t.querySelector(".qs-zu");
+          if (t) t.classList.add("hinweis");
+          if (z) {
+            z.classList.remove("sd-tf-kurz");
+            z.setAttribute("role", "status");
+          }
+          return;
+        }
+        offen = true;
+        etappeFilter = key;
+        tfMonsterNr = monsterFuer(key);
+        rundeStarten();
+        window.scrollTo(0, 0);
+        fokus("#tf-h");
+      };
+    });
   }
-
   /* Wissens-Duell (Vorschau 22.12.2026): Avatar mit 3 Herzen gegen ein Theorie-Monster mit 5 Energiepunkten */
   /* Theorie-Monster (Vorschau 23.12.2026): je Etappe ein eigenes Monster, ohne Doppelung zu den Lernweg-Bossen; letzter Eintrag = Endgegner */
   const TF_MONSTER = [
@@ -6063,7 +6172,7 @@ const TF = (() => {
       render();
     };
   }
-  const api = { istOffen, oeffnen, schliessen, verlassen, render, einstiegsHtml, einstiegsBinden, alleAktiven, erlaubteFragen };
+  const api = { istOffen, oeffnen, schliessen, verlassen, render, lernwegHtml, einstiegsBinden, alleAktiven, erlaubteFragen };
   window.BT_THEORIE_UI = api;
   return api;
 })();
@@ -6113,7 +6222,7 @@ function renderStart(opt) {
   const klZeile = knStart && klOben.indexOf('id="kl-klasse"') < 0 ? `<div class="kl-klassenzeile"><span class="kl-klasse" id="kl-klasse">Klasse ${esc(knStart)}</span></div>` : "";
   // Ohne Klasse: Feld für den Klassencode ganz oben (Wunsch 15.12.). In einer Klasse bleibt die Klassenkarte unter „Klasse, Schlüssel und Kontenplan“.
   const fgGanzOben = !!fgOben && !(typeof FG === "object" && FG.stand);
-  let h = VT.tabsHtml("ueben") + testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html() + TF.einstiegsHtml()
+  let h = VT.tabsHtml("ueben") + testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
     + (typeof FG === "object" ? FG.wahlHtml() : "") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben) + VT.einstiegsHtml();
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
@@ -11392,7 +11501,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122901"></script>
+<script src="tour.js?v=2026122902"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
@@ -11772,6 +11881,28 @@ body.boss-kampf #app > .bar:has(> #ende){display:none!important}
 @media (max-width:1023px){body.boss-kampf #app.wrap{padding-top:12px}body.boss-kampf #boss-bar.duell{margin-top:0}}
 @media (min-width:1024px){body.boss-kampf #ul-rechts-spalte{padding-top:2px}}
 
+/* 29.12.2026: Theorie-Stationen im Lernweg */
+#app .sd-stn.sd-tf .qs-kachel-wahl{min-width:44px;min-height:64px;max-width:100%;box-sizing:border-box}
+#app .sd-stn.sd-tf.offen .sd-dot{box-sizing:border-box;border:3px solid #6d45a8;background:#fff}
+#app .sd-stn.sd-tf.voll .sd-dot{border:4px solid var(--sd);background:#d8f1e8}
+#app .sd-stn.sd-tf .sd-dot .tf-mon-svg{display:block;width:46px;height:46px;border-radius:50%;overflow:hidden}
+#app .sd-stn.sd-tf.zu .sd-dot .tf-mon-svg{filter:grayscale(1);opacity:.72}
+#app .sd-stn.sd-tf .sd-tf-kicker{font-size:.76rem;line-height:1.3;font-weight:700;color:#5b348f}
+#app .sd-stn.sd-tf.zu .sd-tf-kicker{color:#4b5563}
+#app .sd-stn.sd-tf h3{overflow-wrap:anywhere}
+#app .sd-stn.sd-tf .sd-tf-sieg{font-size:.82rem;line-height:1.3;font-weight:800;color:#0b5e43}
+#app .sd-stn.sd-tf .sd-tf-tipp{font-size:.8rem;line-height:1.3;color:#5b348f}
+#app .sd-stn.sd-tf.sd-tf-bereit .sd-dot{box-shadow:0 0 0 6px var(--bg),0 0 0 9px #d8c8f0}
+#app .sd-stn.sd-tf.sd-tf-bereit .sd-txt{background:#f3edfc}
+#app .qs-kachel.sd-stn.sd-tf.zu .qs-zu, #app .sd-stn.sd-tf.zu.kette .qs-zu{position:static;width:auto;height:auto;margin:2px 0 0;overflow:visible;clip:auto;white-space:normal;color:#6b4a12}
+.sd-tf-haken{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#0b6648;border:2px solid #fff;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;line-height:1;box-sizing:border-box}
+@media (min-width:860px){
+ #app .sd-tf-reihe,#app .sd-tf-reihe[data-dir="ltr"],#app .sd-tf-reihe[data-dir="rtl"]{padding:2px 84px 8px;flex-direction:row;justify-content:center}
+ #app .sd-tf-reihe .sd-stn.sd-tf{width:260px;flex:0 1 260px}
+ #app .sd-tf-reihe .sd-stn.sd-tf .sd-txt{max-width:250px}
+}
+@media (prefers-reduced-motion:reduce){#app .sd-stn.sd-tf,#app .sd-stn.sd-tf *{animation:none!important;transition:none!important}}
+html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:none!important;transition:none!important}
 /* Theorie-Einstieg als Challenge-Karte, Variante A ohne Untertitel (Live 28.12.2026) */
 .tf-einstieg.tf-challenge{gap:13px;min-height:96px;margin:12px 0 10px;padding:12px 14px;border-radius:22px;border:0;background:radial-gradient(120% 140% at 0% 0%,#14645c 0%,#0b4a45 55%,#083a37 100%);color:#fff;box-shadow:0 8px 22px rgba(8,58,55,.28);transition:box-shadow .15s,transform .12s}
 .tf-einstieg.tf-challenge:hover{box-shadow:0 10px 26px rgba(8,58,55,.36)}

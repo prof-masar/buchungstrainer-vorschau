@@ -42,7 +42,7 @@
     else add(["#fg", "#fgcode"], "Klassencode", "Hier gibst du den Klassencode deiner Lehrkraft ein. Ohne Code übst du in der Demo mit den ersten Themen.");
     add(["#sd-rang", ".sd-spieler"], "Dein Avatar", "Hier siehst du deinen Avatar, deinen Rang und deine XP. Mit XP steigst du im Rang auf.");
     if (inKlasse) add(["#kz-karte"], "Gemeinsames Klassenziel", "Unten in der Karte siehst du, wie viele XP deine Klasse schon gemeinsam gesammelt hat.");
-    add(["#tf-auf"], "Theorie-Monster", "Im Wissens-Duell trittst du gegen Monster an. So festigst du Begriffe und Regeln.");
+    add(["#qs-themen .sd-tf.offen", "#qs-themen .sd-tf"], "Theorie-Monster", "Hier in deinem Lernweg wartet ein Theorie-Monster. Das Duell ist freiwillig und hat keinen Einfluss darauf, ob der Boss aufgeht.");
     add(["#qs-themen .sd-stn.aktuell", "#qs-themen .qs-kachel.offen", "#qs-themen"], "Dein Lernweg", "„Hier geht es weiter“ zeigt dir die nächste Station. Tippe darauf, dann geht es los.");
     add(["#qs-themen .sd-stn.aktuell", "#qs-themen .qs-kachel.offen", "#qs-themen"], "Station starten", "Wenn du auf eine Station tippst, öffnet sich eine Karte. Dort wählst du die Schwierigkeit und ob du mit Belegen, ohne Belege oder gemischt übst.");
     add(["#qs-themen .sd-stn.aktuell .sd-st", "#qs-themen .sd-st", "#qs-themen .sd-stn.aktuell", "#qs-themen"], "Sterne", "Für jede Station kannst du bis zu 3 Sterne holen: einen für Leicht, einen für Mittel und einen für Schwer.");
