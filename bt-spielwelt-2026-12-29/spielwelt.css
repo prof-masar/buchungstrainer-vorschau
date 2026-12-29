@@ -1,6 +1,10 @@
-/* Buchungstrainer Spielwelt-Vorschau (29.12.2026): 3D-Monster + Variante A (Biome-Weltkarte) & Variante B (3D-Brettspiel) */
+/* Buchungstrainer Spielwelt-Vorschau Runde 2 (29.12.2026):
+   - 15 3D-Monster (mit SVG-Fallback)
+   - Variante A: Satt illustrierte Abenteuer-Weltkarte mit Biomen, Straße, 3D-Medaillons, Wegweiser-Schildern & Boss-Burg
+   - Variante B: 3D-Brettspiel / Plattformer mit 2-Spalten-Spielfeld-Steinen (Mobile) bzw. 4er-Plattform-Spur (Desktop), Seitenansicht-Tiefe, Level-Bannern & Boss-Podest
+*/
 
-/* ===== 1. 3D-Monster-Portraits (Bosse & Theorie-Monster, mit SVG-Fallback) ===== */
+/* ===== 1. 3D-Monster-Portraits (Bosse & Theorie-Monster) ===== */
 .boss-3d,
 .tf-mon-3d {
   position: relative;
@@ -18,17 +22,17 @@
   object-fit: cover;
   border-radius: 50%;
   display: block;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, .18), inset 0 0 0 2px rgba(255, 255, 255, .75);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .24), inset 0 0 0 2.5px rgba(255, 255, 255, .82);
 }
 .boss-3d.boss-super-svg .boss-3d-img {
-  box-shadow: 0 0 0 3px #f5b82e, 0 6px 18px rgba(124, 58, 237, .35);
+  box-shadow: 0 0 0 3.5px #f5b82e, 0 8px 20px rgba(109, 40, 217, .38);
 }
 .boss-3d.besiegt .boss-3d-img {
-  box-shadow: 0 0 0 2.5px #159969, 0 3px 10px rgba(11, 122, 111, .22);
+  box-shadow: 0 0 0 3px #159969, 0 4px 12px rgba(11, 122, 111, .26);
 }
-.boss-3d.besiegt.rang-gold .boss-3d-img { box-shadow: 0 0 0 3px #eab308, 0 4px 12px rgba(212, 160, 23, .3); }
-.boss-3d.besiegt.rang-silber .boss-3d-img { box-shadow: 0 0 0 3px #94a3b8, 0 4px 12px rgba(100, 116, 139, .26); }
-.boss-3d.besiegt.rang-bronze .boss-3d-img { box-shadow: 0 0 0 3px #d97706, 0 4px 12px rgba(180, 83, 9, .26); }
+.boss-3d.besiegt.rang-gold .boss-3d-img { box-shadow: 0 0 0 3px #eab308, 0 4px 12px rgba(212, 160, 23, .34); }
+.boss-3d.besiegt.rang-silber .boss-3d-img { box-shadow: 0 0 0 3px #94a3b8, 0 4px 12px rgba(100, 116, 139, .28); }
+.boss-3d.besiegt.rang-bronze .boss-3d-img { box-shadow: 0 0 0 3px #d97706, 0 4px 12px rgba(180, 83, 9, .28); }
 .boss-3d-krone {
   position: absolute;
   top: -6px;
@@ -40,37 +44,32 @@
   border: 1.5px solid #d97706;
   display: grid;
   place-items: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
   pointer-events: none;
 }
 .boss-3d.rang-silber .boss-3d-krone { background: #f8fafc; border-color: #64748b; }
 .boss-3d.rang-bronze .boss-3d-krone { background: #fff7ed; border-color: #b45309; }
 .boss-karte.gesperrt .boss-3d-img {
-  filter: grayscale(1) contrast(.92) brightness(.96);
-  opacity: .72;
+  filter: grayscale(.82) contrast(.95) brightness(.97);
+  opacity: .84;
 }
 .tf-mon-3d.besiegt .tf-mon-3d-img {
-  filter: grayscale(.55) brightness(1.02);
-  opacity: .82;
+  filter: grayscale(.5) brightness(1.02);
+  opacity: .85;
 }
 #app .sd-stn.sd-tf .sd-dot .tf-mon-3d {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
 }
 #app .sd-stn.sd-tf.zu .sd-dot .tf-mon-3d-img {
-  filter: grayscale(1) contrast(.92);
-  opacity: .72;
+  filter: grayscale(.82) contrast(.95);
+  opacity: .84;
 }
-.boss-karte-ico .boss-3d {
-  width: 64px;
-  height: 64px;
-}
-.boss-karte.boss-super .boss-karte-ico .boss-3d {
-  width: 92px;
-  height: 92px;
-}
+.boss-karte-ico .boss-3d { width: 68px; height: 68px; }
+.boss-karte.boss-super .boss-karte-ico .boss-3d { width: 92px; height: 92px; }
 @media (max-width: 440px) {
-  .boss-karte-ico .boss-3d { width: 56px; height: 56px; }
+  .boss-karte-ico { width: 66px !important; height: 66px !important; }
+  .boss-karte-ico .boss-3d { width: 66px; height: 66px; }
 }
 @media (max-width: 420px) {
   .boss-karte.boss-super .boss-karte-ico .boss-3d { width: 84px; height: 84px; }
@@ -81,7 +80,7 @@
 .boss-sieg-ico .boss-3d,
 .sieg-boss .boss-3d { width: 104px; height: 104px; }
 
-/* ===== 2. Kompakter Stil-Umschalter (Vorschau) ===== */
+/* ===== 2. Vorschau-Umschalter ===== */
 .sw-bar {
   display: flex;
   align-items: center;
@@ -93,17 +92,13 @@
   color: #f8fafc;
   font-size: .82rem;
   font-weight: 700;
-  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
 }
-.sw-bar-lbl {
-  color: #cbd5e1;
-  font-weight: 600;
-  margin-right: 4px;
-}
+.sw-bar-lbl { color: #cbd5e1; font-weight: 600; margin-right: 4px; }
 .sw-bar-btn {
   appearance: none;
-  border: 1.5px solid rgba(255, 255, 255, .28);
-  background: rgba(255, 255, 255, .08);
+  border: 1.5px solid rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .09);
   color: #ffffff;
   font: inherit;
   font-size: .82rem;
@@ -120,440 +115,10 @@
   border-color: #fde68a;
   color: #1c1917;
 }
-.sw-bar-btn:focus-visible {
-  outline: 3px solid #fde047;
-  outline-offset: 2px;
-}
+.sw-bar-btn:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
 @media print { .sw-bar { display: none !important; } }
 
-/* ===== 3. VARIANTE A: Illustrierte Spielwelt (Biome-Weltkarte) ===== */
-html.sw-a #app #qs-themen.sd-karte {
-  background: linear-gradient(180deg, #f1f8ef 0%, #eef6fb 38%, #fcf5e8 72%, #f4f0fa 100%);
-  border: 1.5px solid #d2e2d7;
-  border-radius: 24px;
-  padding: 6px 8px 12px;
-  box-shadow: 0 10px 28px rgba(18, 52, 44, .08), inset 0 1px 0 rgba(255, 255, 255, .9);
-  overflow: hidden;
-}
-html.sw-a .sd-sogehts-zeile {
-  margin-bottom: 4px;
-}
-html.sw-a .sw-zone {
-  position: relative;
-  border-radius: 18px;
-  padding: 4px 6px 8px;
-  margin-bottom: 6px;
-  background-repeat: no-repeat;
-  background-position: bottom center;
-  background-size: 100% 56px;
-}
-/* 6 eigene Biome mit sanften Landschafts-Silhouetten (inline SVG, 0 Extra-Requests) */
-html.sw-a .sw-zone.sw-z-1 {
-  background-color: rgba(226, 245, 229, .58);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 44 Q90 18 190 38 T410 34 T600 40 L600 60 L0 60 Z' fill='%23c8e6cf' opacity='.65'/%3E%3Cpath d='M0 50 Q150 32 310 46 T600 44 L600 60 L0 60 Z' fill='%23b5dec0' opacity='.55'/%3E%3C/svg%3E");
-}
-html.sw-a .sw-zone.sw-z-2 {
-  background-color: rgba(226, 240, 252, .62);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 42 Q75 28 150 42 T300 42 T450 42 T600 42 L600 60 L0 60 Z' fill='%23bfdcf5' opacity='.65'/%3E%3Cpath d='M0 50 Q100 38 200 50 T400 50 T600 50 L600 60 L0 60 Z' fill='%23a8d0f0' opacity='.55'/%3E%3C/svg%3E");
-}
-html.sw-a .sw-zone.sw-z-3 {
-  background-color: rgba(222, 246, 247, .62);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 46 Q120 22 240 44 T480 34 L600 46 L600 60 L0 60 Z' fill='%23b7e4e6' opacity='.65'/%3E%3Cpath d='M210 60 A45 26 0 0 1 300 60 Z M310 60 A45 26 0 0 1 400 60 Z' fill='%239dd6d9' opacity='.55'/%3E%3C/svg%3E");
-}
-html.sw-a .sw-zone.sw-z-4 {
-  background-color: rgba(253, 239, 220, .65);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 45 Q130 16 280 42 T600 36 L600 60 L0 60 Z' fill='%23f5d4a8' opacity='.65'/%3E%3Cpath d='M0 52 Q200 34 380 48 T600 44 L600 60 L0 60 Z' fill='%23edc18c' opacity='.5'/%3E%3C/svg%3E");
-}
-html.sw-a .sw-zone.sw-z-5 {
-  background-color: rgba(232, 236, 245, .65);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpolygon points='0,60 85,22 175,60 270,18 370,60 470,26 600,60' fill='%23cfd7e8' opacity='.65'/%3E%3Cpolygon points='55,60 155,34 250,60 365,30 490,60' fill='%23bec9de' opacity='.55'/%3E%3C/svg%3E");
-}
-html.sw-a .sw-zone.sw-z-6 {
-  background-color: rgba(252, 243, 217, .68);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60' preserveAspectRatio='none'%3E%3Cpath d='M0 48 Q160 20 300 42 T600 38 L600 60 L0 60 Z' fill='%23f0d999' opacity='.6'/%3E%3C/svg%3E");
-}
-html.sw-a .sw-zone.sw-z-ende {
-  background: linear-gradient(180deg, rgba(243, 232, 255, .65) 0%, rgba(254, 243, 199, .72) 100%);
-  border: 1.5px solid rgba(217, 155, 30, .35);
-  margin-bottom: 2px;
-}
-
-/* Weg-Linie Variante A: geschwungener Abenteuer-Pfad */
-html.sw-a .sd-weg-zu {
-  stroke: #cfc4ad;
-  stroke-width: 11;
-  stroke-dasharray: 2 13;
-  stroke-linecap: round;
-}
-html.sw-a .sd-weg-auf {
-  stroke: #0e8577;
-  stroke-width: 11;
-  stroke-linecap: round;
-  filter: drop-shadow(0 2px 3px rgba(11, 122, 111, .28));
-}
-
-/* Etappen-Schilder Variante A: Pergament-Wegweiser */
-html.sw-a .sd-etappe {
-  margin: 10px 0 8px;
-  padding: 5px 12px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #fffdf7 0%, #f7ecd6 100%);
-  border: 1.5px solid #c9a468;
-  box-shadow: 0 3px 0 #b89154, 0 5px 12px rgba(90, 62, 20, .1);
-  width: fit-content;
-  max-width: 100%;
-}
-html.sw-a .sd-etappe::after { display: none; }
-html.sw-a .sd-etappe-nr {
-  background: #0b6e63;
-  color: #fff;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: .72rem;
-}
-html.sw-a .sd-etappe-t {
-  background: transparent;
-  padding: 0;
-  color: #1f2e28;
-  font-size: .96rem;
-}
-@media (min-width: 860px) {
-  html.sw-a .sd-etappe {
-    margin: 6px 0 2px 90px;
-    transform: rotate(-2deg);
-  }
-  html.sw-a .sd-etappe[data-seite="r"] {
-    margin-left: auto;
-    margin-right: 90px;
-    transform: rotate(2deg);
-  }
-}
-
-/* Medaillon-Knoten Variante A */
-html.sw-a .sd-dot {
-  background: radial-gradient(circle at 30% 28%, #ffffff 0%, #eaf6f2 100%);
-  border: 3.5px solid #0b7a6f;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, .92), 0 5px 0 #085951, 0 8px 16px rgba(11, 80, 70, .2);
-}
-html.sw-a #app .sd-stn.voll .sd-dot {
-  background: radial-gradient(circle at 30% 25%, #23c188 0%, #0b7a6f 100%);
-  border-color: #ffffff;
-  color: #ffffff;
-  box-shadow: 0 0 0 3px #0b7a6f, 0 5px 0 #064e46, 0 8px 16px rgba(11, 122, 111, .28);
-}
-html.sw-a #app .sd-stn.zu .sd-dot {
-  background: #edf1f4;
-  border: 2.5px dashed #9aa6b5;
-  color: #6b7686;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, .82), 0 3px 0 #c6cfd9;
-}
-html.sw-a #app .sd-stn.aktuell .sd-dot {
-  background: radial-gradient(circle at 30% 25%, #fffef8 0%, #fef3c7 100%);
-  border: 4px solid #d97706;
-  color: #0b6e63;
-  animation: swHierA 2.7s ease-in-out infinite;
-}
-@keyframes swHierA {
-  0%, 100% { box-shadow: 0 0 0 4px #ffffff, 0 5px 0 #b45309, 0 0 0 9px rgba(251, 191, 36, .48), 0 10px 20px rgba(180, 83, 9, .24); }
-  50% { box-shadow: 0 0 0 4px #ffffff, 0 5px 0 #b45309, 0 0 14px 12px rgba(245, 158, 11, .62), 0 10px 22px rgba(180, 83, 9, .32); }
-}
-html.sw-a #app .sd-txt {
-  background: rgba(255, 255, 255, .93);
-  border: 1px solid rgba(11, 122, 111, .14);
-  border-radius: 12px;
-  padding: 4px 9px;
-  box-shadow: 0 2px 8px rgba(18, 52, 44, .06);
-}
-html.sw-a #app .sd-hier {
-  background: linear-gradient(180deg, #ffe89e 0%, #f6c744 100%);
-  color: #4a2a00;
-  border: 1px solid #d49615;
-  padding: 2px 9px;
-}
-html.sw-a #app .sd-stn.sd-tf.offen .sd-dot {
-  border: 3.5px solid #7c3aed;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, .92), 0 5px 0 #5b21b6, 0 8px 16px rgba(91, 33, 182, .22);
-}
-html.sw-a #app .sd-stn.sd-tf.voll .sd-dot {
-  border: 3.5px solid #0b7a6f;
-  background: #d8f1e8;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, .92), 0 5px 0 #065f46, 0 8px 16px rgba(6, 95, 70, .22);
-}
-html.sw-a .boss-karte {
-  border-radius: 20px;
-  border: 2px solid #d8c7a8;
-  background: linear-gradient(135deg, #fffefb 0%, #fdf6e7 100%);
-  box-shadow: 0 4px 0 #d5c09b, 0 8px 18px rgba(80, 55, 20, .09);
-  margin-top: 6px; margin-bottom: 4px;
-}
-html.sw-a .boss-karte.offen {
-  border-color: #e5a93c;
-  background: linear-gradient(135deg, #fffef8 0%, #fff3d1 100%);
-  box-shadow: 0 4px 0 #cf9326, 0 8px 20px rgba(180, 120, 20, .16);
-}
-html.sw-a .boss-karte.besiegt {
-  border-color: #52b788;
-  background: linear-gradient(135deg, #ffffff 0%, #eaf8f0 100%);
-  box-shadow: 0 4px 0 #3a966d, 0 6px 16px rgba(11, 122, 111, .12);
-}
-html.sw-a .boss-karte.gesperrt {
-  background: rgba(255, 255, 255, .86);
-  border-style: dashed;
-  border-color: #b7c3cf;
-  box-shadow: none;
-}
-html.sw-a .boss-karte.boss-super {
-  border: 2.5px solid #d99b1e;
-  background: linear-gradient(135deg, #fffdf4 0%, #fef0c3 55%, #f5ebff 100%);
-  box-shadow: 0 5px 0 #b87e14, 0 12px 26px rgba(140, 80, 180, .18);
-}
-
-/* ===== 4. VARIANTE B: 3D-Brettspiel / Plattform-Steine ===== */
-html.sw-b #app #qs-themen.sd-karte {
-  background-color: #e8eef6;
-  background-image: radial-gradient(#c6d2e3 1.25px, transparent 1.25px);
-  background-size: 18px 18px;
-  border: 2px solid #bfd0e2;
-  border-bottom: 6px solid #a9bdd4;
-  border-radius: 22px;
-  padding: 6px 8px 12px;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, .1);
-}
-html.sw-b .sd-sogehts-zeile {
-  margin-bottom: 4px;
-}
-html.sw-b .sw-zone {
-  position: relative;
-  background: #ffffff;
-  border: 2px solid #d2dce8;
-  border-bottom: 5px solid #b8c6d8;
-  border-radius: 18px;
-  padding: 6px 8px 8px;
-  margin-bottom: 10px;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, .05);
-}
-html.sw-b .sw-zone.sw-z-1 { border-top: 5px solid #0d9488; }
-html.sw-b .sw-zone.sw-z-2 { border-top: 5px solid #2563eb; }
-html.sw-b .sw-zone.sw-z-3 { border-top: 5px solid #0891b2; }
-html.sw-b .sw-zone.sw-z-4 { border-top: 5px solid #d97706; }
-html.sw-b .sw-zone.sw-z-5 { border-top: 5px solid #4f46e5; }
-html.sw-b .sw-zone.sw-z-6 { border-top: 5px solid #ca8a04; }
-html.sw-b .sw-zone.sw-z-ende {
-  border: 2px solid #c084fc;
-  border-top: 5px solid #7c3aed;
-  border-bottom: 5px solid #6d28d9;
-  background: linear-gradient(180deg, #faf5ff 0%, #fffbeb 100%);
-  margin-bottom: 2px;
-}
-
-/* Spielbrett-Schiene Variante B */
-html.sw-b .sd-weg-zu {
-  stroke: #dbe4ef;
-  stroke-width: 14;
-  stroke-dasharray: none;
-  stroke-linecap: round;
-}
-html.sw-b .sd-weg-auf {
-  stroke: #0d9488;
-  stroke-width: 10;
-  stroke-linecap: round;
-}
-
-/* Etappen-Bausteine Variante B: markante 3D-Plättchen */
-html.sw-b .sd-etappe {
-  margin: 4px 0 8px;
-  padding: 0;
-  gap: 8px;
-  align-items: center;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  transform: none !important;
-}
-html.sw-b .sd-etappe::after {
-  background: #e2e8f0;
-  height: 2px;
-}
-html.sw-b .sd-etappe-nr {
-  background: #0f172a;
-  color: #ffffff;
-  padding: 4px 10px;
-  border-radius: 9px;
-  border-bottom: 3px solid #020617;
-  font-size: .74rem;
-  letter-spacing: .06em;
-}
-html.sw-b .sd-etappe-t {
-  background: transparent;
-  color: #0f172a;
-  font-size: .98rem;
-  font-weight: 900;
-  padding: 0;
-}
-@media (min-width: 860px) {
-  html.sw-b .sd-etappe {
-    width: auto;
-    max-width: none;
-    margin: 4px 14px 4px;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-  html.sw-b .sd-etappe[data-seite="r"] {
-    margin: 4px 14px 4px;
-  }
-}
-
-/* 3D-Plattform-Steine Variante B (Squircle-Blöcke statt Kreise!) */
-html.sw-b .sd-dot {
-  border-radius: 17px;
-  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-  border: 3px solid #0b7a6f;
-  color: #0b7a6f;
-  box-shadow: 0 6px 0 #075951, 0 10px 16px rgba(15, 23, 42, .16);
-  transform: translateY(-2px);
-  transition: transform .12s ease, box-shadow .12s ease;
-}
-@media (hover: hover) {
-  html.sw-b #app .sd-stn.offen .qs-kachel-wahl:hover .sd-dot {
-    transform: translateY(1px);
-    box-shadow: 0 3px 0 #075951, 0 5px 10px rgba(15, 23, 42, .14);
-  }
-}
-html.sw-b #app .sd-stn.voll .sd-dot {
-  border-radius: 17px;
-  background: linear-gradient(180deg, #16a374 0%, #0b7a6f 100%);
-  border: 3px solid #34d399;
-  color: #ffffff;
-  box-shadow: 0 6px 0 #064e46, 0 10px 16px rgba(6, 78, 70, .24);
-}
-html.sw-b #app .sd-stn.zu .sd-dot {
-  border-radius: 17px;
-  background: #e9eef4;
-  border: 2px solid #cbd5e1;
-  color: #64748b;
-  box-shadow: 0 5px 0 #b7c3d3;
-  transform: translateY(-1px);
-}
-html.sw-b #app .sd-stn.aktuell .sd-dot {
-  border-radius: 20px;
-  background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%);
-  border: 4px solid #d97706;
-  color: #0b6e63;
-  animation: swHierB 2.7s ease-in-out infinite;
-}
-@keyframes swHierB {
-  0%, 100% { box-shadow: 0 6px 0 #b45309, 0 0 0 4px rgba(251, 191, 36, .45), 0 12px 20px rgba(180, 83, 9, .22); }
-  50% { box-shadow: 0 6px 0 #b45309, 0 0 0 9px rgba(251, 191, 36, .62), 0 12px 24px rgba(180, 83, 9, .34); }
-}
-html.sw-b #app .sd-txt {
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 4px 9px;
-}
-html.sw-b #app .sd-hier {
-  background: #b45309;
-  color: #ffffff;
-  border-bottom: 2px solid #78350f;
-  border-radius: 8px;
-  padding: 2px 8px;
-  animation: swHierPillB 2.7s ease-in-out infinite;
-}
-@keyframes swHierPillB {
-  0%, 100% { background-color: #b45309; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-  50% { background-color: #9a3412; box-shadow: 0 0 10px 2px rgba(245, 158, 11, .55); }
-}
-
-/* Theorie-Kacheln Variante B: 3D-Kampfsteine */
-html.sw-b #app .sd-stn.sd-tf.offen .sd-dot {
-  border-radius: 17px;
-  border: 3px solid #7c3aed;
-  background: #faf5ff;
-  box-shadow: 0 6px 0 #4c1d95, 0 10px 16px rgba(76, 29, 149, .2);
-}
-html.sw-b #app .sd-stn.sd-tf.voll .sd-dot {
-  border-radius: 17px;
-  border: 3px solid #0b7a6f;
-  background: #d8f1e8;
-  box-shadow: 0 6px 0 #064e46, 0 10px 16px rgba(6, 78, 70, .2);
-}
-html.sw-b #app .sd-stn.sd-tf .sd-dot .tf-mon-3d,
-html.sw-b #app .sd-stn.sd-tf .sd-dot .tf-mon-3d-img {
-  border-radius: 13px;
-}
-
-/* Boss-Platten Variante B: 3D-Tischspiel-Karten */
-html.sw-b .boss-karte {
-  border-radius: 18px;
-  border: 2px solid #cbd5e1;
-  border-bottom: 5px solid #94a3b8;
-  background: #f8fafc;
-  box-shadow: 0 6px 14px rgba(15, 23, 42, .07);
-  margin-top: 6px; margin-bottom: 4px;
-}
-html.sw-b .boss-karte.offen {
-  border-color: #d97706;
-  border-bottom-color: #b45309;
-  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
-}
-html.sw-b .boss-karte.besiegt {
-  border-color: #10b981;
-  border-bottom-color: #047857;
-  background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
-}
-html.sw-b .boss-karte.gesperrt {
-  border-style: solid;
-  border-color: #cbd5e1;
-  border-bottom: 4px solid #b6c2d1;
-  background: #f1f5f9;
-}
-html.sw-b .boss-karte.boss-super {
-  border: 2.5px solid #d97706;
-  border-bottom: 6px solid #92400e;
-  background: linear-gradient(180deg, #fffdf5 0%, #fef3c7 100%);
-}
-html.sw-b .boss-karte .boss-3d,
-html.sw-b .boss-karte .boss-3d-img {
-  border-radius: 16px;
-}
-
-/* ===== 5. Barrierefreiheit: Ruhemodus & prefers-reduced-motion ===== */
-@media (prefers-reduced-motion: reduce) {
-  html.sw-a #app .sd-stn.aktuell .sd-dot,
-  html.sw-b #app .sd-stn.aktuell .sd-dot,
-  html.sw-b #app .sd-hier { animation: none !important; }
-  html.sw-b .sd-dot { transition: none !important; }
-}
-html.bf-ruhig.sw-a #app .sd-stn.aktuell .sd-dot,
-html.bf-ruhig.sw-b #app .sd-stn.aktuell .sd-dot,
-html.bf-ruhig.sw-b #app .sd-hier { animation: none !important; }
-html.bf-ruhig.sw-b .sd-dot { transition: none !important; }
-
-/* Kompakte vertikale Höhe (nicht höher als Live 27b2c76) */
-html.sw-a #app #qs-themen.sd-karte,
-html.sw-b #app #qs-themen.sd-karte { padding: 4px 8px 8px; }
-html.sw-a .sw-zone { padding: 2px 6px 4px; margin-bottom: 4px; }
-html.sw-b .sw-zone { padding: 3px 8px 4px; margin-bottom: 6px; }
-html.sw-a .sd-etappe,
-html.sw-b .sd-etappe { margin: 4px 0 4px; }
-html.sw-a #app .sd-stn.qs-kachel,
-html.sw-b #app .sd-stn.qs-kachel { padding-top: 2px; padding-bottom: 2px; }
-html.sw-a #app .sd-stn .qs-kachel-wahl,
-html.sw-b #app .sd-stn .qs-kachel-wahl { min-height: 58px; padding-top: 2px; padding-bottom: 2px; }
-html.sw-a .boss-karte,
-html.sw-b .boss-karte { margin-top: 4px; margin-bottom: 3px; padding: 9px 12px; }
-html.sw-a .boss-karte.boss-super,
-html.sw-b .boss-karte.boss-super { margin-top: 8px; margin-bottom: 4px; padding: 12px 14px; }
-@media (min-width: 860px) {
-  html.sw-a .sd-reihe,
-  html.sw-b .sd-reihe { padding-top: 8px; padding-bottom: 2px; }
-  html.sw-a #app .sd-tf-reihe,
-  html.sw-b #app .sd-tf-reihe { padding-top: 0; padding-bottom: 4px; }
-}
-
-/* Ebenen-Ordnung: Zonen-Hintergrund (0) < Weg-SVG (1) < Stationen, Schilder & Bosse (2) */
+/* Ebenen-Ordnung: Biom/Board (0) < Weg-SVG (1) < Stationen, Schilder & Bosse (2) */
 html.sw-a .sd-weg-box,
 html.sw-b .sd-weg-box { isolation: isolate; }
 html.sw-a .sw-zone,
@@ -569,9 +134,613 @@ html.sw-b .sd-etappe,
 html.sw-a .boss-karte,
 html.sw-b .boss-karte { position: relative; z-index: 2; }
 
-/* Variante B Desktop extra kompakt (<= Live 3894px) */
-@media (min-width: 860px) {
-  html.sw-b .sw-zone { padding: 2px 8px 3px; margin-bottom: 4px; border-bottom-width: 4px; }
-  html.sw-b .sd-reihe { padding-top: 4px; padding-bottom: 1px; }
-  html.sw-b .sd-etappe { margin: 2px 14px 2px; }
+
+/* ==========================================================================
+   3. VARIANTE A: SATT ILLUSTRIERTE ABENTEUER-WELTKARTE (BIOME, STRASSE, 3D-MEDAILLONS, BURG)
+   ========================================================================== */
+html.sw-a #app #qs-themen.sd-karte {
+  background: #e4efdf;
+  border: 2px solid #9dc29b;
+  border-radius: 26px;
+  padding: 5px 7px 10px;
+  box-shadow: 0 12px 30px rgba(24, 62, 42, .14), inset 0 2px 0 rgba(255, 255, 255, .7);
+  overflow: hidden;
 }
+html.sw-a .sd-sogehts-zeile { margin-bottom: 4px; }
+
+html.sw-a .sw-zone {
+  border-radius: 20px;
+  padding: 4px 6px 8px;
+  margin-bottom: 6px;
+  border: 1.5px solid rgba(255, 255, 255, .65);
+  box-shadow: inset 0 -10px 22px rgba(20, 45, 35, .06);
+  overflow: hidden;
+}
+
+/* Biom 1: Marktplatz-Wiese (Hügel, Bäume, rot-weiße Marktstände am Rand) */
+html.sw-a .sw-zone.sw-z-1 {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 215 Q95 168 205 205 T420 192 L420 260 L0 260Z' fill='%2388cc8a' opacity='.58'/%3E%3Cpath d='M0 232 Q140 198 280 226 T420 218 L420 260 L0 260Z' fill='%236cb972' opacity='.52'/%3E%3Cg opacity='.82'%3E%3Ccircle cx='355' cy='182' r='22' fill='%23489e57'/%3E%3Ccircle cx='378' cy='192' r='16' fill='%235cb86a'/%3E%3Crect x='352' y='198' width='6' height='18' rx='2' fill='%237c5333'/%3E%3Ccircle cx='34' cy='96' r='18' fill='%235cb86a'/%3E%3Crect x='31' y='110' width='5' height='14' rx='2' fill='%237c5333'/%3E%3C/g%3E%3Cg transform='translate(328,36)' opacity='.88'%3E%3Crect x='6' y='20' width='48' height='26' rx='3' fill='%23f5deb3' stroke='%239a6b35' stroke-width='2'/%3E%3Cpath d='M2 22 L10 8 L50 8 L58 22 Z' fill='%23d9483b' stroke='%239a2b22' stroke-width='1.5'/%3E%3Cpath d='M16 8 L14 22 M28 8 L28 22 M40 8 L42 22' stroke='%23fff6e5' stroke-width='5'/%3E%3Crect x='14' y='32' width='12' height='10' rx='2' fill='%23d49b54'/%3E%3Crect x='30' y='30' width='14' height='12' rx='2' fill='%23c4853b'/%3E%3C/g%3E%3C/svg%3E") bottom center / 100% 100% no-repeat,
+    linear-gradient(180deg, #dcf5d5 0%, #c5ebc1 58%, #aedfa8 100%);
+}
+
+/* Biom 2: Hafen & Versand (Wellen, Leuchtturm, Segelboot, Versandkisten) */
+html.sw-a .sw-zone.sw-z-2 {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 208 Q55 190 110 208 T220 208 T330 208 T420 208 L420 260 L0 260Z' fill='%2372bae9' opacity='.52'/%3E%3Cpath d='M0 228 Q70 212 140 228 T280 228 T420 228 L420 260 L0 260Z' fill='%2356a6dd' opacity='.46'/%3E%3Cg transform='translate(344,34)' opacity='.86'%3E%3Cpath d='M18 6 L34 6 L40 54 L12 54 Z' fill='%23ffffff' stroke='%23476d8c' stroke-width='1.8'/%3E%3Cpath d='M15 20 L37 20 L38 30 L14 30 Z' fill='%23e04f44'/%3E%3Cpath d='M13 40 L39 40 L40 48 L12 48 Z' fill='%23e04f44'/%3E%3Crect x='20' y='0' width='12' height='8' rx='2' fill='%23fbbf24' stroke='%23b45309' stroke-width='1.4'/%3E%3C/g%3E%3Cg transform='translate(14,162)' opacity='.86'%3E%3Crect x='0' y='16' width='22' height='20' rx='3' fill='%23d49b54' stroke='%238c5a20' stroke-width='1.6'/%3E%3Crect x='18' y='22' width='20' height='14' rx='3' fill='%23e3b374' stroke='%238c5a20' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") bottom center / 100% 100% no-repeat,
+    linear-gradient(180deg, #d3ecfe 0%, #b9e0fb 58%, #9fd2f7 100%);
+}
+
+/* Biom 3: Münz-Bucht & Bank (Bogenbrücke, Bankgiebel, Zypressen) */
+html.sw-a .sw-zone.sw-z-3 {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 218 Q110 185 210 215 T420 205 L420 260 L0 260Z' fill='%236ec8c8' opacity='.48'/%3E%3Cg transform='translate(332,36)' opacity='.85'%3E%3Cpolygon points='28,4 56,20 0,20' fill='%23eab308' stroke='%239a6b06' stroke-width='1.6'/%3E%3Crect x='4' y='20' width='48' height='28' fill='%23f8fafc' stroke='%2364748b' stroke-width='1.6'/%3E%3Cpath d='M14 20 V48 M28 20 V48 M42 20 V48' stroke='%2394a3b8' stroke-width='3'/%3E%3C/g%3E%3Cellipse cx='28' cy='196' rx='10' ry='26' fill='%232e8b7d' opacity='.72'/%3E%3Cellipse cx='46' cy='204' rx='8' ry='20' fill='%233ca394' opacity='.72'/%3E%3C/svg%3E") bottom center / 100% 100% no-repeat,
+    linear-gradient(180deg, #cef3f2 0%, #b3eae9 58%, #98dfde 100%);
+}
+
+/* Biom 4: Sonnen-Dünen & Mahn-Turm (Dünen, Wachturm, Palmen) */
+html.sw-a .sw-zone.sw-z-4 {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 214 Q120 165 245 208 T420 194 L420 260 L0 260Z' fill='%23e8b574' opacity='.56'/%3E%3Cpath d='M0 232 Q170 202 310 226 T420 218 L420 260 L0 260Z' fill='%23dc9f57' opacity='.46'/%3E%3Cg transform='translate(342,36)' opacity='.84'%3E%3Crect x='10' y='14' width='30' height='42' rx='3' fill='%23d99b52' stroke='%238c571c' stroke-width='1.8'/%3E%3Cpath d='M6 14 H44 V6 H37 V10 H31 V6 H21 V10 H15 V6 H6 Z' fill='%23c48238' stroke='%238c571c' stroke-width='1.4'/%3E%3Crect x='21' y='26' width='8' height='12' rx='4' fill='%235c360c'/%3E%3C/g%3E%3C/svg%3E") bottom center / 100% 100% no-repeat,
+    linear-gradient(180deg, #fce8c8 0%, #f8d6a4 58%, #f1c382 100%);
+}
+
+/* Biom 5: Alpen-Tresor & Steuer-Amt (Schneegipfel, Tannen) */
+html.sw-a .sw-zone.sw-z-5 {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpolygon points='0,260 65,172 145,260' fill='%2399abd1' opacity='.58'/%3E%3Cpolygon points='250,260 345,156 420,260' fill='%238a9ec9' opacity='.62'/%3E%3Cpolygon points='345,156 322,188 345,180 368,188' fill='%23ffffff' opacity='.88'/%3E%3Cpolygon points='65,172 48,196 65,190 82,196' fill='%23ffffff' opacity='.85'/%3E%3Cpolygon points='26,232 38,194 50,232' fill='%23437266' opacity='.78'/%3E%3C/svg%3E") bottom center / 100% 100% no-repeat,
+    linear-gradient(180deg, #dee5f7 0%, #c9d4ef 58%, #b4c3e5 100%);
+}
+
+/* Biom 6: Gipfel-Zitadelle & Lager (Burgzinnen, Wimpel) */
+html.sw-a .sw-zone.sw-z-6 {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 260' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M0 218 Q150 176 280 212 T420 198 L420 260 L0 260Z' fill='%23e5be62' opacity='.54'/%3E%3Cg transform='translate(334,34)' opacity='.84'%3E%3Crect x='8' y='18' width='44' height='36' rx='3' fill='%23f3d485' stroke='%239a6d14' stroke-width='1.8'/%3E%3Cpath d='M4 18 H56 V8 H46 V13 H38 V8 H24 V13 H16 V8 H4 Z' fill='%23e0b54c' stroke='%239a6d14' stroke-width='1.5'/%3E%3Cpath d='M30 8 V0 L44 4 L30 8 Z' fill='%23dc2626'/%3E%3C/g%3E%3C/svg%3E") bottom center / 100% 100% no-repeat,
+    linear-gradient(180deg, #fbedc2 0%, #f6dc97 58%, #eecf76 100%);
+}
+
+/* Finale: Kristall-Arena */
+html.sw-a .sw-zone.sw-z-ende {
+  background: linear-gradient(180deg, #e5d2fc 0%, #f6e1c5 55%, #fce7a6 100%);
+  border: 2px solid #d49b1a;
+  margin-bottom: 2px;
+}
+
+/* Echte Abenteuer-Straße (Variante A) */
+html.sw-a .sd-weg-zu {
+  stroke: #d5b37c;
+  stroke-width: 17;
+  stroke-dasharray: none;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 0 rgba(126, 86, 30, .42));
+}
+html.sw-a .sd-weg-auf {
+  stroke: #0d8a7a;
+  stroke-width: 14;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 4px rgba(6, 75, 65, .36));
+}
+
+/* Etappen-Schilder Variante A: Illustrierte Holz-/Pergament-Wegweiser */
+html.sw-a .sd-etappe {
+  margin: 4px 0 6px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf5 0%, #f3e0ba 100%);
+  border: 2px solid #a97a38;
+  border-bottom: 4px solid #7e5721;
+  box-shadow: 0 5px 12px rgba(70, 45, 10, .18);
+  width: fit-content;
+  max-width: 100%;
+}
+html.sw-a .sd-etappe::after { display: none; }
+html.sw-a .sd-etappe-nr {
+  background: #0b6b60;
+  color: #ffffff;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .72rem;
+}
+html.sw-a .sd-etappe-t {
+  background: transparent;
+  padding: 0;
+  color: #231b10;
+  font-size: .96rem;
+  font-weight: 900;
+}
+@media (min-width: 860px) {
+  html.sw-a .sd-etappe { margin: 4px 0 2px 86px; transform: rotate(-2deg); }
+  html.sw-a .sd-etappe[data-seite="r"] { margin-left: auto; margin-right: 86px; transform: rotate(2deg); }
+}
+
+/* Runde 3D-Medaillons im Avatar-Look (Licht, Schatten, Glanz — keine flachen grauen Linienkreise!) */
+html.sw-a .sd-dot {
+  position: relative;
+  background: radial-gradient(circle at 30% 22%, #ffffff 0%, #d8f5ee 68%, #aee5d8 100%);
+  border: 3.5px solid #0b7a6f;
+  color: #085951;
+  box-shadow: inset 0 3px 5px rgba(255, 255, 255, .92), 0 5px 0 #07544c, 0 9px 16px rgba(10, 55, 45, .28);
+}
+html.sw-a .sd-dot::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  width: 22px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .62);
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+html.sw-a .sd-dot .sd-svg {
+  width: 27px;
+  height: 27px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .14));
+}
+html.sw-a #app .sd-stn.voll .sd-dot {
+  background: radial-gradient(circle at 30% 22%, #5ce1a3 0%, #10a874 58%, #076c50 100%);
+  border: 3.5px solid #fef9c3;
+  color: #ffffff;
+  box-shadow: inset 0 3px 5px rgba(255, 255, 255, .52), 0 5px 0 #064e3b, 0 9px 16px rgba(6, 78, 59, .34);
+}
+/* Gesperrte Medaillons: einladende plastische Stein-/Silber-Medaillons (nicht blass/leer!) */
+html.sw-a #app .sd-stn.zu .sd-dot {
+  border: 3px solid #72849b;
+  background: radial-gradient(circle at 30% 22%, #f4f7fb 0%, #d5e0ec 64%, #b5c4d6 100%);
+  color: #3f4f63;
+  box-shadow: inset 0 3px 4px rgba(255, 255, 255, .82), 0 4px 0 #5b6b80, 0 7px 12px rgba(25, 40, 60, .2);
+}
+html.sw-a .sd-dot-zu {
+  background: linear-gradient(180deg, #fef3c7 0%, #f5c969 100%);
+  border: 1.5px solid #9a6510;
+  color: #5c3804;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+}
+html.sw-a #app .sd-stn.aktuell .sd-dot {
+  background: radial-gradient(circle at 30% 22%, #fffef7 0%, #fef0b8 65%, #f8d46b 100%);
+  border: 4px solid #c97a08;
+  color: #095c53;
+  animation: swHierA 2.7s ease-in-out infinite;
+}
+@keyframes swHierA {
+  0%, 100% { box-shadow: inset 0 3px 5px rgba(255, 255, 255, .9), 0 5px 0 #9a5504, 0 0 0 6px rgba(251, 191, 36, .52), 0 10px 20px rgba(154, 85, 4, .28); }
+  50% { box-shadow: inset 0 3px 5px rgba(255, 255, 255, .9), 0 5px 0 #9a5504, 0 0 14px 12px rgba(245, 158, 11, .72), 0 10px 22px rgba(154, 85, 4, .36); }
+}
+
+/* Labels als Holz-/Pergament-Schilder (statt weißer Standard-Kästen!) */
+html.sw-a #app .sd-txt {
+  background: linear-gradient(180deg, #fffdf6 0%, #f6e7c9 100%);
+  border: 1.5px solid #bf9654;
+  border-bottom: 3px solid #987134;
+  border-radius: 12px;
+  padding: 4px 10px;
+  box-shadow: 0 3px 8px rgba(70, 45, 10, .14);
+}
+html.sw-a #app .sd-stn.zu .sd-txt {
+  background: linear-gradient(180deg, #fbf8f1 0%, #eee6d6 100%);
+  border-color: #b4a48a;
+  border-bottom-color: #8f8069;
+}
+html.sw-a #app .sd-stn.zu h3 { color: #364150; font-weight: 800; }
+html.sw-a #app .sd-hier {
+  background: linear-gradient(180deg, #ffe280 0%, #f0b429 100%);
+  color: #3f2200;
+  border: 1.5px solid #a96d08;
+  padding: 2px 9px;
+}
+
+/* Theorie-Medaillon Variante A */
+html.sw-a #app .sd-stn.sd-tf .sd-dot::before { display: none; }
+html.sw-a #app .sd-stn.sd-tf.offen .sd-dot {
+  border: 3.5px solid #7c3aed;
+  box-shadow: 0 0 0 3px #fff, 0 5px 0 #5b21b6, 0 9px 16px rgba(91, 33, 182, .28);
+}
+html.sw-a #app .sd-stn.sd-tf.zu .sd-dot {
+  border: 3px solid #7c6d99;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .8), 0 4px 0 #584c70, 0 7px 12px rgba(45, 35, 70, .2);
+}
+html.sw-a #app .sd-stn.sd-tf.voll .sd-dot {
+  border: 3.5px solid #0b7a6f;
+  background: #d8f1e8;
+  box-shadow: 0 0 0 3px #fff, 0 5px 0 #065f46, 0 9px 16px rgba(6, 95, 70, .28);
+}
+
+/* Boss-Station als illustrierte Boss-Burg / Arena (Variante A) */
+html.sw-a .boss-karte {
+  position: relative;
+  border-radius: 20px;
+  border: 2px solid #b8822e;
+  border-top: 5px solid #9a6518;
+  border-bottom: 5px solid #8a5612;
+  background: linear-gradient(135deg, #fffdf4 0%, #fce8b6 100%);
+  box-shadow: 0 8px 20px rgba(90, 55, 10, .18);
+  margin-top: 6px;
+  margin-bottom: 4px;
+  padding: 10px 13px;
+}
+html.sw-a .boss-karte.besiegt {
+  border-color: #2f9e6f;
+  border-top-color: #1d7a54;
+  border-bottom-color: #155c3f;
+  background: linear-gradient(135deg, #ffffff 0%, #d8f3e5 100%);
+}
+html.sw-a .boss-karte.gesperrt {
+  border-style: solid;
+  border-color: #8b95a5;
+  border-top: 5px solid #6b7687;
+  border-bottom: 5px solid #596373;
+  background: linear-gradient(135deg, #f7f4ee 0%, #e5e0d6 100%);
+  box-shadow: 0 5px 12px rgba(30, 41, 59, .14);
+}
+html.sw-a .boss-karte.boss-super {
+  border: 2.5px solid #d49615;
+  border-top: 6px solid #7c3aed;
+  border-bottom: 6px solid #92540c;
+  background: linear-gradient(135deg, #fffdf2 0%, #fde7a2 52%, #ead8ff 100%);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, .22);
+}
+
+/* Kompakte Höhe Variante A */
+html.sw-a #app .sd-stn.qs-kachel { padding-top: 2px; padding-bottom: 2px; }
+html.sw-a #app .sd-stn .qs-kachel-wahl { min-height: 58px; padding-top: 2px; padding-bottom: 2px; }
+@media (min-width: 860px) {
+  html.sw-a .sd-reihe { padding-top: 8px; padding-bottom: 2px; }
+  html.sw-a #app .sd-tf-reihe { padding-top: 0; padding-bottom: 4px; }
+}
+
+
+/* ==========================================================================
+   4. VARIANTE B: 3D-BRETTSPIEL / PLATTFORMER (GANZ ANDERER GRUNDRISS!)
+      - KEIN Zickzack!
+      - Mobile: 2-Spalten-Raster aus dicken 3D-Spielfeld-Steinen (Symbol + Label IM Stein)
+      - Desktop: Horizontale 4er-Plattform-Spur aus 3D-Inseln mit Seitenansicht-Tiefe
+      - Etappen als farbige Level-Ebenen mit markantem Level-Banner
+      - Theorie & Boss auf eigenem erhöhten 3D-Podest
+   ========================================================================== */
+html.sw-b #app #qs-themen.sd-karte {
+  background: linear-gradient(180deg, #dce6f2 0%, #e5edf7 100%);
+  background-image:
+    radial-gradient(rgba(71, 85, 105, .14) 1.3px, transparent 1.3px),
+    linear-gradient(180deg, #dce6f2 0%, #e8eff8 100%);
+  background-size: 20px 20px, 100% 100%;
+  border: 2.5px solid #9db2cb;
+  border-bottom: 7px solid #7f97b4;
+  border-radius: 22px;
+  padding: 6px 8px 10px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, .14);
+}
+html.sw-b .sd-sogehts-zeile { margin-bottom: 4px; }
+
+/* Jede Etappe = eigene 3D-Spielbrett-Ebene */
+html.sw-b .sw-zone {
+  background: #f4f7fb;
+  border: 2px solid #bdccde;
+  border-bottom: 6px solid #94a8c2;
+  border-radius: 18px;
+  padding: 6px 7px 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, .07);
+}
+html.sw-b .sw-zone.sw-z-1 { border-top: 6px solid #0d9488; background: linear-gradient(180deg, #edf9f7 0%, #f7fbfa 100%); }
+html.sw-b .sw-zone.sw-z-2 { border-top: 6px solid #2563eb; background: linear-gradient(180deg, #eef4ff 0%, #f7faff 100%); }
+html.sw-b .sw-zone.sw-z-3 { border-top: 6px solid #0891b2; background: linear-gradient(180deg, #ecfafd 0%, #f6fcfd 100%); }
+html.sw-b .sw-zone.sw-z-4 { border-top: 6px solid #d97706; background: linear-gradient(180deg, #fff6e8 0%, #fffbf5 100%); }
+html.sw-b .sw-zone.sw-z-5 { border-top: 6px solid #4f46e5; background: linear-gradient(180deg, #f0f1ff 0%, #f8f9ff 100%); }
+html.sw-b .sw-zone.sw-z-6 { border-top: 6px solid #ca8a04; background: linear-gradient(180deg, #fef9e7 0%, #fffdf5 100%); }
+html.sw-b .sw-zone.sw-z-ende {
+  border: 2.5px solid #a855f7;
+  border-top: 6px solid #7c3aed;
+  border-bottom: 6px solid #5b21b6;
+  background: linear-gradient(180deg, #f5ebff 0%, #fef9e7 100%);
+  margin-bottom: 2px;
+}
+
+/* Spielbrett-Verbindungsschiene (dezent hinter den 3D-Steinen) */
+html.sw-b .sd-weg-zu {
+  stroke: #b9c8da;
+  stroke-width: 9;
+  stroke-dasharray: none;
+  stroke-linecap: round;
+}
+html.sw-b .sd-weg-auf {
+  stroke: #0d9488;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+/* Etappen als markante 3D-Level-Banner */
+html.sw-b .sd-etappe {
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  gap: 8px;
+  align-items: center;
+  width: auto !important;
+  max-width: none !important;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 0;
+  border-bottom: 4px solid #020617;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, .18);
+  transform: none !important;
+}
+html.sw-b .sd-etappe::after { display: none; }
+html.sw-b .sd-etappe-nr {
+  background: #f5b82e;
+  color: #1c1917;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: .72rem;
+  font-weight: 900;
+}
+html.sw-b .sd-etappe-t {
+  background: transparent;
+  color: #ffffff;
+  font-size: .92rem;
+  font-weight: 800;
+  padding: 0;
+}
+@media (min-width: 860px) {
+  html.sw-b .sd-etappe,
+  html.sw-b .sd-etappe[data-seite="r"] {
+    margin: 2px 10px 8px;
+    padding: 6px 14px;
+  }
+}
+
+/* === GANZ ANDERER GRUNDRISS: 2-Spalten-3D-Plattform-Raster (Mobile) / 4er-Plattform-Spur (Desktop) === */
+html.sw-b .sd-reihe {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  padding: 4px 2px 6px !important;
+  align-items: stretch;
+}
+html.sw-b .sd-reihe.sd-tf-reihe {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 4px 2px 6px !important;
+}
+@media (min-width: 860px) {
+  html.sw-b .sd-reihe {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 6px 12px 8px !important;
+  }
+  html.sw-b .sd-reihe.sd-tf-reihe {
+    grid-template-columns: minmax(260px, 360px);
+    justify-content: center;
+    padding: 4px 12px 8px !important;
+  }
+}
+
+/* Zickzack-Offset (--x / --vy) in Variante B komplett aufheben! */
+html.sw-b #app .sd-stn.qs-kachel {
+  padding: 0 !important;
+  margin-top: 0 !important;
+  width: 100% !important;
+  flex: none !important;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+html.sw-b #app .sd-reihe.sd-tf-reihe .sd-stn.sd-tf {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Jeder Themen-Knoten = dicker 3D-Plattform-Stein mit Seitenansicht-Tiefe (Symbol + Label IM Stein!) */
+html.sw-b #app .sd-stn .qs-kachel-wahl {
+  width: 100%;
+  min-height: 112px;
+  padding: 10px 8px 9px;
+  border-radius: 17px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #e7f6f3 100%);
+  border: 2px solid #0d9488;
+  border-bottom: 7px solid #065f56;
+  box-shadow: 0 7px 14px rgba(15, 23, 42, .12), inset 0 2px 0 rgba(255, 255, 255, .95);
+  transition: transform .12s ease, border-bottom-width .12s ease;
+}
+@media (hover: hover) {
+  html.sw-b #app .sd-stn.offen .qs-kachel-wahl:hover {
+    transform: translateY(2px);
+  }
+}
+/* Fertiger 3D-Stein (>= 1 Stern): sattes Smaragdgrün */
+html.sw-b #app .sd-stn.voll .qs-kachel-wahl {
+  background: linear-gradient(180deg, #e0faee 0%, #b7f0d4 100%);
+  border-color: #059669;
+  border-bottom: 7px solid #065f46;
+}
+/* Gesperrter 3D-Stein: plastischer Schiefer-Spielstein (einladend, mit echter Tiefe!) */
+html.sw-b #app .sd-stn.zu .qs-kachel-wahl {
+  background: linear-gradient(180deg, #f3f6fa 0%, #dce4ef 100%);
+  border: 2px solid #94a3b8;
+  border-bottom: 7px solid #64748b;
+  box-shadow: 0 5px 10px rgba(15, 23, 42, .09), inset 0 2px 0 rgba(255, 255, 255, .85);
+}
+/* Aktiver 3D-Stein (HIER GEHT'S LOS): erhöhter goldener Hero-Block mit Puls */
+html.sw-b #app .sd-stn.aktuell .qs-kachel-wahl {
+  background: linear-gradient(180deg, #fffef4 0%, #fde8a6 100%);
+  border: 3px solid #d97706;
+  border-bottom: 8px solid #9a3412;
+  animation: swBlockB 2.7s ease-in-out infinite;
+}
+@keyframes swBlockB {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(251, 191, 36, .45), 0 8px 18px rgba(180, 83, 9, .24); }
+  50% { box-shadow: 0 0 0 8px rgba(251, 191, 36, .68), 0 10px 24px rgba(180, 83, 9, .38); }
+}
+
+/* Symbol-Plakette oben auf dem 3D-Stein */
+html.sw-b .sd-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #ffffff 0%, #dff5f0 100%);
+  border: 2.5px solid #0b7a6f;
+  color: #0b7a6f;
+  box-shadow: 0 3px 0 #075951;
+}
+html.sw-b #app .sd-stn.aktuell .sd-dot {
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  border-radius: 14px;
+  border: 3px solid #b45309;
+  background: #ffffff;
+  color: #0b6e63;
+  box-shadow: 0 3px 0 #92400e;
+  animation: none !important;
+}
+html.sw-b #app .sd-stn.voll .sd-dot {
+  background: linear-gradient(180deg, #16a374 0%, #059669 100%);
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #064e3b;
+}
+html.sw-b #app .sd-stn.zu .sd-dot {
+  border-radius: 13px;
+  border: 2px solid #7d8ea3;
+  background: #e9eff6;
+  color: #475569;
+  box-shadow: 0 3px 0 #64748b;
+}
+html.sw-b .sd-dot .sd-svg { width: 22px; height: 22px; }
+html.sw-b .sd-dot-zu {
+  background: #fef3c7;
+  border: 1.5px solid #b45309;
+  color: #78350f;
+}
+
+/* Text direkt IM 3D-Stein (kein extra weißer Kasten!) */
+html.sw-b #app .sd-txt {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 2px !important;
+  box-shadow: none !important;
+  align-items: center;
+  max-width: 100%;
+}
+html.sw-b #app .sd-stn h3 {
+  font-size: .88rem;
+  line-height: 1.2;
+  color: #0f172a;
+  text-align: center;
+}
+html.sw-b #app .sd-stn.zu h3 { color: #334155; font-weight: 800; }
+html.sw-b #app .sd-stn .qs-zu { font-size: .74rem; line-height: 1.25; color: #5c3e0a; text-align: center; }
+html.sw-b #app .sd-st { justify-content: center; }
+html.sw-b #app .sd-hier {
+  align-self: center;
+  background: #b45309;
+  color: #ffffff;
+  border-bottom: 2px solid #78350f;
+  border-radius: 7px;
+  padding: 2px 7px;
+  font-size: .68rem;
+  animation: swHierPillB 2.7s ease-in-out infinite;
+}
+@keyframes swHierPillB {
+  0%, 100% { background-color: #b45309; }
+  50% { background-color: #9a3412; }
+}
+
+/* Theorie-Monster auf eigenem erhöhten 3D-Kampf-Podest (Variante B) */
+html.sw-b #app .sd-stn.sd-tf .qs-kachel-wahl {
+  flex-direction: row;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 70px;
+  padding: 8px 12px;
+  gap: 12px;
+  background: linear-gradient(180deg, #faf5ff 0%, #eadbfd 100%);
+  border: 2.5px solid #7c3aed;
+  border-bottom: 7px solid #4c1d95;
+}
+html.sw-b #app .sd-stn.sd-tf.zu .qs-kachel-wahl {
+  background: linear-gradient(180deg, #f3f1f8 0%, #e1dce9 100%);
+  border-color: #7c6f96;
+  border-bottom-color: #544969;
+}
+html.sw-b #app .sd-stn.sd-tf.voll .qs-kachel-wahl {
+  background: linear-gradient(180deg, #ecfdf5 0%, #c6f6de 100%);
+  border-color: #059669;
+  border-bottom-color: #065f46;
+}
+html.sw-b #app .sd-stn.sd-tf .sd-txt { align-items: flex-start; }
+html.sw-b #app .sd-stn.sd-tf h3 { text-align: left; font-size: .95rem; }
+html.sw-b #app .sd-stn.sd-tf .sd-dot {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  border: 2.5px solid #7c3aed;
+  box-shadow: 0 4px 0 #4c1d95;
+}
+html.sw-b #app .sd-stn.sd-tf .sd-dot .tf-mon-3d,
+html.sw-b #app .sd-stn.sd-tf .sd-dot .tf-mon-3d-img { border-radius: 12px; }
+
+/* Boss-Station auf eigenem erhöhten 3D-Boss-Podest (Variante B) */
+html.sw-b .boss-karte {
+  border-radius: 18px;
+  border: 2.5px solid #d97706;
+  border-bottom: 8px solid #92400e;
+  background: linear-gradient(180deg, #fffef6 0%, #fde69e 100%);
+  box-shadow: 0 8px 18px rgba(146, 64, 14, .2);
+  margin-top: 6px;
+  margin-bottom: 4px;
+  padding: 10px 13px;
+}
+html.sw-b .boss-karte.besiegt {
+  border-color: #059669;
+  border-bottom-color: #065f46;
+  background: linear-gradient(180deg, #ffffff 0%, #c6f6de 100%);
+}
+html.sw-b .boss-karte.gesperrt {
+  border-style: solid;
+  border-color: #64748b;
+  border-bottom: 8px solid #334155;
+  background: linear-gradient(180deg, #eef2f7 0%, #d4dde9 100%);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, .14);
+}
+html.sw-b .boss-karte.boss-super {
+  border: 3px solid #d97706;
+  border-bottom: 9px solid #5b21b6;
+  background: linear-gradient(180deg, #fffdf4 0%, #fde68a 60%, #e9d5ff 100%);
+}
+html.sw-b .boss-karte .boss-3d,
+html.sw-b .boss-karte .boss-3d-img { border-radius: 16px; }
+html.sw-b .boss-karte .boss-3d {
+  box-shadow: 0 4px 0 rgba(15, 23, 42, .25);
+}
+
+/* ===== 5. Barrierefreiheit: prefers-reduced-motion & Ruhemodus bf-ruhig ===== */
+@media (prefers-reduced-motion: reduce) {
+  html.sw-a #app .sd-stn.aktuell .sd-dot,
+  html.sw-b #app .sd-stn.aktuell .qs-kachel-wahl,
+  html.sw-b #app .sd-hier { animation: none !important; }
+  html.sw-b #app .sd-stn .qs-kachel-wahl { transition: none !important; }
+}
+html.bf-ruhig.sw-a #app .sd-stn.aktuell .sd-dot,
+html.bf-ruhig.sw-b #app .sd-stn.aktuell .qs-kachel-wahl,
+html.bf-ruhig.sw-b #app .sd-hier { animation: none !important; }
+html.bf-ruhig.sw-b #app .sd-stn .qs-kachel-wahl { transition: none !important; }
+
+/* Feinschliff Höhe <= Live 27b2c76 (390px <= 4323px, 1280px <= 3894px) */
+@media (min-width: 860px) {
+  html.sw-a .sw-zone { padding: 2px 6px 4px; margin-bottom: 4px; }
+  html.sw-a .sd-reihe { padding: 4px 84px 0; }
+  html.sw-a .sd-etappe { margin: 2px 0 0 86px; padding: 4px 12px; }
+  html.sw-a .sd-etappe[data-seite="r"] { margin-right: 86px; }
+  html.sw-a .boss-karte { margin-top: 3px; margin-bottom: 2px; padding: 8px 12px; }
+}
+html.sw-b .sw-zone { padding: 4px 6px 6px; margin-bottom: 6px; }
+html.sw-b .sd-etappe { margin: 0 0 5px; padding: 5px 10px; }
+html.sw-b .sd-reihe { gap: 7px; padding: 2px 2px 4px !important; }
+html.sw-b #app .sd-stn .qs-kachel-wahl { min-height: 82px; padding: 6px 6px 6px; gap: 4px; border-bottom-width: 6px; }
+html.sw-b #app .sd-stn.aktuell .qs-kachel-wahl { border-bottom-width: 7px; }
+html.sw-b #app .sd-stn.sd-tf .qs-kachel-wahl { min-height: 60px; padding: 6px 10px; border-bottom-width: 6px; }
+html.sw-b .boss-karte { margin-top: 4px; margin-bottom: 2px; padding: 8px 11px; border-bottom-width: 7px; }
