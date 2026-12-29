@@ -1,0 +1,482 @@
+/* =====================================================================
+   Kontrast WCAG 2.1 AA – Vorschau bt-kontrast-2026-12-29 (Basis live 18b1773)
+   Nur Darstellung. Texte, Funktionen und Server bleiben unverändert.
+   ===================================================================== */
+
+/* ---------- Beamer-Start: Schrift auf dem Biom-Bild auf ruhige Flächen ---------- */
+#lehrerstart .ls-kl-leiste > .ls-kl-titel,
+#lehrerstart .ls-kl-leiste > #ls-kl-mehr,
+#lehrerstart #ls-lizenz-link,
+#lehrerstart .ls-lead#ls-hub-lead {
+  background: rgba(255, 249, 236, .94) !important;
+  color: #2a1c0e !important;
+  border-radius: 10px;
+  padding: 3px 10px !important;
+  box-shadow: 0 1px 0 rgba(92, 53, 22, .35);
+}
+#lehrerstart .ls-kl-leiste > #ls-kl-mehr { color: #2a1c0e !important; font-weight: 800; }
+#lehrerstart #ls-lizenz-link { text-decoration-color: #2a1c0e; }
+#lehrerstart .ls-lead#ls-hub-lead { display: inline-block; font-weight: 700; }
+
+/* Graue Beschreibungen auf den Pergament-Startkarten: dunkler und größer */
+#lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+#bmstage #lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+#lehrerstart .ls-karte .ls-erkl,
+#lehrerstart .ls-ka-txt .ls-erkl,
+#lehrerstart #ls-ka-meta, #lehrerstart #ls-ka-meta span,
+#lehrerstart .ls-ka-label, #lehrerstart .ls-ka-hilfe, #lehrerstart .ls-gross-hinweis,
+#lehrerstart .ls-ka-frei-tx span {
+  color: #3b2a1a !important;
+}
+
+/* ---------- Graue Nebentexte dunkler (warmes Dunkelbraun, gut lesbar auf Pergament) ---------- */
+#lkklassenkarte .lk-klein, #lkklassehinweis, .lk-klein, .lk-tempo-info,
+#ls-zahl-max, .ls-zahl-max, #kh-themen-zahl, .kh-block-kopf span,
+.ls-lw-meta, .ls-mini-hinweis, .ls-th-ord-hinweis, .ls-einstieg-hilfe,
+.foot-privacy, footer.foot, footer.foot a, .muted, .sub {
+  color: #3b2a1a !important;
+}
+.foot-privacy { color: #3b2a1a !important; }
+
+/* Belege: Fußzeilen und Nebentext dunkler (auch in den kleinen Kacheln am Beamer) */
+.bl .fuss, .bl .fuss *, .bl .ruecksende, .bl .absender, .bl .kl, .fiktiv-hinweis, .uebungsbeleg-vermerk {
+  color: #333333 !important;
+}
+.bm-bhit { color: #2a2a2a !important; }
+
+/* Aktive Knöpfe im Beamer-Kopf: dunkles Türkis mit heller Schrift statt Braun auf Türkis */
+#bmchrome .bm-satzlage button.an,
+#bmchrome #lkbar button#lkzurtempo,
+#bmchrome button.lk-b.prim {
+  color: #fff8ea !important;
+}
+
+/* Häkchen auf den Lernweg-Stationen: dunklerer Kreis, damit das weiße Häkchen klar ist */
+.ls-lw-haken { background: #146b62 !important; color: #ffffff !important; }
+
+/* Stern im Stufen-Abzeichen der Schülerübung */
+.lw-sb-st { color: #7a4b00 !important; }
+
+/* ---------- Bedienelemente: Rahmen mindestens 3:1 gegen die Umgebung ---------- */
+.slot, button.slot { border-color: #7d6a55 !important; }
+button.add, .add { border-color: #7d6a55 !important; color: #3b2a1a !important; }
+.btn, button.btn, #lsfg-alle, #lsfg-keine, .ls-th-std-btn, #bm-loesung, .tippbtn,
+#lsf-neu, #lsf-av-einzel, #bf-zu, #kb-vollbild, #kb-beenden, #bz-minus, #bz-plus, #thema-video, .tippmore,
+#lkzu, #lkende, #lkloesch, #ls-klasse-gross, .bema-tabstrip button, .ls-th-mv, .hilfknopf {
+  border-color: #7d6a55 !important;
+}
+input, select, textarea { border-color: #7d6a55; }
+#anmform input, #schluessel { border-color: #7d6a55 !important; }
+#lkov .lk-kachel, .lk-kachel { border-color: #8a5a24 !important; }
+#lkov .bm-bhit, .bm-bhit { border-color: #8a5a24 !important; }
+#start-neu-hier { border-color: #2f6b3c !important; }
+
+/* Lernweg-Schilder, die als Knopf dienen (Prüfung, Schularbeit): Rahmen erkennbar */
+li.ls-lw-stn.ls-lw-menge, li.ls-lw-stn[role="button"] { border-color: #7d6a55 !important; }
+
+/* Aktive Knöpfe im dunklen Beamer-Kopf: heller Rand, damit der Knopf sich vom Holz abhebt */
+#bmchrome .bm-satzlage button.an,
+#bmchrome #lkbar button#lkzurtempo,
+#bmchrome button.lk-b.prim { box-shadow: 0 0 0 2px #fff6e4, 0 3px 0 #5a3a16 !important; }
+
+/* Kleine graue Beschriftungen am Beamer etwas größer (nur breite Bildschirme, iPhone-Karten bleiben gleich hoch) */
+@media (min-width: 1000px) {
+  #lehrerstart .ls-kl-leiste > .ls-kl-titel,
+  #lehrerstart #ls-lizenz-link,
+  #lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+  #bmstage #lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+  #lehrerstart #ls-ka-meta, #lehrerstart #ls-ka-meta span,
+  #lkklassenkarte .lk-klein, #lkklassehinweis,
+  #lehrerstart .ls-lead#ls-hub-lead { font-size: 16px !important; }
+  #lehrerstart .ls-ka-gr-titel, #bmstage #lehrerstart .ls-ka-gr-titel { font-size: 15px !important; }
+}
+
+/* =====================================================================
+   Hoher Kontrast (Schalter „Hoher Kontrast“ in der Barrierefreiheit)
+   Schwarz auf Weiß, kräftige Rahmen, Biom-Bilder ausgeschaltet.
+   ===================================================================== */
+html.bf-kontrast body,
+html.bf-kontrast body.beamer,
+html.bf-kontrast body.ls-hub,
+html.bf-kontrast #bmstage,
+html.bf-kontrast #lehrerstart,
+html.bf-kontrast #lkov,
+html.bf-kontrast .lkd-ov,
+html.bf-kontrast .qs-gebiet,
+html.bf-kontrast .sw-biom {
+  background-image: none !important;
+}
+html.bf-kontrast body, html.bf-kontrast body.beamer, html.bf-kontrast body.ls-hub { background-color: #ffffff !important; color: #000000 !important; }
+html.bf-kontrast #bmstage, html.bf-kontrast #lehrerstart, html.bf-kontrast #lkov { background-color: #ffffff !important; }
+html.bf-kontrast #lehrerstart .ls-kopf,
+html.bf-kontrast #lehrerstart .ls-kopf *,
+html.bf-kontrast .ls-ka-gr-titel,
+html.bf-kontrast #bmchrome, html.bf-kontrast #bmchrome * {
+  text-shadow: none !important;
+}
+html.bf-kontrast #lehrerstart .ls-kopf,
+html.bf-kontrast #lehrerstart.ls-start-hub > .ls-kopf,
+html.bf-kontrast .ls-ka-gr-titel,
+html.bf-kontrast #bmchrome {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+html.bf-kontrast #lehrerstart .ls-kopf h1, html.bf-kontrast #lehrerstart .ls-kopf .ls-marke, html.bf-kontrast #lehrerstart .ls-kopf .ls-marke span,
+html.bf-kontrast #lehrerstart .ls-h1, html.bf-kontrast #lehrerstart .ls-kopf p, html.bf-kontrast .ls-ka-gr-titel { color: #ffffff !important; }
+html.bf-kontrast #lehrerstart .ls-kopf button,
+html.bf-kontrast #bmchrome button {
+  background: #ffffff !important; background-image: none !important; color: #000000 !important; border: 2px solid #ffffff !important;
+}
+html.bf-kontrast #lehrerstart .ls-karte,
+html.bf-kontrast #lehrerstart .ls-ka-code,
+html.bf-kontrast #lehrerstart .ls-th-karte,
+html.bf-kontrast #lehrerstart .ls-zahl,
+html.bf-kontrast #lehrerstart .ls-lw-wahl,
+html.bf-kontrast #lehrerstart .ls-lw-station,
+html.bf-kontrast #lehrerstart .ls-lw-boss,
+html.bf-kontrast #lehrerstart .ls-th-zeile,
+html.bf-kontrast #lehrerstart .leb-karte,
+html.bf-kontrast #lehrerstart .dp-card,
+html.bf-kontrast #lkov .lk-kachel,
+html.bf-kontrast #lkov .lk-karte,
+html.bf-kontrast .lkd-karte,
+html.bf-kontrast .kb-wrap,
+html.bf-kontrast .qs-karte, html.bf-kontrast .boss-karte, html.bf-kontrast .lw-schild, html.bf-kontrast .qs-station {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+html.bf-kontrast #lehrerstart .ls-karte *,
+html.bf-kontrast #lehrerstart .ls-erkl,
+html.bf-kontrast #lehrerstart .ls-lead,
+html.bf-kontrast #lehrerstart .ls-kl-titel,
+html.bf-kontrast #lehrerstart #ls-lizenz-link,
+html.bf-kontrast #lehrerstart #ls-kl-mehr,
+html.bf-kontrast #lkklassenkarte .lk-klein,
+html.bf-kontrast #lkklassehinweis,
+html.bf-kontrast .lk-klein {
+  color: #000000 !important;
+}
+html.bf-kontrast #lehrerstart .ls-kl-leiste > .ls-kl-titel,
+html.bf-kontrast #lehrerstart .ls-kl-leiste > #ls-kl-mehr,
+html.bf-kontrast #lehrerstart #ls-lizenz-link,
+html.bf-kontrast #lehrerstart .ls-lead#ls-hub-lead {
+  background: #ffffff !important; color: #000000 !important; box-shadow: none !important; border: 1px solid #000000;
+}
+html.bf-kontrast #lehrerstart .ls-kl-chip,
+html.bf-kontrast #lehrerstart .ls-kl-plus,
+html.bf-kontrast #lehrerstart button {
+  border-color: #000000 !important;
+}
+html.bf-kontrast a { color: #003399 !important; text-decoration: underline !important; }
+html.bf-kontrast .slot, html.bf-kontrast button.slot, html.bf-kontrast button.add, html.bf-kontrast .btn,
+html.bf-kontrast input, html.bf-kontrast select, html.bf-kontrast textarea,
+html.bf-kontrast li.ls-lw-stn[role="button"], html.bf-kontrast .ls-th-mv, html.bf-kontrast #lkov .lk-kachel {
+  border-color: #000000 !important;
+}
+html.bf-kontrast .ls-lw-linie, html.bf-kontrast .ls-lw-weg svg path { stroke: #000000 !important; }
+html.bf-kontrast .bl, html.bf-kontrast .bl * { text-shadow: none !important; }
+
+/* Systemeinstellung „Mehr Kontrast“: gleiche kontrastreiche Darstellung */
+@media (prefers-contrast: more) {
+  html:not(.bf-kontrast-aus) body,
+  html:not(.bf-kontrast-aus) body.beamer,
+  html:not(.bf-kontrast-aus) #bmstage,
+  html:not(.bf-kontrast-aus) #lehrerstart,
+  html:not(.bf-kontrast-aus) #lkov,
+  html:not(.bf-kontrast-aus) .lkd-ov {
+    background-image: none !important;
+  }
+  html:not(.bf-kontrast-aus) body, html:not(.bf-kontrast-aus) body.beamer { background-color: #ffffff !important; color: #000000 !important; }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-karte,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-ka-code,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-lw-wahl,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-th-zeile,
+  html:not(.bf-kontrast-aus) #lkov .lk-kachel,
+  html:not(.bf-kontrast-aus) #lkov .lk-karte,
+  html:not(.bf-kontrast-aus) .lkd-karte,
+  html:not(.bf-kontrast-aus) .kb-wrap {
+    background: #ffffff !important; background-image: none !important; color: #000000 !important;
+    border: 2px solid #000000 !important; box-shadow: none !important;
+  }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-erkl,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kl-titel,
+  html:not(.bf-kontrast-aus) #lehrerstart #ls-lizenz-link,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-lead,
+  html:not(.bf-kontrast-aus) .lk-klein { color: #000000 !important; }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kopf,
+  html:not(.bf-kontrast-aus) .ls-ka-gr-titel { background: #000000 !important; background-image: none !important; color: #ffffff !important; }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kopf h1, html:not(.bf-kontrast-aus) #lehrerstart .ls-kopf .ls-marke span,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-h1, html:not(.bf-kontrast-aus) #lehrerstart .ls-kopf p { color: #ffffff !important; }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kl-leiste > .ls-kl-titel,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kl-leiste > #ls-kl-mehr,
+  html:not(.bf-kontrast-aus) #lehrerstart #ls-lizenz-link,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-lead#ls-hub-lead { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000; }
+  html:not(.bf-kontrast-aus) .slot, html:not(.bf-kontrast-aus) button.add, html:not(.bf-kontrast-aus) .btn,
+  html:not(.bf-kontrast-aus) input, html:not(.bf-kontrast-aus) select, html:not(.bf-kontrast-aus) textarea { border-color: #000000 !important; }
+  html:not(.bf-kontrast-aus) a { text-decoration: underline !important; }
+}
+
+/* Hoher Kontrast: Nachschärfung */
+html.bf-kontrast #bmchrome button *, html.bf-kontrast #lehrerstart .ls-kopf button *,
+html.bf-kontrast #bmchrome button span, html.bf-kontrast #lkbar button, html.bf-kontrast #lkbar button * { color: #000000 !important; }
+html.bf-kontrast #bmchrome button svg, html.bf-kontrast #lehrerstart .ls-kopf button svg { stroke: #000000 !important; }
+html.bf-kontrast img.sw-biom-bg, html.bf-kontrast .sw-biom-bg { display: none !important; }
+html.bf-kontrast .sw-zone, html.bf-kontrast .sw-zone::after, html.bf-kontrast .sw-zone::before { background: #ffffff !important; background-image: none !important; }
+html.bf-kontrast .kb-monster-zone, html.bf-kontrast .lkd-seite-links, html.bf-kontrast .lkd-karte, html.bf-kontrast #lkov .kb-wrap,
+html.bf-kontrast section.kb-arena, html.bf-kontrast .kb-karte, html.bf-kontrast #lkbelege, html.bf-kontrast .lk-karte,
+html.bf-kontrast #lkklassenkarte, html.bf-kontrast #lkov .lk-kopf, html.bf-kontrast .lk-kachel-bild {
+  background: #ffffff !important; background-image: none !important; color: #000000 !important;
+}
+html.bf-kontrast #lkbelege, html.bf-kontrast .lk-karte, html.bf-kontrast .kb-karte, html.bf-kontrast #lkov .kb-wrap { border: 2px solid #000000 !important; }
+html.bf-kontrast #lkov .lk-kopf *, html.bf-kontrast #lkklassenkarte * { color: #000000 !important; }
+html.bf-kontrast #lkov .lk-kopf button, html.bf-kontrast #lkov .lk-kopf button * { color: #000000 !important; background: #ffffff !important; border-color: #000000 !important; }
+html.bf-kontrast #lehrerstart .ls-ka-code, html.bf-kontrast #lehrerstart .ls-ka-code * { background-image: none; }
+html.bf-kontrast #lehrerstart .ls-kl-chip { background: #ffffff !important; color: #000000 !important; border: 2px solid #000000 !important; }
+html.bf-kontrast #lehrerstart .ls-kl-chip[aria-pressed="true"], html.bf-kontrast #lehrerstart .ls-kl-chip.aktiv { background: #000000 !important; color: #ffffff !important; }
+html.bf-kontrast #lehrerstart .ls-kl-chip[aria-pressed="true"] * { color: #ffffff !important; }
+@media (prefers-contrast: more) {
+  html img.sw-biom-bg { display: none !important; }
+  html .sw-zone, html .sw-zone::after { background: #ffffff !important; background-image: none !important; }
+  html .kb-monster-zone, html .lkd-seite-links, html #lkbelege, html .lk-karte, html .kb-karte, html #lkklassenkarte { background: #ffffff !important; background-image: none !important; color: #000000 !important; }
+  html #bmchrome button, html #bmchrome button * { color: #000000 !important; }
+  html #bmchrome button { background: #ffffff !important; }
+}
+
+html.bf-kontrast #lkov .kb-buehne > .kb-arena > .kb-monster-zone,
+html.bf-kontrast #lkov .kb-arena .kb-monster-zone,
+html.bf-kontrast #lkd-ov .lkd-duell .lkd-seite-links,
+html.bf-kontrast .lkd-seite-links {
+  background: #ffffff !important; background-image: none !important; border-color: #000000 !important;
+}
+html.bf-kontrast #lkov .lk-kachel, html.bf-kontrast #lkov .lk-karte, html.bf-kontrast #lkov #lkbelege,
+html.bf-kontrast #lkov .lk-klassenkarte, html.bf-kontrast #lkov .lk-spalte > div {
+  background: #ffffff !important; background-image: none !important; border-color: #000000 !important;
+}
+@media (prefers-contrast: more) {
+  html #lkov .kb-buehne > .kb-arena > .kb-monster-zone, html #lkd-ov .lkd-duell .lkd-seite-links { background: #ffffff !important; background-image: none !important; border-color: #000000 !important; }
+  html #lkov .lk-kachel, html #lkov #lkbelege, html #lkov .lk-karte { background: #ffffff !important; background-image: none !important; border-color: #000000 !important; }
+}
+
+/* Hoher Kontrast und Systemeinstellung „Mehr Kontrast“: Pergamentflächen weiß, Rahmen schwarz */
+html.bf-kontrast #lehrerstart .ls-karte.ls-ka-k,
+html.bf-kontrast #lehrerstart.ls-start-hub .ls-karte,
+html.bf-kontrast #lehrerstart .ls-ka-code,
+html.bf-kontrast #lehrerstart section.ls-ka-code,
+html.bf-kontrast #lehrerstart .ls-lw-wahl,
+html.bf-kontrast #lehrerstart button.ls-lw-wahl,
+html.bf-kontrast #lehrerstart .ls-themen-seite,
+html.bf-kontrast #lehrerstart .ls-zahl,
+html.bf-kontrast #lehrerstart #ls-lw-preview {
+  background: #ffffff !important; background-image: none !important; border-color: #000000 !important; color: #000000 !important;
+}
+@media (prefers-contrast: more) {
+  html body #lehrerstart .ls-karte,
+  html body #lehrerstart .ls-karte.ls-ka-k,
+  html body #lehrerstart .ls-ka-code,
+  html body #lehrerstart .ls-lw-wahl,
+  html body #lehrerstart .ls-themen-seite,
+  html body #lehrerstart .ls-zahl,
+  html body #lehrerstart #ls-lw-preview,
+  html body #lehrerstart .ls-th-zeile,
+  html body #lkov .lk-kachel,
+  html body #lkov #lkbelege {
+    background: #ffffff !important; background-image: none !important; border-color: #000000 !important; color: #000000 !important; box-shadow: none !important;
+  }
+  html body #lehrerstart .ls-kopf, html body #lehrerstart .ls-ka-gr-titel { background: #000000 !important; background-image: none !important; color: #ffffff !important; }
+  html body #lehrerstart .ls-kopf .ls-marke span, html body #lehrerstart .ls-kopf h1 { color: #ffffff !important; }
+  html body #lehrerstart .ls-erkl, html body #lehrerstart .ls-kl-titel, html body #lehrerstart #ls-lizenz-link { color: #000000 !important; }
+}
+
+/* Abschluss: Gruppenüberschriften im hohen Kontrast schwarz mit weißer Schrift (spätere Spielwelt-Regel färbte sie braun) */
+html.bf-kontrast #lehrerstart .ls-ka-gr-titel,
+html.bf-kontrast #lehrerstart.ls-start-hub .ls-ka-gr-titel,
+html.bf-kontrast #bmstage #lehrerstart .ls-ka-gr-titel {
+  background: #000000 !important; background-image: none !important; color: #ffffff !important;
+  border-color: #000000 !important; text-shadow: none !important;
+}
+@media (prefers-contrast: more) {
+  html body #lehrerstart .ls-ka-gr-titel,
+  html body #lehrerstart.ls-start-hub .ls-ka-gr-titel { background: #000000 !important; background-image: none !important; color: #ffffff !important; }
+}
+
+/* Barrierefrei-Modus: kein Raster aus Rahmen um Lernweg-Zeilen und Lernweg-Boxen.
+   Nur die Schilder und Medaillons (die sichtbaren Bedienelemente) behalten ihren Rahmen. */
+html.bf-kontrast #app .qs-kachel.sd-stn,
+html.bf-kontrast #lehrerstart li.ls-lw-stn.ls-thema,
+html.bf-kontrast #lehrerstart .ls-lw-preview,
+html.bf-kontrast #lehrerstart .ls-lw-wahlkarte,
+html.bf-kontrast #lehrerstart .ls-th-karte.ls-lw-wahlkarte {
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html.bf-kontrast #app .qs-kachel.sd-stn .sd-txt {
+  border: 2px solid #000000 !important;
+  background: #ffffff !important;
+}
+@media (prefers-contrast: more) {
+  html #app .qs-kachel.sd-stn,
+  html #lehrerstart li.ls-lw-stn.ls-thema,
+  html #lehrerstart .ls-lw-preview,
+  html #lehrerstart .ls-th-karte.ls-lw-wahlkarte {
+    border-color: transparent !important; outline: none !important; box-shadow: none !important;
+  }
+  html #app .qs-kachel.sd-stn .sd-txt { border: 2px solid #000000 !important; background: #ffffff !important; }
+}
+
+/* Sichtbarer Tastatur-Fokus: 3 px dunkler Rahmen plus heller Ring, dadurch auch über Bildern mindestens 3:1 */
+:focus-visible,
+html body :focus-visible,
+html body button:focus-visible,
+html body a:focus-visible,
+html body [tabindex]:focus-visible,
+html body summary:focus-visible {
+  outline: 3px solid #111111 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+html.bf-kontrast :focus-visible,
+html.bf-kontrast body :focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 7px #ffd400 !important;
+}
+#bmchrome :focus-visible,
+#bmchrome button:focus-visible,
+#lehrerstart .ls-kopf :focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #111111 !important;
+}
+
+/* ===== Ende des Lernwegs (Schüler-App), beide Modi ===== */
+/* „Ganzen Lernweg frei üben“: vollwertiger Knopf im Spielwelt-Stil, größer und kontrastreich */
+#app button.sd-frei-btn,
+button.sd-frei-btn {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #fff8ea !important;
+  background: linear-gradient(180deg, #1f7a70 0%, #14615a 100%) !important;
+  border: 2px solid #5a3a16 !important;
+  border-radius: 14px !important;
+  padding: 10px 22px !important;
+  min-height: 48px !important;
+  box-shadow: 0 3px 0 #5a3a16, inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+  text-shadow: none !important;
+}
+#app button.sd-frei-btn.aktiv,
+button.sd-frei-btn.aktiv {
+  color: #2a1c0e !important;
+  background: linear-gradient(180deg, #fbe7b2 0%, #f1d28a 100%) !important;
+  border-color: #5a3a16 !important;
+}
+/* Beschriftungen auf Boss-, Superboss- und Theorie-Karten: dunkel und etwas größer (auch gesperrt) */
+.boss-karte .boss-karte-kicker,
+.boss-karte.gesperrt .boss-karte-kicker,
+.boss-karte.offen .boss-karte-kicker,
+.boss-karte.boss-super .boss-karte-kicker,
+.boss-karte.boss-super.gesperrt .boss-karte-kicker {
+  color: #3b2a1a !important;
+  font-size: 13px !important;
+  opacity: 1 !important;
+}
+.boss-karte.besiegt .boss-karte-kicker { color: #0f5132 !important; }
+#app .sd-stn.sd-tf .sd-tf-kicker,
+#app .sd-stn.sd-tf.zu .sd-tf-kicker {
+  color: #3b2a1a !important;
+  font-size: 13px !important;
+  opacity: 1 !important;
+}
+/* Superboss-Schloss: normale Badge-Größe wie bei den anderen Bossen (die Handy-Regel vergrößerte jedes SVG im Symbolfeld) */
+.boss-karte.boss-super .boss-karte-ico .boss-karte-badge svg.sd-schloss,
+.boss-karte.boss-super .boss-karte-badge svg.sd-schloss {
+  width: 14px !important;
+  height: 14px !important;
+}
+.boss-karte.boss-super .boss-karte-badge { width: 24px !important; height: 24px !important; }
+/* Superboss-Karte: rundum gleicher Rahmen statt abgeschnitten wirkendem lila Balken oben */
+.boss-karte.boss-super {
+  border: 3px solid #8a4e0a !important;
+}
+/* Barrierefrei-Modus: Superboss und Boss-Karten schwarz umrandet, Schloss dunkel auf weiß */
+html.bf-kontrast .boss-karte.boss-super,
+html.bf-kontrast .boss-karte { border: 2px solid #000000 !important; }
+html.bf-kontrast .boss-karte .boss-karte-badge { background: #ffffff !important; border: 2px solid #000000 !important; color: #000000 !important; }
+html.bf-kontrast .boss-karte .boss-karte-kicker,
+html.bf-kontrast #app .sd-stn.sd-tf .sd-tf-kicker { color: #000000 !important; }
+html.bf-kontrast #app button.sd-frei-btn,
+html.bf-kontrast button.sd-frei-btn { background: #000000 !important; color: #ffffff !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+html.bf-kontrast #app button.sd-frei-btn.aktiv { background: #ffffff !important; color: #000000 !important; }
+@media (prefers-contrast: more) {
+  html .boss-karte.boss-super, html .boss-karte { border: 2px solid #000000 !important; }
+  html .boss-karte .boss-karte-badge { background: #ffffff !important; border: 2px solid #000000 !important; color: #000000 !important; }
+  html .boss-karte .boss-karte-kicker, html #app .sd-stn.sd-tf .sd-tf-kicker { color: #000000 !important; }
+  html #app button.sd-frei-btn { background: #000000 !important; color: #ffffff !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+}
+
+/* Profi-Abzweigung „Mit Klassencode“: Rahmen und Schrift deutlich erkennbar */
+#app button.sd-profi-btn,
+button.sd-profi-btn.zu {
+  border: 2px solid #4f5d6b !important;
+  color: #2f3b47 !important;
+  background: #f4f7f9 !important;
+}
+#app button.sd-profi-btn svg { color: #2f3b47 !important; }
+html.bf-kontrast #app button.sd-profi-btn { border: 2px solid #000000 !important; color: #000000 !important; background: #ffffff !important; }
+
+/* Tastatur-Fokus setzt sich gegen die spätere Regel html.tn-tastatur durch: 3 px dunkel plus heller Ring (auch über Bildern) */
+html.tn-tastatur :focus-visible,
+html.tn-tastatur .tn-fokus:focus,
+html.tn-tastatur body :focus-visible,
+html body *:focus-visible {
+  outline: 3px solid #111111 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+html.bf-kontrast.tn-tastatur :focus-visible,
+html.bf-kontrast body *:focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 7px #ffd400 !important;
+}
+html.tn-tastatur #bmchrome *:focus-visible,
+html.tn-tastatur #lkbar *:focus-visible,
+html.tn-tastatur #lehrerstart .ls-kopf *:focus-visible,
+html body #bmchrome *:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #111111 !important;
+}
+
+/* Heller Ring um den Fokusrahmen, auch gegen spätere Inline-Regeln */
+html.tn-tastatur body *:focus-visible,
+html.tn-tastatur body *.tn-fokus:focus,
+html body * *:focus-visible {
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+html.bf-kontrast body * *:focus-visible,
+html.bf-kontrast.tn-tastatur body *:focus-visible {
+  box-shadow: 0 0 0 7px #ffd400 !important;
+}
+html.tn-tastatur body #bmchrome *:focus-visible,
+html.tn-tastatur body #lkbar *:focus-visible,
+html.tn-tastatur body #lehrerstart .ls-kopf *:focus-visible {
+  box-shadow: 0 0 0 6px #111111 !important;
+}
+
+/* Startkarten am Beamer: eigener Kartenschatten wird beim Fokus durch den hellen Ring ersetzt */
+html.tn-tastatur body #lehrerstart .ls-karte.ls-ka-k:focus-visible,
+html.tn-tastatur body #lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k:focus-visible,
+html.tn-tastatur body #lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k:focus-visible,
+html body #lehrerstart .ls-karte:focus-visible {
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+html.bf-kontrast body #lehrerstart .ls-karte:focus-visible,
+html.bf-kontrast body #lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k:focus-visible {
+  box-shadow: 0 0 0 7px #ffd400 !important;
+}
