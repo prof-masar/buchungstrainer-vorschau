@@ -1,1 +1,0 @@
-window.QUEST_STAND = "2026120801";
