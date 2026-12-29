@@ -323,3 +323,8 @@
 }
 html.bf-ruhig #app .sd-stn.aktuell .sd-dot,
 html.bf-ruhig #app .sd-hier { animation: none !important; }
+
+#app .sd-weg-box .sw-etappe-sr{position:absolute!important;top:0;left:0;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+@media (min-width:860px){
+ #app .sd-weg-box .sw-zone{padding-top:18px}
+}

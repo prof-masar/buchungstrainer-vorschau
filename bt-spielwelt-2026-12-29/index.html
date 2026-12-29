@@ -4967,7 +4967,7 @@ const SDV = (() => {
       const bLoad = zNr === 1 ? "eager" : "lazy";
       h += '<div class="sw-zone sw-z-' + zNr + '" data-etappe-zone="' + esc(g.id) + '">'
         + '<img class="sw-biom-bg" src="biome/' + bName + '-860.webp" srcset="biome/' + bName + '-480.webp 480w, biome/' + bName + '-860.webp 860w" sizes="(max-width:600px) 100vw, 960px" alt="" aria-hidden="true" loading="' + bLoad + '" decoding="async">';
-      if (!erster && !(g.etappe && g.etappe.dyn)) h += `<div class="sd-etappe" data-seite="${dirR ? "r" : "l"}" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
+      h += '<h3 class="nur-sr sw-etappe-sr" data-etappe="' + esc(g.id) + '">' + esc(g.nr ? 'Etappe ' + g.nr + (g.titel ? ': ' + g.titel : '') : (g.titel || 'Etappe ' + zNr)) + '</h3>';
       reihenTeilen(g.themen).forEach(reihe => {
         const dir = dirR ? "rtl" : "ltr", w = WELLE[rNr++ % 2];
         h += `<div class="sd-reihe" data-dir="${dir}">`;
@@ -5023,53 +5023,210 @@ const SDV = (() => {
         const reihe = el.closest(".sd-reihe");
         return { art: "dot", x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, reihe, dir: reihe ? reihe.dataset.dir : "ltr", auf: !el.closest(".zu"), tf: !!el.closest(".sd-tf") };
       });
-      const bogen = (x1, y1, x2, y2, rechts) => {
-        const xOut = rechts ? Math.max(b.width - 26, Math.max(x1, x2) + 64) : Math.min(26, Math.min(x1, x2) - 64);
-        const xo = Math.max(14, Math.min(b.width - 14, xOut)), ym = (y1 + y2) / 2;
-        return "C" + F(x1 + (xo - x1) * 0.88) + " " + F(y1) + " " + F(xo) + " " + F(y1 + (ym - y1) * 0.14) + " " + F(xo) + " " + F(ym)
-          + " C" + F(xo) + " " + F(y2 - (y2 - ym) * 0.14) + " " + F(x2 + (xo - x2) * 0.88) + " " + F(y2) + " " + F(x2) + " " + F(y2);
+      /* Desktop: ruhige Schlangenlinie aus den tatsächlich gemessenen Positionen */
+      const elemente = [...box.querySelectorAll(".sd-stn .sd-dot, .boss-karte")];
+      const rect = el => {
+        const r = el.getBoundingClientRect();
+        return { l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, bt: r.bottom - b.top };
       };
-      const pfadB = l => {
-        let outSide = "left";
-        return l.map((p, j) => {
-          if (!j) return "M" + F(p.x) + " " + F(p.y);
-          const q = l[j - 1];
-          if (q.art === "dot" && p.art === "dot") {
-            if (p.tf) {
-              return bogen(q.x, q.y, p.x, p.y, q.dir === "ltr");
-            }
-            if (q.tf) {
-              const my = (q.y + p.y) / 2;
-              return bogen(q.x, q.y, p.x, p.y, p.dir === "rtl");
-            }
-            if (q.reihe && q.reihe === p.reihe) {
-              const mx = (q.x + p.x) / 2;
-              return "C" + F(mx) + " " + F(q.y) + " " + F(mx) + " " + F(p.y) + " " + F(p.x) + " " + F(p.y);
-            }
-            return bogen(q.x, q.y, p.x, p.y, q.dir === "ltr");
-          }
-          if (q.tf && p.art === "boss") {
-            outSide = q.dir === "ltr" ? "left" : "right";
-            const my = (q.y + p.t) / 2;
-            return "C" + F(q.x) + " " + F(my) + " " + F(p.x) + " " + F(my) + " " + F(p.x) + " " + F(p.t) + " L" + F(p.x) + " " + F(p.y);
-          }
-          if (q.art === "dot" && p.art === "boss") {
-            const rechts = q.dir === "ltr";
-            outSide = rechts ? "left" : "right";
-            const ex = rechts ? p.r : p.l;
-            return bogen(q.x, q.y, ex, p.y, rechts) + " L" + F(p.x) + " " + F(p.y);
-          }
-          if (q.art === "boss" && p.art === "dot") {
-            const rechts = outSide === "right";
-            const sx = rechts ? q.r : q.l;
-            return "L" + F(sx) + " " + F(q.y) + " " + bogen(sx, q.y, p.x, p.y, rechts);
-          }
-          return "L" + F(p.x) + " " + F(p.y);
-        }).join(" ");
+      knoten.forEach((k, i) => { k.el = elemente[i]; Object.assign(k, rect(k.el)); });
+      const reihen = new Map();
+      knoten.forEach(k => {
+        if (k.reihe) {
+          if (!reihen.has(k.reihe)) reihen.set(k.reihe, []);
+          reihen.get(k.reihe).push(k);
+        }
+      });
+      const fluss = k => {
+        if (!k || !k.reihe) return 0;
+        const rr = reihen.get(k.reihe);
+        if (rr.length > 1) {
+          const dx = rr[rr.length - 1].x - rr[0].x;
+          if (Math.abs(dx) > 2) return dx > 0 ? 1 : -1;
+        }
+        return 0;
       };
-      let letzte = -1; knoten.forEach((p, j) => { if (p.auf) letzte = j; });
-      svg.querySelector(".sd-weg-zu").setAttribute("d", pfadB(knoten));
-      svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfadB(knoten.slice(0, letzte + 1)) : "");
+      const hindernisse = [...box.querySelectorAll(".sd-txt, .sd-etappe, .boss-karte, .sd-vid, .sd-stn > button:not(.qs-kachel-wahl)")]
+        .filter((el, i, a) => a.indexOf(el) === i)
+        .map(el => Object.assign({ el }, rect(el)))
+        .filter(o => o.r - o.l > 0 && o.bt - o.t > 0);
+      const P = (x, y) => ({ x, y });
+      const C = (a, c1, c2, d) => [a, c1, c2, d];
+      const punkt = (c, t) => {
+        const u = 1 - t;
+        return P(
+          u*u*u*c[0].x + 3*u*u*t*c[1].x + 3*u*t*t*c[2].x + t*t*t*c[3].x,
+          u*u*u*c[0].y + 3*u*u*t*c[1].y + 3*u*t*t*c[2].y + t*t*t*c[3].y
+        );
+      };
+      const ende = (k, seite) => {
+        if (k.art !== "boss") return P(k.x, k.y);
+        if (seite === "oben") return P(k.x, k.t + 2);
+        if (seite === "unten") return P(k.x, k.bt - 2);
+        return P(seite > 0 ? k.r - 2 : k.l + 2, k.y);
+      };
+      const rand = seite => seite > 0 ? b.width - 40 : 40;
+      const eigenesSchild = k => {
+        const st = k.el.closest(".sd-stn");
+        const t = st && st.querySelector(".sd-txt");
+        return t ? rect(t) : { l: k.l, r: k.r, t: k.t, bt: k.bt };
+      };
+      const bogen = (a, d, seite, xo) => {
+        const dy = d.y - a.y, k = .56;
+        const m = P(xo, a.y + dy / 2);
+        return [
+          C(a, P(a.x + (xo-a.x)*k, a.y), P(xo, m.y-dy*.28), m),
+          C(m, P(xo, m.y+dy*.28), P(d.x+(xo-d.x)*k, d.y), d)
+        ];
+      };
+      const sKurven = (punkte) => {
+        const aus = [];
+        for (let i = 1; i < punkte.length; i++) {
+          const a = punkte[i-1], d = punkte[i];
+          const dx = d.x-a.x;
+          aus.push(C(a, P(a.x+dx/2,a.y), P(d.x-dx/2,d.y), d));
+        }
+        return aus;
+      };
+      const proben = kurven => {
+        const out = [];
+        kurven.forEach(c => { for (let i=0; i<=16; i++) out.push(punkt(c,i/16)); });
+        return out;
+      };
+      const kreuz = (a,b1,c,d) => {
+        const o = (p1,p2,p3) => (p2.x-p1.x)*(p3.y-p1.y)-(p2.y-p1.y)*(p3.x-p1.x);
+        return o(a,b1,c)*o(a,b1,d)<0 && o(c,d,a)*o(c,d,b1)<0;
+      };
+      const segmente = [];
+      let bisher = [];
+      let eingang = null;
+      for (let j=1; j<knoten.length; j++) {
+        const q = knoten[j-1], p = knoten[j];
+        const kandidaten = [];
+        const add = (kurven, auf, ab, kosten=0) => kandidaten.push({kurven, auf, ab, kosten});
+        const fQ = fluss(q), fP = fluss(p);
+        if (q.art === "dot" && p.art === "dot" && q.reihe && q.reihe === p.reihe) {
+          const dir = p.x >= q.x ? 1 : -1;
+          add(sKurven([P(q.x,q.y),P(p.x,p.y)]), dir, -dir, 0);
+        } else {
+          const weiter = fQ || (typeof eingang === "number" ? -eingang : 1);
+          const zielSeite = fP ? -fP : null;
+          for (const seite of [1,-1]) {
+            const a = ende(q,seite), d = ende(p,seite);
+            let kosten = 0;
+            if (q.art !== "boss" && seite !== weiter) kosten += fQ ? 1200 : 30;
+            if (zielSeite !== null && seite !== zielSeite) kosten += 1200;
+            if (typeof eingang === "number" && q.art === "dot" && seite === eingang) kosten += 80;
+            if (q.art === "boss" && eingang === seite) kosten += 12;
+
+            const shQ = eigenesSchild(q), shP = eigenesSchild(p);
+            const aussenKante = seite > 0
+              ? Math.max(q.r,p.r,shQ.r,shP.r)
+              : Math.min(q.l,p.l,shQ.l,shP.l);
+            const lokal = seite > 0
+              ? Math.min(b.width-24, aussenKante+48)
+              : Math.max(24, aussenKante-48);
+            add(bogen(a,d,seite,lokal),seite,seite,kosten);
+            add(bogen(a,d,seite,rand(seite)),seite,seite,kosten+2);
+
+            /* Um das eigene Schild herum und von oben in die nächste Station */
+            const randSchild = seite > 0
+              ? Math.max(q.r,shQ.r)+30
+              : Math.min(q.l,shQ.l)-30;
+            const xUnten = Math.max(20,Math.min(b.width-20,randSchild));
+            let ziel;
+            if (p.art === "boss") {
+              const innen = Math.max(p.l+44,Math.min(p.r-44,xUnten));
+              ziel = P(innen,p.t+2);
+            } else ziel = P(p.x,p.t+2);
+            const a2 = ende(q,seite);
+            const dy = ziel.y-a2.y;
+            let kurz;
+            if (Math.abs(ziel.x-xUnten)<1) {
+              kurz = [C(a2,P(a2.x+(xUnten-a2.x)*.85,a2.y),P(ziel.x,a2.y+dy*.35),ziel)];
+            } else {
+              const mitte = P(xUnten, a2.y + Math.max(24, Math.min(dy*.55, (shQ.bt-a2.y)+4)));
+              kurz = [
+                C(a2,P(a2.x+(xUnten-a2.x)*.8,a2.y),P(xUnten,a2.y+(mitte.y-a2.y)*.35),mitte),
+                C(mitte,P(xUnten,mitte.y+(ziel.y-mitte.y)*.45),P(ziel.x,ziel.y-(ziel.y-mitte.y)*.55),ziel)
+              ];
+            }
+            add(kurz,seite,"oben",kosten + (p.art==="boss" ? -8 : (fP ? 1200 : 18)));
+          }
+          /* Vom Boss nach unten, direkt zur nächsten Station */
+          if (q.art === "boss") {
+            const a = ende(q,"unten");
+            const d = p.art==="boss" ? ende(p,"oben") : P(p.x,p.t+2);
+            const dy=d.y-a.y;
+            add([C(a,P(a.x,a.y+dy*.55),P(d.x,d.y-dy*.55),d)],"unten","oben",fP?1200:14);
+            for(const seite of [1,-1]) {
+              const shP=eigenesSchild(p);
+              const d2=ende(p,seite);
+              const zy=d2.y;
+              /* seitlich unterhalb der Etappenüberschrift ankommen */
+              const xo = seite>0 ? Math.max(d2.x+70,shP.r+28) : Math.min(d2.x-70,shP.l-28);
+              const xlim=Math.max(20,Math.min(b.width-20,xo));
+              const m=P(xlim,zy);
+              add([
+                C(a,P(a.x,a.y+(zy-a.y)*.8),P(xlim,zy-(zy-a.y)*.65),m),
+                C(m,P(xlim+(d2.x-xlim)/3,zy),P(xlim+2*(d2.x-xlim)/3,zy),d2)
+              ],"unten",seite,10+(zielSeite!==null && seite!==zielSeite?1200:0));
+            }
+          }
+        }
+
+        const bewerte = k => {
+          let score=k.kosten;
+          const pts=proben(k.kurven);
+          const minY=Math.min(...pts.map(v=>v.y))-10, maxY=Math.max(...pts.map(v=>v.y))+10;
+          const relevant=hindernisse.filter(o=>o.bt>=minY && o.t<=maxY && o.el!==q.el && o.el!==p.el);
+          for(const o of relevant) {
+            let treffer=0;
+            for(const v of pts) {
+              if(v.x>o.l-8 && v.x<o.r+8 && v.y>o.t-8 && v.y<o.bt+8) treffer++;
+            }
+            if(treffer) score+=500+treffer*20;
+          }
+          /* Andere Stationen nicht durchqueren */
+          for(const n of knoten) {
+            if(n===q || n===p || n.art==="boss" || n.bt<minY || n.t>maxY) continue;
+            if(pts.some(v=>Math.hypot(v.x-n.x,v.y-n.y)<(n.r-n.l)/2+3)) score+=350;
+          }
+          for(const v of pts) if(v.x<10 || v.x>b.width-10) {score+=300;break;}
+          /* Keine Rückwärtsbewegung: jeder Teil bleibt zwischen Start- und Zielhöhe */
+          let aufwaerts=0;
+          for(let i=1;i<pts.length;i++) if(pts[i].y<pts[i-1].y && !(q.reihe && q.reihe===p.reihe)) aufwaerts+=pts[i-1].y-pts[i].y;
+          score+=aufwaerts*.5;
+
+          const grob=pts.filter((v,i)=>i%2===0);
+          for(let i=1;i<grob.length;i++) {
+            const a=grob[i-1], d=grob[i];
+            for(const prev of bisher) {
+              if(prev.maxY<minY || prev.minY>maxY) continue;
+              for(let z=1;z<prev.pts.length;z++) {
+                const c=prev.pts[z-1], e=prev.pts[z];
+                if(Math.max(a.x,d.x)<Math.min(c.x,e.x) || Math.min(a.x,d.x)>Math.max(c.x,e.x) ||
+                   Math.max(a.y,d.y)<Math.min(c.y,e.y) || Math.min(a.y,d.y)>Math.max(c.y,e.y)) continue;
+                if(kreuz(a,d,c,e)) score+=200;
+              }
+            }
+          }
+          k.pts=grob;
+          return score;
+        };
+        let bester=kandidaten[0];
+        if(kandidaten.length>1) {
+          let bestScore=Infinity;
+          kandidaten.forEach(k=>{const sc=bewerte(k);if(sc<bestScore){bestScore=sc;bester=k;}});
+        } else bester.pts=proben(bester.kurven).filter((v,i)=>i%2===0);
+        segmente.push(bester.kurven.map(c=>"C"+c.slice(1).map(v=>F(v.x)+" "+F(v.y)).join(" ")).join(" "));
+        bisher.push({pts:bester.pts,minY:Math.min(...bester.pts.map(v=>v.y)),maxY:Math.max(...bester.pts.map(v=>v.y))});
+        eingang=bester.ab;
+      }
+      const pfadB = n => knoten.length ? "M"+F(knoten[0].x)+" "+F(knoten[0].y)+" "+segmente.slice(0,Math.max(0,n-1)).join(" ") : "";
+      let letzte=-1; knoten.forEach((p,j)=>{if(p.auf)letzte=j;});
+      svg.querySelector(".sd-weg-zu").setAttribute("d",pfadB(knoten.length));
+      svg.querySelector(".sd-weg-auf").setAttribute("d",letzte>0?pfadB(letzte+1):"");
       pkt = knoten;
     } else {
       pkt = [...box.querySelectorAll(".sd-stn .sd-dot")].map(d => { const r = d.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, auf: !d.closest(".zu") }; });
@@ -5090,12 +5247,21 @@ const SDV = (() => {
       wo.style.left = Math.max(-b.left + 4, Math.min(b.width - 160, L.x - 80)) + "px";
     }
   }
-  let ro = null;
+  let ro = null, wegFrame = 0;
+  function wegSpaeter() {
+    if (wegFrame) return;
+    wegFrame = requestAnimationFrame(() => { wegFrame = 0; weg(); });
+  }
+  window.addEventListener("resize", wegSpaeter);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(wegSpaeter);
   function nachRender() {
     weg();
     const box = document.querySelector(".sd-weg-box");
     if (ro) ro.disconnect();
-    if (box && typeof ResizeObserver === "function") { ro = new ResizeObserver(() => weg()); ro.observe(box); }
+    if (box && typeof ResizeObserver === "function") {
+      ro = new ResizeObserver(wegSpaeter); ro.observe(box);
+      box.querySelectorAll(".sw-zone, .sd-reihe, .boss-karte, .sd-etappe, .sd-stn").forEach(el => ro.observe(el));
+    }
   }
   return { kopfHtml, themenHtml, nachRender, breit: false };
 })();
