@@ -11034,6 +11034,7 @@ const KZ = (() => {
   }
   function zeileHtml() {
     if (!aktiv()) return "";
+    innenHtml();
     const st = laden();
     const echt = istEchteKlasse();
     if (echt && !srvGeladen) serverLaden(true);
