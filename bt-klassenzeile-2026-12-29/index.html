@@ -4951,6 +4951,9 @@ const SDV = (() => {
     const sgLeuchtet = !QS_KACHELN.some(k => Number(SD.mt(k).sterne) >= 1);
     const sgBtn = '<button type="button" class="start-neu-hier start-sogehts' + (sgLeuchtet ? ' sg-leuchtet' : '') + '" id="start-neu-hier" aria-haspopup="dialog" aria-label="So geht’s – kurze Einführung starten"><svg class="sg-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 18V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 3.5h9.5l-2.6 3.5 2.6 3.5H6z" fill="currentColor"/></svg><span>So geht’s</span></button>';
     const tfWeg = typeof TF === "object" && TF.lernwegHtml ? TF.lernwegHtml(gr) : null;
+    const erstesThema = gr.reduce((r, g) => r.concat(g.themen || []), [])[0];
+    const nochNichtGespielt = typeof MOT === "object" && !MOT.hatFortschritt()
+      && !QS_KACHELN.some(k => Number(SD.mt(k).sterne) >= 1);
     gr.forEach(g => {
       const erster = g === gr[0];
       if (!erster && !(g.etappe && g.etappe.dyn)) h += `<div class="sd-etappe" data-seite="${dirR ? "r" : "l"}" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
@@ -4959,10 +4962,11 @@ const SDV = (() => {
         h += `<div class="sd-reihe" data-dir="${dir}">`;
         reihe.forEach((k, idx) => {
           const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
+          const los = nochNichtGespielt && !!erstesThema && erstesThema.id === k.id;
           const vy = reihe.length === 1 ? 0 : (w[idx % w.length] || 0);
           const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
-            <span class="sd-txt">${akt && !akt.istBoss && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
-          h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x};--vy:${vy}px" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
+            <span class="sd-txt">${akt && !akt.istBoss && akt.id === k.id ? `<span class="sd-hier">${los ? 'Hier geht’s los' : 'Hier geht es weiter'}</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
+          h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x};--vy:${vy}px" data-thema="${esc(k.id)}">${(los && akt && !akt.istBoss && akt.id === k.id && z.art === "offen" ? SD.knopf(k, z, innen).replace('aria-label="', 'aria-label="Hier geht’s los. ') : SD.knopf(k, z, innen))}</div>`;
         });
         h += `</div>`;
         dirR = !dirR;
@@ -5141,15 +5145,20 @@ const BOSS = (() => {
       : (!offen ? '<span class="boss-karte-badge" aria-hidden="true">' + SD.SCHLOSS + '</span>' : '');
     const kicker = done ? '<span class="boss-rang-abz" data-rang="' + rang + '">Besiegt · ' + STUFE_TXT[st] + '</span>'
       : '<span class="boss-karte-kicker">' + (e.superboss ? 'Superboss · Alle Themen' : 'Boss-Challenge · Etappe ' + e.nr) + '</span>';
+    const bossHinweis = demoZu ? "Gib den Klassencode deiner Lehrkraft ein. Dann kannst du diesen Boss herausfordern."
+      : (e.superboss ? "Hol dir bei allen Themen mindestens 1 Stern. Dann kannst du den Superboss herausfordern."
+        : "Hol dir bei allen Themen davor mindestens 1 Stern. Dann kannst du diesen Boss herausfordern.");
     const sub = done
       ? (rang === "gold" ? "Gold geschafft – alle Stufen gemeistert!" : FARB_TXT[rang] + " geschafft · " + (rang === "bronze" ? "Mittel bringt Silber" : "Schwer bringt Gold"))
-      : (offen ? ""
-        : (demoZu ? "Mit Klassencode freischalten – dann kannst du den Boss herausfordern." : (e.superboss ? "Geht auf, sobald du bei allen Themen mindestens 1 Stern hast." : "Geht auf, sobald du bei allen Themen davor mindestens 1 Stern hast.")));
+      : "";
+    const bossAttrs = !offen && !done
+      ? ' data-boss-gesperrt="' + esc(bossHinweis) + '" role="button" tabindex="0" aria-disabled="true" aria-label="' + esc((e.superboss ? "Superboss: " : "Boss: ") + e.monster.name + ", gesperrt") + '"'
+      : '';
     const act = done
       ? '<button type="button" class="boss-btn' + (rang === "gold" ? " sek" : "") + '" data-boss-start="' + esc(e.id) + '">' + (rang === "gold" ? "Nochmal spielen" : "Aufsteigen") + '</button>'
       : (offen ? '<button type="button" class="boss-btn" data-boss-start="' + esc(e.id) + '">' + (e.superboss ? 'Superboss herausfordern' : 'Boss herausfordern') + '</button>'
-        : (demoZu ? '<button type="button" class="boss-btn zu-btn" data-boss-zu="1">Klassencode eingeben</button>' : ''));
-    return '<div class="boss-karte ' + cls + '" data-boss-karte="' + esc(e.id) + '"' + (rang ? ' data-rang="' + rang + '"' : '') + '>'
+        : '');
+    return '<div class="boss-karte ' + cls + '" data-boss-karte="' + esc(e.id) + '"' + bossAttrs + (rang ? ' data-rang="' + rang + '"' : '') + '>'
       + '<div class="boss-karte-ico">' + svg + badge + '</div>'
       + '<div class="boss-karte-tx">' + (istAkt ? '<span class="sd-hier">Hier geht es weiter</span>' : '') + kicker
       + '<h4 class="boss-karte-name">' + esc(e.monster.name) + '</h4>'
@@ -5546,6 +5555,72 @@ const VT = (() => {
 })();
 
 /* ---------- Theoriefragen-Modus (E01–E18, 49 RW-geprüfte aktive Fragen inkl. Abschreibung) ---------- */
+/* 29.12.2026: kurzer Hinweis beim Antippen eines gesperrten Monsters oder Bosses */
+const btSperrHinweis = (() => {
+  let ort = null, timer = 0, ansage = 0;
+  function bereich() {
+    if (ort && ort.isConnected) return ort;
+    ort = document.createElement("div");
+    ort.id = "bt-sperr-ort";
+    ort.setAttribute("role", "status");
+    ort.setAttribute("aria-live", "polite");
+    ort.setAttribute("aria-atomic", "true");
+    document.body.appendChild(ort);
+    return ort;
+  }
+  function weg() {
+    clearTimeout(timer); clearTimeout(ansage);
+    if (ort) ort.textContent = "";
+  }
+  if (document.body) bereich();
+  else document.addEventListener("DOMContentLoaded", bereich, { once: true });
+  document.addEventListener("click", ev => {
+    const k = ev.target.closest && ev.target.closest("[data-boss-gesperrt]");
+    if (k) zeigen(k.dataset.bossGesperrt, k);
+  });
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "Escape") { weg(); return; }
+    const k = ev.target;
+    if ((ev.key === "Enter" || ev.key === " ") && k && k.matches && k.matches("[data-boss-gesperrt]")) {
+      ev.preventDefault();
+      if (!ev.repeat) zeigen(k.dataset.bossGesperrt, k);
+    }
+  });
+  function zeigen(text, quelle) {
+    const o = bereich();
+    weg();
+    const st = document.querySelector("body > .sticky");
+    const unten = (st && st.offsetHeight) ? st.offsetHeight : 0;
+    const news = document.getElementById("kz-toast");
+    const newsH = news ? news.getBoundingClientRect().height + 10 : 0;
+    o.style.bottom = "calc(" + (unten + newsH + 12) + "px + env(safe-area-inset-bottom, 0px))";
+    const r = quelle && quelle.getBoundingClientRect();
+    o.classList.toggle("oben", !!r && r.top + r.height / 2 > window.innerHeight - (unten + newsH + 120));
+    const t = document.createElement("div");
+    t.id = "bt-sperr-hinweis";
+    t.className = "kz-toast bt-sperr-hinweis";
+    const icon = document.createElement("span");
+    icon.className = "bt-sperr-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = SD.SCHLOSS;
+    const tx = document.createElement("span");
+    tx.className = "kz-toast-tx";
+    tx.textContent = text;
+    const x = document.createElement("span");
+    x.className = "bt-sperr-x";
+    x.setAttribute("aria-hidden", "true");
+    x.textContent = "×";
+    t.append(icon, tx, x);
+    t.addEventListener("click", weg);
+    ansage = setTimeout(() => {
+      o.appendChild(t);
+      timer = setTimeout(weg, 4500);
+    }, 30);
+  }
+  zeigen.weg = weg;
+  return zeigen;
+})();
+
 const TF = (() => {
   let offen = false;
   let etappeFilter = "alle";
@@ -5711,26 +5786,31 @@ const TF = (() => {
     const m = TF_MONSTER[monsterFuer(key)];
     const bereit = frei && !hat && themen.length > 0 && themen.every(k => SD.mt(k).sterne >= 1);
     const cls = ["qs-kachel", "sd-stn", "sd-tf", frei ? "offen" : "zu kette", frei && hat ? "voll" : "", bereit ? "sd-tf-bereit" : ""].filter(Boolean).join(" ");
-    const code = !frei && key !== "alle" && themen.length > 0 && themen.every(k => SD.zustand(k).art === "zu");
-    let sperre = "";
-    if (!frei) {
-      sperre = key === "alle" ? "Erst bei allen Themen 1 Stern holen."
-        : code ? "Gesperrt · Klassencode deiner Lehrkraft eingeben"
-        : "Erst bei allen Themen davor 1 Stern holen.";
-    }
     const kicker = "Theorie";
-    const status = !frei ? '<span class="qs-zu">' + SD.SCHLOSS + '<span>' + esc(sperre) + '</span></span>'
+    const status = !frei ? ""
       : hat ? '<span class="sd-tf-sieg"><span aria-hidden="true">✓</span> Besiegt</span>'
       : bereit ? '<span class="sd-tf-tipp">Lust auf ein Wissens-Duell?</span>' : "";
     const label = kicker + ": " + m.name + (key === "alle" ? "" : ", Etappe " + key) + ". "
-      + (!frei ? sperre : (hat ? "Besiegt. Noch einmal spielen" : "Duell starten"));
+      + (!frei ? "gesperrt" : (hat ? "Besiegt. Noch einmal spielen" : "Duell starten"));
     return '<div class="sd-reihe sd-tf-reihe" data-dir="' + (dir || "ltr") + '"><div class="' + cls + '" data-tf-station="' + esc(key) + '" style="--x:' + (x == null ? "0.5" : x) + ';--vy:0px">'
-      + '<button type="button" class="qs-kachel-wahl" data-tf-lw="' + esc(key) + '"' + (code ? ' data-tf-code="1"' : '')
+      + '<button type="button" class="qs-kachel-wahl" data-tf-lw="' + esc(key) + '"'
       + (frei ? '' : ' aria-disabled="true"') + ' aria-label="' + esc(label) + '">'
       + '<span class="sd-dot">' + tfMonsterSvg(m.svg, 48, false)
       + (!frei ? '<span class="sd-dot-zu">' + SD.SCHLOSS + '</span>' : hat ? '<span class="sd-tf-haken" aria-hidden="true">✓</span>' : '') + '</span>'
       + '<span class="sd-txt"><span class="sd-tf-kicker">' + kicker + '</span><h3>' + esc(m.name) + '</h3>' + status + '</span>'
       + '</button></div></div>';
+  }
+  function tfSperrText(key) {
+    key = String(key);
+    const themen = pflichtThemen(key);
+    if (key === "alle") {
+      const demo = typeof FG === "object" && themen.some(k => FG.gesperrt(k.id));
+      if (demo) return "Gib den Klassencode deiner Lehrkraft ein und hol dir bei allen Themen mindestens 1 Stern. Dann kannst du gegen den Leviathan spielen.";
+      return "Hol dir bei allen Themen mindestens 1 Stern. Dann kannst du gegen den Leviathan spielen.";
+    }
+    if (themen.length > 0 && themen.every(k => SD.zustand(k).art === "zu"))
+      return "Gib den Klassencode deiner Lehrkraft ein und hol dir bei allen Themen davor mindestens 1 Stern.";
+    return "Hol dir bei allen Themen davor mindestens 1 Stern. Dann kannst du gegen dieses Monster spielen.";
   }
   function lernwegHtml(gr) {
     const plan = lernwegPlan(gr);
@@ -5760,13 +5840,7 @@ const TF = (() => {
       b.onclick = () => {
         const key = b.dataset.tfLw;
         if (!stationFrei(key)) {
-          if (b.dataset.tfCode && typeof FG === "object" && FG.zuKlick) { FG.zuKlick(); return; }
-          const t = b.closest(".sd-tf"), z = t && t.querySelector(".qs-zu");
-          if (t) t.classList.add("hinweis");
-          if (z) {
-            z.classList.remove("sd-tf-kurz");
-            z.setAttribute("role", "status");
-          }
+          btSperrHinweis(tfSperrText(key), b);
           return;
         }
         offen = true;
@@ -5898,17 +5972,17 @@ const TF = (() => {
     const karte = (key, titel, unter, anzahl, offen, sperrTx, boss) => {
       const m = TF_MONSTER[monsterFuer(key)], hat = !!besiegt[String(key)];
       const tag = boss ? '<span class="tf-g-abz">Endgegner</span>' : '<span class="tf-g-et">' + esc(unter) + '</span>';
-      const status = !offen ? '<span class="tf-g-zu">' + SCHLOSS + esc(sperrTx) + '</span>'
+      const status = !offen ? '<span class="tf-g-zu" aria-hidden="true">' + SCHLOSS + '</span>'
         : hat ? '<span class="tf-g-sieg" aria-label="schon besiegt">✓ Besiegt</span>' : '<span class="tf-g-los">Duell starten →</span>';
-      return '<button type="button" class="tf-gegner' + (boss ? ' boss' : '') + (offen ? '' : ' zu') + (hat ? ' besiegt' : '') + '" data-tf-gegner="' + key + '"' + (offen ? '' : ' disabled aria-disabled="true"') + '>'
+      return '<button type="button" class="tf-gegner' + (boss ? ' boss' : '') + (offen ? '' : ' zu') + (hat ? ' besiegt' : '') + '" data-tf-gegner="' + key + '"' + (offen ? '' : ' aria-disabled="true" aria-label="' + esc("Theorie: " + m.name + (key === "alle" ? "" : ", Etappe " + key) + ". gesperrt") + '"') + '>'
         + '<span class="tf-g-av">' + tfMonsterSvg(m.svg, boss ? 64 : 54, false) + (hat ? '<span class="tf-g-krone" aria-hidden="true">👑</span>' : '') + '</span>'
         + '<span class="tf-g-tx">' + tag + '<b class="tf-g-name">' + esc(m.name) + '</b><span class="tf-g-titel">' + esc(titel) + '</span>'
         + '<span class="tf-g-meta">' + anzahl + ' Fragen</span></span>' + status + '</button>';
     };
     const ofN = offeneEtappen();
     const bossN = alleErlaubt.filter(q => ofN.indexOf(Number(q.etappe) || 1) >= 0).length;
-    const karten = et.map(e => karte(String(e.nr), e.titel, "Etappe " + e.nr, e.anzahl, stationFrei(String(e.nr)), "Erst bei allen Themen davor 1 Stern holen.", false)).join("")
-      + (et.length >= 2 ? karte("alle", "Alle freigespielten Themen", "", bossN, stationFrei("alle"), "Erst bei allen Themen 1 Stern holen.", true) : "");
+    const karten = et.map(e => karte(String(e.nr), e.titel, "Etappe " + e.nr, e.anzahl, stationFrei(String(e.nr)), "", false)).join("")
+      + (et.length >= 2 ? karte("alle", "Alle freigespielten Themen", "", bossN, stationFrei("alle"), "", true) : "");
     return '<div class="tf-wrap" id="tf-view">'
       + '<div class="tf-kopf">'
       + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2>'
@@ -6108,7 +6182,7 @@ const TF = (() => {
     app().querySelectorAll("[data-tf-gegner]").forEach(b => {
       b.onclick = () => {
         const key = b.dataset.tfGegner;
-        if (b.disabled || !stationFrei(key)) return;
+        if (b.disabled || !stationFrei(key)) { btSperrHinweis(tfSperrText(key), b); return; }
         etappeFilter = key; tfMonsterNr = monsterFuer(key); rundeStarten();
       };
     });
@@ -11521,7 +11595,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122903"></script>
+<script src="tour.js?v=2026122904"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
@@ -11919,6 +11993,18 @@ body.boss-kampf #app > .bar:has(> #ende){display:none!important}
 @media print{
  #app #qs-themen #start-neu-hier.sg-leuchtet{animation:none!important}
 }
+/* 29.12.2026: Hinweis zu gesperrten Monstern */
+#bt-sperr-ort{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:12px;z-index:9610;display:flex;justify-content:center;pointer-events:none}
+#bt-sperr-ort.oben{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto!important}
+.bt-sperr-hinweis{min-height:48px;padding:8px 14px;font-size:.92rem;font-weight:600}
+.bt-sperr-icon{display:flex;flex:0 0 20px;width:20px;color:#ffe28a}
+.bt-sperr-icon svg{width:18px;height:18px}
+.bt-sperr-x{flex:0 0 auto;font-size:1.35rem;line-height:1;padding:0 2px}
+.boss-karte[data-boss-gesperrt]{cursor:pointer}
+.boss-karte[data-boss-gesperrt]:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.bt-sperr-hinweis{animation:none!important;transition:none!important}}
+html.bf-ruhig .bt-sperr-hinweis{animation:none!important;transition:none!important}
+@media print{#bt-sperr-ort{display:none}}
 /* 29.12.2026: Theorie-Stationen im Lernweg */
 #app .sd-stn.sd-tf .qs-kachel-wahl{min-width:44px;min-height:64px;max-width:100%;box-sizing:border-box}
 #app .sd-stn.sd-tf.offen .sd-dot{box-sizing:border-box;border:3px solid #6d45a8;background:#fff}

@@ -42,8 +42,10 @@
     else add(["#fg", "#fgcode"], "Klassencode", "Hier gibst du den Klassencode deiner Lehrkraft ein. Ohne Code übst du in der Demo mit den ersten Themen.");
     add(["#sd-rang", ".sd-spieler"], "Dein Avatar", "Hier siehst du deinen Avatar, deinen Rang und deine XP. Mit XP steigst du im Rang auf.");
     if (inKlasse) add(["#kz-karte"], "Gemeinsames Klassenziel", "Unten in der Karte siehst du, wie viele XP deine Klasse schon gemeinsam gesammelt hat.");
-    add(["#qs-themen .sd-tf.offen", "#qs-themen .sd-tf"], "Theorie-Monster", "Sammle bei allen Themen davor mindestens 1 Stern. Dann kannst du gegen dieses Theorie-Monster spielen. Der Boss geht auch ohne dieses Duell auf.");
-    add(["#qs-themen .sd-stn.aktuell", "#qs-themen .sd-stn.offen:not(.sd-tf)", "#qs-themen"], "Dein Lernweg", "„Hier geht es weiter“ zeigt dir die nächste Station. Tippe darauf, dann geht es los.");
+    add(["#qs-themen .sd-tf.offen", "#qs-themen .sd-tf"], "Theorie-Monster", "Sammle bei allen Themen davor mindestens 1 Stern. Dann kannst du gegen dieses Theorie-Monster spielen. Der Boss geht auch ohne dieses Duell auf. Den Leviathan kannst du herausfordern, wenn du bei allen Themen mindestens 1 Stern hast.");
+    { const badge = document.querySelector("#qs-themen .sd-hier");
+      const badgeText = badge ? badge.textContent.trim() : "Hier geht es weiter";
+      add(["#qs-themen .sd-stn.aktuell", "#qs-themen .sd-stn.offen:not(.sd-tf)", "#qs-themen"], "Dein Lernweg", "„" + badgeText + "“ zeigt dir die nächste Station. Tippe darauf, dann geht es los."); }
     add(["#qs-themen .sd-stn.aktuell", "#qs-themen .qs-kachel.offen", "#qs-themen"], "Station starten", "Wenn du auf eine Station tippst, öffnet sich eine Karte. Dort wählst du die Schwierigkeit und ob du mit Belegen, ohne Belege oder gemischt übst.");
     add(["#qs-themen .sd-stn.aktuell .sd-st", "#qs-themen .sd-st", "#qs-themen .sd-stn.aktuell", "#qs-themen"], "Sterne", "Für jede Station kannst du bis zu 3 Sterne holen: einen für Leicht, einen für Mittel und einen für Schwer.");
     if (!inKlasse) add(["#sd-mehr"], "Kontenplan", "Hier kannst du jederzeit den Kontenplan nachschauen.");
