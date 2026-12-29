@@ -56,7 +56,7 @@
 /* Startseite neu, Vorschau 29.12.2026 */
 .sd-spieler .kz-zeile{display:block;margin:8px 0 0;padding:6px 0 0;border-top:1px solid #e4ebf2;font-size:.76rem;line-height:1.25;color:#1d4f52}
 .kz-z-oben{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0}
-.kz-z-unten{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px;min-width:0}
+.kz-z-unten{display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-top:3px;min-width:0}
 .kz-z-name{font-weight:800;white-space:nowrap}
 .kz-z-xp{font-weight:700;white-space:nowrap;color:#15474a}
 .sd-spieler .kz-z-balken{display:block;flex:1 1 28px;min-width:24px;height:5px;margin:0}
@@ -64,14 +64,10 @@
 .kz-z-av{display:inline-flex;width:22px;height:22px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px #fff;margin-left:-6px;background:#f3f8f8}
 .kz-z-av:first-child{margin-left:0}
 .kz-z-av img,.kz-z-av svg{width:22px;height:22px;display:block;border-radius:50%}
-.kz-z-beitrag{margin-left:auto;font-size:.72rem;color:#475569;white-space:nowrap;text-align:right;min-width:0}
-.kz-z-kurz{display:none}
-.kz-z-beitrag.lang .kz-z-voll{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.kz-z-beitrag.lang .kz-z-kurz{display:inline}
 .sd-hue-start{margin:10px 0 0}
 .sd-hue-start .sd-weiter-btn{width:100%}
 .bt-tour-video{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:8px 0 0;padding:8px 14px;border:1.5px solid #9fd0d3;border-radius:12px;background:#f4faf9;color:#15474a;font:inherit;font-weight:700;cursor:pointer}
-@media (min-width:860px){.sd-spieler .kz-zeile{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.sd-spieler .kz-z-oben,.sd-spieler .kz-z-unten{display:contents}.sd-spieler .kz-z-beitrag{margin-left:0}}
+@media (min-width:860px){.sd-spieler .kz-zeile{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.sd-spieler .kz-z-oben,.sd-spieler .kz-z-unten{display:contents}}
 @media (max-width:389px){.sd-spieler .kz-zeile{font-size:.72rem}.kz-z-oben{gap:3px 4px}}
 </style>
 <meta charset="utf-8">
@@ -11114,15 +11110,12 @@ const KZ = (() => {
     }
     const bild = id => (window.BT_AVATARE && typeof window.BT_AVATARE.svg === "function") ? window.BT_AVATARE.svg(id, 22) : "";
     const avs = '<span class="kz-z-avs">' + leute.map(x => '<span class="kz-z-av" role="img" aria-label="' + esc(x.name) + '">' + bild(x.id) + '</span>').join("") + '</span>';
-    const voll = st.eigeneXp > 0 ? "Du hast " + zahl(st.eigeneXp) + " XP beigetragen" : "";
-    const lang = voll.length > 30;
-    const beitrag = st.eigeneXp > 0 ? '<span class="kz-z-beitrag' + (lang ? " lang" : "") + '" id="kz-beitrag"><span class="kz-z-voll">' + esc(voll) + '</span><span class="kz-z-kurz" aria-hidden="true">+' + zahl(st.eigeneXp) + ' XP von dir</span></span>' : "";
     const label = "Gemeinsames Klassenziel, Klasse " + kn + ", Stufe " + sf.stufe + ": " + zahl(gesamtXp) + " von " + zahl(zielXp) + " XP";
     const h = '<div class="kz-zeile" id="kz-karte" role="group" aria-label="' + esc(label) + '">'
       + '<div class="kz-z-oben"><span class="kz-z-name"><span id="kl-klasse">Klasse ' + esc(kn) + '</span> · Stufe ' + sf.stufe + '</span>'
       + '<span class="kz-z-xp" id="kz-ziel-xp">⚡ ' + zahl(gesamtXp) + ' / ' + zahl(zielXp) + ' XP</span>'
       + '<span class="kz-balken kz-z-balken" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="' + sf.start + '" aria-valuemax="' + zielXp + '" aria-valuenow="' + gesamtXp + '"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></span></div>'
-      + '<div class="kz-z-unten">' + avs + beitrag + '</div></div>';
+      + '<div class="kz-z-unten">' + avs + '</div></div>';
     setTimeout(nachRender, 0);
     return h;
   }
