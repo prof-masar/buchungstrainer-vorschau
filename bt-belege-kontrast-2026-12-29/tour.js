@@ -56,7 +56,7 @@
     add(() => {
       const h = find("#qs-themen .sd-hier");
       return (h && h.closest(".sw-zone")) || find("#qs-themen .sw-zone:not(.sw-z-ende)", "#qs-themen .sw-zone", "#qs-themen");
-    }, "Deine Spielwelt", "Willkommen! Die Straße führt dich durch gemalte Gebiete von Thema zu Thema. Lass uns gemeinsam losgehen.", { gebiet: true });
+    }, "Deine Spielwelt", "Willkommen! Komm mit auf deine Reise von Thema zu Thema.", { gebiet: true });
 
     add(() => {
       try {
@@ -65,7 +65,7 @@
         if (!kl || !AV.gewaehlt()) return null;
       } catch (e) { return null; }
       return find("#sd-rang.sd-rang-av");
-    }, "Dein Avatar", "Das ist dein Begleiter beim Üben. Mit jedem bisschen Übung sammelst du XP und steigst nach und nach im Rang auf.");
+    }, "Dein Avatar", "Dein Begleiter ist immer dabei! Übe und sammle XP für den nächsten Rang.");
 
     add(aktuell, () => {
       const h = find("#qs-themen .sd-hier");
@@ -74,39 +74,28 @@
       const h = find("#qs-themen .sd-hier");
       const label = h ? h.textContent.trim() : "";
       if (label === "Hier geht’s los")
-        return "Tippe auf dieses Thema, um zu beginnen. Danach zeigt dir „Hier geht es weiter“, wo deine nächste Station ist.";
+        return "Tippe hier und leg los! „Hier geht es weiter“ zeigt dir danach deine nächste Station.";
       if (label)
-        return "Hier zeigt dir das Schild deine nächste Station. Tippe darauf und setz deine Reise fort.";
-      return "Tippe auf ein offenes Thema, um zu üben. Das Schild „Hier geht es weiter“ zeigt dir sonst deine nächste Station.";
+        return "Hier wartet deine nächste Station. Tippe darauf – viel Spaß!";
+      return "Wähle ein offenes Thema und übe los! „Hier geht es weiter“ zeigt dir deine nächste Station.";
     });
 
     const sterne = () => { const e = find("#qs-themen .sd-stn:not(.sd-tf) .sd-st"); return e ? (e.closest(".qs-kachel-wahl") || e) : find( "#sd-rang", "#sd-rang-sterne", "#qs-themen .sd-stn.offen .qs-kachel-wahl"); };
-    add(sterne, "Sterne sammeln", () => {
-      const ziel = sterne();
-      const grund = "Bei jedem Thema kannst du bis zu 3 Sterne sammeln. Schaffst du alle Aufgaben, gibt es auf Leicht 1 Stern, auf Mittel 2 und auf Schwer 3.";
-      if (ziel && (ziel.matches(".sd-st") || !!ziel.querySelector(".sd-st"))) return grund + " Hier siehst du, wie viele Sterne du bei diesem Thema schon hast.";
-      if (ziel && (ziel.id === "sd-rang" || ziel.id === "sd-rang-sterne")) return grund + " Deine Sterne erscheinen danach beim Thema und werden hier zusammengezählt.";
-      return grund + " Deine Sterne erscheinen danach beim Thema.";
-    });
+    add(sterne, "Sterne sammeln", "Bis zu 3 Sterne pro Thema: 1 auf Leicht, 2 auf Mittel, 3 auf Schwer. Schaffst du alle drei?");
 
     const schloss = () => find("#qs-themen .sd-stn [data-qs-kette]", "#qs-themen .sd-stn [data-qs-zu]", "#qs-themen .sd-stn.zu .qs-kachel-wahl");
-    add(schloss, "Gesperrte Themen", () => {
-      const grund = "Ein Schloss zeigt dir ein gesperrtes Thema. Tippe darauf, dann erklärt dir ein Pop-up, warum es noch zu ist. ";
-      const kette = "Mit 1 Stern beim Thema davor öffnet sich das nächste Thema. ";
-      if (inKlasse()) return grund + kette + "Für andere Themen brauchst du den passenden Klassencode.";
-      return grund + "Hol dir 1 Stern beim Thema davor, dann öffnet sich das nächste. Für andere Themen brauchst du den Klassencode deiner Lehrkraft.";
-    });
+    add(schloss, "Gesperrte Themen", "Ein Schloss heißt noch zu. Hol dir 1 Stern beim Thema davor und es springt auf. Manche Themen öffnet deine Lehrkraft mit dem Klassencode.");
 
     add(() => find("#qs-themen .sw-zone:not(.sw-z-ende) .sd-tf.offen .qs-kachel-wahl", "#qs-themen .sw-zone:not(.sw-z-ende) .sd-tf .qs-kachel-wahl", "#qs-themen .sd-tf .qs-kachel-wahl"),
-      "Theorie-Monster", "Dieses Theorie-Monster öffnet sich, sobald du bei allen Themen davor mindestens 1 Stern hast. Dann kannst du dort dein Wissen testen.");
+      "Theorie-Monster", "Hast du überall davor einen Stern, wartet ein Theorie-Monster auf dich. Zeig ihm, was du kannst!");
 
     const boss = () => find("#qs-themen .boss-karte:not(.boss-super)");
     const superBoss = () => find("#qs-themen .boss-karte.boss-super", "#qs-themen [data-boss-karte='superboss']");
     add(() => boss() || superBoss(), "Bosse und Superboss", () => {
-      if (!boss()) return "Ganz am Ende der Straße wartet der Superboss auf dich. Hier kannst du dein Wissen aus allen Themen zeigen.";
-      if (!superBoss()) return "In jedem Gebiet wartet eine Boss-Challenge auf dich. Zeig dem Monster, was du gelernt hast!";
-      if (inKlasse()) return "In jedem Gebiet wartet eine Boss-Challenge auf dich, sofern dort genug Themen freigegeben sind. Ganz am Ende der Straße wartet der Superboss – mit Aufgaben aus allen Themen.";
-      return "In jedem Gebiet wartet eine Boss-Challenge auf dich. Ganz am Ende der Straße wartet der Superboss – mit Aufgaben aus allen Themen.";
+      if (!boss()) return "Am Ende erwartet dich der Superboss. Zeig ihm, was du in allen Themen gelernt hast!";
+      if (!superBoss()) return "Jedes Gebiet hat eine Boss-Challenge. Trau dich, du schaffst das!";
+      if (inKlasse()) return "In jedem Gebiet wartet ein Boss, sobald genug Themen frei sind. Am Ende fordert dich der Superboss mit allen Themen heraus!";
+      return "Jedes Gebiet hat einen Boss. Am Ende wartet der Superboss mit allen Themen – du schaffst das!";
     });
     return s;
   }
@@ -367,24 +356,6 @@
     box.querySelector("#bt-tour-h").textContent = typeof s.titel === "function" ? s.titel() : s.titel;
     box.querySelector(".bt-tour-nr").textContent = "So geht’s · Schritt " + (i + 1) + " von " + n;
     box.querySelector("#bt-tour-t").textContent = typeof s.text === "function" ? s.text() : s.text;
-    let vb = box.querySelector("#bt-tour-video");
-    if (vb) vb.remove();
-    if (T.art === "start" && i === 0) {
-      const quelle = document.querySelector(".sd-stn.aktuell [data-qs]") || document.querySelector("#qs-themen [data-qs]");
-      const id = quelle && quelle.dataset.qs;
-      const k = id && typeof qsKachel === "function" ? qsKachel(id) : null;
-      const v = k && typeof qsVideo === "function" ? qsVideo(k) : null;
-      if (v) {
-        vb = document.createElement("button");
-        vb.type = "button";
-        vb.id = "bt-tour-video";
-        vb.className = "bt-tour-video";
-        vb.dataset.qsVideo = id;
-        vb.textContent = "Erklärvideo ansehen" + (v.dauer ? " (" + v.dauer + ")" : "");
-        box.querySelector("#bt-tour-t").insertAdjacentElement("afterend", vb);
-        vb.onclick = () => { ende(); if (typeof oeffneKachelVideo === "function") oeffneKachelVideo(vb); };
-      }
-    }
     box.querySelector(".tdots").innerHTML = T.schritte.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("");
     box.querySelector("#bt-tour-zurueck").disabled = i === 0;
     box.querySelector("#bt-tour-weiter").textContent = i === n - 1 ? "Fertig" : "Weiter";
