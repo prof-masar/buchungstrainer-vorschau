@@ -621,3 +621,44 @@ html.bf-kontrast .bl .ruecksende, html.bf-kontrast .bl.ka .kfuss {
    width: 60px !important; height: 60px !important;
  }
 }
+
+/* Große Bildschirme: Lernweg nutzt mehr Breite, Schilder und Medaillons wachsen mit.
+   Handy und Beamer bleiben unverändert. */
+@media (min-width: 1400px) {
+ html body:not(.beamer).qs-start-sicht #app.qs-start {
+   max-width: clamp(1180px, calc(70vw + 200px), 2000px);
+ }
+ html body:not(.beamer) #app.qs-start #qs-themen .sw-zone { padding-top: clamp(18.36px, calc(10.86px + 0.5741vw), 25.56px); padding-bottom: clamp(10.20px, calc(6.03px + 0.3190vw), 14.20px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-reihe:not(.sd-tf-reihe) { padding-top: clamp(10.20px, calc(6.03px + 0.3190vw), 14.20px); gap: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-reihe .sd-stn.qs-kachel:not(.sd-tf) { width: clamp(224.40px, calc(132.76px + 7.0172vw), 312.40px); flex: 0 1 clamp(224.40px, calc(132.76px + 7.0172vw), 312.40px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-reihe .sd-stn:not(.sd-tf) .sd-txt { max-width: clamp(220.32px, calc(130.34px + 6.8897vw), 306.72px); padding: clamp(3.06px, calc(1.81px + 0.0957vw), 4.26px) clamp(8.16px, calc(4.83px + 0.2552vw), 11.36px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn h3 { font-size: clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn .sd-hier { font-size: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px) !important; padding: clamp(2.04px, calc(1.21px + 0.0638vw), 2.84px) clamp(9.18px, calc(5.43px + 0.2871vw), 12.78px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-tf-kicker { font-size: clamp(13.26px, calc(7.84px + 0.4147vw), 18.46px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-tf-sieg { font-size: clamp(13.38px, calc(7.92px + 0.4185vw), 18.63px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-tf-tipp { font-size: clamp(13.06px, calc(7.72px + 0.4083vw), 18.18px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn .sd-dot { width: clamp(57.12px, calc(33.79px + 1.7862vw), 79.52px); height: clamp(57.12px, calc(33.79px + 1.7862vw), 79.52px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.aktuell .sd-dot { width: clamp(67.32px, calc(39.83px + 2.1052vw), 93.72px); height: clamp(67.32px, calc(39.83px + 2.1052vw), 93.72px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-dot .sd-svg { width: clamp(27.54px, calc(16.29px + 0.8612vw), 38.34px); height: clamp(27.54px, calc(16.29px + 0.8612vw), 38.34px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-dot-zu { width: clamp(22.44px, calc(13.28px + 0.7017vw), 31.24px); height: clamp(22.44px, calc(13.28px + 0.7017vw), 31.24px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-dot-zu svg { width: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px); height: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-st .sterne .stern { width: clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px); height: clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-tf-reihe .sd-stn.sd-tf { width: clamp(265.20px, calc(156.90px + 8.2931vw), 369.20px); flex: 0 1 clamp(265.20px, calc(156.90px + 8.2931vw), 369.20px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-tf-reihe .sd-stn.sd-tf .sd-txt { max-width: clamp(255.00px, calc(150.86px + 7.9741vw), 355.00px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-dot .tf-mon-3d,
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-dot .tf-mon-svg { width: clamp(48.96px, calc(28.97px + 1.5310vw), 68.16px); height: clamp(48.96px, calc(28.97px + 1.5310vw), 68.16px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-tf-haken { width: clamp(22.44px, calc(13.28px + 0.7017vw), 31.24px); height: clamp(22.44px, calc(13.28px + 0.7017vw), 31.24px); font-size: clamp(13.26px, calc(7.84px + 0.4147vw), 18.46px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-etappe-t { font-size: clamp(15.67px, calc(9.27px + 0.4899vw), 21.81px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-etappe-nr { font-size: clamp(11.75px, calc(6.95px + 0.3674vw), 16.36px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-weg-box .boss-karte { width: clamp(326.40px, calc(193.10px + 10.2069vw), 454.40px); max-width: clamp(326.40px, calc(193.10px + 10.2069vw), 454.40px); padding: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px) clamp(14.28px, calc(8.45px + 0.4466vw), 19.88px); gap: clamp(14.28px, calc(8.45px + 0.4466vw), 19.88px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-weg-box .boss-karte.boss-super { width: clamp(377.40px, calc(223.28px + 11.8017vw), 525.40px); max-width: clamp(377.40px, calc(223.28px + 11.8017vw), 525.40px); padding: clamp(14.28px, calc(8.45px + 0.4466vw), 19.88px) clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px); gap: clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-kicker { font-size: clamp(13.26px, calc(7.84px + 0.4147vw), 18.46px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-name { font-size: clamp(17.14px, calc(10.14px + 0.5359vw), 23.86px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte.boss-super .boss-karte-name { font-size: clamp(21.22px, calc(12.55px + 0.6634vw), 29.54px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-sub { font-size: clamp(13.55px, calc(8.01px + 0.4236vw), 18.86px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-ico,
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-ico .boss-3d { width: clamp(65.28px, calc(38.62px + 2.0414vw), 90.88px) !important; height: clamp(65.28px, calc(38.62px + 2.0414vw), 90.88px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte.boss-super .boss-karte-ico,
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte.boss-super .boss-karte-ico .boss-3d { width: clamp(93.84px, calc(55.52px + 2.9345vw), 130.64px) !important; height: clamp(93.84px, calc(55.52px + 2.9345vw), 130.64px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-badge { width: clamp(24.48px, calc(14.48px + 0.7655vw), 34.08px); height: clamp(24.48px, calc(14.48px + 0.7655vw), 34.08px); }
+}
