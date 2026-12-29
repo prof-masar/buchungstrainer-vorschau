@@ -396,7 +396,7 @@
   var transkripte = null, transkripteLaden = null;
   function ladeTranskripte() {
     if (transkripte) return Promise.resolve(transkripte);
-    if (!transkripteLaden) transkripteLaden = fetch("untertitel/transkripte.json?v=paket-20261229").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { transkripte = (j && j.videos) || {}; return transkripte; }).catch(function () { transkripte = {}; return transkripte; });
+    if (!transkripteLaden) transkripteLaden = fetch("untertitel/transkripte.json?v=paket-20261229b").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { transkripte = (j && j.videos) || {}; return transkripte; }).catch(function () { transkripte = {}; return transkripte; });
     return transkripteLaden;
   }
   function videoSchluessel(v) {

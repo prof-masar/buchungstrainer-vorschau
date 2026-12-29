@@ -67,3 +67,6 @@ button.kb-knopf, button.bf-knopf, button.bt-neu-hier, button.hf-knopf, button.ls
 #lehrerstart .ls-ka-frei-pf{color:#1b5357!important}
 footer a, .foot a, #kplink, footer, .foot{color:#3d4757!important}
 #lsf-av-einzel, #lk-av-einzel { min-height: 44px; }
+
+#lehrerstart .ls-lizenz-link, summary.ls-lizenz-link { min-height: 44px !important; display: inline-flex; align-items: center; }
+.lsf-av-tab { min-height: 44px !important; }

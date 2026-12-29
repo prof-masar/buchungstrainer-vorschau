@@ -156,7 +156,7 @@
     });
   }
   const link = document.createElement("link");
-  link.rel = "stylesheet"; link.href = "lkd.css?v=paket-20261229";
+  link.rel = "stylesheet"; link.href = "lkd.css?v=paket-20261229b";
   document.head.appendChild(link);
   const touch = document.createElement("style");
   touch.textContent = "#lehrerstart .ls-kopf button.kb-knopf, #lehrerstart .ls-kopf button.bf-knopf, #lehrerstart .ls-kopf button.bt-neu-hier, #lehrerstart .ls-kopf button.hf-knopf, #lehrerstart.ls-start-hub > .ls-kopf #bt-neu-hier.im-kopf:not([hidden]), #lehrerstart.ls-start-hub > .ls-kopf .hf-knopf:not([hidden]), #lehrerstart.ls-start-hub > .ls-kopf .bf-ls:not([hidden]), #lehrerstart.ls-start-hub > .ls-kopf .kb-knopf:not([hidden]), button.kb-beenden, button.ls-code-neu-klein, button.vt-alle, button.ik-fuss{min-height:44px!important;height:auto!important}";
