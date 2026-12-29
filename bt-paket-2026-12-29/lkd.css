@@ -1,0 +1,69 @@
+.lk-mon-img{display:block;width:100%;height:100%;object-fit:contain}
+#lehrerstart .ls-lw-tf{background:#f6f1fb;border-color:#7c5cbf}
+#lehrerstart .ls-lw-tf .ls-lw-boss-tx small{color:#4c3480}
+#lehrerstart .ls-th-tfzeile{background:#f6f1fb;border:1px solid #d9ccef;border-radius:10px}
+#lehrerstart .ls-th-tfzeile .ls-th-boss-lab,#lehrerstart .ls-th-boss-lab{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#lehrerstart .ls-th-tfzeile .lk-mon-img,#lehrerstart .ls-th-bosszeile .lk-mon-img{width:36px;height:36px;flex:none}
+#lehrerstart .ls-lw-tfwahl{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;padding:0;color:inherit}
+.lk-tf-karte .ls-ka-ico{width:56px;height:56px}
+.lkd-ov{position:fixed;inset:0;background:rgba(20,30,40,.5);z-index:9500;display:flex;align-items:flex-start;justify-content:center;padding:16px;overflow:auto}
+.lkd-karte{background:#fff;color:#1d2530;border-radius:18px;max-width:760px;width:100%;padding:18px 18px 22px;box-shadow:0 12px 40px rgba(0,0,0,.25);margin:auto}
+.lkd-kopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lkd-stand{flex-basis:100%}
+.lkd-kopf>div{flex:1;min-width:0}
+.lkd-mon{flex:none;width:72px;height:72px}
+.lkd-kicker{margin:0;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4c3480}
+.lkd-kopf h2,.lkd-ende h2{margin:2px 0;font-size:1.35rem;color:#1b3a4b}
+.lkd-stand{margin:2px 0 0;font-weight:700;color:#3d4757}
+.lkd-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #8aa0a8;background:#fff;font-size:1.5rem;line-height:1;cursor:pointer;color:#1d2530}
+.lkd-regel{margin:10px 0;color:#3d4757;line-height:1.4}
+.lkd-frage{font-size:1.2rem;line-height:1.4;font-weight:700;margin:12px 0}
+.lkd-opts{display:grid;gap:8px}
+.lkd-opt,.lkd-pruef,.lkd-zu-btn,.lkd-station{font:inherit;min-height:48px;border-radius:12px;cursor:pointer}
+.lkd-opt{text-align:left;padding:10px 14px;border:2px solid #2f6f73;background:#f4fbfa;color:#14383a;font-weight:700}
+.lkd-luecke{display:inline-block;min-width:4.5em;padding:0 6px;border-bottom:3px solid #4c3480;text-align:center;color:#4c3480}
+.lkd-pruef{margin-top:12px;padding:10px 18px;border:0;background:#1f5f5a;color:#fff;font-weight:800}
+.lkd-zu-btn{padding:10px 18px;border:2px solid #1f5f5a;background:#fff;color:#1f5f5a;font-weight:800}
+.lkd-zu{display:grid;gap:8px}
+.lkd-zu-z{display:grid;gap:4px;font-weight:600}
+.lkd-zu-z select{min-height:44px;font:inherit;border-radius:10px;border:1px solid #6b7c85;padding:6px 8px;background:#fff;color:#1d2530}
+.lkd-fb{margin-top:12px;padding:10px 12px;border-radius:12px;line-height:1.4}
+.lkd-fb.ok{background:#e5f6ec;color:#14532d}
+.lkd-fb.bad{background:#fdecec;color:#7f1d1d}
+.lkd-liste{display:grid;gap:8px}
+.lkd-station{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;border:2px solid #d9ccef;background:#faf7fd;color:#1d2530}
+.lkd-station img{width:52px;height:52px}
+.lkd-station span{display:flex;flex-direction:column}
+.lkd-station small{color:#4c3480;font-weight:800}
+.lkd-akt{display:flex;flex-wrap:wrap;gap:8px}
+@media (min-width:700px){.lkd-liste{grid-template-columns:1fr 1fr}}
+.lk-av-schalter{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:12px 14px;border:2px solid #2f6f73;border-radius:16px;background:#fff}
+.lk-av-tx{flex:1;min-width:0}
+.lk-av-tx h2{margin:0 0 4px;font-size:1.05rem;color:#1b5357}
+.lk-av-tx p{margin:0;color:#3d4757;line-height:1.35;font-size:.95rem}
+.lk-av-hinweis{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:6px 12px;border-radius:999px;border:1px solid #c9a227;background:#fff8e6;color:#5a3d00;font:inherit;font-weight:700;cursor:pointer}
+.lk-av-fehler{margin:6px 0 0;color:#7f1d1d;font-weight:700}
+.lk-av-sw{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;min-height:44px;border:0;background:transparent;font:inherit;font-weight:800;color:#1b5357;cursor:pointer;padding:4px}
+.lk-av-spur{position:relative;display:block;width:56px;height:32px;border-radius:999px;background:#8aa0a8}
+.lk-av-knopf{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.lk-av-sw[aria-checked="true"] .lk-av-spur{background:#1f5f5a}
+.lk-av-sw[aria-checked="true"] .lk-av-knopf{left:27px}
+.lk-av-sw:disabled{opacity:.6}
+/* Touch-Ziele mindestens 44 px */
+#kb-vollbild, #bmzklapp, .kb-vollbild, .kb-beenden, .bt-neu-hier, .hf-knopf, .bf-knopf, .ls-kl-chip, .ls-kl-plus, .ls-lizenz-seite, .ls-lz-code-neu, .bvt-auf, #lsfg-alle, #lsfg-keine, .ls-th-std-btn, #lsfg-ok-oben, #lsfg-ok, #lsfg-ab {
+  min-height: 44px !important;
+}
+.ls-kl-plus { min-width: 44px !important; }
+#lehrerstart .ls-th-mv { width: 44px !important; height: 44px !important; }
+#lehrerstart .ls-th-lab { min-height: 44px; }
+#lehrerstart .ls-th-lab input[type=checkbox] { width: 24px; height: 24px; }
+.ls-einstieg-code, .ls-ka-wert { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, .foot a, #kplink { display: inline-flex; align-items: center; min-height: 44px; }
+.bt-blase-zu { min-width: 44px !important; min-height: 44px !important; }
+button.kb-knopf, button.bf-knopf, button.bt-neu-hier, button.hf-knopf, button.ls-code-neu-klein, button.vt-alle, button.ik-fuss, a.ik-fuss {
+  min-height: 44px !important;
+  height: auto !important;
+}
+#lehrerstart .ls-ka-frei-pf{color:#1b5357!important}
+footer a, .foot a, #kplink, footer, .foot{color:#3d4757!important}
+#lsf-av-einzel, #lk-av-einzel { min-height: 44px; }
