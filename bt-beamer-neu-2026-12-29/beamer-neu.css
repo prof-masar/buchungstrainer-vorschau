@@ -1,127 +1,413 @@
-/* Beamer neu: Spielwelt-Look, nur Darstellung. */
-html.beamer, body.beamer { background: #e4cc9a !important; }
+/* Beamer v2: Spielwelt, Holzschilder, Arena. Nur Darstellung. */
+html.beamer, body.beamer { background: #6d4520 !important; }
+
 #lehrerstart {
   background:
-    linear-gradient(180deg, rgba(255, 246, 226, .62), rgba(228, 196, 138, .55)),
-    url("biome/biom-1-markt-860.webp") center top / cover no-repeat !important;
-  color: #2a2116 !important;
+    linear-gradient(180deg, rgba(62, 38, 16, .18), rgba(48, 30, 12, .28)),
+    url("biome/biom-1-markt-860.webp") center / cover no-repeat !important;
+  color: #2a1c0e !important;
 }
+
+/* Kopf als Holzschild */
 #lehrerstart .ls-kopf {
-  background: linear-gradient(180deg, #fff8ea 0%, #f3e0b8 100%) !important;
-  border: 2px solid #a87432 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 4px 0 #8a5a24 !important;
-  color: #2a2116 !important;
+  background:
+    linear-gradient(180deg, #8a5728 0%, #6a3e1a 55%, #543014 100%) !important;
+  border: 3px solid #e0b15a !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 2px 0 rgba(255, 226, 160, .45), 0 6px 0 #3d220e, 0 12px 24px rgba(40, 22, 8, .28) !important;
+  color: #fff6e4 !important;
+  padding: 10px 16px !important;
+}
+#lehrerstart .ls-kopf h1,
+#lehrerstart .ls-kopf .ls-marke,
+#lehrerstart .ls-kopf .ls-logo {
+  color: #fff6e4 !important;
+  filter: drop-shadow(0 1px 0 rgba(0,0,0,.25));
+}
+#lehrerstart .ls-kopf button,
+#lehrerstart .ls-kopf a,
+#bmchrome button,
+#bmchrome a,
+body.beamer .bm-bar button {
+  min-height: 48px !important;
+  min-width: 48px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #fff6e0, #f0d7a4) !important;
+  color: #3b2410 !important;
+  border: 2px solid #e2b45c !important;
+  box-shadow: 0 3px 0 #8a5a24 !important;
+  font-weight: 800 !important;
 }
 #bmchrome, body.beamer .bm-bar {
-  background: linear-gradient(180deg, #7a4e28 0%, #5a3618 100%) !important;
+  background: linear-gradient(180deg, #7a4a22 0%, #4e2e12 100%) !important;
+  color: #fff6e4 !important;
+  border-bottom: 4px solid #e0b15a !important;
+}
+#bmchrome .bm-titel, #bmchrome span, body.beamer .bm-bar .bm-titel { color: #fff6e4 !important; }
+
+/* Wegweiser */
+#lehrerstart .ls-ka-gr-titel {
+  display: inline-block !important;
+  background: linear-gradient(180deg, #8a5728, #5c3516) !important;
+  color: #fff4dc !important;
+  border: 2px solid #e0b15a !important;
+  border-radius: 8px 18px 18px 8px !important;
+  padding: 6px 16px 6px 12px !important;
+  font-size: 15px !important;
+  letter-spacing: .08em !important;
+  box-shadow: 0 3px 0 #3d220e !important;
+  margin: 8px 0 10px !important;
+}
+#lehrerstart .ls-hub-inhalt > p,
+#lehrerstart .ls-frage {
   color: #fff8ea !important;
-  border-bottom: 3px solid #d7a84a !important;
-}
-#bmchrome button, #bmchrome a, .bm-bar button {
-  color: #fff8ea !important;
-  min-height: 44px;
+  text-shadow: 0 1px 2px rgba(40, 22, 8, .55);
+  font-weight: 700;
 }
 
-#lehrerstart button.ls-karte.ls-ka-k,
-#lehrerstart .ls-karte,
-#lehrerstart #ls-ka-code,
-#lehrerstart .ls-ka-code,
-#lehrerstart .vt-leiste,
-#lehrerstart #bvt-leiste,
-#lkov .lk-karte,
-#lkov .lk-klassenkarte,
-.lkd-karte {
-  background: linear-gradient(180deg, #fffaf0 0%, #f4e2bc 100%) !important;
-  border: 2px solid #b9843a !important;
-  border-left: 8px solid #8a5a24 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 5px 0 #8a5a24, 0 10px 18px rgba(74, 46, 16, .14) !important;
-  color: #2a2116 !important;
-}
-#lehrerstart .ls-karte h2, #lkov h2, #lkov h3, #lehrerstart #ls-ka-wert {
-  color: #2c2114 !important;
-}
-#lehrerstart .ls-erkl, #lehrerstart .ls-ka-k p { color: #3d2e1c !important; }
-
-#lkov {
-  background:
-    linear-gradient(180deg, rgba(255, 247, 230, .78), rgba(226, 196, 140, .72)),
-    url("biome/biom-2-hafen-860.webp") center / cover no-repeat !important;
-  color: #2a2116 !important;
-}
-#lkov .lk-kopf {
-  background: linear-gradient(180deg, #fff6e4, #f0d7a6) !important;
-  border-bottom: 2px solid #b9843a !important;
-}
-#lehrerstart #ls-los {
-  background: linear-gradient(180deg, #1f7a68, #14584c) !important;
-  color: #fffdf6 !important;
-  border: 2px solid #0e3d35 !important;
-  box-shadow: 0 4px 0 #0c322c !important;
-}
-.lkd-ov { background: rgba(58, 36, 14, .55) !important; }
-
-/* Themenwahl */
-#lehrerstart .ls-lw-wahl, #lehrerstart .ls-lw-karte {
-  background: linear-gradient(180deg, #fffaf0, #f6e7c6) !important;
-  border-color: #b9843a !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #lehrerstart *, #lkov *, .lkd-ov * { animation: none !important; transition: none !important; }
-}
-html.bf-ruhig #lehrerstart *, html.bf-ruhig #lkov * { animation: none !important; transition: none !important; }
-
+/* Pergament-Schilder */
 #lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k,
 #lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k,
 #lehrerstart.ls-start-hub .ls-karte.ls-ka-k,
-#lehrerstart.ls-start-hub #ls-ka-code.ls-ka-code {
-  background: linear-gradient(180deg, #fffaf0 0%, #f3dfb6 100%) !important;
-  border: 2px solid #b9843a !important;
-  border-left: 8px solid #8a5a24 !important;
-  box-shadow: 0 5px 0 #8a5a24, 0 10px 18px rgba(74, 46, 16, .14) !important;
+#lehrerstart .ls-karte {
+  background:
+    linear-gradient(180deg, #fff8e8 0%, #f6e2b4 70%, #efd39a 100%) !important;
+  border: 3px solid #8a5424 !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 0 0 3px #f3d48a, 0 7px 0 #5c3516, 0 14px 22px rgba(40, 22, 8, .22) !important;
+  color: #2a1c0e !important;
+  min-height: 92px !important;
 }
+#lehrerstart .ls-karte h2 {
+  color: #2a1c0e !important;
+  font-size: 1.35rem !important;
+}
+#lehrerstart .ls-karte .ls-erkl,
+#lehrerstart .ls-ka-k p {
+  color: #3e2a16 !important;
+  font-size: 1.02rem !important;
+}
+#lehrerstart .ls-ka-ico {
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 30%, #fff8e4, #e7c57a) !important;
+  border: 2px solid #8a5424 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#lehrerstart .ls-ka-ico img, #lehrerstart .ls-ka-ico svg {
+  width: 46px !important;
+  height: 46px !important;
+}
+
+/* Klassencode-Tafel */
+#lehrerstart.ls-start-hub #ls-ka-code.ls-ka-code,
+#lehrerstart #ls-ka-code {
+  background: linear-gradient(180deg, #fffaf0 0%, #f8e7c0 100%) !important;
+  border: 4px solid #6e421c !important;
+  border-radius: 24px !important;
+  box-shadow: inset 0 0 0 4px #e2b45c, 0 8px 0 #4a2c12, 0 16px 28px rgba(40, 22, 8, .25) !important;
+  color: #24180c !important;
+}
+#lehrerstart #ls-ka-wert, #lehrerstart .ls-ka-wert {
+  color: #143f3a !important;
+  font-size: clamp(42px, 4.2vw, 72px) !important;
+  letter-spacing: .06em !important;
+  font-weight: 900 !important;
+}
+
+#lehrerstart #bvt-leiste, #lehrerstart .vt-leiste {
+  background: linear-gradient(180deg, #fff8e8, #f3dfb0) !important;
+  border: 3px solid #8a5424 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 6px 0 #5c3516 !important;
+}
+
+/* Themenwahl und Seiten */
 #lehrerstart #ls-lw-preview,
 #lehrerstart .ls-th-karte,
 #lehrerstart #ls-themen-seite,
-#lehrerstart .ls-zahl {
-  background: linear-gradient(180deg, rgba(255,250,240,.94), rgba(244,226,188,.92)) !important;
-  border: 2px solid #b9843a !important;
+#lehrerstart .ls-zahl,
+#lehrerstart .ls-kb-anp {
+  background: linear-gradient(180deg, #fff8e8, #f4e0b4) !important;
+  border: 3px solid #8a5424 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 3px #f0d48a, 0 6px 0 #5c3516 !important;
+}
+#lehrerstart .ls-lw-wahl,
+#lehrerstart button.ls-lw-wahl {
+  background: linear-gradient(180deg, #fffdf6, #f7e6c0) !important;
+  border: 2px solid #8a5424 !important;
+  box-shadow: 0 3px 0 #8a5424 !important;
+  color: #2a1c0e !important;
+}
+#lehrerstart #ls-los {
+  background: linear-gradient(180deg, #21856f, #14584c) !important;
+  color: #fffdf6 !important;
+  border: 3px solid #0e3d35 !important;
+  box-shadow: 0 5px 0 #0c322c !important;
   border-radius: 18px !important;
 }
-#lehrerstart .ls-lw-wahl {
-  background: linear-gradient(180deg, #fffdf6, #f6e6c2) !important;
-  border: 2px solid #c4964a !important;
-}
 
-#lehrerstart .ls-kb-anp,
-#lehrerstart .ls-kb-chip {
-  background: linear-gradient(180deg, #fffaf0, #f4e2bc) !important;
-  border-color: #b9843a !important;
-}
-#lehrerstart .ls-kb-anp { border: 2px solid #b9843a !important; border-radius: 16px !important; }
-
-#lkov .kb-karte,
-#lkov .kb-buehne,
-#lkov .kb-haupt,
-#lkov .kb-kopf,
-#lkov .lk-belege,
-#lkov .lsf-karte,
-#lkov .lsf-av {
-  background: linear-gradient(180deg, #fffaf0 0%, #f4e2bc 100%) !important;
-  border: 2px solid #b9843a !important;
-  border-radius: 18px !important;
-}
-#lkov .kb-wrap { background: transparent !important; }
-
+/* Fortschritt, Hausübung, Prüfung */
 #lehrerstart .lsf-karte,
 #lehrerstart #lsf-avatar-karte,
 #lehrerstart #lsf-karte,
-#lehrerstart .ls-kf-schirm section,
-.kb-arena {
-  background: linear-gradient(180deg, #fffaf0 0%, #f4e2bc 100%) !important;
-  border: 2px solid #b9843a !important;
+#lehrerstart section.lsf-karte,
+#lehrerstart .leb-karte,
+#lehrerstart .ls-kh section {
+  background: linear-gradient(180deg, #fff8e8, #f4e0b4) !important;
+  border: 3px solid #8a5424 !important;
   border-radius: 18px !important;
-  box-shadow: 0 5px 0 #8a5a24 !important;
+  box-shadow: 0 5px 0 #5c3516 !important;
+  color: #2a1c0e !important;
+}
+
+/* Live-Overlay als Spielwelt */
+#lkov {
+  background:
+    linear-gradient(180deg, rgba(48, 30, 12, .12), rgba(40, 24, 10, .22)),
+    url("biome/biom-2-hafen-860.webp") center / cover no-repeat !important;
+  color: #2a1c0e !important;
+}
+#lkov .lk-kopf,
+#lkov .lk-karte,
+#lkov .lk-klassenkarte,
+#lkov #lkbelege {
+  background: linear-gradient(180deg, #fff8e8 0%, #f4e0b4 100%) !important;
+  border: 3px solid #8a5424 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 3px #f0d48a, 0 6px 0 #5c3516 !important;
+  color: #2a1c0e !important;
+}
+#lkov .lk-klassenkarte .lk-code-wert,
+#lkov #lkklassecode {
+  font-size: clamp(36px, 3.4vw, 64px) !important;
+  color: #143f3a !important;
+  font-weight: 900 !important;
+}
+#lkov .bm-bhit {
+  background: linear-gradient(180deg, #fffaf0, #f7e8c8) !important;
+  border: 2px solid #c4964a !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 0 #8a5424 !important;
+}
+#lkov .bm-bhit img, #lkov .bm-bhit canvas {
+  background: #fffefb !important;
+}
+
+/* Boss-Arena */
+body.kb-an #lkov {
+  background:
+    linear-gradient(180deg, rgba(36, 22, 10, .18), rgba(28, 16, 8, .28)),
+    url("biome/biom-7-zitadelle-860.webp") center / cover no-repeat !important;
+}
+#lkov .kb-kopf,
+#lkov .kb-arena,
+#lkov .kb-karte {
+  background: linear-gradient(180deg, #fff8e8, #f3ddb0) !important;
+  border: 3px solid #8a5424 !important;
+  border-radius: 22px !important;
+  box-shadow: inset 0 0 0 3px #f0d48a, 0 6px 0 #5c3516 !important;
+}
+#lkov .kb-arena .boss-3d-img,
+#lkov .kb-arena img.boss-3d-img {
+  width: min(42vw, 420px) !important;
+  height: min(42vw, 420px) !important;
+  max-width: none !important;
+}
+#lkov .kb-arena h1, #lkov .kb-kopf-titel {
+  font-size: clamp(32px, 3vw, 52px) !important;
+  color: #2a1c0e !important;
+}
+
+/* Theorie-Duell als Arena */
+.lkd-ov {
+  background:
+    linear-gradient(180deg, rgba(32, 18, 8, .35), rgba(32, 18, 8, .48)),
+    url("biome/biom-4-mahnung-860.webp") center / cover no-repeat !important;
+}
+.lkd-karte {
+  background: linear-gradient(180deg, #fff8e8, #f4e0b4) !important;
+  border: 4px solid #6e421c !important;
+  border-radius: 24px !important;
+  box-shadow: inset 0 0 0 4px #e2b45c, 0 10px 0 #4a2c12 !important;
+  color: #2a1c0e !important;
+  max-width: 1100px !important;
+  width: min(1100px, 94vw) !important;
+}
+.lkd-mon, .lkd-mon img, .lkd-karte .lkd-mon {
+  width: 168px !important;
+  height: 168px !important;
+}
+.lkd-mon img { width: 100% !important; height: 100% !important; object-fit: contain; }
+.lkd-frage {
+  font-size: 28px !important;
+  line-height: 1.3 !important;
+  color: #24180c !important;
+}
+.lkd-opt, .lkd-karte select, .lkd-zu-z select {
+  min-height: 58px !important;
+  font-size: 24px !important;
+  background: linear-gradient(180deg, #fffdf6, #f6e4bc) !important;
+  border: 3px solid #8a5424 !important;
+  border-radius: 14px !important;
+  color: #24180c !important;
+  box-shadow: 0 4px 0 #6e421c !important;
+}
+.lkd-pruef {
+  min-height: 58px !important;
+  font-size: 24px !important;
+  background: linear-gradient(180deg, #21856f, #14584c) !important;
+  color: #fffdf6 !important;
+  border: 3px solid #0e3d35 !important;
+  border-radius: 14px !important;
+}
+.lkd-kopf h2 { font-size: 34px !important; color: #2a1c0e !important; }
+.lkd-stand { font-size: 20px !important; }
+
+@media (max-width: 1400px) {
+  .lkd-frage { font-size: 26px !important; }
+  .lkd-opt, .lkd-karte select { font-size: 22px !important; }
+  .lkd-mon { width: 132px !important; height: 132px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lehrerstart *, #lkov *, .lkd-ov *, .lkd-karte * { animation: none !important; transition: none !important; }
+}
+html.bf-ruhig #lehrerstart *,
+html.bf-ruhig #lkov *,
+html.bf-ruhig .lkd-ov * { animation: none !important; transition: none !important; }
+
+#lehrerstart .ls-kopf img.ls-logo {
+  background: #fff6e4 !important;
+  border-radius: 10px !important;
+  padding: 4px 8px !important;
+}
+#lehrerstart .ls-kopf h1.ls-marke { color: #fff8ea !important; }
+
+.lkd-mon, .lkd-mon img, .lkd-karte .lkd-mon, .lkd-mon img.lk-mon-img {
+  width: 230px !important;
+  height: 230px !important;
+}
+
+#lkov #lkklassecode, #lkov .lk-code {
+  font-size: clamp(28px, 2.4vw, 42px) !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+
+#lkov .kb-arena .boss-3d-img {
+  width: 320px !important;
+  height: 320px !important;
+  margin-bottom: 8px !important;
+}
+#lkov .kb-arena h1, #lkov .kb-arena .kb-name {
+  position: relative;
+  z-index: 1;
+}
+
+#lkov .bm-bhit,
+#lkov .bm-bhit > * {
+  background-color: #fff8ea !important;
+}
+#lkov .bm-bhit img, #lkov .bm-bhit canvas, #lkov .bm-bhit .beleg {
+  background: #fffefb !important;
+}
+
+#lehrerstart .ls-kf-schirm > div,
+#lehrerstart .ls-klasse-leiste,
+#lehrerstart [class*="klasse-code"] {
+  background: linear-gradient(180deg, #fff8e8, #f4e0b4) !important;
+}
+#lkov .boss-svg.boss-3d {
+  width: 340px !important;
+  height: 340px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+#lkov .boss-svg.boss-3d .boss-3d-img {
+  width: 100% !important;
+  height: 100% !important;
+}
+#lkov .lk-klassenname {
+  font-size: 28px !important;
+  white-space: nowrap !important;
+}
+#lehrerstart #ls-einstieg,
+#lehrerstart .ls-einstieg-kopf {
+  background: linear-gradient(180deg, #fff8e8, #f4e0b4) !important;
+  border: 3px solid #8a5424 !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 0 0 3px #f0d48a, 0 5px 0 #5c3516 !important;
+  color: #2a1c0e !important;
+}
+#lehrerstart .ls-lead,
+#lehrerstart .ls-untertitel {
+  color: #fff4dc !important;
+}
+#lehrerstart .ls-einstieg-kopf,
+#lehrerstart #ls-einstieg {
+  background: linear-gradient(180deg, #fff6e0, #efd39a) !important;
+}
+
+/* v2 Nachschärfung */
+#lkov .lk-kachel {
+  background: #fff8ea !important;
+  border: 2px solid #c4964e !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 0 #8a5a24 !important;
+}
+#lkov .lk-kachel-bild {
+  background: #f6e6c4 !important;
+}
+#lkov .lk-kachel .bl,
+#lkov .lk-kachel .bl.a4 {
+  background: #fffefb !important;
+}
+#lehrerstart .ls-kl-chip,
+#lehrerstart .ls-klasse-chip,
+#lehrerstart button.ls-kl {
+  background: linear-gradient(180deg, #8a5728, #5c3516) !important;
+  color: #fff6e4 !important;
+  border: 2px solid #e0b15a !important;
+}
+.lkd-mon, .lkd-mon img, .lkd-karte .lkd-mon, .lkd-mon img.lk-mon-img {
+  width: 320px !important;
+  height: 320px !important;
+}
+.lkd-kopf {
+  align-items: center !important;
+  gap: 22px !important;
+}
+.lkd-stand {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  color: #3b2410 !important;
+}
+.lkd-stand span {
+  font-size: 34px !important;
+  color: #b42318 !important;
+  letter-spacing: 2px;
+}
+.lkd-karte {
+  max-width: 1280px !important;
+}
+.lkd-opt {
+  min-height: 56px !important;
+  font-size: 24px !important;
+  background: linear-gradient(180deg, #fff8e8, #f0d7a4) !important;
+  border: 3px solid #8a5424 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 0 #5c3516 !important;
+  color: #24180c !important;
+}
+#lehrerstart .ls-video,
+#lehrerstart .ls-erklaervideo,
+#lehrerstart [class*="video"] {
+  background: #f6e6c4 !important;
 }

@@ -95,6 +95,10 @@
     banner();
     loginKnopf();
     new MutationObserver(() => { banner(); loginKnopf(); }).observe(document.body, { childList: true, subtree: true });
+    if (/[?&]demo=1/.test(location.search) && /beamer\.html$/.test(location.pathname) && !document.getElementById("ls-ka-code") && !document.querySelector(".ls-kl-chip")) {
+      location.replace("lehrkraft.html?demo=1");
+      return;
+    }
     if (/[?&]demo=1/.test(location.search) && /lehrkraft\.html$/.test(location.pathname)) {
       let n = 0;
       const t = setInterval(() => {
