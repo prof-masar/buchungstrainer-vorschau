@@ -54,7 +54,7 @@
 @media (prefers-reduced-motion:reduce){.sk-ov,.sk-dlg{animation:none}}
 
 /* Startseite neu, Vorschau 29.12.2026 */
-.sd-spieler .kz-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:8px 0 0;padding:6px 0 0;border-top:1px solid #e4ebf2;font-size:.76rem;line-height:1.25;color:#1d4f52}
+.sd-spieler .kz-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:8px 0 0;padding:6px 0 0;border-top:1px solid #e4ebf2;font-size:.76rem;line-height:1.25;color:#1d4f52}
 .kz-z-name{font-weight:800;white-space:nowrap}
 .kz-z-xp{font-weight:700;white-space:nowrap;color:#15474a}
 .sd-spieler .kz-z-balken{flex:1 1 48px;min-width:40px;height:5px;margin:0}
@@ -67,6 +67,7 @@
 .sd-hue-start .sd-weiter-btn{width:100%}
 .bt-tour-video{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin:8px 0 0;padding:8px 14px;border:1.5px solid #9fd0d3;border-radius:12px;background:#f4faf9;color:#15474a;font:inherit;font-weight:700;cursor:pointer}
 @media (min-width:860px){.sd-spieler .kz-zeile{grid-column:1 / -1}}
+@media (max-width:389px){.sd-spieler .kz-zeile{gap:3px 4px;font-size:.72rem}.kz-z-av,.kz-z-av img,.kz-z-av svg{width:18px;height:18px}}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10873,6 +10874,7 @@ const KZ = (() => {
     let aktuell = echt ? (srvStand && srvStand.news ? srvStand.news : (st.eigeneLeistung ? { avatarId: eigenerAvatar().id, name: eigenerAvatar().name, text: st.eigeneLeistung } : null)) : demoAktuell;
     if (DEMO_PARAM && !st.eigeneLeistung) aktuell = demoPhase === 0 ? DEMO_POOL[3] : DEMO_POOL[0];
     newsAktuell = (aktuell && !(echt && srvGeladen && !srvFertig) && !(DEMO_PARAM && demoPhase === 0)) ? aktuell : null;
+    kzNewsAvatar = (aktuell && aktuell.avatarId && !(aktuell.eigen)) ? aktuell : null;
     zuletztNeu = { xp: gesamtXp, bosse: bAnz, bosseGesamt: gesamtBosse, stufe: sf.stufe, start: sf.start, zielXp, news: aktuell ? (aktuell.avatarId + "|" + aktuell.text) : "" };
     const knRaw = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK";
     const kn = knRaw.replace(/\s*\(Demo-Klasse\)$/i, "");
@@ -10960,6 +10962,7 @@ const KZ = (() => {
      Gemerkt werden Prüfsummen aus Avatar + Text je Klasse (ohne Zeitstempel, weil der Server ihn bei jeder XP-Meldung erneuert). */
   const NEWS_KEY = "bt_klassen_news_gesehen", NEWS_DAUER = 4500, NEWS_MAX = 80;
   let newsAktuell = null, newsPlan = 0, newsTimer = 0, newsOrt = null, newsMemo = {}, newsErste = true;
+  let kzNewsAvatar = null;
   function newsHash(n) {
     const t = String(n.avatarId) + "|" + String(n.text).replace(/\s+/g, " ").trim();
     let h = 0x811c9dc5;
@@ -11045,12 +11048,13 @@ const KZ = (() => {
     const anteil = Math.max(0, Math.min(1, sf.prozent / 100));
     const knRaw = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK";
     const kn = knRaw.replace(/\s*\(Demo-Klasse\)$/i, "");
-    const ids = [];
     const eigen = eigenerAvatar();
-    if (eigen && eigen.id) ids.push(eigen.id);
-    ["flinker-fuchs", "schlaue-eule", "mutiger-otter"].forEach(id => { if (ids.indexOf(id) < 0 && ids.length < 3) ids.push(id); });
+    const leute = [];
+    if (eigen && eigen.id) leute.push({ id: eigen.id, name: eigen.name || "Dein Avatar" });
+    const news = kzNewsAvatar;
+    if (news && news.avatarId && !leute.some(x => x.id === news.avatarId) && leute.length < 4) leute.push({ id: news.avatarId, name: news.name || news.avatarId });
     const bild = id => (window.BT_AVATARE && typeof window.BT_AVATARE.svg === "function") ? window.BT_AVATARE.svg(id, 22) : "";
-    const avs = '<span class="kz-z-avs" aria-hidden="true">' + ids.map(id => '<span class="kz-z-av">' + bild(id) + '</span>').join("") + '</span>';
+    const avs = '<span class="kz-z-avs">' + leute.map(x => '<span class="kz-z-av" role="img" aria-label="' + esc(x.name) + '">' + bild(x.id) + '</span>').join("") + '</span>';
     const beitrag = st.eigeneXp > 0 ? '<span class="kz-z-beitrag" id="kz-beitrag">Du hast ' + zahl(st.eigeneXp) + ' XP beigetragen</span>' : "";
     const label = "Gemeinsames Klassenziel, Klasse " + kn + ", Stufe " + sf.stufe + ": " + zahl(gesamtXp) + " von " + zahl(zielXp) + " XP";
     const h = '<div class="kz-zeile" id="kz-karte" role="group" aria-label="' + esc(label) + '">'
@@ -11320,7 +11324,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122306"></script>
+<script src="tour.js?v=2026122901"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}

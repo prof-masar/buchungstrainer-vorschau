@@ -34,22 +34,19 @@
   const aufgabeDa = () => sichtbar(document.querySelector("#aufgabe"));
 
   function startSchritte() {
-    /* Startseiten-Tour (Vorschau 23.12.2026): ein Gedanke pro Schritt, nur für sichtbare Bereiche */
+    /* Startseiten-Tour, angepasst an die neue Startseite (29.12.2026). */
     const s = [];
     const add = (sels, titel, text) => { if (erstes(sels)) s.push({ ziel: () => erstes(sels), titel, text }); };
-    if (eingeloggt()) add(["#kl-klasse", ".kl-klassenzeile"], "Deine Klasse", "Du bist in deiner Klasse angemeldet. So sieht deine Lehrkraft deinen Fortschritt.");
+    const inKlasse = !!erstes(["#kz-karte", "#kl-klasse"]);
+    if (inKlasse) add(["#kl-klasse", "#kz-karte"], "Deine Klasse", "Du bist in deiner Klasse angemeldet. Den Namen siehst du unten in deiner Avatar-Karte.");
     else add(["#fg", "#fgcode"], "Klassencode", "Hier gibst du den Klassencode deiner Lehrkraft ein. Ohne Code übst du in der Demo mit den ersten Themen.");
-    if (erstes(["#sd-rang", ".sd-spieler"])) { const mitAv = !!document.querySelector("#sd-rang .sd-av"); s.push({ ziel: () => erstes(["#sd-rang", ".sd-spieler"]), titel: mitAv ? "Avatar, Sterne und Rang" : "Sterne und Rang", text: mitAv ? "Hier siehst du deinen Avatar, deinen Rang und deine Sterne. Mit Sternen und XP steigst du im Rang auf." : "Hier siehst du deinen Rang und deine Sterne. Mit Sternen und XP steigst du im Rang auf." }); }
-    const hueAktiv = () => { const w = document.querySelector("#weiter-mit"); return !!w && (w.classList.contains("hb-hue") || /hausübung/i.test(w.innerText || "")); };
-    if (erstes(["#weiter-mit"])) s.push({ ziel: () => erstes(["#weiter-mit"]), titel: () => hueAktiv() ? "Deine Hausübung" : "Gleich loslegen",
-      text: () => hueAktiv() ? "Hier startest du direkt die Hausübung, die dir deine Lehrkraft gegeben hat." : "Tippe auf „Starte mit …“ – dann geht es mit dem nächsten Thema los." });
-    add(["#tf-auf"], "Theoriefragen", "Im Wissens-Duell trittst du gegen Monster an. So festigst du Begriffe und Regeln.");
-    add(["#bw-wahl"], "So übst du", "Wähle: mit Belegen, ohne Belege (nur der Text) oder gemischt.");
-    add(["#bw-zeile .stufen-wahl"], "Schwierigkeit", "Wähle leicht, mittel oder schwer. Pro Thema holst du so 1, 2 oder 3 Sterne.");
-    add(["#qs-themen .qs-kachel.offen", "#qs-themen .sd-etappe", "#qs-themen"], "Dein Lernweg", "Übe die Themen der Reihe nach. Am Ende jeder Etappe wartet ein Boss auf dich.");
-    add(["#sd-frei-btn"], "Frei üben", "Hier übst du Themen aus dem ganzen Lernweg durcheinander.");
-    add(["#sd-mehr"], eingeloggt() ? "Klasse und Kontenplan" : "Kontenplan", eingeloggt() ? "Hier findest du deine Klasse, den Schlüssel und den Kontenplan zum Nachschauen." : "Hier kannst du jederzeit den Kontenplan nachschauen.");
-    add([".vt-leiste"], "Erklärvideos", "Kurze Erklärvideos zum Nachschauen – zuerst anschauen, dann üben.");
+    add(["#sd-rang", ".sd-spieler"], "Dein Avatar", "Hier siehst du deinen Avatar, deinen Rang und deine XP. Mit XP steigst du im Rang auf.");
+    if (inKlasse) add(["#kz-karte"], "Gemeinsames Klassenziel", "Unten in der Karte siehst du, wie viele XP deine Klasse schon gemeinsam gesammelt hat.");
+    add(["#tf-auf"], "Theorie-Monster", "Im Wissens-Duell trittst du gegen Monster an. So festigst du Begriffe und Regeln.");
+    add(["#qs-themen .sd-stn.aktuell", "#qs-themen .qs-kachel.offen", "#qs-themen"], "Dein Lernweg", "„Hier geht es weiter“ zeigt dir die nächste Station. Tippe darauf, dann geht es los.");
+    add(["#qs-themen .sd-stn.aktuell", "#qs-themen .qs-kachel.offen", "#qs-themen"], "Station starten", "Wenn du auf eine Station tippst, öffnet sich eine Karte. Dort wählst du die Schwierigkeit und ob du mit Belegen, ohne Belege oder gemischt übst.");
+    add(["#qs-themen .sd-stn.aktuell .sd-st", "#qs-themen .sd-st", "#qs-themen .sd-stn.aktuell", "#qs-themen"], "Sterne", "Für jede Station kannst du bis zu 3 Sterne holen: einen für Leicht, einen für Mittel und einen für Schwer.");
+    if (!inKlasse) add(["#sd-mehr"], "Kontenplan", "Hier kannst du jederzeit den Kontenplan nachschauen.");
     return s;
   }
   function aufgabenSchritte() {
