@@ -4864,8 +4864,8 @@ const SD = (() => {
   const mitHinweis = (innen, h) => innen.indexOf("<!--H-->") >= 0 ? innen.replace("<!--H-->", h) : innen + h;
   function knopf(k, z, innen) {
     const f = fg();
-    if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu">${SCHLOSS}<span>Gesperrt<span class="qs-zu-rest"> · Klassencode deiner Lehrkraft eingeben</span></span></span>`)}</button>`;
-    if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-describedby="kh-${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu" id="kh-${esc(k.id)}">${SCHLOSS}<span>Erst 1 Stern bei „${esc(z.vor.titel)}“ holen.</span></span>`)}</button>`;
+    if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}" aria-haspopup="dialog" aria-label="${esc(k.titel + ". Gesperrt. Für dieses Thema brauchst du den Klassencode deiner Lehrkraft.")}">${innen.replace("<!--H-->", "")}</button>`;
+    if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-haspopup="dialog" aria-label="${esc(k.titel + ". Gesperrt. Hol dir zuerst 1 Stern bei „" + z.vor.titel + "“.")}">${innen.replace("<!--H-->", "")}</button>`;
     innen = innen.replace("<!--H-->", "");
     return `<button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" title="${esc(k.gedanke || k.titel)}" aria-label="${esc(k.titel)}: ${MOT.themaText(k)}. Starten">${innen}</button>`;
   }
@@ -5750,9 +5750,28 @@ const btSperrHinweis = (() => {
   function weg() {
     clearTimeout(timer); clearTimeout(ansage);
     if (ort) ort.textContent = "";
+    if (aktuell) {
+      aktuell = null;
+      ort.setAttribute("role", "status");
+      ort.setAttribute("aria-live", "polite");
+      ort.setAttribute("aria-atomic", "true");
+    }
   }
   if (document.body) bereich();
   else document.addEventListener("DOMContentLoaded", bereich, { once: true });
+  let aktuell = null;
+  document.addEventListener("keydown", ev => {
+    if (aktuell && ev.key === "Escape") {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      aktuell.schliessen(true);
+    }
+  }, true);
+  document.addEventListener("pointerdown", ev => {
+    if (aktuell && !aktuell.t.contains(ev.target)) {
+      const anderes = ev.target.closest && ev.target.closest("#qs-themen [data-qs-kette], #qs-themen [data-qs-zu]");
+      aktuell.schliessen(!anderes);
+    }
+  }, true);
   document.addEventListener("click", ev => {
     const k = ev.target.closest && ev.target.closest("[data-boss-gesperrt]");
     if (k) zeigen(k.dataset.bossGesperrt, k);
@@ -5796,6 +5815,89 @@ const btSperrHinweis = (() => {
       timer = setTimeout(weg, 4500);
     }, 30);
   }
+  function thema(text, quelle, code) {
+    const o = bereich();
+    weg();
+    const st = document.querySelector("body > .sticky");
+    const unten = (st && st.offsetHeight) ? st.offsetHeight : 0;
+    const news = document.getElementById("kz-toast");
+    const newsH = news ? news.getBoundingClientRect().height + 10 : 0;
+    o.style.bottom = "calc(" + (unten + newsH + 12) + "px + env(safe-area-inset-bottom, 0px))";
+    const r = quelle.getBoundingClientRect();
+    o.classList.toggle("oben", r.top + r.height / 2 > window.innerHeight - (unten + newsH + (code ? 200 : 150)));
+    const t = document.createElement("div");
+    t.id = "bt-sperr-hinweis";
+    t.className = "kz-toast bt-sperr-hinweis bt-sperr-thema";
+    t.setAttribute("role", "dialog");
+    t.setAttribute("aria-modal", "true");
+    t.setAttribute("aria-labelledby", "bt-sperr-thema-text");
+    const icon = document.createElement("span");
+    icon.className = "bt-sperr-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = SD.SCHLOSS;
+    const tx = document.createElement("span");
+    tx.id = "bt-sperr-thema-text";
+    tx.className = "kz-toast-tx";
+    tx.textContent = text;
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "bt-sperr-x bt-sperr-schliessen";
+    x.setAttribute("aria-label", "Hinweis schließen");
+    x.textContent = "×";
+    const kopf = document.createElement("div");
+    kopf.className = "bt-sperr-kopf";
+    kopf.append(icon, tx, x);
+    t.appendChild(kopf);
+    const vorher = document.activeElement;
+    function schliessen(zurueck) {
+      weg();
+      if (!zurueck) return;
+      let ziel = quelle && quelle.isConnected ? quelle : null;
+      if (!ziel && vorher && vorher.isConnected) ziel = vorher;
+      if (ziel && ziel.focus) ziel.focus({ preventScroll: true });
+    }
+    x.addEventListener("click", () => schliessen(true));
+    let codeBtn = null;
+    if (code) {
+      codeBtn = document.createElement("button");
+      codeBtn.type = "button";
+      codeBtn.className = "bt-sperr-code";
+      codeBtn.textContent = "Klassencode eingeben";
+      codeBtn.addEventListener("click", () => {
+        weg();
+        let f = document.getElementById("fgcode");
+        if (!f && typeof FG === "object" && FG.zuKlick) {
+          FG.zuKlick();
+          f = document.getElementById("fgcode");
+        }
+        if (!f) return;
+        for (let el = f.parentElement; el; el = el.parentElement) {
+          if (el.tagName === "DETAILS") el.open = true;
+        }
+        f.scrollIntoView({ block: "center", behavior: "auto" });
+        f.focus({ preventScroll: true });
+      });
+      t.appendChild(codeBtn);
+    }
+    t.addEventListener("keydown", ev => {
+      if (ev.key === "Escape") {
+        ev.preventDefault(); ev.stopPropagation();
+        schliessen(true);
+      } else if (ev.key === "Tab") {
+        const knoepfe = [...t.querySelectorAll("button")];
+        const i = knoepfe.indexOf(document.activeElement);
+        ev.preventDefault();
+        knoepfe[(i + (ev.shiftKey ? -1 : 1) + knoepfe.length) % knoepfe.length].focus();
+      }
+    });
+    o.removeAttribute("role");
+    o.removeAttribute("aria-live");
+    o.removeAttribute("aria-atomic");
+    o.appendChild(t);
+    aktuell = { schliessen, t };
+    (codeBtn || x).focus({ preventScroll: true });
+  }
+  zeigen.thema = thema;
   zeigen.weg = weg;
   return zeigen;
 })();
@@ -6510,10 +6612,25 @@ function renderStart(opt) {
     else stationsKarteOeffnen(b.dataset.qs, b);
   }; });
   /* 20.12.2026: voller Sperr-Hinweis nur beim ersten gesperrten Thema, bei weiteren erst nach Klick */
-  app().querySelectorAll("[data-qs-zu]").forEach((b, i) => { if (i > 0 && b.dataset.qsZu !== window.btZuOffen && b.querySelector(".qs-zu-rest")) b.classList.add("zu-kurz"); b.onclick = () => { window.btZuOffen = b.dataset.qsZu; FG.zuKlick(); }; });
+  app().querySelectorAll("[data-qs-zu]").forEach((b, i) => { if (i > 0 && b.dataset.qsZu !== window.btZuOffen && b.querySelector(".qs-zu-rest")) b.classList.add("zu-kurz"); b.onclick = () => {
+    if (b.closest("#qs-themen")) {
+      const k = qsKachel(b.dataset.qsZu);
+      btSperrHinweis.thema("Für " + (k ? "„" + k.titel + "“" : "dieses Thema") + " brauchst du den Klassencode deiner Lehrkraft.", b, true);
+      return;
+    }
+    window.btZuOffen = b.dataset.qsZu; FG.zuKlick();
+  }; });
   app().querySelectorAll("[data-boss-start]").forEach(b => { b.onclick = () => BOSS.starte(b.dataset.bossStart); });
   app().querySelectorAll("[data-boss-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
-  app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); const z = t.querySelector(".qs-zu"); if (z) z.setAttribute("role", "status"); }; });
+  app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => {
+    if (b.closest("#qs-themen")) {
+      const z = SD.zustand(qsKachel(b.dataset.qsKette));
+      if (z.art === "kette" && z.vor) {
+        btSperrHinweis.thema("Hol dir zuerst 1 Stern bei „" + z.vor.titel + "“. Dann kannst du dieses Thema öffnen.", b, false);
+        return;
+      }
+    }
+    const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); const z = t.querySelector(".qs-zu"); if (z) z.setAttribute("role", "status"); }; });
   const freiB = document.getElementById("sd-frei-btn");
   if (freiB && typeof FG === "object" && FG.setzeFreiUeben) {
     freiB.onclick = () => { FG.setzeFreiUeben(!FG.freiUeben()); renderStart(); };

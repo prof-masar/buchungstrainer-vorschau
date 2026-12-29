@@ -43,6 +43,7 @@
     add(["#sd-rang", ".sd-spieler"], "Dein Avatar", "Hier siehst du deinen Avatar, deinen Rang und deine XP. Mit XP steigst du im Rang auf.");
     if (inKlasse) add(["#kz-karte"], "Gemeinsames Klassenziel", "Unten in der Karte siehst du, wie viele XP deine Klasse schon gemeinsam gesammelt hat.");
     add(["#qs-themen .sd-tf.offen", "#qs-themen .sd-tf"], "Theorie-Monster", "Sammle bei allen Themen davor mindestens 1 Stern. Dann kannst du gegen dieses Theorie-Monster spielen. Der Boss geht auch ohne dieses Duell auf. Den Leviathan kannst du herausfordern, wenn du bei allen Themen mindestens 1 Stern hast.");
+    add(["#qs-themen .sd-stn.sd-tor", "#qs-themen .sd-stn.zu:not(.sd-tf)", "#qs-themen"], "Gesperrte Themen", "Ein Schloss heißt: Dieses Thema ist noch gesperrt. Hol dir zuerst 1 Stern beim Thema davor. Für manche Themen brauchst du auch den Klassencode deiner Lehrkraft. Tipp auf ein gesperrtes Thema, dann erfährst du, warum es noch zu ist.");
     { const badge = document.querySelector("#qs-themen .sd-hier");
       const badgeText = badge ? badge.textContent.trim() : "Hier geht es weiter";
       add(["#qs-themen .sd-stn.aktuell", "#qs-themen .sd-stn.offen:not(.sd-tf)", "#qs-themen"], "Dein Lernweg", "„" + badgeText + "“ zeigt dir die nächste Station. Tippe darauf, dann geht es los."); }

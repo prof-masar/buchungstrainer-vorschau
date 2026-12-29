@@ -328,3 +328,15 @@ html.bf-ruhig #app .sd-hier { animation: none !important; }
 @media (min-width:860px){
  #app .sd-weg-box .sw-zone{padding-top:18px}
 }
+
+/* Gesperrte Themen: Grund erst im kurzen Pop-up */
+.bt-sperr-thema{display:block;width:100%;max-width:420px;padding:10px 10px 10px 14px;cursor:default;background:#1d4f52;color:#fff}
+.bt-sperr-kopf{display:flex;align-items:center;gap:10px}
+.bt-sperr-thema button.bt-sperr-schliessen{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.bt-sperr-thema button.bt-sperr-code{display:block;width:100%;min-height:44px;margin:8px 0 2px;padding:8px 14px;border:1.5px solid #fff;border-radius:10px;background:#fff;color:#174648;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.bt-sperr-thema button:focus-visible{outline:3px solid #ffe28a;outline-offset:1px}
+.bt-sperr-thema button.bt-sperr-schliessen:hover{background:rgba(255,255,255,.14)}
+.bt-sperr-thema button.bt-sperr-code:hover{background:#eef7ef}
+#app .sd-stn.zu .sd-txt h3{margin:0}
+@media (prefers-reduced-motion:reduce){.bt-sperr-thema{animation:none!important;transition:none!important}}
+html.bf-ruhig .bt-sperr-thema,.bf-ruhig .bt-sperr-thema{animation:none!important;transition:none!important}
