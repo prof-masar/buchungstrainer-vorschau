@@ -1,0 +1,127 @@
+/* Beamer neu: Spielwelt-Look, nur Darstellung. */
+html.beamer, body.beamer { background: #e4cc9a !important; }
+#lehrerstart {
+  background:
+    linear-gradient(180deg, rgba(255, 246, 226, .62), rgba(228, 196, 138, .55)),
+    url("biome/biom-1-markt-860.webp") center top / cover no-repeat !important;
+  color: #2a2116 !important;
+}
+#lehrerstart .ls-kopf {
+  background: linear-gradient(180deg, #fff8ea 0%, #f3e0b8 100%) !important;
+  border: 2px solid #a87432 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 0 #8a5a24 !important;
+  color: #2a2116 !important;
+}
+#bmchrome, body.beamer .bm-bar {
+  background: linear-gradient(180deg, #7a4e28 0%, #5a3618 100%) !important;
+  color: #fff8ea !important;
+  border-bottom: 3px solid #d7a84a !important;
+}
+#bmchrome button, #bmchrome a, .bm-bar button {
+  color: #fff8ea !important;
+  min-height: 44px;
+}
+
+#lehrerstart button.ls-karte.ls-ka-k,
+#lehrerstart .ls-karte,
+#lehrerstart #ls-ka-code,
+#lehrerstart .ls-ka-code,
+#lehrerstart .vt-leiste,
+#lehrerstart #bvt-leiste,
+#lkov .lk-karte,
+#lkov .lk-klassenkarte,
+.lkd-karte {
+  background: linear-gradient(180deg, #fffaf0 0%, #f4e2bc 100%) !important;
+  border: 2px solid #b9843a !important;
+  border-left: 8px solid #8a5a24 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 0 #8a5a24, 0 10px 18px rgba(74, 46, 16, .14) !important;
+  color: #2a2116 !important;
+}
+#lehrerstart .ls-karte h2, #lkov h2, #lkov h3, #lehrerstart #ls-ka-wert {
+  color: #2c2114 !important;
+}
+#lehrerstart .ls-erkl, #lehrerstart .ls-ka-k p { color: #3d2e1c !important; }
+
+#lkov {
+  background:
+    linear-gradient(180deg, rgba(255, 247, 230, .78), rgba(226, 196, 140, .72)),
+    url("biome/biom-2-hafen-860.webp") center / cover no-repeat !important;
+  color: #2a2116 !important;
+}
+#lkov .lk-kopf {
+  background: linear-gradient(180deg, #fff6e4, #f0d7a6) !important;
+  border-bottom: 2px solid #b9843a !important;
+}
+#lehrerstart #ls-los {
+  background: linear-gradient(180deg, #1f7a68, #14584c) !important;
+  color: #fffdf6 !important;
+  border: 2px solid #0e3d35 !important;
+  box-shadow: 0 4px 0 #0c322c !important;
+}
+.lkd-ov { background: rgba(58, 36, 14, .55) !important; }
+
+/* Themenwahl */
+#lehrerstart .ls-lw-wahl, #lehrerstart .ls-lw-karte {
+  background: linear-gradient(180deg, #fffaf0, #f6e7c6) !important;
+  border-color: #b9843a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lehrerstart *, #lkov *, .lkd-ov * { animation: none !important; transition: none !important; }
+}
+html.bf-ruhig #lehrerstart *, html.bf-ruhig #lkov * { animation: none !important; transition: none !important; }
+
+#lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k,
+#lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k,
+#lehrerstart.ls-start-hub .ls-karte.ls-ka-k,
+#lehrerstart.ls-start-hub #ls-ka-code.ls-ka-code {
+  background: linear-gradient(180deg, #fffaf0 0%, #f3dfb6 100%) !important;
+  border: 2px solid #b9843a !important;
+  border-left: 8px solid #8a5a24 !important;
+  box-shadow: 0 5px 0 #8a5a24, 0 10px 18px rgba(74, 46, 16, .14) !important;
+}
+#lehrerstart #ls-lw-preview,
+#lehrerstart .ls-th-karte,
+#lehrerstart #ls-themen-seite,
+#lehrerstart .ls-zahl {
+  background: linear-gradient(180deg, rgba(255,250,240,.94), rgba(244,226,188,.92)) !important;
+  border: 2px solid #b9843a !important;
+  border-radius: 18px !important;
+}
+#lehrerstart .ls-lw-wahl {
+  background: linear-gradient(180deg, #fffdf6, #f6e6c2) !important;
+  border: 2px solid #c4964a !important;
+}
+
+#lehrerstart .ls-kb-anp,
+#lehrerstart .ls-kb-chip {
+  background: linear-gradient(180deg, #fffaf0, #f4e2bc) !important;
+  border-color: #b9843a !important;
+}
+#lehrerstart .ls-kb-anp { border: 2px solid #b9843a !important; border-radius: 16px !important; }
+
+#lkov .kb-karte,
+#lkov .kb-buehne,
+#lkov .kb-haupt,
+#lkov .kb-kopf,
+#lkov .lk-belege,
+#lkov .lsf-karte,
+#lkov .lsf-av {
+  background: linear-gradient(180deg, #fffaf0 0%, #f4e2bc 100%) !important;
+  border: 2px solid #b9843a !important;
+  border-radius: 18px !important;
+}
+#lkov .kb-wrap { background: transparent !important; }
+
+#lehrerstart .lsf-karte,
+#lehrerstart #lsf-avatar-karte,
+#lehrerstart #lsf-karte,
+#lehrerstart .ls-kf-schirm section,
+.kb-arena {
+  background: linear-gradient(180deg, #fffaf0 0%, #f4e2bc 100%) !important;
+  border: 2px solid #b9843a !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 0 #8a5a24 !important;
+}
