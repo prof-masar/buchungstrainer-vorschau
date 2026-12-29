@@ -43,3 +43,74 @@ Texte und Inhalte unverändert: ja.
 
 - Schüleransicht: Startlektion und Platzhalter der Anlagenkarte, schlechtester Wert nachher 9,74:1.
 - Beamer: Startlektion und Platzhalter der Anlagenkarte, schlechtester Wert nachher 9,74:1.
+
+## Reaktionszeit auf Klicks
+
+Gemessen mit Playwright/Chromium vom Drücken bis zum ersten gezeichneten Bild mit sichtbarer Änderung. Mediane in ms. Vorher: Vorschau bt-kontrast-2026-12-29 (entspricht Live 347aff8).
+
+
+### Desktop 1920 × 1080, ohne Drosselung
+
+| Klick | vorher (ms) | nachher (ms) |
+|---|---:|---:|
+| Thema öffnen | 906 | 27 |
+| Stufe wechseln | 15 | 15 |
+| Belegmodus wechseln | 496 | 15 |
+| Startkarte schließen | 15 | 16 |
+| Thema erneut öffnen | 800 | 15 |
+| Üben starten | 183 | 68 |
+| Pop-up öffnen | 16 | 16 |
+| Pop-up schließen | 16 | 16 |
+| So geht’s öffnen | 17 | 16 |
+| So geht’s weiter | 17 | 16 |
+| So geht’s schließen | 16 | 16 |
+| Prüfen | 31 | 33 |
+| Weiter | 19 | 25 |
+| Start-Tour öffnen | 17 | 17 |
+| Start-Tour weiter | 16 | 16 |
+| Start-Tour schließen | 16 | 16 |
+
+### iPhone 390 × 844, 4-fache CPU-Drosselung
+
+| Klick | vorher (ms) | nachher (ms) |
+|---|---:|---:|
+| Thema öffnen | 3646 | 108 |
+| Stufe wechseln | 48 | 47 |
+| Belegmodus wechseln | 2098 | 47 |
+| Startkarte schließen | 48 | 48 |
+| Thema erneut öffnen | 3380 | 66 |
+| Üben starten | 680 | 142 |
+| Pop-up öffnen | 51 | 54 |
+| Pop-up schließen | 35 | 38 |
+| So geht’s öffnen | 39 | 43 |
+| So geht’s weiter | 36 | 36 |
+| So geht’s schließen | 33 | 33 |
+| Prüfen | 88 | 92 |
+| Weiter | 68 | 72 |
+| Start-Tour öffnen | 63 | 78 |
+| Start-Tour weiter | 53 | 67 |
+| Start-Tour schließen | 48 | 65 |
+
+### Desktop 1920 × 1080, 4-fache CPU-Drosselung
+
+| Klick | vorher (ms) | nachher (ms) |
+|---|---:|---:|
+| Thema öffnen | 3833 | 75 |
+| Stufe wechseln | 15 | 14 |
+| Belegmodus wechseln | 2131 | 12 |
+| Startkarte schließen | 15 | 16 |
+| Thema erneut öffnen | 3379 | 32 |
+| Üben starten | 698 | 155 |
+
+### iPhone 390 × 844, ohne Drosselung
+
+| Klick | vorher (ms) | nachher (ms) |
+|---|---:|---:|
+| Thema öffnen | 948 | 53 |
+| Stufe wechseln | 48 | 49 |
+| Belegmodus wechseln | 524 | 49 |
+| Startkarte schließen | 49 | 49 |
+| Thema erneut öffnen | 799 | 49 |
+| Üben starten | 190 | 72 |
+
+Hauptursache: Beim Öffnen der Startkarte und beim Wechsel der Belegart wurden wiederholt ganze Übungsrunden erzeugt, nur um die Verfügbarkeit zu prüfen; der Generator verwarf dabei bis zu 150 gültige Fälle.

@@ -662,3 +662,35 @@ html.bf-kontrast .bl .ruecksende, html.bf-kontrast .bl.ka .kfuss {
  html body:not(.beamer) #app.qs-start #qs-themen .boss-karte.boss-super .boss-karte-ico .boss-3d { width: clamp(93.84px, calc(55.52px + 2.9345vw), 130.64px) !important; height: clamp(93.84px, calc(55.52px + 2.9345vw), 130.64px) !important; }
  html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-badge { width: clamp(24.48px, calc(14.48px + 0.7655vw), 34.08px); height: clamp(24.48px, calc(14.48px + 0.7655vw), 34.08px); }
 }
+
+/* Übungen ohne Beleg am Desktop: Angabe und Rechenhilfe links, Buchungssatz rechts */
+@media (min-width: 1000px) {
+ html body #app .ul-layout.ohne-beleg > .lw-ohne-beleg-wrap,
+ html body .ul-layout.ohne-beleg > .lw-ohne-beleg-wrap {
+   grid-column: 1;
+   grid-row: 1 / span 3;
+   min-width: 0;
+   width: auto;
+ }
+ html body .ul-layout.ohne-beleg > .lw-ohne-beleg-wrap > .ob-links {
+   width: auto;
+   max-width: none;
+   box-sizing: border-box;
+ }
+ html body .ul-layout.ohne-beleg > .lw-ohne-beleg-wrap ~ #buchung {
+   grid-column: 2;
+   grid-row: 1 / span 3;
+ }
+}
+
+/* Startkarte ab dem ersten Bild sichtbar; die kurze Bewegung bleibt erhalten */
+@keyframes btSkSofort {
+  from { opacity: .72; transform: translateY(8px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+#sk-ov { animation-name: none; }
+#sk-ov .sk-dlg { animation: btSkSofort .16s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  #sk-ov, #sk-ov .sk-dlg { animation: none !important; }
+}
+html.bf-ruhig #sk-ov, html.bf-ruhig #sk-ov .sk-dlg { animation: none !important; }

@@ -1110,9 +1110,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   function rksvPlatzhalter(kassenId, belegNr, iso, brutto) {
     return "RKSV-Muster";
   }
+  const QR_CACHE = new Map();
   function qrDataUrl(text) {
     const V = global.BEMA_VENDOR;
     if (!V || !V.qrcode || typeof document === "undefined") return null;
+    const qrKey = String(text);
+    if (QR_CACHE.has(qrKey)) return QR_CACHE.get(qrKey);
     try {
       const qr = V.qrcode(0, "M");
       qr.addData(text);
@@ -1126,7 +1129,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
         if (qr.isDark(r, c)) ctx.fillRect((c + margin) * scale, (r + margin) * scale, scale, scale);
       }
-      return canvas.toDataURL("image/png");
+      const qrUrl = canvas.toDataURL("image/png");
+      if (QR_CACHE.size >= 50) QR_CACHE.delete(QR_CACHE.keys().next().value);
+      QR_CACHE.set(qrKey, qrUrl);
+      return qrUrl;
     } catch (err) { return null; }
   }
   function registriereQr(beleg) {
