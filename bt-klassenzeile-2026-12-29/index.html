@@ -2054,8 +2054,6 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 .kz-boss-dot.offen{background:#f1f5f9;border:1.5px dashed #cbd5e1;color:#94a3b8;opacity:.62}
 .kz-balken{height:8px;border-radius:999px;background:#eaf0f4;overflow:hidden;margin:0}
 .kz-balken i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2f6f73,#28a07a);transition:width .3s ease}
-.kz-beitrag{margin:5px 0 0;font-size:.78rem;color:#526071}
-.kz-beitrag b{color:#1d4f52}
 .kz-toast-ort{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(var(--kz-unten,0px) + 12px + env(safe-area-inset-bottom,0px));z-index:9600;display:flex;justify-content:center;pointer-events:none}
 .kz-toast{box-sizing:border-box;pointer-events:auto;width:100%;max-width:420px;display:flex;align-items:center;gap:10px;padding:10px 6px 10px 11px;border-radius:16px;background:#1d4f52;color:#fff;border:1.5px solid #f5c344;box-shadow:0 10px 28px rgba(20,30,50,.3);cursor:pointer;animation:kzToastAuf .28s ease-out backwards;transition:opacity .25s ease}
 .kz-toast.aus{opacity:0;pointer-events:none}
@@ -4950,9 +4948,21 @@ const SDV = (() => {
   const WELLE = [[-14, 14, -10, 14], [12, -14, 14, -10]];
   function themenHtml(gr, akt, neu) {
     let i = 0, h = "", dirR = false, rNr = 0;
+    const sgBtn = '<button type="button" class="start-neu-hier start-sogehts" id="start-neu-hier" aria-haspopup="dialog" aria-label="So geht’s – kurze Einführung starten"><svg class="sg-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 18V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 3.5h9.5l-2.6 3.5 2.6 3.5H6z" fill="currentColor"/></svg><span>So geht’s</span></button>';
     const tfWeg = typeof TF === "object" && TF.lernwegHtml ? TF.lernwegHtml(gr) : null;
     gr.forEach(g => {
-      if (!(g.etappe && g.etappe.dyn)) h += `<div class="sd-etappe" data-seite="${dirR ? "r" : "l"}" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
+      const erster = g === gr[0];
+      if (!(g.etappe && g.etappe.dyn) || erster) {
+        let titel = g.titel || "";
+        if (erster && !titel && g.etappe && g.etappe.dyn && window.BT_BOSS) {
+          const zugehoerig = window.BT_BOSS.ETAPPEN.filter(e => (g.themen || []).some(k => e.themen.includes(k.id)));
+          if (zugehoerig.length === 1) titel = zugehoerig[0].titel;
+        }
+        if (erster) h += '<div class="sd-etappe sd-etappe-erste" data-seite="l" data-etappe="' + esc(g.id) + '">'
+          + (g.nr ? '<span class="sd-etappe-nr">Etappe ' + esc(g.nr) + '</span>' : '')
+          + (titel ? '<h3 class="sd-etappe-t" title="' + esc(titel) + '">' + esc(titel) + '</h3>' : '') + sgBtn + '</div>';
+        else h += `<div class="sd-etappe" data-seite="${dirR ? "r" : "l"}" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
+      }
       reihenTeilen(g.themen).forEach(reihe => {
         const dir = dirR ? "rtl" : "ltr", w = WELLE[rNr++ % 2];
         h += `<div class="sd-reihe" data-dir="${dir}">`;
@@ -4986,7 +4996,7 @@ const SDV = (() => {
       const btnLbl = gesp ? (SD.SCHLOSS + ' Mit Klassencode') : 'Profi-Fälle üben →';
       return '<div class="sd-profi" data-thema="qs-36"><div class="sd-profi-info"><span class="sd-profi-badge">Profi-Abzweigung</span><h3>' + esc(pk.titel) + '</h3><p>Mehrere Konten im Soll und im Haben gleichzeitig buchen (10 komplexe Belege).</p>' + (!gesp ? SD.sterneZeile(z) : "") + '</div><div class="sd-profi-act"><button type="button" class="sd-profi-btn' + (gesp ? " zu" : "") + '" ' + btnAttr + '>' + btnLbl + '</button></div></div>';
     })();
-    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier start-sogehts" id="start-neu-hier" aria-haspopup="dialog" aria-label="So geht’s – kurze Einführung starten"><svg class="sg-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 18V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 3.5h9.5l-2.6 3.5 2.6 3.5H6z" fill="currentColor"/></svg><span>So geht’s</span></button></div><div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div>${(!(typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft())) ? '<div class="sd-wolke-fuss"><button type="button" class="sd-frei-btn' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? ' aktiv' : '') + '" id="sd-frei-btn">' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? 'Wieder der Reihe nach freispielen' : 'Ganzen Lernweg frei üben') + '</button></div>' : ""}${profiHtml}</section>`;
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><h2 class="sd-h2 nur-sr">Lernweg</h2>${gr.length ? "" : sgBtn}<div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div>${(!(typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft())) ? '<div class="sd-wolke-fuss"><button type="button" class="sd-frei-btn' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? ' aktiv' : '') + '" id="sd-frei-btn">' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? 'Wieder der Reihe nach freispielen' : 'Ganzen Lernweg frei üben') + '</button></div>' : ""}${profiHtml}</section>`;
   }
   /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
   function weg() {
@@ -5644,7 +5654,7 @@ const TF = (() => {
     renderStart({ oben: true });
   }
   /* 29.12.2026: freiwillige Theorie-Stationen im Lernweg, nach den Themen und vor dem Boss.
-     Freischaltung ausschließlich über die bestehenden Funktionen etappeErreicht und bossOffen. */
+     Freischaltung: bestehende Theorie-Freischaltung und mindestens 1 Stern bei jedem freigegebenen Thema davor. */
   function lernwegPlan(gr) {
     const et = etappenUebersicht();
     const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : [];
@@ -5676,10 +5686,34 @@ const TF = (() => {
     });
     return plan;
   }
+  function pflichtThemen(key) {
+    const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : [];
+    const frei = klassenFreiListe();
+    const alle = [], gesehen = new Set();
+    SD.gruppen().forEach(g => (g.themen || []).forEach(k => {
+      if (!k || gesehen.has(k.id)) return;
+      if (Array.isArray(frei) && frei.indexOf(k.id) < 0) return;
+      gesehen.add(k.id); alle.push(k);
+    }));
+    if (key === "alle") return alle;
+    const le = E.find(e => String(e.nr) === String(key));
+    const passend = alle.filter(k => le && le.themen.includes(k.id));
+    if (passend.length) return passend;
+    const ersatz = etappeThemen(key);
+    return alle.filter(k => ersatz.includes(k.id));
+  }
   function stationFrei(key) {
+    key = String(key);
     const et = etappenUebersicht();
-    if (key === "alle") return et.length >= 2 && bossOffen();
-    return et.some(e => String(e.nr) === String(key)) && etappeErreicht(key);
+    const vorhanden = key === "alle" ? et.length >= 2 : et.some(e => String(e.nr) === key);
+    if (!vorhanden) return false;
+    /* Bereits besiegte Monster bleiben wiederholbar. */
+    if (besiegtLaden()[key]) return true;
+    if (key === "alle" ? !bossOffen() : !etappeErreicht(key)) return false;
+    if (typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft()) return true;
+    const themen = pflichtThemen(key);
+    return themen.length > 0 && themen.every(k =>
+      !(typeof FG === "object" && FG.gesperrt(k.id)) && SD.mt(k).sterne >= 1);
   }
   function stationHtml(key, themen, dir, x) {
     const frei = stationFrei(key), hat = !!besiegtLaden()[String(key)];
@@ -5689,11 +5723,11 @@ const TF = (() => {
     const code = !frei && key !== "alle" && themen.length > 0 && themen.every(k => SD.zustand(k).art === "zu");
     let sperre = "";
     if (!frei) {
-      sperre = key === "alle" ? "Ab 2 freigespielten Etappen."
+      sperre = key === "alle" ? "Erst bei allen Themen 1 Stern holen."
         : code ? "Gesperrt · Klassencode deiner Lehrkraft eingeben"
-        : "Erst ein Thema der Etappe " + key + " freispielen.";
+        : "Erst bei allen Themen davor 1 Stern holen.";
     }
-    const kicker = key === "alle" ? "Theorie-Endgegner · freiwillig" : "Theorie · freiwillig";
+    const kicker = "Theorie";
     const status = !frei ? '<span class="qs-zu">' + SD.SCHLOSS + '<span>' + esc(sperre) + '</span></span>'
       : hat ? '<span class="sd-tf-sieg"><span aria-hidden="true">✓</span> Besiegt</span>'
       : bereit ? '<span class="sd-tf-tipp">Lust auf ein Wissens-Duell?</span>' : "";
@@ -5882,8 +5916,8 @@ const TF = (() => {
     };
     const ofN = offeneEtappen();
     const bossN = alleErlaubt.filter(q => ofN.indexOf(Number(q.etappe) || 1) >= 0).length;
-    const karten = et.map(e => karte(String(e.nr), e.titel, "Etappe " + e.nr, e.anzahl, etappeErreicht(e.nr), "Erst am Lernweg freischalten", false)).join("")
-      + (et.length >= 2 ? karte("alle", "Alle freigespielten Themen", "", bossN, bossOffen(), "Ab 2 freigespielten Etappen", true) : "");
+    const karten = et.map(e => karte(String(e.nr), e.titel, "Etappe " + e.nr, e.anzahl, stationFrei(String(e.nr)), "Erst bei allen Themen davor 1 Stern holen.", false)).join("")
+      + (et.length >= 2 ? karte("alle", "Alle freigespielten Themen", "", bossN, stationFrei("alle"), "Erst bei allen Themen 1 Stern holen.", true) : "");
     return '<div class="tf-wrap" id="tf-view">'
       + '<div class="tf-kopf">'
       + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2>'
@@ -6083,7 +6117,7 @@ const TF = (() => {
     app().querySelectorAll("[data-tf-gegner]").forEach(b => {
       b.onclick = () => {
         const key = b.dataset.tfGegner;
-        if (b.disabled || (key === "alle" ? !bossOffen() : !etappeErreicht(key))) return;
+        if (b.disabled || !stationFrei(key)) return;
         etappeFilter = key; tfMonsterNr = monsterFuer(key); rundeStarten();
       };
     });
@@ -11024,16 +11058,11 @@ const KZ = (() => {
     zuletztNeu = { xp: gesamtXp, bosse: bAnz, bosseGesamt: gesamtBosse, stufe: sf.stufe, start: sf.start, zielXp, news: aktuell ? (aktuell.avatarId + "|" + aktuell.text) : "" };
     const knRaw = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK";
     const kn = knRaw.replace(/\s*\(Demo-Klasse\)$/i, "");
-    let beitragHtml = "";
-    if (st.eigeneXp > 0) {
-      beitragHtml = '<p class="kz-beitrag" id="kz-beitrag">Du hast <b>⚡ ' + zahl(st.eigeneXp) + ' XP</b> beigetragen</p>';
-    }
     return '<div class="kz-ziel">'
       + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + ' · <span class="kz-stufe" id="kz-stufe">Stufe ' + sf.stufe + '</span></span></div>'
       + '<div class="kz-ziel-kopf"><span class="kz-ziel-zahl" id="kz-ziel-xp">⚡ ' + zahl(gesamtXp) + ' / ' + zahl(zielXp) + ' XP</span>'
       + bossePunkteHtml(bAnz) + '</div>'
       + '<div class="kz-balken" role="progressbar" aria-label="Gemeinsames Klassenziel, Stufe ' + sf.stufe + '" aria-valuemin="' + sf.start + '" aria-valuemax="' + zielXp + '" aria-valuenow="' + gesamtXp + '"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></div>'
-      + beitragHtml
       + '</div>';
   }
   /* 20.12.2026: ruhige Neuigkeiten-Animationen (XP-Zuwachs-Segment, Boss-Pop, News-Einblendung) */
@@ -11501,7 +11530,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122902"></script>
+<script src="tour.js?v=2026122903"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
@@ -11881,6 +11910,21 @@ body.boss-kampf #app > .bar:has(> #ende){display:none!important}
 @media (max-width:1023px){body.boss-kampf #app.wrap{padding-top:12px}body.boss-kampf #boss-bar.duell{margin-top:0}}
 @media (min-width:1024px){body.boss-kampf #ul-rechts-spalte{padding-top:2px}}
 
+/* 29.12.2026: Lernweg ohne sichtbare Überschrift, Einführung in der ersten Etappe */
+#app .sd-etappe.sd-etappe-erste,#app .sd-etappe.sd-etappe-erste[data-seite]{position:relative;z-index:2;width:100%;max-width:none;box-sizing:border-box;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:0;padding:0 2px;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none}
+#app .sd-etappe-erste .sd-etappe-nr{flex:none;white-space:nowrap;background:transparent;padding:0}
+#app .sd-etappe-erste .sd-etappe-t{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;background:transparent;font-size:1rem}
+#app .sd-etappe-erste::before,#app .sd-etappe-erste::after{display:none}
+#app #start-neu-hier.start-neu-hier.start-sogehts{position:relative;isolation:isolate;flex:0 0 auto;margin-left:auto;min-width:44px;min-height:44px;height:44px;justify-content:center;padding:0 9px;gap:4px;border:0;background:transparent;font-size:.8rem;line-height:1;white-space:nowrap;box-shadow:none}
+#app #start-neu-hier.start-neu-hier.start-sogehts::before{content:"";position:absolute;inset:7px 0;z-index:-1;border:1px solid #4ca05a;border-radius:999px;background:#eef7ef;pointer-events:none}
+#app #start-neu-hier.start-neu-hier.start-sogehts:hover::before{background:#e1f1e3}
+#app #start-neu-hier .sg-ico{width:13px;height:13px}
+@media (max-width:420px){
+ #app .sd-etappe.sd-etappe-erste[data-seite]{gap:4px}
+ #app .sd-etappe-erste .sd-etappe-t{font-size:.92rem}
+ #app .sd-etappe-erste .sd-etappe-nr{font-size:.68rem;letter-spacing:.03em}
+ #app #start-neu-hier.start-neu-hier.start-sogehts{padding:0 8px}
+}
 /* 29.12.2026: Theorie-Stationen im Lernweg */
 #app .sd-stn.sd-tf .qs-kachel-wahl{min-width:44px;min-height:64px;max-width:100%;box-sizing:border-box}
 #app .sd-stn.sd-tf.offen .sd-dot{box-sizing:border-box;border:3px solid #6d45a8;background:#fff}
