@@ -1144,13 +1144,6 @@
     playHeader().forEach(function (n) { app.appendChild(n); });
     if (s.abschnitt) app.appendChild(el("p", { class: "abschnitt", text: s.abschnitt }));
     if (run.step === 0) {
-      if (q.rechtsstand || (Array.isArray(q.hauptnormen) && q.hauptnormen.length)) {
-        app.appendChild(el("p", { class: "muted small rechtsstand" }, [
-          q.rechtsstand ? "Rechtsstand: " + q.rechtsstand : null,
-          q.rechtsstand && q.hauptnormen && q.hauptnormen.length ? " · " : null,
-          q.hauptnormen && q.hauptnormen.length ? setRich(el("span"), "Hauptnormen: " + q.hauptnormen.join(", "), { nurParagraphen: true }) : null
-        ]));
-      }
       if (isKurzfall(q) && q.vorab_hinweis && q.vorab_hinweis !== STANDARD_HINWEIS) {
         app.appendChild(el("div", { class: "notice", role: "note" }, [
           el("p", { style: "margin:0", text: q.vorab_hinweis })
@@ -1312,6 +1305,12 @@
       if (qline && !feedback.parentNode.querySelector(".sources.im-feedback")) {
         var sp = setRich(el("p", { class: "sources im-feedback" }), qline, { nurParagraphen: true });
         feedback.parentNode.insertBefore(sp, feedback.nextSibling);
+      }
+      if (Array.isArray(q.hauptnormen) && q.hauptnormen.length) {
+        actions.parentNode.insertBefore(hauptnormenAbschluss("sources abschluss-hauptnormen"), actions);
+      }
+      if (q.rechtsstand) {
+        actions.parentNode.insertBefore(el("p", { class: "abschluss-rechtsstand", text: "Rechtsstand: " + q.rechtsstand }), actions);
       }
       var nextFall = naechsterOffenerFall();
       var leftLabel = openedFromFortschritt() ? "← Übersicht" : (window.RQ_GEBAEUDE != null ? "Zurück zum Gebäude" : (ortVon[q.id] ? (einThema(ortVon[q.id]) ? "Zum Bereich" : "Zum Thema") : "← Übersicht"));
@@ -1571,10 +1570,39 @@
     return "Quellen: " + fehlend.join("; ") + ".";
   }
 
+  /* Für Hauptnormen ohne hinterlegten Wortlaut direkt auf den RIS verweisen. */
+  function hauptnormenAbschluss(klasse) {
+    var node = setRich(el("p", { class: klasse }), "Hauptnormen: " + q.hauptnormen.join(", "), { nurParagraphen: true });
+    if (q.id !== "recht-fall17-vorsorge") return node;
+    var ris = "https://www.ris.bka.gv.at/";
+    var links = [
+      { re: /§[\s\u00a0]*260(?=[\s\u00a0]*Allgemeines)/, url: ris + "NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=260" },
+      { re: /§[\s\u00a0]*264(?=[\s\u00a0]*ABGB)/, url: ris + "NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=264" },
+      { re: /§[\s\u00a0]*271(?=[\s\u00a0]*ABGB)/, url: ris + "NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001622&Paragraf=271" },
+      { re: /§[\s\u00a0]*2[\s\u00a0]*Abs[\s\u00a0]*1(?=[\s\u00a0]*Patienten)/, url: ris + "Dokument.wxe?Abfrage=Bundesnormen&Dokumentnummer=NOR40211860" }
+    ];
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType !== 3) return;
+      var text = n.nodeValue, frag = document.createDocumentFragment(), pos = 0;
+      links.forEach(function (l) {
+        var m = l.re.exec(text);
+        if (!m || m.index < pos) return;
+        frag.appendChild(document.createTextNode(text.slice(pos, m.index)));
+        frag.appendChild(el("a", { class: "norm-direkt", href: l.url, target: "_blank", rel: "noopener noreferrer", "aria-label": m[0] + ", im RIS ansehen", text: m[0] }));
+        pos = m.index + m[0].length;
+      });
+      if (pos) {
+        frag.appendChild(document.createTextNode(text.slice(pos)));
+        node.replaceChild(frag, n);
+      }
+    });
+    return node;
+  }
+
   function renderAbschluss() {
     var badge = q.belohnung && q.belohnung.abzeichen;
     var quellen = Array.isArray(q.quellen) && q.quellen.length ? "Quellen: " + q.quellen.join("; ") + "." : "";
-    var stand = q.rechtsstand ? " Rechtsstand: " + q.rechtsstand + "." : (q.stand ? " Stand: " + formatDate(q.stand) + "." : "");
+    var stand = q.rechtsstand ? "Rechtsstand: " + q.rechtsstand : (q.stand ? " Stand: " + formatDate(q.stand) + "." : "");
     var hasRefl = q.reflexion && q.reflexion.optional;
 
     if (run && q) recordProgress(q, run.xp);
@@ -1609,7 +1637,11 @@
       el("div", { class: "xpgain", text: "+" + run.xp + " XP" }),
       el("div", { class: "panel" }, [
         setRich(el("p"), spText("abschluss", q.abschluss, 0)),
-        (quellen || stand) ? setRich(el("p", { class: "sources", style: "margin:0" }), (quellen + stand).trim(), { nurParagraphen: true }) : null
+        Array.isArray(q.hauptnormen) && q.hauptnormen.length ? hauptnormenAbschluss("sources abschluss-hauptnormen") : null,
+        q.rechtsstand
+          ? (quellen ? setRich(el("p", { class: "sources", style: "margin:0" }), quellen, { nurParagraphen: true }) : null)
+          : ((quellen || stand) ? setRich(el("p", { class: "sources", style: "margin:0" }), (quellen + stand).trim(), { nurParagraphen: true }) : null),
+        q.rechtsstand ? el("p", { class: "abschluss-rechtsstand", text: stand }) : null
       ]),
       hasRefl ? el("p", { class: "finish-refl" }, [
         el("button", { class: "btn ghost", type: "button", text: "Zur Reflexion", onclick: function () { renderReflexion(); focusTop(); } })

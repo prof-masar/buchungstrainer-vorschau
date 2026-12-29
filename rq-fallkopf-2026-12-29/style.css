@@ -893,3 +893,14 @@ html.bf-ruhig .fallkopf-fuellung { transition: none !important; animation: none 
   .app .playhead.fallkopf .xpcount { padding: 2px 5px; font-size: .78rem; }
   .app .playhead.fallkopf .tag { padding: 2px 5px; font-size: .75rem; }
 }
+
+/* Normen und Rechtsstand erst am Ende des Falls */
+.abschluss-hauptnormen { margin: 12px 0; }
+.abschluss-rechtsstand { margin: 8px 0 0; font-size: .78rem; line-height: 1.4; color: var(--muted); }
+.app .abschluss, .app > .abschnitt { overflow-wrap: anywhere; }
+.app > .abschnitt, .app:has(> .playhead.fallkopf) > .abschnitt {
+  font-size: .86rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+main .abschluss-hauptnormen a.norm-direkt { display: inline; min-height: 0; color: var(--accent); text-decoration: underline dotted; }
