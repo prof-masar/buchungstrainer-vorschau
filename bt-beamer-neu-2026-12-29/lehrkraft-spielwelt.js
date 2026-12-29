@@ -80,12 +80,16 @@
       inhalt = '<div class="lkd-ende"><p class="lkd-kicker">Theorie-Duell</p><h2 id="lkd-h">' + (D.fertig === "sieg" ? "Geschafft! " + esc(D.m.name) + " ist besiegt." : "Das Monster hat noch Energie.") + "</h2><p>" + (D.fertig === "sieg" ? "Die Klasse hat 5 richtige Antworten geschafft." : "Kein Problem: einfach noch einmal spielen.") + '</p><div class="lkd-akt"><button type="button" class="lkd-pruef" id="lkd-nochmal">Noch einmal</button><button type="button" class="lkd-zu-btn" id="lkd-ende">Zurück</button></div></div>';
     } else {
       const frage = q.typ === "luecke" ? "" : '<p class="lkd-frage">' + esc(q.frage) + "</p>";
-      inhalt = '<div class="lkd-kopf"><span class="lkd-mon">' + bild(D.m.svg, 72) + '</span><div><p class="lkd-kicker">Theorie-Duell am Beamer</p><h2 id="lkd-h">' + esc(D.m.name) + '</h2><p class="lkd-stand">Energie des Monsters: ' + D.hp + ' von 5 · Herzen der Klasse: <span aria-label="' + D.herzen + ' von 3">' + herz(D.herzen) + '</span></p></div><button type="button" class="lkd-x" id="lkd-x" aria-label="Duell schließen">×</button></div>'
-        + '<p class="lkd-regel">5 richtige Antworten besiegen das Monster. Jede falsche Antwort kostet 1 Herz. Du startest das Duell frei, die Sterne der Klasse spielen hier keine Rolle.</p>'
+      inhalt = '<div class="lkd-seite-links"><div class="lkd-kopf"><span class="lkd-mon">' + bild(D.m.svg, 72) + '</span><div><p class="lkd-kicker">Theorie-Duell am Beamer</p><h2 id="lkd-h">' + esc(D.m.name) + '</h2></div></div>'
+        + '<p class="lkd-regel">5 richtige Antworten besiegen das Monster. Jede falsche Antwort kostet 1 Herz. Du startest das Duell frei, die Sterne der Klasse spielen hier keine Rolle.</p></div>'
+        + '<div class="lkd-seite-rechts"><div class="lkd-stand">'
+        + '<div class="lkd-anzeige"><p class="lkd-anzeige-text">Energie des Monsters: <b>' + D.hp + ' von 5</b></p><div class="lkd-bahn" role="progressbar" aria-label="Energie des Monsters" aria-valuemin="0" aria-valuemax="5" aria-valuenow="' + D.hp + '"><span class="lkd-fuellung" style="width:' + (Math.max(0, D.hp) * 20) + '%"></span></div></div>'
+        + '<div class="lkd-anzeige lkd-anzeige-herz"><p class="lkd-anzeige-text">Herzen der Klasse: <span class="lkd-herzen" role="img" aria-label="' + D.herzen + ' von 3">' + herz(D.herzen) + '</span></p><div class="lkd-bahn" role="progressbar" aria-label="Herzen der Klasse" aria-valuemin="0" aria-valuemax="3" aria-valuenow="' + D.herzen + '"><span class="lkd-fuellung" style="width:' + (Math.max(0, D.herzen) * 100 / 3) + '%"></span></div></div>'
+        + '<button type="button" class="lkd-x" id="lkd-x" aria-label="Duell schließen">×</button></div>'
         + frage + frageHtml(q)
         + (D.geloest ? '<div class="lkd-fb ' + (D.richtig ? "ok" : "bad") + '" role="status"><b>' + (D.richtig ? "Richtig!" : "Leider falsch.") + "</b> " + esc(q.erklaerung || "") + (D.richtig ? "" : " Lösung: " + esc(loesungText(q))) + '</div><button type="button" class="lkd-pruef" id="lkd-weiter">Weiter</button>' : "");
     }
-    ov.innerHTML = '<div class="lkd-karte" role="dialog" aria-modal="true" aria-labelledby="lkd-h">' + inhalt + "</div>";
+    ov.innerHTML = '<div class="lkd-karte' + (D.fertig ? "" : " lkd-duell") + '" role="dialog" aria-modal="true" aria-labelledby="lkd-h">' + inhalt + (D.fertig ? "" : "</div>") + "</div>";
     binden(ov, q);
     const f = ov.querySelector("#lkd-weiter, #lkd-nochmal, .lkd-opt, #lkd-x");
     if (f) f.focus();
@@ -156,7 +160,7 @@
     });
   }
   const link = document.createElement("link");
-  link.rel = "stylesheet"; link.href = "lkd.css?v=beamer-neu-20261229";
+  link.rel = "stylesheet"; link.href = "lkd.css?v=beamer-neu-v3-20261229";
   document.head.appendChild(link);
   const touch = document.createElement("style");
   touch.textContent = "#lehrerstart .ls-kopf button.kb-knopf, #lehrerstart .ls-kopf button.bf-knopf, #lehrerstart .ls-kopf button.bt-neu-hier, #lehrerstart .ls-kopf button.hf-knopf, #lehrerstart.ls-start-hub > .ls-kopf #bt-neu-hier.im-kopf:not([hidden]), #lehrerstart.ls-start-hub > .ls-kopf .hf-knopf:not([hidden]), #lehrerstart.ls-start-hub > .ls-kopf .bf-ls:not([hidden]), #lehrerstart.ls-start-hub > .ls-kopf .kb-knopf:not([hidden]), button.kb-beenden, button.ls-code-neu-klein, button.vt-alle, button.ik-fuss{min-height:44px!important;height:auto!important}";
