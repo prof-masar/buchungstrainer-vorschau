@@ -1,0 +1,225 @@
+/* ===== Themenauswahl Lehrkraft + Beamer ===== */
+/* A) Freigabe: einspaltige Liste */
+#lehrerstart .lsfg-liste.ta-liste{display:flex;flex-direction:column;gap:6px;grid-template-columns:none}
+#lehrerstart .ta-liste .ls-th-zeile{min-height:48px;padding:2px 8px 2px 6px;gap:10px;border-radius:12px;background:#fffdf6;border:2px solid #e2d3b0}
+#lehrerstart .ta-liste .ls-th-zeile.an{background:#eef8f4;border-color:#2f7d72}
+#lehrerstart .ta-liste .ls-th-lab{flex:1 1 auto;min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:1.08rem;font-weight:700;color:#2a2418}
+#lehrerstart .ta-liste .ls-th-lab input{width:26px;height:26px;flex:0 0 auto;accent-color:#1f6f66}
+#lehrerstart .ta-liste .ls-th-lab span{overflow-wrap:normal;word-break:normal;hyphens:manual;white-space:normal}
+#lehrerstart .ta-nr{flex:0 0 auto;min-width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#f1e4c4;color:#3d2f14;font-weight:800;font-size:.98rem;border:2px solid #c9a85c}
+#lehrerstart .ta-liste .ls-th-zeile:not(.an) .ta-nr{background:#f4f1ea;border-color:#cfc6b4;color:#5c564a}
+#lehrerstart .ta-liste .ls-th-ord{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}
+#lehrerstart .ta-liste .ls-th-griff{width:44px;height:44px;border:2px solid #d9c79c;background:#fff8e8;color:#4a3b1c;border-radius:10px}
+#lehrerstart .ta-liste .ls-th-griff svg{width:16px;height:24px}
+#lehrerstart .ta-liste .ls-th-mv{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#lehrerstart .ta-liste .ls-th-mv:focus{position:static;width:44px;height:44px;margin:0;clip:auto;overflow:visible;border:2px solid #1F4E79;background:#fff}
+#lehrerstart .ta-liste .ls-th-bosszeile .ls-th-ord,#lehrerstart .ta-liste .ls-th-tfzeile .ls-th-ord{display:none}
+#lehrerstart .ta-liste .ls-th-tfzeile,#lehrerstart .ta-liste .ls-th-bosszeile{min-height:36px;padding:2px 10px;border-radius:999px;margin:0 0 0 28px;pointer-events:none;align-items:center}
+#lehrerstart .ta-liste .ls-th-tfzeile{background:#f4ecfb;border:1.5px dashed #8d6bb0}
+#lehrerstart .ta-liste .ls-th-bosszeile{background:#fff6df;border:1.5px dashed #c9a03a}
+#lehrerstart .ta-liste .ls-th-boss-lab{display:flex;align-items:center;gap:8px;font-size:.95rem;font-weight:600;color:#3a2e18;min-height:32px}
+#lehrerstart .ta-liste .ls-th-boss-lab img{width:28px;height:28px}
+#lehrerstart .ta-liste .ls-th-boss-lab small{font-weight:600;color:#4d4330}
+#lehrerstart .ta-erklaerung{margin:8px 0 6px;font-weight:700;color:#2f3b33}
+#lehrerstart .ta-speichern{min-height:48px;padding:8px 22px;font-size:1.08rem;font-weight:800;background:#1f6f66;color:#fff;border:2px solid #144c46;box-shadow:0 3px 0 #144c46}
+#lehrerstart .ta-dirty{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:#fff1cc;border:2px solid #b7791f;color:#5a3d00;font-weight:800}
+#lehrerstart .ta-dirty[hidden]{display:none}
+#lehrerstart .lsfg-schnell .btn{min-height:44px}
+#lehrerstart .leb-aktionen .btn{min-height:44px}
+
+/* B) Beamer-Auswahl: Raster */
+#lehrerstart .ta-wahl .ls-lw-svg{display:none}
+#lehrerstart .ta-wahl .ls-lw-bahn{display:block;margin:0;padding:0}
+#lehrerstart .ta-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;align-items:stretch}
+#lehrerstart .ta-gebiet{border:2px solid var(--ta-rand,#8a6a32);border-radius:16px;background:var(--ta-bg,#fff8e8);padding:6px;display:flex;flex-direction:column;gap:6px;min-width:0}
+#lehrerstart .ta-gebiet-kopf{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:2px solid var(--ta-rand,#8a6a32);border-radius:12px;background:var(--ta-kopf,#f3e2b8);color:#241c0e;font:inherit;font-weight:800;font-size:1.02rem;padding:2px 10px;cursor:pointer;text-align:left}
+#lehrerstart .ta-gebiet-kopf img{width:32px;height:32px;object-fit:contain;flex:0 0 auto}
+#lehrerstart .ta-gebiet-kopf .ta-gebiet-zahl{margin-left:auto;font-weight:800;font-size:.92rem;white-space:nowrap}
+#lehrerstart .ta-gebiet-kopf:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+#lehrerstart .ta-chips{display:flex;flex-direction:column;gap:6px}
+#lehrerstart .ta-wahl .ls-lw-stn{position:static;display:block;margin:0;padding:0;width:auto;max-width:none;transform:none;left:auto}
+#lehrerstart .ta-wahl .ls-lw-wahl{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;border-radius:12px;border:2px solid #cbb98f;background:#fffdf7;color:#241c0e;padding:4px 10px 4px 6px;font-size:1.02rem;font-weight:700;text-align:left;box-shadow:none}
+#lehrerstart .ta-wahl .ls-lw-name{font-size:1.02rem;font-weight:700;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:manual;color:#241c0e}
+#lehrerstart .ta-wahl .ls-lw-dot{width:32px;height:32px;flex:0 0 auto;font-size:.9rem}
+#lehrerstart .ta-wahl .ls-thema.an .ls-lw-wahl{background:#1f6f66;border-color:#144c46;color:#fff}
+#lehrerstart .ta-wahl .ls-thema.an .ls-lw-name{color:#fff}
+#lehrerstart .ta-wahl .ls-lw-stn.gesperrt .ls-lw-wahl{border-style:dashed}
+#lehrerstart .ta-wahl .sa-zeile{display:flex;align-items:center;gap:6px;min-height:46px;border-radius:12px;border:2px solid #cbb98f;background:#fffdf7;color:#241c0e;padding:3px 6px;cursor:pointer}
+#lehrerstart .ta-wahl .sa-zeile.sa-aktiv{background:#e5f5ef;border-color:#1f6f66;box-shadow:inset 0 0 0 2px #1f6f66}
+#lehrerstart .ta-wahl .sa-zeile .ls-lw-name{flex:1 1 auto}
+#lehrerstart .ta-wahl .sa-schritt{display:inline-flex;align-items:center;gap:2px;margin:0}
+#lehrerstart .ta-wahl .sa-schritt[hidden]{display:none}
+#lehrerstart .ta-wahl .sa-b{width:44px;height:44px;min-width:44px;border-radius:10px;font-size:1.3rem}
+#lehrerstart .ta-wahl .ls-lw-boss{position:static;display:flex;align-items:center;margin:0;padding:2px 6px;width:auto;max-width:none;transform:none;min-height:40px;border-radius:12px}
+#lehrerstart .ta-wahl .ls-lw-boss .ls-lw-boss-ico img,#lehrerstart .ta-wahl .ls-lw-boss .ls-lw-boss-ico svg{width:32px;height:32px}
+#lehrerstart .ta-wahl .ls-lw-bosswahl{min-height:44px;width:100%}
+#lehrerstart .ta-wahl .ls-lw-boss-tx b{font-size:.98rem}
+#lehrerstart .ta-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
+#lehrerstart .ta-leiste .btn{min-height:44px;font-weight:800}
+#lehrerstart .ta-anzahl{margin-left:auto;font-weight:800;font-size:1.05rem;color:#2a2418;background:#fff6df;border:2px solid #c9a03a;border-radius:999px;padding:6px 14px}
+#lehrerstart .ta-weiter{position:sticky;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;justify-content:flex-end;padding:8px 10px;margin-top:8px;background:rgba(255,250,238,.96);border-top:3px solid #c9a03a;border-radius:12px 12px 0 0}
+#lehrerstart .ta-weiter .btn,#lehrerstart .ta-weiter button{min-height:52px}
+#lehrerstart .ta-weiter-zahl{font-weight:800;margin-right:auto}
+html.bf-kontrast #lehrerstart .ta-gebiet{background:#fff!important;border-color:#000!important}
+html.bf-kontrast #lehrerstart .ta-wahl .ls-thema.an .ls-lw-wahl{background:#000!important;color:#fff!important}
+@media (min-width:1500px){
+  #lehrerstart .ta-raster{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  #lehrerstart .ta-raster{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  #lehrerstart .ta-raster{grid-template-columns:1fr}
+  #lehrerstart .ta-liste .ls-th-tfzeile,#lehrerstart .ta-liste .ls-th-bosszeile{margin-left:0}
+}
+
+#lehrerstart .ta-liste .ls-th-zeile{width:100%;box-sizing:border-box}
+#lehrerstart .ta-liste{align-items:stretch}
+#lehrerstart .ta-raster{display:flex;flex-direction:column;gap:8px}
+#lehrerstart .ta-gebiet{display:grid;grid-template-columns:168px minmax(0,1fr);align-items:stretch;gap:6px;padding:6px}
+#lehrerstart .ta-gebiet-kopf{height:auto;align-self:stretch}
+#lehrerstart .ta-chips{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;align-items:stretch}
+#lehrerstart .ta-wahl .ls-lw-stn{flex:1 1 180px;max-width:280px}
+#lehrerstart .ta-wahl .ls-lw-wahl{min-height:44px}
+#lehrerstart .ta-wahl .ls-lw-boss{flex:0 1 auto}
+#lehrerstart .ls-themen-stufen{overflow:visible}
+#lehrerstart .ls-themen-stufen#ls-themen{overflow:visible!important;max-height:none!important}
+#lehrerstart .ta-wahl .ls-lw-wahl{white-space:nowrap;min-width:0}
+#lehrerstart .ta-wahl .ls-lw-name{white-space:nowrap}
+#lehrerstart .ta-wahl .ls-lw-stn{flex:0 0 auto;max-width:none}
+#lehrerstart .ta-wahl .ls-lw-boss{flex:0 0 auto;white-space:nowrap}
+#lehrerstart .ta-gebiet{grid-template-columns:150px minmax(0,1fr)}
+#lehrerstart .ta-wahl .ls-lw-h,#lehrerstart .ta-wahl .ls-lw-meta{display:none}
+#lehrerstart .ta-wahl .ls-lw-wahlweg .ls-lw-stn,
+#lehrerstart .ta-wahl .ls-lw-stn{margin-left:0!important;margin-bottom:0!important;max-width:none!important}
+#lehrerstart .ta-wahl .ls-lw-boss{margin-left:0!important}
+#lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:minmax(0,1fr)!important}
+#lehrerstart.ls-themen-schirm .ls-themen-seite{display:none!important}
+#lehrerstart .ta-wahl .ls-lw-dot{display:none!important}
+#lehrerstart .ta-wahl .ls-lw-wahl{padding:4px 12px;min-height:44px;font-size:1.05rem}
+#lehrerstart .ta-wahl .ls-lw-boss-tx small{display:none}
+#lehrerstart .ta-wahl .ls-lw-boss{min-height:44px;padding:2px 8px}
+#lehrerstart .ls-kopf{padding-top:6px;padding-bottom:6px}
+#lehrerstart .ls-kopf .ls-lead{margin:2px 0}
+#lehrerstart .ta-weiter{gap:10px}
+#lehrerstart .ta-weiter .ls-zahl-mini{display:flex;align-items:center;gap:6px;margin-right:8px}
+#lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:minmax(0,1fr) 300px!important}
+#lehrerstart.ls-themen-schirm .ls-themen-seite{display:flex!important}
+#lehrerstart .ta-raster{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:8px;align-items:stretch;flex-direction:unset}
+#lehrerstart .ta-gebiet{display:flex!important;flex-direction:column;gap:6px;padding:6px}
+#lehrerstart .ta-gebiet-kopf{min-height:44px;width:100%}
+#lehrerstart .ta-chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px}
+#lehrerstart .ta-wahl .ls-lw-stn{flex:0 0 auto;width:100%;max-width:none!important}
+#lehrerstart .ta-wahl .ls-lw-wahl{white-space:normal;width:100%;min-height:44px;padding:4px 8px}
+#lehrerstart .ta-wahl .ls-lw-name{white-space:normal;font-size:.98rem}
+#lehrerstart .ta-wahl .ls-lw-dot{display:inline-flex!important;width:28px;height:28px}
+#lehrerstart .ta-wahl .ls-lw-boss{width:100%}
+@media (max-width:1500px){
+  #lehrerstart .ta-raster{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+#lehrerstart .ta-wahl .ls-lw-dot{display:none!important}
+#lehrerstart .ta-wahl .ls-lw-wahl{justify-content:flex-start;padding:6px 8px}
+#lehrerstart .ta-wahl .ls-lw-name{width:auto;flex:1 1 auto;min-width:0;overflow-wrap:normal;word-break:normal;hyphens:manual;line-height:1.15}
+#lehrerstart .ta-wahl .ls-thema.an .ls-lw-wahl::before{content:"✓ ";font-weight:900}
+#lehrerstart .ta-weiter{display:none}
+#lehrerstart .ta-gebiet-kopf{flex-wrap:wrap;justify-content:flex-start;padding:4px 6px;font-size:.95rem}
+#lehrerstart .ta-gebiet-kopf .ta-gebiet-zahl{margin-left:0}
+@media (min-width:1501px){
+  #lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:minmax(0,1fr)!important}
+  #lehrerstart.ls-themen-schirm .ls-themen-seite{
+    display:flex!important;flex-direction:row;align-items:center;gap:12px;
+    position:sticky;bottom:0;z-index:25;width:auto;margin-top:8px;padding:8px 12px;
+  }
+  #lehrerstart.ls-themen-schirm .ls-themen-seite .ls-zahl{display:flex;align-items:center;gap:10px;margin:0;padding:4px 8px;box-shadow:none!important}
+  #lehrerstart.ls-themen-schirm .ls-themen-seite .ls-zahl-max{margin:0;max-width:420px}
+  #lehrerstart.ls-themen-schirm .ls-themen-seite #ls-los{width:auto;min-width:220px;min-height:56px;margin-left:auto}
+}
+#lehrerstart .ta-wahl .ls-lw-wahl{overflow:visible}
+#lehrerstart .ta-gebiet, #lehrerstart .ta-chips{overflow:visible}
+@media (min-width:1200px){
+  #lehrerstart .ta-raster{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+#lehrerstart .ta-wahl .ls-lw-name{overflow-wrap:break-word;hyphens:manual}
+#lehrerstart .ta-chips{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-content:start}
+#lehrerstart .ta-wahl .ls-lw-stn{width:auto}
+#lehrerstart .ta-wahl .ls-lw-boss{width:auto}
+#lehrerstart .ta-gebiet{align-items:stretch}
+#lehrerstart .ta-raster{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:6px}
+#lehrerstart .ta-gebiet{display:grid!important;grid-template-columns:132px minmax(0,1fr);gap:6px;align-items:center}
+#lehrerstart .ta-chips{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:5px;grid-template-columns:none!important}
+#lehrerstart .ta-wahl .ls-lw-stn{width:auto;flex:0 0 auto}
+#lehrerstart .ta-wahl .ls-lw-wahl{width:auto;min-height:44px;padding:4px 10px}
+#lehrerstart .ta-wahl .ls-lw-name{white-space:nowrap!important;hyphens:none!important;overflow-wrap:normal!important;word-break:normal!important;font-size:1.02rem}
+#lehrerstart .ta-wahl .ls-lw-boss{width:auto}
+#lehrerstart .ta-wahl .ls-lw-boss-tx b{white-space:nowrap}
+#lehrerstart .ta-wahl .ls-lw-wahl{min-height:44px;padding:2px 8px;box-shadow:none!important}
+#lehrerstart .ta-gebiet{padding:4px;gap:4px}
+#lehrerstart .ta-chips{gap:4px}
+#lehrerstart .ta-leiste{margin:0 0 4px}
+#lehrerstart .ta-leiste .btn{min-height:44px}
+#lehrerstart .ls-lw-wahlkarte{padding:6px!important}
+#lehrerstart .ls-kopf{margin-bottom:4px!important}
+#lehrerstart.ls-themen-schirm .ls-themen-seite{padding:4px 10px!important;margin-top:4px!important}
+#lehrerstart.ls-themen-schirm .ls-themen-seite #ls-los{min-height:48px!important}
+#lehrerstart .ta-wahl .ls-lw-boss{min-height:40px}
+#lehrerstart .ta-wahl .ls-lw-wahl{padding:2px 6px;font-size:.98rem}
+#lehrerstart .ta-wahl .ls-lw-name{font-size:.98rem}
+#lehrerstart .ta-chips{gap:3px}
+#lehrerstart .ta-wahl .ls-lw-boss{padding:1px 6px}
+#lehrerstart .ls-kopf .ls-h1{font-size:1.6rem}
+#lehrerstart .ls-kopf{padding:4px 12px!important}
+#lehrerstart .ta-leiste .ls-themen-seite{
+  display:flex!important;flex-direction:row!important;align-items:center;gap:8px;
+  position:static!important;margin:0 0 0 auto!important;padding:2px 6px!important;
+  width:auto!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#lehrerstart .ta-leiste .ls-themen-seite .ls-zahl{display:flex;align-items:center;gap:6px;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important}
+#lehrerstart .ta-leiste .ls-zahl-max{display:none}
+#lehrerstart .ta-leiste .ls-themen-seite #ls-los{width:auto;min-width:160px;min-height:48px!important;margin:0}
+#lehrerstart .ta-leiste .ls-zahl-label{margin:0;white-space:nowrap}
+#lehrerstart.ls-themen-schirm .ls-kopf{padding:2px 12px!important;margin:0 0 2px!important}
+#lehrerstart.ls-themen-schirm .ls-kopf .ls-h1{font-size:1.35rem!important;margin:0!important}
+#lehrerstart.ls-themen-schirm .ls-kopf .ls-lead{font-size:.95rem!important;margin:0!important}
+#lehrerstart .ta-leiste{margin:0 0 2px!important;gap:6px}
+#lehrerstart .ta-raster{gap:4px!important}
+#lehrerstart .ta-gebiet{padding:3px 4px!important}
+#lehrerstart .ls-lw-wahlkarte{padding:4px!important}
+#lehrerstart #startkarte{gap:4px}
+#lehrerstart.ls-themen-schirm .ls-code-leiste{padding:2px 8px!important;min-height:0}
+#lehrerstart.ls-themen-schirm .ls-code-leiste .ls-klasse-qr{width:28px;height:28px}
+#lehrerstart .ta-leiste{position:sticky;top:0;z-index:15;background:#fffaf0}
+@media (min-height:900px){
+  #lehrerstart .ta-wahl .ls-lw-wahl{min-height:40px}
+  #lehrerstart .ta-wahl .ls-lw-boss{min-height:40px}
+  #lehrerstart .ta-gebiet{padding:2px 4px!important}
+  #lehrerstart .ta-raster{gap:3px!important}
+  #lehrerstart .ta-gebiet-kopf{min-height:40px}
+}
+@media (min-height:900px){
+  #lehrerstart.ls-themen-schirm .ls-kopf{padding:0 12px!important}
+  #lehrerstart .ta-wahl .ls-lw-wahl{min-height:38px}
+  #lehrerstart .ta-wahl .ls-lw-boss{min-height:38px}
+}
+#lehrerstart .ta-wahl .sa-zeile{width:auto;flex:0 0 auto;display:inline-flex}
+#lehrerstart .ta-wahl .ls-lw-stn.sa-zeile,#lehrerstart .ta-wahl li.sa-zeile{width:auto!important;max-width:none!important}
+#lehrerstart .ta-wahl .ls-lw-stn.ls-lw-menge .sa-schritt{display:none!important}
+#lehrerstart .ta-wahl .ls-lw-stn.ls-lw-menge.sa-aktiv .sa-schritt,
+#lehrerstart .ta-wahl .ls-lw-stn.ls-lw-menge[aria-pressed="true"] .sa-schritt{display:inline-flex!important;visibility:visible;pointer-events:auto}
+#lehrerstart .ta-wahl .ls-lw-stn.ls-lw-menge{width:auto!important;max-width:none!important}
+#lehrerstart .ta-wahl .ta-weiter{display:flex}
+#lehrerstart .ta-wahl .ta-weiter .ta-weiter-knopf{min-height:52px;font-size:1.15rem;font-weight:800}
+@media (min-height:900px){
+  #lehrerstart .ta-wahl .ls-lw-wahl{min-height:44px}
+  #lehrerstart .ta-wahl .ls-lw-boss{min-height:44px}
+  #lehrerstart .ta-gebiet-kopf{min-height:44px}
+  #lehrerstart.ls-themen-schirm .ls-kopf{padding:0 12px!important}
+  #lehrerstart.ls-themen-schirm .ls-kopf .ls-lead{display:none}
+  #lehrerstart .ta-leiste{padding-top:2px;padding-bottom:2px}
+  #lehrerstart.ls-themen-schirm .ls-themen-seite .ls-zahl{padding:0 6px}
+  #lehrerstart .ta-raster{gap:2px!important}
+}
+@media (min-height:900px){
+  #lehrerstart .ta-gebiet{padding:1px 4px!important}
+  #lehrerstart .ta-chips{gap:3px}
+  #lehrerstart.ls-themen-schirm .ls-kopf{margin-bottom:0!important}
+}
