@@ -7,7 +7,7 @@
     ".bl .pos tr", ".bl .sum tr", ".bl .zb", ".bl .empf", ".bl .absender", ".bl .meta tr",
     ".bl.bon tr", ".bl.ka tr", ".bl h4",
     "#buchung .brow", "#buchung .lz",
-    ".bm-fall-gross", ".bm-fallmini",
+    ".bm-fall-gross", ".bm-fallmini", "#aufgabe .bm-angabe",
     "#lkloesung .lz",
     "#dp-bm-backdrop .dp-bm-bs-tbl tbody tr",
     "#dp-bm-backdrop .dp-bm-stage .dp-bm-frage"
@@ -363,6 +363,8 @@
   }
 
   function liveBelegGross(stat) {
+    const links = stat.querySelector(".lk-loes-links");
+    const desktop = window.innerWidth > 900;
     stat.querySelectorAll(".lk-loes-beleg .beleg-frame").forEach(fr => {
       const sc = fr.querySelector(".scaler"); if (!sc) return;
       sc.style.transform = "none";
@@ -370,8 +372,23 @@
       const w = Math.max(inhalt.offsetWidth, sc.scrollWidth), h = Math.max(inhalt.offsetHeight, sc.scrollHeight);
       const availW = fr.clientWidth;
       if (!w || !availW) return;
-      const s = Math.max(0.2, Math.min(3, availW / w));
+      let s = Math.min(3, availW / w);
+      if (desktop && links) {
+        const ov = document.getElementById("lkov");
+        const ls = getComputedStyle(links);
+        const unten = (parseFloat(ls.paddingBottom) || 0) + (parseFloat(ls.borderBottomWidth) || 0);
+        // Position am Anfang der Auswertung, unabhängig davon, wie weit gescrollt wurde.
+        const top = fr.getBoundingClientRect().top + (ov ? ov.scrollTop : 0) + links.scrollTop;
+        const grenze = Math.min(window.innerHeight, ov ? ov.getBoundingClientRect().bottom : window.innerHeight);
+        const frei = grenze - top - unten - 16;
+        if (h && frei > 120) s = Math.min(s, frei / h);
+      }
+      s = Math.max(0.2, s);
       sc.style.transformOrigin = "0 0";
+      sc.style.marginLeft = "0px";
+      if (desktop) {
+        sc.style.marginLeft = Math.max(0, Math.floor((availW - w * s) / 2)) + "px";
+      }
       sc.style.transform = "scale(" + s + ")";
       fr.style.height = Math.ceil(h * s) + "px";
       fr.dataset.bvGross = String(Math.round(s * 100));

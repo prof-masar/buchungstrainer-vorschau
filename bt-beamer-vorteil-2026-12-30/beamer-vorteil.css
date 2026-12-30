@@ -464,3 +464,134 @@ body.bv-mark-an #dp-bm-backdrop .bm-bhit {
   .bv-opt-zeile > .bv-vote-box { margin-left: auto; }
   .lkd-opt.bv-mit-abc { overflow-wrap: anywhere; word-break: normal; hyphens: auto; }
 }
+
+/* Aufgaben ohne Beleg: Angabe links groß auf hellem Grund, Buchung rechts */
+#aufgabe.bm .bm-oben.ohne .bm-angabe {
+  color: #1d2430 !important;
+  font-size: 30px !important;
+  line-height: 1.4;
+  font-weight: 600;
+  background: #fff !important;
+  padding: 18px 22px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+}
+body.bv-mark-an #aufgabe .bm-angabe { cursor: pointer; }
+@media (min-width: 1000px) {
+  #aufgabe.bm-einspalt .bm-flow:has(> .bm-oben.ohne > .bm-angabe) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 28px;
+    align-items: start;
+    padding: 20px 28px 20px;
+    box-sizing: border-box;
+  }
+  #aufgabe.bm-einspalt .bm-flow > .bm-oben.ohne:has(> .bm-angabe) {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 36px;
+    padding: 40px;
+    background: #fffdf5 !important;
+    color: #1d2430;
+    border-radius: 18px;
+    box-sizing: border-box;
+    overflow: auto;
+  }
+  #aufgabe.bm-einspalt .bm-flow > .bm-oben.ohne:has(> .bm-angabe) .bm-angabe {
+    font-size: 48px !important;
+    line-height: 1.35;
+    padding: 8px 0;
+    margin: 0;
+    max-width: none;
+    background: transparent !important;
+  }
+  #aufgabe.bm-einspalt .bm-flow:has(> .bm-oben.ohne > .bm-angabe) > .bm-unten {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+  }
+}
+
+/* Duell bei geringer Bildschirmhöhe: vier Antworten mit Abstimmung ohne Scrollen */
+@media (min-width: 701px) and (max-height: 850px) {
+  #lkd-ov.lkd-ov { padding: 8px; }
+  #lkd-ov .lkd-karte.lkd-duell { padding: 8px 16px; max-height: none; }
+  #lkd-ov .lkd-seite-rechts { gap: 6px; padding-top: 0; padding-bottom: 0; }
+  #lkd-ov .lkd-seite-links { padding: 6px; }
+  #lkd-ov .lkd-stand { padding-bottom: 4px; }
+  #lkd-ov .lkd-frage { margin: 0 !important; line-height: 1.25; }
+  #lkd-ov .bv-lkd-leiste { margin: 0; }
+  #lkd-ov .bv-lkd-leiste .bv-btn.bv-gross { min-height: 48px; padding: 6px 22px; }
+  #lkd-ov .bv-vote-summe { margin: 0; font-size: 18px; }
+  #lkd-ov .lkd-opts { gap: 5px; }
+  #lkd-ov .lkd-opt.bv-mit-abc, #lkd-ov .bv-opt-zeile > .lkd-opt { padding-top: 5px; padding-bottom: 5px; min-height: 48px; line-height: 1.2; }
+  #lkd-ov .bv-vote-box { padding: 2px 6px; }
+  #lkd-ov .bv-vote-in { min-height: 44px; font-size: 26px; }
+  #lkd-ov .bv-vote-pct { font-size: 25px; }
+  #lkd-ov .bv-vote-balken { height: 12px; margin-top: 3px; }
+  #lkd-ov .bv-abc { width: 30px; height: 30px; min-width: 30px; }
+}
+
+/* Live-Auswertung: kompakter Kopf gibt dem ganzen Beleg mehr Höhe */
+@media (min-width: 1000px) {
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf.lk-stapel {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center !important;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf-oben,
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf-meta { display: contents; }
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf-ident { flex: 1 1 180px; order: 1; }
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf-status { flex: 0 1 auto; order: 2; }
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf-aktionen { order: 3; }
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf-oben #lkzu { order: 4; }
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf-oben,
+  #lkov:has(#lkstat.bv-live-stat) .lk-kopf-meta { display: contents !important; }
+  #lkov #lkstat.bv-live-stat { padding-top: 10px; padding-bottom: 8px; }
+  #lkov #lkstat.bv-live-stat .lk-loes-links { padding: 8px; max-height: none; }
+  #lkov #lkstat.bv-live-stat .lk-loes-beleg .beleg-frame { margin-bottom: 0; background: transparent; }
+  #lkov #lkstat.bv-live-stat .lk-loes-beleg:has(> .beleg-frame + .beleg-frame) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}
+
+/* LZK ohne Beleg: doppelte Angabe rechts ausblenden, Aufgabe noch größer */
+#dp-bm-backdrop.bv-ohne-beleg .dp-bm-angabe { display: none; }
+@media (min-width: 1000px) {
+  #dp-bm-backdrop.bv-ohne-beleg .dp-bm-stage { justify-content: flex-start; }
+  #dp-bm-backdrop.bv-ohne-beleg .dp-bm-stage .dp-bm-frage { font-size: 40px !important; line-height: 1.4; }
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-loesung h3 { font-size: 26px; }
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-bs-tbl th,
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-bs-tbl td { font-size: 25px !important; line-height: 1.35; padding-top: 12px; padding-bottom: 12px; }
+}
+@media (min-width: 1000px) and (max-width: 1500px) {
+  #dp-bm-backdrop.bv-ohne-beleg .dp-bm-stage .dp-bm-frage { font-size: 30px !important; }
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-bs-tbl th,
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-bs-tbl td { font-size: 20px !important; padding-top: 8px; padding-bottom: 8px; }
+}
+
+@media (max-width: 999px) {
+  #dp-bm-backdrop.bv-ohne-beleg .dp-bm-stage .dp-bm-frage { font-size: 22px !important; line-height: 1.4; }
+}
+@media (min-width: 1000px) {
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-bs-tbl th:first-child,
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-bs-tbl td:first-child,
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-bs-tbl th:last-child,
+  #dp-bm-backdrop:not(.bv-theorie) .dp-bm-bs-tbl td:last-child {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    width: 1%;
+  }
+}
