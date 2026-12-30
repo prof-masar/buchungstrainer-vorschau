@@ -76,7 +76,7 @@
     const sumP = aufgabenStats.reduce((s, a) => s + a.punkteSumme, 0);
     const schnittPunkte = +(sumP / abgaben).toFixed(1);
     const schnittProzent = Math.round((schnittPunkte / (payload.maxPunkte || 1)) * 100);
-    const aufbewBis = new Date(Date.now() + 5 * 3600 * 1000).toISOString();
+    const aufbewBis = new Date(Date.now() + 23 * 3600 * 1000).toISOString();
 
     if (demo === "hub") {
       LS_HUB.status = "ok";

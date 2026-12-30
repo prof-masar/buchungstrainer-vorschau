@@ -3290,6 +3290,166 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <link rel="stylesheet" href="beamer-neu.css?v=paket-20261229b">
 <link rel="stylesheet" href="kontrast.css?v=20261230-hilfe2" id="kontrast-css">
 <link rel="stylesheet" href="themenauswahl.css?v=20261230-1">
+<style id="dp-lzk-layout">
+/* Lernzielkontrolle: Auswertung und Besprechung am Beamer */
+#bmstage #lehrerstart.dp-kl-schirm .dp-erg-titel,#lehrerstart.dp-kl-schirm .dp-erg-titel{font-size:17px;line-height:1.3}
+#lehrerstart.dp-kl-schirm .dp-erg-thema{font-size:15px;color:#1e293b;overflow-wrap:anywhere}
+#lehrerstart.dp-kl-schirm .dp-erg-row>div{min-width:0}
+.dp-erg-nr{vertical-align:middle}
+
+#dp-bm-backdrop{padding:12px;align-items:stretch}
+#dp-bm-backdrop .dp-bm-dialog{width:100%;max-width:none;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px);margin:0;box-sizing:border-box}
+#dp-bm-backdrop .dp-bm-head{flex:0 0 auto;flex-wrap:nowrap;padding:10px 20px}
+#dp-bm-backdrop .dp-bm-head h2{font-size:24px}
+#dp-bm-backdrop .dp-bm-head>div:first-child{min-width:0;flex:1 1 auto}
+#dp-bm-backdrop .dp-bm-sub{font-size:15px}
+#dp-bm-backdrop .dp-bm-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;padding:16px;overflow:hidden;min-height:0}
+#dp-bm-backdrop .dp-bm-stage{margin:0;padding:12px;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box}
+#dp-bm-backdrop .dp-bm-belege{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+#dp-bm-backdrop .dp-bm-seite{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;overflow:auto}
+#dp-bm-backdrop .dp-bm-seite .dp-wir{margin:0!important;flex:0 0 auto}
+#dp-bm-backdrop .dp-bm-angabe{background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:14px 18px;flex:0 0 auto}
+#dp-bm-backdrop .dp-bm-angabe h3{margin:0 0 6px;font-size:20px;color:#1e3a5f}
+#dp-bm-backdrop .dp-bm-angabe p{margin:0;font-size:20px;line-height:1.4;color:#0f172a;overflow-wrap:anywhere}
+#dp-bm-backdrop .dp-bm-loesung{margin:0;padding:16px 18px;flex:0 0 auto}
+#dp-bm-backdrop .dp-bm-loesung h3{font-size:22px;margin-bottom:12px}
+#dp-bm-backdrop .dp-bm-bs-tbl{font-size:21px;line-height:1.3}
+#dp-bm-backdrop .dp-bm-bs-tbl th,#dp-bm-backdrop .dp-bm-bs-tbl td{padding:12px 10px;white-space:normal;overflow-wrap:anywhere}
+#dp-bm-backdrop .dp-bm-bs-tbl td.betr{white-space:nowrap;overflow-wrap:normal}
+#dp-bm-backdrop .dp-bm-loesung p,#dp-bm-backdrop .dp-bm-loesung li{font-size:21px!important;line-height:1.4}
+#dp-bm-backdrop .dp-bm-hinweis{padding:18px;border:1px dashed #64748b;border-radius:14px;color:#334155;font-size:20px;line-height:1.4;background:#fff}
+#dp-bm-backdrop .dp-bm-frage{font-size:28px}
+#dp-bm-backdrop .dp-bm-opt-list li{font-size:22px}
+@media(min-width:1000px) and (max-height:850px){
+ #dp-bm-backdrop{padding:8px}
+ #dp-bm-backdrop .dp-bm-dialog{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}
+ #dp-bm-backdrop .dp-bm-head{padding:6px 12px}
+ #dp-bm-backdrop .dp-bm-head h2{font-size:19px}
+ #dp-bm-backdrop .dp-bm-sub{font-size:13px}
+ #dp-bm-backdrop .dp-bm-body{padding:8px;gap:10px}
+ #dp-bm-backdrop .dp-bm-stage{padding:8px}
+ #dp-bm-backdrop .dp-bm-seite{gap:8px}
+ #dp-bm-backdrop .dp-bm-seite .dp-wir{min-height:0;padding:3px 8px!important}
+ #dp-bm-backdrop .dp-bm-angabe{padding:8px 12px}
+ #dp-bm-backdrop .dp-bm-angabe h3{font-size:16px;margin-bottom:3px}
+ #dp-bm-backdrop .dp-bm-angabe p{font-size:16px;line-height:1.3}
+ #dp-bm-backdrop .dp-bm-loesung{padding:10px 12px}
+ #dp-bm-backdrop .dp-bm-loesung h3{font-size:18px;margin-bottom:7px}
+ #dp-bm-backdrop .dp-bm-bs-tbl{font-size:17px}
+ #dp-bm-backdrop .dp-bm-bs-tbl th,#dp-bm-backdrop .dp-bm-bs-tbl td{padding:8px 6px}
+ #dp-bm-backdrop .dp-bm-frage{font-size:22px;margin-bottom:8px}
+ #dp-bm-backdrop .dp-bm-stage .dp-bm-opt-list{gap:6px}
+ #dp-bm-backdrop .dp-bm-opt-list li{font-size:17px;padding:7px 10px}
+}
+@media(max-width:999px){
+ #dp-bm-backdrop{padding:6px}
+ #dp-bm-backdrop .dp-bm-dialog{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px)}
+ #dp-bm-backdrop .dp-bm-head{display:block;padding:10px}
+ #dp-bm-backdrop .dp-bm-head h2{font-size:18px}
+ #dp-bm-backdrop .dp-bm-sub{font-size:13px}
+ #dp-bm-backdrop .dp-bm-akt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+ #dp-bm-backdrop .dp-bm-body{display:flex;flex-direction:column;overflow:auto;padding:8px;gap:8px}
+ #dp-bm-backdrop .dp-bm-stage{flex:0 0 auto;padding:8px;overflow:visible}
+ #dp-bm-backdrop .dp-bm-seite{flex:0 0 auto;overflow:visible;gap:8px}
+ #dp-bm-backdrop .dp-bm-angabe,#dp-bm-backdrop .dp-bm-loesung{padding:12px}
+ #dp-bm-backdrop .dp-bm-angabe p,#dp-bm-backdrop .dp-bm-loesung p,#dp-bm-backdrop .dp-bm-loesung li{font-size:16px!important}
+ #dp-bm-backdrop .dp-bm-loesung h3,#dp-bm-backdrop .dp-bm-angabe h3{font-size:17px}
+ #dp-bm-backdrop .dp-bm-bs-tbl{font-size:14px}
+ #dp-bm-backdrop .dp-bm-bs-tbl th,#dp-bm-backdrop .dp-bm-bs-tbl td{padding:7px 4px}
+ #dp-bm-backdrop .dp-bm-hinweis{font-size:15px;padding:12px}
+ #dp-bm-backdrop .dp-bm-frage{font-size:19px}
+ #dp-bm-backdrop .dp-bm-opt-list li{font-size:16px}
+}
+@media(max-width:720px){
+ #bmstage #lehrerstart.dp-kl-schirm,#lehrerstart.dp-kl-schirm{padding:6px 8px 16px!important}
+ #bmstage #lehrerstart.dp-kl-schirm .ls-kopf,#lehrerstart.dp-kl-schirm .ls-kopf{display:grid!important;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:4px 6px!important;padding:6px 8px!important;margin:0 0 6px!important;min-height:0!important}
+ #bmstage #lehrerstart.dp-kl-schirm .ls-kopf .bf-knopf,#lehrerstart.dp-kl-schirm .ls-kopf .bf-knopf{grid-column:1;grid-row:1;margin:0!important;width:44px!important;min-width:44px!important;height:44px!important;position:static!important}
+ #bmstage #lehrerstart.dp-kl-schirm .ls-kopf .ls-h1,#lehrerstart.dp-kl-schirm .ls-kopf .ls-h1{grid-column:2;grid-row:1;font-size:18px!important;line-height:1.2!important;margin:0!important;padding:0!important;text-align:left!important;overflow-wrap:anywhere}
+ #bmstage #lehrerstart.dp-kl-schirm .ls-kopf .ls-lead,#lehrerstart.dp-kl-schirm .ls-kopf .ls-lead{display:none!important}
+ #bmstage #lehrerstart.dp-kl-schirm .ls-kopf .dp-kl-akt,#lehrerstart.dp-kl-schirm .ls-kopf .dp-kl-akt{grid-column:1 / -1;display:flex!important;flex-wrap:nowrap;gap:6px!important;margin:0!important;width:100%;justify-content:stretch}
+ #bmstage #lehrerstart.dp-kl-schirm .dp-kl-akt .btn,#lehrerstart.dp-kl-schirm .dp-kl-akt .btn{flex:1 1 auto;min-width:44px!important;min-height:44px!important;height:44px!important;padding:4px 6px!important;font-size:14px!important;line-height:1.15!important;margin:0!important;white-space:normal}
+ #bmstage #lehrerstart.dp-kl-schirm>.leb-karte,#lehrerstart.dp-kl-schirm>.leb-karte{padding:8px!important;margin:0!important;box-sizing:border-box}
+ #lehrerstart.dp-kl-schirm .dp-status-row{gap:2px 6px;margin:0 0 6px}
+ #lehrerstart.dp-kl-schirm .dp-status-pill{padding:2px 7px;font-size:12px}
+ #lehrerstart.dp-kl-schirm .dp-aufbew-hinw{font-size:12px;font-weight:500}
+ #bmstage #lehrerstart.dp-kl-schirm .dp-wir,#lehrerstart.dp-kl-schirm .dp-wir{margin:0 0 4px!important;padding:3px 6px!important;min-height:0!important;gap:6px!important}
+ #lehrerstart.dp-kl-schirm .dp-wir .wir-ico{display:none!important}
+ #lehrerstart.dp-kl-schirm .dp-wir .wir-txt{display:flex!important;flex-direction:row!important;align-items:baseline;gap:5px;text-align:left!important;min-width:0}
+ #lehrerstart.dp-kl-schirm .dp-wir .wir-klein{font-size:11px!important;line-height:1.2!important;white-space:nowrap}
+ #lehrerstart.dp-kl-schirm .dp-wir .wir-name{font-size:13px!important;line-height:1.2!important}
+ #lehrerstart.dp-kl-schirm .dp-anon-badge{font-size:0;display:block;padding:2px 0;margin:0 0 6px;border:0;background:transparent;color:#14532d;line-height:1.3;text-align:left}
+ #lehrerstart.dp-kl-schirm .dp-anon-badge::after{content:"Streng anonym · keine Einzelergebnisse";font-size:12px}
+ #lehrerstart.dp-kl-schirm .dp-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
+ #lehrerstart.dp-kl-schirm .dp-kpi{padding:5px 6px!important;border-radius:9px;min-width:0}
+ #lehrerstart.dp-kl-schirm .dp-kpi-lbl{font-size:10.5px;line-height:1.2;letter-spacing:0;text-transform:none}
+ #lehrerstart.dp-kl-schirm .dp-kpi-val{font-size:17px!important;line-height:1.2;margin:2px 0 0;overflow-wrap:anywhere}
+ #lehrerstart.dp-kl-schirm .dp-kpi-sub{font-size:11.5px;line-height:1.2;margin-top:2px}
+ #lehrerstart.dp-kl-schirm .dp-erg-kopf{display:grid;gap:4px;margin:6px 0}
+ #lehrerstart.dp-kl-schirm .dp-erg-kopf h2{font-size:15px;line-height:1.2}
+ #lehrerstart.dp-kl-schirm .dp-sort-grp{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}
+ #lehrerstart.dp-kl-schirm .dp-sort-btn{padding:4px 6px;font-size:13px}
+ #lehrerstart.dp-kl-schirm .dp-erg-liste{gap:7px}
+ #lehrerstart.dp-kl-schirm .dp-erg-row{padding:9px 10px;gap:6px;min-height:44px;border-radius:10px}
+ #bmstage #lehrerstart.dp-kl-schirm .dp-erg-titel,#lehrerstart.dp-kl-schirm .dp-erg-titel{font-size:16px}
+ #lehrerstart.dp-kl-schirm .dp-erg-meta{gap:5px;margin-bottom:3px}
+ #lehrerstart.dp-kl-schirm .dp-erg-thema{font-size:14px;line-height:1.35}
+ #lehrerstart.dp-kl-schirm .dp-erg-zahlen{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-top:5px;align-items:center}
+ #lehrerstart.dp-kl-schirm .dp-erg-metrik{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;min-width:0}
+ #lehrerstart.dp-kl-schirm .dp-erg-pct{font-size:14px;line-height:1.2}
+ #lehrerstart.dp-kl-schirm .dp-erg-pkt{font-size:12.5px;margin:0;text-align:right}
+ #lehrerstart.dp-kl-schirm .dp-bar-track{grid-column:1/-1;height:5px;margin-top:4px}
+ #lehrerstart.dp-kl-schirm .dp-erg-cta{font-size:12.5px;padding:4px 8px;min-height:32px}
+ #lehrerstart.dp-kl-schirm .dp-kl-codebar{margin-bottom:8px;padding:8px;gap:6px}
+ #lehrerstart.dp-kl-schirm .dp-kl-code{font-size:20px}
+ #lehrerstart.dp-kl-schirm .dp-kl-link{display:inline-flex;align-items:center;min-height:44px}
+}
+
+@media(min-width:1000px){
+ #dp-bm-backdrop .dp-bm-body{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ #dp-bm-backdrop .bl.bon{width:470px!important;max-width:none!important;box-sizing:border-box;padding:16px 22px!important}
+ #dp-bm-backdrop .bl.bon hr{margin:6px 0}
+ #dp-bm-backdrop .bl.bon .rksv-block svg.rksv-qr{width:42px;height:42px}
+}
+@media(max-width:720px){
+ #lehrerstart.dp-kl-schirm .dp-erg-pct{grid-column:1;grid-row:1}
+ #lehrerstart.dp-kl-schirm .dp-erg-pkt{grid-column:2;grid-row:1}
+ #lehrerstart.dp-kl-schirm .dp-erg-metrik .dp-bar-track{grid-column:1 / -1;grid-row:2}
+ #lehrerstart.dp-kl-schirm .dp-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lehrerstart.dp-kl-schirm #dp-kpi-schwer{display:none}
+ #lehrerstart.dp-kl-schirm .dp-kpi{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:6px}
+ #lehrerstart.dp-kl-schirm .dp-kpi-lbl{grid-column:1/-1;font-size:11.5px}
+ #lehrerstart.dp-kl-schirm .dp-kpi-sub{font-size:12px}
+}
+
+@media(min-width:1000px){
+ #dp-bm-backdrop .bl.a4{width:700px!important;max-width:none!important;box-sizing:border-box;padding:16px 26px 14px!important}
+ #dp-bm-backdrop .bl.a4 .fenster{margin-top:14px}
+ #dp-bm-backdrop .bl.a4 h4{margin:14px 0 4px}
+ #dp-bm-backdrop .bl.a4 .pos th{padding:4px 6px}
+ #dp-bm-backdrop .bl.a4 .pos td{padding:5px 6px}
+ #dp-bm-backdrop .bl.a4 .sum{margin-top:8px}
+ #dp-bm-backdrop .bl.a4 .zb{margin-top:12px;padding:6px 10px}
+ #dp-bm-backdrop .bl.a4 .fuss{margin-top:14px;padding-top:6px}
+ #dp-bm-backdrop .bl.ka{width:700px!important;max-width:none!important;box-sizing:border-box}
+}
+@media(max-width:720px){
+ #lehrerstart.dp-kl-schirm .dp-kpi-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+ #lehrerstart.dp-kl-schirm .dp-kpi{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:0}
+ #lehrerstart.dp-kl-schirm .dp-kpi-lbl{flex:0 0 100%;font-size:11.5px}
+ #lehrerstart.dp-kl-schirm .dp-kpi-val{white-space:nowrap;overflow-wrap:normal;font-size:16px!important}
+ #lehrerstart.dp-kl-schirm .dp-kpi-sub{white-space:nowrap;margin:0;font-size:12px}
+ #lehrerstart.dp-kl-schirm #dp-kpi-schnitt+.dp-kpi-sub{font-size:11.5px;white-space:normal;flex:1 1 auto}
+ #lehrerstart.dp-kl-schirm .dp-kpi{position:relative}
+ #lehrerstart.dp-kl-schirm #dp-kpi-abgaben+.dp-kpi-sub{display:none}
+ #lehrerstart.dp-kl-schirm .dp-erg-zahlen{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-top:5px}
+ #lehrerstart.dp-kl-schirm .dp-erg-metrik{display:contents}
+ #lehrerstart.dp-kl-schirm .dp-erg-pct{order:1;white-space:nowrap}
+ #lehrerstart.dp-kl-schirm .dp-erg-pkt{order:2;flex:1 1 auto;white-space:nowrap;text-align:left}
+ #lehrerstart.dp-kl-schirm .dp-erg-cta{order:3;flex:0 0 auto;margin-left:auto;white-space:nowrap;padding:4px 6px}
+ #lehrerstart.dp-kl-schirm .dp-erg-zahlen .dp-bar-track{order:4;flex:0 0 100%;width:100%;margin:0}
+ #lehrerstart.dp-kl-schirm .dp-erg-typ{font-size:11px}
+}
+</style>
 </head>
 <body class="beamer ls-hub bm-am-start">
 <div id="bt-splash" role="status" aria-live="polite"><div class="bt-splash-in"><svg class="bt-splash-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 591.572 147.872"> <g transform="translate(22.144 100.672)"> <path d="M5.856 19.2V-52.224H17.664V-41.856L16.512 -44.448Q19.2 -48.672 23.808 -51.024Q28.416 -53.376 34.464 -53.376Q41.856 -53.376 47.808 -49.728Q53.76 -46.08 57.264 -39.936Q60.768 -33.792 60.768 -26.112Q60.768 -18.528 57.312 -12.288Q53.856 -6.048 47.904 -2.448Q41.952 1.152 34.368 1.152Q28.704 1.152 23.952 -1.104Q19.2 -3.36 16.416 -7.584L18.432 -10.08V19.2ZM32.928 -10.368Q37.248 -10.368 40.608 -12.384Q43.968 -14.4 45.84 -17.952Q47.712 -21.504 47.712 -26.112Q47.712 -30.72 45.84 -34.224Q43.968 -37.728 40.608 -39.792Q37.248 -41.856 32.928 -41.856Q28.8 -41.856 25.488 -39.84Q22.176 -37.824 20.304 -34.224Q18.432 -30.624 18.432 -26.112Q18.432 -21.504 20.304 -17.952Q22.176 -14.4 25.488 -12.384Q28.8 -10.368 32.928 -10.368Z" fill="#2F6F73"/> <path d="M67.008 0V-52.224H78.816V-40.608L77.856 -42.336Q79.68 -48.192 83.568 -50.496Q87.456 -52.8 92.928 -52.8H96V-41.664H91.488Q86.112 -41.664 82.848 -38.352Q79.584 -35.04 79.584 -29.088V0Z" fill="#2F6F73"/> <path d="M123.168 1.152Q115.488 1.152 109.2 -2.4Q102.912 -5.952 99.216 -12.096Q95.52 -18.24 95.52 -26.112Q95.52 -33.984 99.216 -40.128Q102.912 -46.272 109.152 -49.824Q115.392 -53.376 123.168 -53.376Q130.848 -53.376 137.088 -49.824Q143.328 -46.272 147.024 -40.176Q150.72 -34.08 150.72 -26.112Q150.72 -18.24 146.976 -12.096Q143.232 -5.952 136.992 -2.4Q130.752 1.152 123.168 1.152ZM123.168 -10.368Q127.392 -10.368 130.608 -12.384Q133.824 -14.4 135.696 -18Q137.568 -21.6 137.568 -26.112Q137.568 -30.72 135.696 -34.224Q133.824 -37.728 130.608 -39.792Q127.392 -41.856 123.168 -41.856Q118.848 -41.856 115.584 -39.792Q112.32 -37.728 110.448 -34.224Q108.576 -30.72 108.576 -26.112Q108.576 -21.6 110.448 -18Q112.32 -14.4 115.584 -12.384Q118.848 -10.368 123.168 -10.368Z" fill="#2F6F73"/> <path d="M161.952 0V-40.992H152.736V-52.224H161.952V-53.952Q161.952 -59.904 164.4 -64.08Q166.848 -68.256 171.264 -70.464Q175.68 -72.672 181.728 -72.672Q182.88 -72.672 184.272 -72.528Q185.664 -72.384 186.624 -72.192V-61.344Q185.664 -61.536 184.848 -61.584Q184.032 -61.632 183.36 -61.632Q179.136 -61.632 176.832 -59.76Q174.528 -57.888 174.528 -53.952V-52.224H186.144V-40.992H174.528V0Z" fill="#2F6F73"/> <path d="M189.504 0V-52.416H202.944V-39.648L201.504 -41.76Q202.656 -47.808 207.072 -50.688Q211.488 -53.568 217.632 -53.568Q224.16 -53.568 229.104 -50.256Q234.048 -46.944 235.296 -41.376L231.168 -40.992Q233.76 -47.424 238.56 -50.496Q243.36 -53.568 249.792 -53.568Q255.456 -53.568 259.824 -51.072Q264.192 -48.576 266.688 -44.112Q269.184 -39.648 269.184 -33.696V0H254.784V-30.624Q254.784 -33.696 253.68 -35.904Q252.576 -38.112 250.56 -39.36Q248.544 -40.608 245.664 -40.608Q242.88 -40.608 240.816 -39.36Q238.752 -38.112 237.648 -35.904Q236.544 -33.696 236.544 -30.624V0H222.144V-30.624Q222.144 -33.696 221.04 -35.904Q219.936 -38.112 217.92 -39.36Q215.904 -40.608 213.024 -40.608Q210.24 -40.608 208.176 -39.36Q206.112 -38.112 205.008 -35.904Q203.904 -33.696 203.904 -30.624V0Z" fill="#1D2430"/> <path d="M290.592 1.152Q284.928 1.152 280.8 -0.672Q276.672 -2.496 274.464 -5.904Q272.256 -9.312 272.256 -14.016Q272.256 -18.432 274.272 -21.84Q276.288 -25.248 280.464 -27.552Q284.64 -29.856 290.88 -30.816L306.912 -33.408V-22.848L293.472 -20.448Q290.4 -19.872 288.768 -18.48Q287.136 -17.088 287.136 -14.496Q287.136 -12.096 288.96 -10.752Q290.784 -9.408 293.472 -9.408Q297.024 -9.408 299.712 -10.944Q302.4 -12.48 303.888 -15.12Q305.376 -17.76 305.376 -20.928V-34.56Q305.376 -37.536 303.024 -39.552Q300.672 -41.568 296.64 -41.568Q292.8 -41.568 289.872 -39.456Q286.944 -37.344 285.6 -33.888L274.08 -39.36Q275.616 -43.776 278.976 -46.944Q282.336 -50.112 287.04 -51.84Q291.744 -53.568 297.312 -53.568Q303.936 -53.568 309.024 -51.168Q314.112 -48.768 316.944 -44.496Q319.776 -40.224 319.776 -34.56V0H306.336V-8.448L309.6 -9.024Q307.296 -5.568 304.512 -3.312Q301.728 -1.056 298.272 0.048Q294.816 1.152 290.592 1.152Z" fill="#1D2430"/> <path d="M347.52 1.152Q338.88 1.152 332.496 -2.928Q326.112 -7.008 323.808 -13.92L334.368 -18.912Q336.384 -14.688 339.84 -12.288Q343.296 -9.888 347.52 -9.888Q350.592 -9.888 352.224 -11.136Q353.856 -12.384 353.856 -14.592Q353.856 -15.744 353.28 -16.56Q352.704 -17.376 351.552 -18.048Q350.4 -18.72 348.672 -19.2L339.744 -21.696Q333.312 -23.52 329.856 -27.6Q326.4 -31.68 326.4 -37.248Q326.4 -42.144 328.896 -45.792Q331.392 -49.44 335.904 -51.504Q340.416 -53.568 346.272 -53.568Q353.952 -53.568 359.76 -49.968Q365.568 -46.368 367.968 -39.84L357.312 -34.848Q356.16 -38.112 353.136 -40.08Q350.112 -42.048 346.272 -42.048Q343.488 -42.048 341.904 -40.896Q340.32 -39.744 340.32 -37.728Q340.32 -36.672 340.896 -35.808Q341.472 -34.944 342.768 -34.272Q344.064 -33.6 345.984 -33.024L354.336 -30.528Q360.864 -28.608 364.32 -24.72Q367.776 -20.832 367.776 -15.168Q367.776 -10.272 365.232 -6.624Q362.688 -2.976 358.176 -0.912Q353.664 1.152 347.52 1.152Z" fill="#1D2430"/> <path d="M389.28 1.152Q383.616 1.152 379.488 -0.672Q375.36 -2.496 373.152 -5.904Q370.944 -9.312 370.944 -14.016Q370.944 -18.432 372.96 -21.84Q374.976 -25.248 379.152 -27.552Q383.328 -29.856 389.568 -30.816L405.6 -33.408V-22.848L392.16 -20.448Q389.088 -19.872 387.456 -18.48Q385.824 -17.088 385.824 -14.496Q385.824 -12.096 387.648 -10.752Q389.472 -9.408 392.16 -9.408Q395.712 -9.408 398.4 -10.944Q401.088 -12.48 402.576 -15.12Q404.064 -17.76 404.064 -20.928V-34.56Q404.064 -37.536 401.712 -39.552Q399.36 -41.568 395.328 -41.568Q391.488 -41.568 388.56 -39.456Q385.632 -37.344 384.288 -33.888L372.768 -39.36Q374.304 -43.776 377.664 -46.944Q381.024 -50.112 385.728 -51.84Q390.432 -53.568 396 -53.568Q402.624 -53.568 407.712 -51.168Q412.8 -48.768 415.632 -44.496Q418.464 -40.224 418.464 -34.56V0H405.024V-8.448L408.288 -9.024Q405.984 -5.568 403.2 -3.312Q400.416 -1.056 396.96 0.048Q393.504 1.152 389.28 1.152Z" fill="#1D2430"/> <path d="M423.744 0V-52.416H437.184V-39.84L436.224 -41.664Q437.952 -48.288 441.936 -50.64Q445.92 -52.992 451.392 -52.992H454.464V-40.512H449.952Q444.672 -40.512 441.408 -37.296Q438.144 -34.08 438.144 -28.224V0Z" fill="#1D2430"/> <path d="M451.999 0V-11.29H462.643V0Z" fill="#2F6F73"/> <path d="M485.142 0.968Q480.545 0.968 477.158 -0.564Q473.772 -2.097 471.917 -4.959Q470.062 -7.822 470.062 -11.612Q470.062 -15.241 471.675 -18.104Q473.288 -20.966 476.675 -22.902Q480.061 -24.837 485.222 -25.644L499.576 -27.982V-19.918L487.238 -17.821Q484.093 -17.257 482.561 -15.805Q481.029 -14.354 481.029 -12.015Q481.029 -9.757 482.763 -8.427Q484.497 -7.096 487.077 -7.096Q490.383 -7.096 492.924 -8.508Q495.464 -9.919 496.875 -12.419Q498.286 -14.918 498.286 -17.902V-29.192Q498.286 -32.014 496.068 -33.909Q493.851 -35.804 490.222 -35.804Q486.835 -35.804 484.214 -33.99Q481.594 -32.175 480.384 -29.192L471.756 -33.385Q473.046 -36.852 475.828 -39.393Q478.61 -41.933 482.4 -43.384Q486.19 -44.836 490.625 -44.836Q496.028 -44.836 500.141 -42.86Q504.253 -40.884 506.552 -37.377Q508.85 -33.869 508.85 -29.192V0H498.851V-7.5L501.108 -7.661Q499.415 -4.838 497.076 -2.943Q494.738 -1.048 491.754 -0.04Q488.771 0.968 485.142 0.968Z" fill="#2F6F73"/> <path d="M536.187 0.484Q528.768 0.484 524.696 -3.588Q520.623 -7.661 520.623 -15.08V-34.433H513.043V-43.868H513.85Q517.075 -43.868 518.849 -45.562Q520.623 -47.255 520.623 -50.481V-53.868H531.187V-43.868H541.267V-34.433H531.187V-15.644Q531.187 -13.467 531.953 -11.935Q532.719 -10.403 534.372 -9.596Q536.026 -8.79 538.606 -8.79Q539.171 -8.79 539.937 -8.87Q540.703 -8.951 541.428 -9.032V0Q540.3 0.161 538.848 0.323Q537.396 0.484 536.187 0.484Z" fill="#2F6F73"/> </g> </svg><div class="bt-splash-titel">Buchungstrainer</div><div class="bt-splash-text">Willkommen – der Buchungstrainer wird vorbereitet …</div></div></div><style>#bt-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f4f6f8;transition:opacity .25s ease}#bt-splash.weg{opacity:0;pointer-events:none}#bt-splash .bt-splash-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;text-align:center}#bt-splash .bt-splash-logo{display:block;width:170px;height:auto}#bt-splash .bt-splash-titel{font:700 1.5rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2430}#bt-splash .bt-splash-text{font:400 1rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#4a5563}@media (prefers-reduced-motion:reduce){#bt-splash{transition:none}}</style><script>(function(){function weg(){var s=document.getElementById("bt-splash");if(!s||s.dataset.weg)return;s.dataset.weg="1";s.classList.add("weg");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},300);}window.btSplashWeg=weg;setTimeout(weg,4000);})();</script>
@@ -10256,6 +10416,92 @@ const DP_API_URL = "https://api.profmasar.at/live/pruefung.php";
 let dpPollTimer = null;
 function dpPollStop() { if (dpPollTimer) { clearInterval(dpPollTimer); dpPollTimer = null; } }
 
+function dpKurzText(v, max = 150) {
+  const t = String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return (space > max * .6 ? cut.slice(0, space) : cut).replace(/[\s,;:–-]+$/, "") + "…";
+}
+function dpThemenname(typId) {
+  if (!typId) return "";
+  try {
+    const t = lsSaThemen().find(t => t.typIds.includes(String(typId)));
+    return t ? String(t.titel) : "";
+  } catch (e) { return ""; }
+}
+function dpBeschreibung(it) {
+  const f = it.fall || {}, b = it.beleg || {};
+  const name = v => typeof v === "string" ? v : (v && typeof v === "object" ? String(v.name || v.wir || "") : "");
+  let thema = it.thema || dpThemenname(it.typId || it.fallTyp || f.geschaeftstyp_id);
+  let inhalt = "";
+  if (it.art === "beleg") {
+    const pos = Array.isArray(b.positionen) && b.positionen.length ? b.positionen : (Array.isArray(f.positionen) ? f.positionen : []);
+    const artikel = pos.map(x => typeof x === "string" ? x : String(x && (x.bezeichnung || x.artikel || x.name || x.text) || "")).filter(Boolean);
+    let teile = [];
+    if (artikel.length) teile.push(artikel[0] + (artikel.length > 1 ? " und " + (artikel.length - 1) + (artikel.length === 2 ? " weiterer Artikel" : " weitere Artikel") : ""));
+    const partner = name(f.partner);
+    if (partner) teile.push(partner);
+    else {
+      const wir = name(it.wir);
+      const a = name(b.aussteller), e = name(b.empfaenger);
+      const p = a && !wir.includes(a) ? a : e;
+      if (p) teile.push(p);
+    }
+    let betrag = b.brutto != null ? b.brutto : (b.betrag != null ? b.betrag : f.brutto);
+    let suffix = "brutto";
+    if (betrag == null && (b.netto != null || f.netto != null)) { betrag = b.netto != null ? b.netto : f.netto; suffix = "netto"; }
+    if (betrag == null) {
+      for (const key of ["zahlung", "zahlbetrag", "gesamt", "summe", "afa"]) {
+        if (b[key] != null && typeof b[key] !== "object" && Number.isFinite(Number(b[key]))) { betrag = b[key]; suffix = ""; break; }
+      }
+    }
+    if (betrag != null && betrag !== "" && Number.isFinite(Number(betrag))) {
+      teile.push((Number(betrag).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " € " + suffix).trim());
+    }
+    inhalt = teile.join(" · ") || f.angabeOhneWir || it.text || "";
+    if ((!inhalt || !it.beleg) && it.belegHtml) {
+      const t = document.createElement("template");
+      t.innerHTML = it.belegHtml;
+      t.content.querySelectorAll("script,style,svg,.rksv-block").forEach(e => e.remove());
+      const text = e => e ? String(e.textContent || "").replace(/\s+/g, " ").trim() : "";
+      const bl = t.content.querySelector(".bl");
+      const aux = [];
+      if (bl) {
+        const rows = [...bl.querySelectorAll("tr")].map(r => [...r.children].map(text));
+        const tabelle = [...bl.querySelectorAll("table:not(.steuer)")];
+        for (const tab of tabelle) {
+          const r = [...tab.rows].find(r => r.cells.length >= 2 && !/^(Datum|Kassen|Kassen-ID|Beleg|Liefer|Summe|Gesamt|Netto|USt|A )/.test(text(r.cells[0])));
+          if (r) { aux.push(text(r.cells[0])); break; }
+        }
+        const a = text(bl.querySelector('[data-beleg="aussteller"]')) || (bl.querySelector(".logo img") || {}).alt || "";
+        const e = text(bl.querySelector('[data-beleg="empfaenger"]')) || "";
+        const wir = name(it.wir);
+        const partner = [a, e].find(v => v && wir && !wir.includes(v)) || a || e;
+        if (partner) aux.push(partner);
+        const total = rows.find(r => /^(SUMME|Gesamtbetrag|Gesamt|Brutto|Rechnungsbetrag)/i.test(r[0] || ""));
+        if (total) {
+          const m = total.slice(1).join(" ").match(/-?[\d.]+,\d{2}/);
+          if (m) aux.push(m[0] + " € brutto");
+        }
+      }
+      if (aux.length) inhalt = aux.join(" · ");
+      else if (!inhalt) inhalt = it.text || text(t.content);
+    }
+    thema = thema || b.typ || "Beleg buchen";
+  } else if (it.art === "ob") {
+    thema = thema || "Buchen ohne Beleg";
+    inhalt = it.text || "";
+  } else {
+    const q = it.q || {};
+    thema = thema || q.thema || q.bereich || "Theorie";
+    if (typeof thema !== "string") thema = "Theorie";
+    inhalt = q.frage || it.text || "";
+  }
+  inhalt = String(inhalt).replace(/^Wir sind [^.]*\.\s*/, "").replace(/\s*(Buchen Sie diesen Beleg\.|Buche\.)$/i, "");
+  return { thema: dpKurzText(thema, 65), inhalt: dpKurzText(inhalt, 165) };
+}
+
 function dpKlassePayloadBauen(info) {
   const dpPkt = it => it.punkte || ((it.art === "beleg" || it.art === "ob") ? 3 : 1);
   const maxPkt = info.items.reduce((s, it) => s + dpPkt(it), 0);
@@ -10272,11 +10518,10 @@ function dpKlassePayloadBauen(info) {
       base.brauchtRh = /E18|E19/.test(String(it.typId || "")) || !!(it.beleg && it.beleg.typ === "Abschreibungsbeleg");
       base.konten = it.konten || [];
       base.loesung = it.loesung || [];
-      const fTitel = (it.fall && (it.fall.titel || it.fall.kurz)) || (it.aufgabe && it.aufgabe.titel) || "";
-      const bTyp = (it.beleg && it.beleg.typ) || "";
-      const bBetreff = (it.beleg && (it.beleg.betreff || it.beleg.zweck || it.beleg.beschreibung)) || "";
-      const rawKurz = [bTyp, fTitel || bBetreff].filter(Boolean).filter((v, idx2, arr2) => arr2.indexOf(v) === idx2).join(" – ") || it.text || it.titel;
-      base.kurz = String(rawKurz).replace(/\s+/g, " ").trim().slice(0, 96);
+      const beschreibung = dpBeschreibung(it);
+      base.thema = beschreibung.thema;
+      base.inhalt = beschreibung.inhalt;
+      base.kurz = [base.thema, base.inhalt].filter(Boolean).join(" – ");
     } else if (it.art === "ob") {
       base.text = it.text || "";
       base.brauchtRh = true;
@@ -10287,21 +10532,31 @@ function dpKlassePayloadBauen(info) {
       base.q = it.q;
       base.kurz = String((it.q && it.q.frage) || it.titel).replace(/\s+/g, " ").trim().slice(0, 96);
     }
+    if (it.art !== "beleg") {
+      const beschreibung = dpBeschreibung(it);
+      base.thema = beschreibung.thema;
+      base.inhalt = beschreibung.inhalt;
+      base.kurz = [base.thema, base.inhalt].filter(Boolean).join(" – ");
+    }
     return base;
   });
   return { code: info.code, titel: info.titel, klasseId: info.klasseId || null, klasseName: info.klasseName, maxPunkte: maxPkt, erstelltAm: new Date().toISOString(), wir: (info.firmaInfo && (info.firmaInfo.wir || info.firmaInfo.name)) || (pubItems.find(it => it.wir) || {}).wir || "", items: pubItems };
 }
 
-const DP_AUFBEW_MS = 6 * 60 * 60 * 1000;
+const DP_AUFBEW_MS = 24 * 60 * 60 * 1000;
 function dpZeitParsen(s) {
   if (!s) return NaN;
-  const iso = String(s).includes("T") ? String(s) : String(s).replace(" ", "T") + "Z";
-  return Date.parse(iso);
+  // Neue Serverantworten enthalten die Zeitzone; ältere Angaben sind Wiener Ortszeit.
+  return Date.parse(String(s).includes("T") ? String(s) : String(s).replace(" ", "T"));
 }
 function dpUhrzeitText(s) {
   const ts = typeof s === "number" ? s : dpZeitParsen(s);
   if (!isFinite(ts)) return "";
-  try { return new Date(ts).toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; }
+  try {
+    const d = new Date(ts), jetzt = new Date();
+    const zeit = d.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" });
+    return d.toDateString() === jetzt.toDateString() ? zeit : d.toLocaleDateString("de-AT", { day: "2-digit", month: "2-digit" }) + ", " + zeit;
+  } catch (e) { return ""; }
 }
 function dpIstAbgelaufenFrist(rec) {
   if (!rec) return true;
@@ -10309,7 +10564,7 @@ function dpIstAbgelaufenFrist(rec) {
   return isFinite(bisTs) && Date.now() > bisTs;
 }
 function dpSpeichern(dpk) {
-  if (!dpk || !dpk.payload || !dpk.payload.code) return;
+  if (!dpk || !dpk.payload || !dpk.payload.code || dpk.nichtAbrufbar) return;
   const code = String(dpk.payload.code).toUpperCase();
   const rec = {
     code,
@@ -10341,6 +10596,13 @@ function dpGespeicherteLoeschen(code) {
 }
 function dpGespeicherteLaden(klasse) {
   try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith("bt_dp_letzte_") || key === "bt_dp_letzte_idx") continue;
+      let alt = null;
+      try { alt = JSON.parse(localStorage.getItem(key) || "null"); } catch (e) {}
+      if (!alt || dpIstAbgelaufenFrist(alt)) localStorage.removeItem(key);
+    }
     const codes = [];
     if (klasse && klasse.hinweis) codes.push(String(klasse.hinweis).toUpperCase());
     let idx = {};
@@ -10480,9 +10742,11 @@ async function dpKlasseAktualisieren(mitAufgaben) {
     try {
       const q = "?aktion=status&code=" + encodeURIComponent(dpk.payload.code) + (mitAufgaben ? "&mit_aufgaben=1" : "");
       const resp = await fetch(DP_API_URL + q, { headers: { "X-Lk-Token": dpk.apiToken } });
-      if (resp.status === 404) {
-        dpk.hinweis = "Diese Lernzielkontrolle ist nach Ablauf der 6-Stunden-Frist nicht mehr am Server abrufbar.";
+      if (resp.status === 404 || resp.status === 403) {
+        dpk.hinweis = "Diese Lernzielkontrolle ist nicht mehr am Server abrufbar. Sie wurde nach 24 Stunden gelöscht oder durch eine neue Lernzielkontrolle ersetzt.";
         dpk.beendet = true;
+        dpk.nichtAbrufbar = true;
+        dpk.stats = { abgaben: 0, zuWenige: true, aufgaben: [] };
         dpPollStop();
         dpGespeicherteLoeschen(dpk.payload.code);
         renderDpKlasseLive();
@@ -10565,16 +10829,28 @@ function dpAufgabeBeamerOeffnen(itemIdx) {
   bd.setAttribute("aria-modal", "true");
   document.body.appendChild(bd);
 
+  const vorherigerFokus = document.activeElement;
   const schliessen = () => {
     document.removeEventListener("keydown", onKey);
+    window.removeEventListener("resize", anpassen);
     bd.remove();
+    if (vorherigerFokus && vorherigerFokus.isConnected) vorherigerFokus.focus({ preventScroll: true });
   };
+  const anpassen = () => dpBeamerAnpassen(bd);
   const onKey = ev => {
-    if (ev.key === "Escape") schliessen();
+    if (ev.key === "Tab") {
+      const fokus = [...bd.querySelectorAll("button:not(:disabled),a[href],input,select,textarea,[tabindex='0']")];
+      if (fokus.length) {
+        const first = fokus[0], last = fokus[fokus.length - 1];
+        if (ev.shiftKey && (document.activeElement === first || !bd.contains(document.activeElement))) { ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && (document.activeElement === last || !bd.contains(document.activeElement))) { ev.preventDefault(); first.focus(); }
+      }
+    } else if (ev.key === "Escape") schliessen();
     else if (ev.key === "ArrowLeft" && cur > 0) { cur--; zeigeLoesung = false; zeichnen(); }
     else if (ev.key === "ArrowRight" && cur < items.length - 1) { cur++; zeigeLoesung = false; zeichnen(); }
   };
   document.addEventListener("keydown", onKey);
+  window.addEventListener("resize", anpassen);
   bd.onclick = ev => { if (ev.target === bd) schliessen(); };
 
   const statFuer = i => {
@@ -10593,10 +10869,9 @@ function dpAufgabeBeamerOeffnen(itemIdx) {
     const it = items[cur];
     const statTxt = statFuer(cur);
     const wir = it.wir || dpk.payload.wir || "";
-    let stageHtml = dpWirHtml(wir);
+    let stageHtml = "";
     if (it.art === "beleg") {
-      if (it.belegHtml) stageHtml += '<div class="dp-beleg-frame" id="dp-bm-beleg-frame">' + dpSaubererBeleg(it.belegHtml, true) + '</div>';
-      if (it.text) stageHtml += '<p style="font-size:17px;line-height:1.5;margin:14px 0 0;color:#0f172a">' + esc(it.text) + '</p>';
+      if (it.belegHtml) stageHtml += '<div class="dp-bm-belege" id="dp-bm-beleg-frame">' + dpSaubererBeleg(it.belegHtml, true) + '</div>';
     } else if (it.art === "ob") {
       stageHtml += '<p class="dp-bm-frage">' + esc(it.text || it.kurz || it.titel) + '</p>';
     } else {
@@ -10616,8 +10891,8 @@ function dpAufgabeBeamerOeffnen(itemIdx) {
 
     bd.innerHTML = '<div class="dp-bm-dialog">' +
       '<div class="dp-bm-head">' +
-        '<div><h2>Aufgabe ' + (cur + 1) + ' von ' + items.length + ' · ' + esc(it.titel) + '</h2>' +
-          '<div class="dp-bm-sub">' + esc(it.kurz || "") + (statTxt ? ' · <strong>' + esc(statTxt) + '</strong>' : '') + '</div></div>' +
+        '<div><h2>Aufgabe ' + (cur + 1) + ' von ' + items.length + ' · ' + esc(dpAufgabenInfo(it).thema) + '</h2>' +
+          '<div class="dp-bm-sub">' + esc(it.titel) + (statTxt ? ' · <strong>' + esc(statTxt) + '</strong>' : '') + '</div></div>' +
         '<div class="dp-bm-akt">' +
           '<button type="button" class="dp-bm-btn" id="dp-bm-prev"' + (cur === 0 ? ' disabled' : '') + ' aria-label="Vorherige Aufgabe">← Zurück</button>' +
           '<button type="button" class="dp-bm-btn" id="dp-bm-next"' + (cur >= items.length - 1 ? ' disabled' : '') + ' aria-label="Nächste Aufgabe">Weiter →</button>' +
@@ -10627,16 +10902,66 @@ function dpAufgabeBeamerOeffnen(itemIdx) {
       '</div>' +
       '<div class="dp-bm-body">' +
         '<div class="dp-bm-stage">' + stageHtml + '</div>' +
-        (zeigeLoesung ? dpLoesungBeamerHtml(it) : '') +
+        '<aside class="dp-bm-seite">' +
+          dpWirHtml(wir) +
+          '<section class="dp-bm-angabe"><h3>Aufgabe</h3><p>' + esc(it.art === "beleg"
+            ? (it.text || "Buchen Sie den Beleg.")
+            : dpAufgabenInfo(it).inhalt || it.titel) + '</p></section>' +
+          (zeigeLoesung ? dpLoesungBeamerHtml(it) : '<div class="dp-bm-hinweis">Besprecht zuerst die Angabe. Mit „Lösung zeigen“ erscheint die Musterlösung hier.</div>') +
+        '</aside>' +
       '</div></div>';
 
     bd.querySelector("#dp-bm-close").onclick = schliessen;
     bd.querySelector("#dp-bm-prev").onclick = () => { if (cur > 0) { cur--; zeigeLoesung = false; zeichnen(); } };
     bd.querySelector("#dp-bm-next").onclick = () => { if (cur < items.length - 1) { cur++; zeigeLoesung = false; zeichnen(); } };
     bd.querySelector("#dp-bm-sol").onclick = () => { zeigeLoesung = !zeigeLoesung; zeichnen(); };
-    setTimeout(() => { if (typeof dpBelegFit === "function") dpBelegFit(); }, 30);
+    anpassen();
+    bd.querySelector(zeigeLoesung ? "#dp-bm-sol" : "#dp-bm-close").focus({ preventScroll: true });
   };
   zeichnen();
+}
+
+function dpBeamerAnpassen(bd) {
+  if (!bd || !bd.isConnected) return;
+  const box = bd.querySelector("#dp-bm-beleg-frame");
+  if (!box) return;
+  const frames = [...box.querySelectorAll(".dp-beleg-frame")];
+  if (!frames.length) return;
+  const desktop = window.innerWidth >= 1000;
+  const availW = box.clientWidth;
+  if (!availW) return;
+  const availH = desktop ? box.clientHeight : 0;
+  const stageW = bd.querySelector(".dp-bm-stage").clientWidth;
+  frames.forEach(fr => {
+    const c = fr.firstElementChild; if (!c) return;
+    c.style.zoom = "";
+    c.style.transform = "none";
+    c.style.transformOrigin = "0 0";
+    c.style.margin = "0";
+    c.style.position = "";
+    fr.style.cssText = "position:relative;overflow:hidden;height:auto;width:100%;flex:0 0 auto;margin:0;padding:0;";
+    const w = Math.max(c.offsetWidth, c.scrollWidth);
+    const h = Math.max(c.offsetHeight, c.scrollHeight);
+    if (!w || !h) return;
+    let scale = availW / w;
+    if (desktop) {
+      const perH = (availH - 8 * (frames.length - 1)) / frames.length;
+      scale = Math.min(availW / w, perH / h);
+    } else {
+      scale = Math.min(1.25, availW / w);
+    }
+    scale = Math.max(.1, Math.min(scale, 3));
+    c.style.position = "absolute";
+    c.style.left = Math.max(0, (availW - w * scale) / 2) + "px";
+    c.style.top = "0";
+    c.style.transform = "scale(" + scale + ")";
+    fr.style.height = Math.ceil(h * scale) + "px";
+  });
+}
+
+function dpAufgabenInfo(it) {
+  if (it.thema && it.inhalt) return { thema: it.thema, inhalt: it.inhalt };
+  return dpBeschreibung(it);
 }
 
 function renderDpKlasseLive() {
@@ -10686,7 +11011,7 @@ function renderDpKlasseLive() {
     const kpiSchwer = schwierigste
       ? '<button type="button" class="dp-kpi dp-kpi-click" id="dp-kpi-schwer" data-dp-open="' + schwierigste.i + '">' +
           '<div class="dp-kpi-lbl">Schwierigste Aufgabe</div>' +
-          '<div class="dp-kpi-val" style="font-size:20px">' + esc(schwierigste.it.titel) + ' · ' + schwierigste.pct + ' %</div>' +
+          '<div class="dp-kpi-val" style="font-size:20px">' + esc(dpAufgabenInfo(schwierigste.it).thema) + ' · ' + schwierigste.pct + ' %</div>' +
           '<div class="dp-kpi-sub">Tippen zum Öffnen am Beamer →</div></button>'
       : '<div class="dp-kpi"><div class="dp-kpi-lbl">Aufgaben</div><div class="dp-kpi-val">' + pl.items.length + '</div><div class="dp-kpi-sub">Lernzielkontrolle beendet</div></div>';
 
@@ -10706,11 +11031,11 @@ function renderDpKlasseLive() {
         '<div>' +
           '<div class="dp-erg-meta">' +
             '<span class="dp-erg-nr">#' + (e.i + 1) + '</span>' +
-            '<span class="dp-erg-titel">' + esc(it.titel) + '</span>' +
-            '<span class="dp-erg-typ">' + esc(typLabel(it.art)) + '</span>' +
+            '<span class="dp-erg-titel">' + esc(dpAufgabenInfo(it).thema) + '</span>' +
+            '<span class="dp-erg-typ">' + esc(it.titel || typLabel(it.art)) + '</span>' +
             flagHtml +
           '</div>' +
-          '<div class="dp-erg-thema">' + esc(it.kurz || it.text || it.titel) + '</div>' +
+          '<div class="dp-erg-thema">' + esc(dpAufgabenInfo(it).inhalt || it.kurz || it.text || it.titel) + '</div>' +
         '</div>' +
         '<div class="dp-erg-zahlen">' +
           metrikHtml +
@@ -10740,7 +11065,7 @@ function renderDpKlasseLive() {
       '<div class="dp-erg-liste" id="dp-erg-liste">' + listeHtml + '</div>';
   }
 
-  app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
+  app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm dp-kl-schirm">' +
     '<div class="ls-kopf"><h1 class="ls-h1">' + esc(pl.titel) + '</h1>' +
       '<p class="ls-lead">' + (dpk.beendet ? 'Anonyme Klassenauswertung · Tippe eine Aufgabe an, um sie groß am Beamer zu zeigen.' : 'Lernzielkontrolle läuft · Ergebnisse erscheinen nach dem Beenden ab 5 Abgaben.') + '</p>' +
       '<div class="leb-aktionen dp-kl-akt">' +
@@ -10751,7 +11076,7 @@ function renderDpKlasseLive() {
     '<section class="leb-karte sa-karte">' +
       '<div class="dp-status-row">' +
         '<span class="dp-status-pill ' + (dpk.beendet ? 'done' : 'live') + '">' + (dpk.beendet ? '✓ Lernzielkontrolle beendet' : '● Lernzielkontrolle läuft') + '</span>' +
-        (aufbewBis ? '<span class="dp-aufbew-hinw">Abrufbar bis ' + esc(aufbewBis) + ' Uhr (max. 6 Stunden ab Start)</span>' : '') +
+        (aufbewBis ? '<span class="dp-aufbew-hinw">Abrufbar bis ' + esc(aufbewBis) + ' Uhr (24 Stunden ab Start)</span>' : '') +
       '</div>' +
       (dpk.hinweis ? '<p class="msg bad" role="alert" style="margin:0 0 12px">' + esc(dpk.hinweis) + '</p>' : '') +
       (!dpk.beendet
@@ -10768,23 +11093,36 @@ function renderDpKlasseLive() {
   const $i = id => document.getElementById(id);
   $i("dp-kl-refresh").onclick = () => dpKlasseAktualisieren();
   if ($i("dp-kl-stop")) $i("dp-kl-stop").onclick = async () => {
-    dpPollStop();
-    dpk.beendet = true;
+    const btn = $i("dp-kl-stop");
+    if (btn.disabled) return;
+    btn.disabled = true;
+    let erfolg = false;
     if (dpk.apiAktiv && dpk.apiToken) {
       try {
         const resp = await fetch(DP_API_URL, { method: "POST", headers: { "Content-Type": "text/plain", "X-Lk-Token": dpk.apiToken }, body: JSON.stringify({ aktion: "beenden", code: pl.code }) });
         if (resp.ok) {
           const j = await resp.json();
-          if (j && j.ok && j.stats) dpk.stats = j.stats;
-          if (j && j.beendet_am) dpk.beendetAm = j.beendet_am;
-          if (j && j.aufbewahrung_bis) dpk.aufbewahrungBis = j.aufbewahrung_bis;
+          if (j && j.ok && j.stats) {
+            dpk.stats = j.stats;
+            if (j.beendet_am) dpk.beendetAm = j.beendet_am;
+            if (j.aufbewahrung_bis) dpk.aufbewahrungBis = j.aufbewahrung_bis;
+            erfolg = true;
+          }
         }
       } catch (e) {}
     } else {
       dpk.stats = dpLocalStatsLesen(pl.code, pl.items);
+      erfolg = true;
     }
-    dpSpeichern(dpk);
-    renderDpKlasseLive();
+    if (erfolg) {
+      dpk.beendet = true;
+      dpk.hinweis = "";
+      dpPollStop();
+      dpSpeichern(dpk);
+    } else {
+      dpk.hinweis = "Die Lernzielkontrolle konnte nicht beendet werden. Bitte versuch es noch einmal.";
+    }
+    if (S.dpKlasse === dpk && S.lehrerScreen === "dp-klasse") renderDpKlasseLive();
   };
   if ($i("dp-sort-schwer")) $i("dp-sort-schwer").onclick = () => { dpk.sortModus = "schwer"; renderDpKlasseLive(); };
   if ($i("dp-sort-nummer")) $i("dp-sort-nummer").onclick = () => { dpk.sortModus = "nummer"; renderDpKlasseLive(); };
@@ -10832,6 +11170,7 @@ function dpBelegeHtml(it, mitId, schueler) {
 
 function dpBelegFit() {
   document.querySelectorAll(".dp-beleg-frame").forEach(fr => {
+    if (fr.closest("#dp-bm-backdrop")) return;
     const c = fr.firstElementChild; if (!c) return;
     c.style.zoom = "";
     c.style.transform = "none";
@@ -21381,6 +21720,6 @@ const BVT = (() => {
 })();
 </script>
 <script src="themenauswahl.js?v=20261230-1"></script>
-<script src="demo-lzk.js"></script>
+<script src="demo-lzk.js?v=20261230-2"></script>
 </body>
 </html>
