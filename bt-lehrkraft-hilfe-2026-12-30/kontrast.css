@@ -919,3 +919,66 @@ html.bf-kontrast body.beamer #lehrerstart #bvt-leiste button#bvt-auf,
 html.bf-kontrast body.beamer #lehrerstart #bvt-leiste button#bvt-auf span,
 html.bf-kontrast body.beamer #lehrerstart #dp-karte button#dp-selbst,
 html.bf-kontrast body.beamer #lehrerstart .lsf-av-ds{color:#000 !important;}
+
+
+/* Übungsansicht am Handy: Hilfeleiste für Lehrkräfte und Schüler gleich weit von beiden Kartenrändern */
+@media (max-width:700px){
+ html body #app .ul-layout.mit-beleg > #aufgabe{
+   padding-left:16px !important;
+   padding-right:16px !important;
+ }
+ html body #app .ul-layout.mit-beleg > #aufgabe > .ul-angabe{
+   min-width:0;
+   max-width:100%;
+ }
+ html body #app #aufgabe #hilfzeile.hilfzeile{
+   box-sizing:border-box;
+   width:100%;
+   min-width:0;
+   max-width:100%;
+   margin-left:0;
+   margin-right:0;
+   gap:5px;
+   flex-wrap:nowrap;
+ }
+ html body #app #aufgabe #hilfzeile .hilfknopf,
+ html body #app #aufgabe #hilfzeile .sg-neu-wrap{
+   box-sizing:border-box;
+   min-width:0;
+   flex:1 1 auto;
+ }
+ html body #app #aufgabe #hilfzeile .hilfknopf{
+   padding:5px 3px;
+   gap:3px;
+   font-size:.84rem;
+   white-space:normal;
+   overflow-wrap:normal;
+ }
+ html body #app #aufgabe #hilfzeile .hilfknopf svg{
+   flex-shrink:0;
+   width:14px;
+   height:14px;
+ }
+ html body #app #aufgabe #hilfzeile .hk-haupt{gap:3px;}
+ html body #app #aufgabe #hilfzeile > .bi-knopf{
+   flex:0 0 28px;
+   width:28px;
+   min-width:28px;
+ }
+}
+@media (max-width:340px){
+ html body #app #aufgabe #hilfzeile .hilfknopf,
+ html body #app #aufgabe #hilfzeile .hk-haupt{
+   flex-direction:column;
+   justify-content:center;
+   gap:2px;
+ }
+}
+@media (max-width:700px){
+ html.bf-gross body #app #aufgabe #hilfzeile .hilfknopf,
+ html.bf-gross body #app #aufgabe #hilfzeile .hk-haupt{
+   flex-direction:column;
+   justify-content:center;
+   gap:2px;
+ }
+}
