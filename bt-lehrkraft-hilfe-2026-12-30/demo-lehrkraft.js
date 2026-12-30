@@ -31,6 +31,17 @@
       if (aktion === "ende" || aktion === "loeschen") { live.offen = false; return { ok: true }; }
       return { ok: true };
     }
+    if (url.indexOf("pruefung.php") >= 0) {
+      if (aktion === "starten") {
+        window.__demoPruefung = body.aufgaben_json;
+        return { ok: true, pruefung_id: body.code, token: "demo-pruefung-token" };
+      }
+      if (aktion === "beenden") {
+        window.__demoPruefung = null;
+        return { ok: true };
+      }
+      return { ok: true, stats: { abgaben: 0, schnittPunkte: 0, schnittProzent: 0, aufgaben: [] } };
+    }
     if (url.indexOf("klasse.php") >= 0) {
       return {
         ok: true, offen: live.offen, phase: live.phase, modus: live.modus,

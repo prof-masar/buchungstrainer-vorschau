@@ -2429,7 +2429,7 @@ html.bf-ruhig .lw-bar.lw-fb-fehler{border-color:#e11d48}
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=paket-20261229b"></script>
-<script src="demo-lehrkraft.js?v=20261230-hilfe"></script>
+<script src="demo-lehrkraft.js?v=20261230-pruefung"></script>
 <script src="avatar-liste.js?v=paket-20261229b"></script>
 <script src="boss-monster.js?v=paket-20261229b"></script>
 <script src="theoriefragen.js?v=paket-20261229b"></script>
@@ -12317,6 +12317,31 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
 .bdp-opt{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;margin-bottom:7px;cursor:pointer;background:#fff;font-size:14px}
 .bdp-res-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-bottom:1px solid #eef2f7;font-size:14px}
 .bdp-ok{color:#15803d;font-weight:800}.bdp-no{color:#b91c1c;font-weight:800}
+#bt-dp-root .bdp-wrap{width:100%;max-width:860px;min-width:0;box-sizing:border-box}
+#bt-dp-root .bdp-card{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+#bt-dp-root .bdp-top{max-width:100%;box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#bt-dp-root .bdp-top>*{min-width:0;max-width:100%}
+#bt-dp-root .bdp-wir{display:flex;flex-direction:row!important;align-items:center!important;gap:10px;width:100%;max-width:100%;box-sizing:border-box;margin:8px 0 10px!important}
+#bt-dp-root .bdp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#bt-dp-root .bdp-col{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#bt-dp-root .bdp-z{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+#bt-dp-root .bdp-z select,#bt-dp-root .bdp-z input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;margin:0}
+#bt-dp-root .bdp-z select{contain:inline-size;text-overflow:ellipsis}
+#bt-dp-root .bdp-beleg{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow-wrap:normal}
+#bt-dp-root .bdp-beleg .beleg-frame{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#bt-dp-root .bdp-opt,#bt-dp-root select[data-zu]{max-width:100%;min-width:0;box-sizing:border-box}
+#bt-dp-root select[data-zu]{contain:inline-size;width:100%}
+#bt-dp-root .bdp-res-row{gap:8px;flex-wrap:wrap}
+@media(max-width:640px){
+ #bt-dp-root{padding-left:10px;padding-right:10px}
+ #bt-dp-root .bdp-card{padding:12px}
+ #bt-dp-root .bdp-grid{grid-template-columns:minmax(0,1fr)}
+ #bt-dp-root .bdp-z{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+ #bt-dp-root .bdp-z select,#bt-dp-root .bdp-z input{flex:1 1 100%;width:100%;min-width:0;max-width:100%;font-size:16px;min-height:40px}
+ #bt-dp-root .bdp-z:last-of-type{margin-bottom:8px}
+ #bt-dp-root .bdp-rh-row input{max-width:100%;min-width:0;box-sizing:border-box}
+}
+
 
 /* Theoriefragen-Sieg (Vorschau 23.12.2026) */
 .tf-erg-buehne{display:flex;justify-content:center;align-items:flex-end;gap:22px;margin:0 0 8px;min-height:104px}
@@ -12490,6 +12515,7 @@ html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:no
 @media (max-width:359px){.tf-einstieg.tf-challenge{gap:10px;padding:10px 11px}.tf-einstieg.tf-challenge .tf-ch-emblem{flex-basis:62px;width:62px;height:62px}.tf-einstieg.tf-challenge .tf-ch-emblem svg{width:50px;height:50px}.tf-einstieg.tf-challenge .tf-ch-tx b{font-size:1.04rem}.tf-einstieg.tf-challenge .tf-ch-los{padding:0 11px}}
 @media (prefers-reduced-motion:reduce){.tf-einstieg.tf-challenge{transition:none}.tf-einstieg.tf-challenge:active{transform:none}}
 </style>
+<script src="demo-pruefung.js?v=20261230-pruefung"></script>
 <script id="bt-dp-schueler">
 (function(){
   const qs = new URLSearchParams(location.search);
@@ -12610,6 +12636,50 @@ html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:no
       localStorage.setItem("bt_dp_stats_" + pl.code, JSON.stringify(st));
     } catch (e) {}
   }
+  function bdpSauber(html){
+    const t = document.createElement("template");
+    t.innerHTML = String(html || "");
+    t.content.querySelectorAll(".bm-i").forEach(e => e.remove());
+    t.content.querySelectorAll(".bm-hit,.bm-bhit,[data-erklaer],[data-beleg],[data-beleg-tip]").forEach(e => e.replaceWith(...e.childNodes));
+    /* Die Anlagenkarte in der Klassenprüfung enthält keine gewerteten Übungsfelder. */
+    t.content.querySelectorAll(".ak-in").forEach(e => {
+      const box = e.closest("[data-ak-box]");
+      if (box) box.remove(); else e.remove();
+    });
+    return t.innerHTML;
+  }
+  function bdpWirHtml(wir){
+    if (!wir) return "";
+    const inhalt = typeof wirSchildHtml === "function" ? wirSchildHtml(wir) : "<span class=\"wir-txt\"><span class=\"wir-klein\">Wir sind</span><span class=\"wir-name\">" + esc(wir) + "</span></span>";
+    return "<div class=\"wir wir-aussen bdp-wir\">" + inhalt + "</div>";
+  }
+  /* Bereits gespeicherte Prüfungen enthalten noch kein eigenes Firmenfeld. */
+  function bdpAlteFirma(it){
+    if (!it || !it.belegHtml) return "";
+    const t = document.createElement("template");
+    t.innerHTML = it.belegHtml;
+    const bl = t.content.querySelector(".bl"); if (!bl) return "";
+    const text = e => e ? e.textContent.trim() : "";
+    const logo = bl.querySelector(".logo img");
+    let aus = text(bl.querySelector('[data-beleg="aussteller"]')) || (logo && logo.getAttribute("alt")) || "";
+    let emp = text(bl.querySelector('[data-beleg="empfaenger"]')) || "";
+    const typ = String(it.kurz || ""), id = String(it.fallTyp || "");
+    const L = it.loesung || [];
+    const hat = re => L.some(l => re.test(String(l.konto)));
+    if (bl.classList.contains("afakarte")) return text(bl.querySelector(".ak-fuss")).split(" · ")[0].trim();
+    if (/konto|bankabrechnung/i.test(typ)) return emp;
+    if (/eigenbeleg|privatentnahme|inventur/i.test(typ)) return aus;
+    if (typ === "Mahnung") return /lieferant/i.test(id) ? emp : aus;
+    if (typ === "Ausgangsrechnung") return aus;
+    if (typ === "Eingangsrechnung" || typ === "Zahlungsaufforderung") return emp;
+    const verkauf = /verkauf|kunde|nachlass_kunde/i.test(id) || hat(/^4\d{3}$/) || hat(/^200\d+$/) || hat(/^20\d{3}$/);
+    const einkauf = /einkauf|lieferant/i.test(id);
+    if (einkauf) return emp;
+    if (verkauf) return aus;
+    if (hat(/^33\d{3}$/)) return emp;
+    return "";
+  }
+  const bdpWirFuer = (pl, it) => it.wir || pl.wir || bdpAlteFirma(it) || (pl.items || []).map(y => y.wir || bdpAlteFirma(y)).find(Boolean) || "";
   async function start(){
     const root = document.createElement("div"); root.id = "bt-dp-root"; document.body.appendChild(root);
     const loaded = await ladeSet();
@@ -12623,9 +12693,9 @@ html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:no
     function render(){
       const it = pl.items[idx], ans = answers[idx];
       const pct = Math.round(((idx + 1) / pl.items.length) * 100);
-      let body = "";
+      let body = bdpWirHtml(bdpWirFuer(pl, it));
       if (it.art === "beleg" || it.art === "ob") {
-        if (it.belegHtml) body += "<div class=\"bdp-beleg\">" + it.belegHtml + "</div>";
+        if (it.belegHtml) body += "<div class=\"bdp-beleg\">" + bdpSauber(it.belegHtml) + "</div>";
         if (it.text) body += "<p style=\"font-size:15px;line-height:1.5\">" + esc(it.text) + "</p>";
         if (it.e18 && it.anlagenkarte) {
           const ak = it.anlagenkarte;
@@ -12683,6 +12753,7 @@ html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:no
         const p = max > 0 ? Math.round((sum / max) * 100) : 0;
         root.innerHTML = "<div class=\"bdp-wrap\"><div class=\"bdp-top\"><div><h1>Ergebnis (nur lokal auf diesem Gerät)</h1><div style=\"font-size:12.5px;opacity:.88\">Keine Musterlösung · anonyme Aufgaben-Auswertung übermittelt</div></div><span class=\"bdp-badge\">Code: " + esc(pl.code) + "</span></div>" +
           "<div class=\"bdp-card\"><h2 style=\"margin:0 0 6px\">" + sum + " von " + max + " Punkten (" + p + " %)</h2><p style=\"color:#475569;margin:0 0 12px\">Dein Ergebnis wird nicht personenbezogen gespeichert.</p>" +
+          [...new Set(pl.items.map(y => bdpWirFuer(pl, y)).filter(Boolean))].map(bdpWirHtml).join("") +
           pl.items.map((x, i) => "<div class=\"bdp-res-row\"><span><strong>" + (i+1) + ". " + esc(x.titel) + "</strong></span><span class=\"" + (erg[i].ok ? "bdp-ok" : "bdp-no") + "\">" + (erg[i].ok ? "✓ Richtig" : "✗ Falsch") + " (" + erg[i].punkte + " / " + x.punkte + " Pkt.)</span></div>").join("") +
           "<p style=\"margin:14px 0 0\"><a class=\"bdp-zurueck\" href=\"" + esc(location.pathname) + "\">Zurück zum Buchungstrainer</a></p></div></div>";
         abgegeben = true;

@@ -2690,7 +2690,14 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 .dp-res-tbl th{background:#f8fafc;font-size:12.5px;text-transform:uppercase;color:#475569}
 .dp-badge-ok{display:inline-block;padding:2px 8px;border-radius:99px;background:#dcfce7;color:#166534;font-weight:700;font-size:12px}
 .dp-badge-bad{display:inline-block;padding:2px 8px;border-radius:99px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:12px}
-@media (max-width:600px){.dp-bs-row{grid-template-columns:1fr 96px 30px}}
+.dp-card{min-width:0;max-width:100%;box-sizing:border-box}
+.dp-bs-row>*{min-width:0;max-width:100%}
+.dp-bs-row{width:100%}
+@media (max-width:600px){
+ .dp-bs-row{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px;margin-bottom:12px}
+ .dp-bs-row>.dp-bs-sel{grid-column:1/-1;width:100%;min-width:0;max-width:100%;contain:inline-size;font-size:16px}
+ .dp-bs-row>.dp-bs-in{width:100%;min-width:0;max-width:100%;font-size:16px}
+}
 
 
 .bl.afakarte .ak-meta{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:13px}
@@ -3237,7 +3244,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=paket-20261229b"></script>
-<script src="demo-lehrkraft.js?v=20261230-hilfe"></script>
+<script src="demo-lehrkraft.js?v=20261230-pruefung"></script>
 <script src="lehrkraft-spielwelt.js?v=20261230-hilfe2"></script>
 <script src="avatar-liste.js?v=paket-20261229b"></script>
 <script src="boss-monster.js?v=paket-20261229b"></script>
@@ -10068,6 +10075,7 @@ function renderDigitalePruefung() {
   });
 
   const dpStarten = modus => {
+    if (dpStartPending) return;
     const errEl = $i("dp-err"); errEl.hidden = true; errEl.textContent = "";
     const themen = alle.filter(t => (cfg.n[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: cfg.n[t.id], typIds: t.typIds }));
     const obList = (window.BEMA && BEMA.OHNE_BELEG_THEMEN) ? BEMA.OHNE_BELEG_THEMEN : [];
@@ -10126,6 +10134,11 @@ function renderDigitalePruefung() {
         q, ans: { val: "", map: {} }
       });
     });
+    const wirText = w => typeof w === "string" ? w.trim() : (w && typeof w === "object" ? String(w.wir || w.name || "").trim() : "");
+    const gruppenWir = wirText(grp.firmaInfo && (grp.firmaInfo.wir || grp.firmaInfo.name)) || wirText(grp.wir) || wirText(pack.wir);
+    items.forEach(it => {
+      it.wir = wirText(it.aufgabe && it.aufgabe.wir) || wirText(it.fall && it.fall.wir) || gruppenWir;
+    });
     if (modus === "klasse" && k) {
       const klId = k.id;
       const klName = k.name;
@@ -10151,9 +10164,11 @@ function dpKlassePayloadBauen(info) {
   const maxPkt = info.items.reduce((s, it) => s + (it.punkte || 1), 0);
   const pubItems = info.items.map((it, i) => {
     const base = { idx: i, art: it.art, titel: it.titel, punkte: it.punkte || 1 };
+    const w = it.wir || (it.aufgabe && it.aufgabe.wir) || (it.fall && it.fall.wir && (typeof it.fall.wir === "string" ? it.fall.wir : (it.fall.wir.wir || it.fall.wir.name))) || (info.firmaInfo && (info.firmaInfo.wir || info.firmaInfo.name)) || "";
+    if (w) base.wir = String(w);
     if (it.art === "beleg") {
       base.text = it.text || "";
-      base.belegHtml = dpBelegeHtml(it);
+      base.belegHtml = dpBelegeHtml(it, false, true);
       base.fallTyp = it.typId || "";
       base.e18 = false;
       base.anlagenkarte = null;
@@ -10173,7 +10188,7 @@ function dpKlassePayloadBauen(info) {
     }
     return base;
   });
-  return { code: info.code, titel: info.titel, klasseName: info.klasseName, maxPunkte: maxPkt, erstelltAm: new Date().toISOString(), items: pubItems };
+  return { code: info.code, titel: info.titel, klasseName: info.klasseName, maxPunkte: maxPkt, erstelltAm: new Date().toISOString(), wir: (info.firmaInfo && (info.firmaInfo.wir || info.firmaInfo.name)) || (pubItems.find(it => it.wir) || {}).wir || "", items: pubItems };
 }
 
 function dpLocalStatsLesen(code, items) {
@@ -10190,25 +10205,62 @@ function dpLocalStatsLesen(code, items) {
   return { abgaben: abg, schnittPunkte: schnittP, schnittProzent: schnittPct, aufgaben: raw.aufgaben };
 }
 
+let dpStartPending = false;
 async function dpKlasseStarten(info) {
+  if (dpStartPending) return;
+  dpStartPending = true;
+  const status = document.createElement("p");
+  status.id = "dp-start-status";
+  status.setAttribute("role", "status");
+  status.style.cssText = "margin:8px 0 0;width:100%;font-weight:700";
+  status.textContent = "Prüfung wird gestartet …";
+  const startRow = document.querySelector("#dp-karte .dp-start-row");
+  if (startRow) startRow.appendChild(status);
+  let payload = null, apiAktiv = false, pruefungId = null, apiToken = null, timer = null;
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  try {
+    payload = dpKlassePayloadBauen(info);
+    const anfrage = (async () => {
+      const resp = await fetch(DP_API_URL, {
+        method: "POST", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ aktion: "starten", code: payload.code, klasse_id: info.klasseId || null, titel: payload.titel, max_punkte: payload.maxPunkte, aufgaben_json: payload }),
+        ...(controller ? { signal: controller.signal } : {})
+      });
+      if (!resp.ok) return null;
+      return await resp.json();
+    })();
+    const zeit = new Promise(resolve => {
+      timer = setTimeout(() => { if (controller) controller.abort(); resolve(null); }, 15000);
+    });
+    const j = await Promise.race([anfrage, zeit]);
+    if (j && j.ok === true) { apiAktiv = true; pruefungId = j.pruefung_id || j.code || null; apiToken = j.token || null; }
+  } catch (e) { apiAktiv = false; }
+  finally { clearTimeout(timer); dpStartPending = false; status.remove(); }
+
+  if (!apiAktiv) {
+    if (S.lehrerScreen === "dp-konfig" || document.getElementById("dp-karte")) {
+      if (!document.getElementById("dp-err")) renderDigitalePruefung();
+      const err = document.getElementById("dp-err");
+      if (err) {
+        err.setAttribute("role", "alert");
+        err.textContent = "Prüfung konnte nicht gestartet werden, bitte nochmal versuchen";
+        err.hidden = false;
+        err.scrollIntoView({ block: "nearest" });
+      }
+    }
+    return false;
+  }
+
   dpPollStop();
-  const payload = dpKlassePayloadBauen(info);
   try {
     localStorage.setItem("bt_dp_live_" + payload.code, JSON.stringify(payload));
     localStorage.setItem("bt_dp_stats_" + payload.code, JSON.stringify({ abgaben: 0, aufgaben: payload.items.map((_, i) => ({ idx: i, richtig: 0, abgaben: 0, punkteSumme: 0 })) }));
-  } catch (e) {}
-  let apiAktiv = false, pruefungId = null, apiToken = null;
-  try {
-    const resp = await fetch(DP_API_URL, {
-      method: "POST", headers: { "Content-Type": "text/plain" },
-      body: JSON.stringify({ aktion: "starten", code: payload.code, klasse_id: info.klasseId || null, titel: payload.titel, max_punkte: payload.maxPunkte, aufgaben_json: payload })
-    });
-    if (resp.ok) { const j = await resp.json(); if (j && j.ok) { apiAktiv = true; pruefungId = j.pruefung_id || j.code || null; apiToken = j.token || null; } }
   } catch (e) {}
   S.dpKlasse = { payload, apiAktiv, pruefungId, apiToken, stats: dpLocalStatsLesen(payload.code, payload.items), beendet: false };
   S.lehrerScreen = "dp-klasse";
   renderDpKlasseLive();
   dpPollTimer = setInterval(() => { if (S.lehrerScreen === "dp-klasse" && S.dpKlasse && !S.dpKlasse.beendet) dpKlasseAktualisieren(); else dpPollStop(); }, 5000);
+  return true;
 }
 
 async function dpKlasseAktualisieren() {
@@ -10227,7 +10279,7 @@ async function dpKlasseAktualisieren() {
 }
 
 function renderDpKlasseLive() {
-  const dpk = S.dpKlasse; if (!dpk) return lsDigitalePruefungOeffnen();
+  const dpk = S.dpKlasse; if (!dpk || (!dpk.apiAktiv && !dpk.beendet)) return lsDigitalePruefungOeffnen();
   lsSetHubClass(true);
   const pl = dpk.payload, st = dpk.stats || { abgaben: 0, schnittPunkte: 0, schnittProzent: 0, aufgaben: [] };
   const baseUrl = new URL("index.html", location.href).href;
@@ -10263,6 +10315,7 @@ function renderDpKlasseLive() {
         '<div><div class="dp-kpi-lbl">Klassencode für Schülergeräte</div><div class="dp-kl-code" id="dp-kl-code">' + esc(pl.code) + '</div></div>' +
         '<div><div class="dp-kpi-lbl">Direktlink für Schüler</div><a class="dp-kl-link" id="dp-kl-link" href="' + esc(schuelerUrl) + '" target="_blank" rel="noopener">' + esc(schuelerUrl) + '</a></div>' +
       '</div>' +
+      dpWirHtml(pl.wir) +
       '<div class="dp-anon-badge" role="note">Streng anonym · keine Schülernamen, keine Gerätenamen, keine Einzelergebnisse</div>' +
       '<div class="dp-kpi-grid">' +
         '<div class="dp-kpi"><div class="dp-kpi-lbl">Abgaben</div><div class="dp-kpi-val" id="dp-kpi-abgaben">' + st.abgaben + '</div><div class="dp-kpi-sub">anonyme Einreichungen</div></div>' +
@@ -10284,7 +10337,29 @@ function renderDpKlasseLive() {
   $i("dp-kl-back").onclick = () => { dpPollStop(); S.lehrerScreen = "dp-konfig"; renderDigitalePruefung(); };
 }
 
-function dpBelegeHtml(it, mitId) {
+function dpWirHtml(wir) {
+  if (!wir) return "";
+  return '<div class="wir wir-aussen dp-wir" style="margin:0 0 10px!important;display:flex;width:100%;max-width:100%;box-sizing:border-box">' + wirSchildHtml(wir) + '</div>';
+}
+function dpWirListeHtml(liste) {
+  return [...new Set((liste || []).filter(Boolean))].map(dpWirHtml).join("");
+}
+function dpSaubererBeleg(html, schueler) {
+  const t = document.createElement("template");
+  t.innerHTML = String(html || "");
+  t.content.querySelectorAll(".bm-i").forEach(e => e.remove());
+  t.content.querySelectorAll(".bm-hit,.bm-bhit,[data-erklaer],[data-beleg],[data-beleg-tip]").forEach(e => e.replaceWith(...e.childNodes));
+  t.content.querySelectorAll(".ak-in").forEach(e => {
+    if (schueler) {
+      const box = e.closest("[data-ak-box]");
+      if (box) box.remove(); else e.remove();
+    } else {
+      e.removeAttribute("placeholder");
+    }
+  });
+  return t.innerHTML;
+}
+function dpBelegeHtml(it, mitId, schueler) {
   if (!it || !it.beleg) return "";
   const prevCur = S.cur;
   let html = "";
@@ -10292,8 +10367,9 @@ function dpBelegeHtml(it, mitId) {
     S.cur = { a: it.aufgabe || { beleg: it.beleg }, ak: (it.ans && it.ans.ak) || {}, akRes: null, geprueft: false };
     html = '<div class="beleg-frame dp-beleg-frame"' + (mitId ? ' id="dp-belegframe"' : '') + '>' + belegHtml(it.beleg, it.beleg.symbol || "") + '</div>';
     if (it.zusatzbeleg) html += '<div class="beleg-frame dp-beleg-frame" style="margin-top:10px">' + belegHtml(it.zusatzbeleg, it.zusatzbeleg.symbol || "") + '</div>';
+    html = dpSaubererBeleg(html, schueler);
   } catch (e) { html = ""; }
-  S.cur = prevCur;
+  finally { S.cur = prevCur; }
   return html;
 }
 
@@ -10370,12 +10446,12 @@ function renderDpAufgabe() {
   if (it.art === "beleg") {
     const bHtml = dpBelegeHtml(it, true);
     bodyHtml += '<div class="dp-card">' +
-      (dp.firmaInfo ? '<div class="wir" style="margin-bottom:8px">' + wirSchildHtml(dp.firmaInfo.name) + '</div>' : '') +
+      dpWirHtml(it.wir || (it.aufgabe && it.aufgabe.wir) || (dp.firmaInfo && (dp.firmaInfo.wir || dp.firmaInfo.name))) +
       '<div class="fall" style="margin-bottom:10px">' + esc(it.text || "Verbuche den folgenden Beleg.") + '</div>' +
       bHtml + '</div>';
   } else if (it.art === "ob") {
     bodyHtml += '<div class="dp-card">' +
-      (dp.firmaInfo ? '<div class="wir" style="margin-bottom:8px">' + wirSchildHtml(dp.firmaInfo.name) + '</div>' : '') +
+      dpWirHtml(it.wir || (it.aufgabe && it.aufgabe.wir) || (dp.firmaInfo && (dp.firmaInfo.wir || dp.firmaInfo.name))) +
       '<div class="fall" style="font-size:16px;line-height:1.5">' + esc(it.text) + '</div></div>';
   }
 
@@ -10423,7 +10499,7 @@ function renderDpAufgabe() {
       qHtml += q.paare.map((p, idx) => '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span style="flex:1 1 180px;font-weight:600">' + esc(Array.isArray(p) ? p[0] : (p.begriff || "")) + '</span>' +
         '<select class="dp-bs-sel" style="flex:1 1 180px" data-dp-zu="' + idx + '"><option value="">Zuordnen …</option>' + rechts.map(r => '<option value="' + esc(r) + '"' + (it.ans.map[idx] === r ? ' selected' : '') + '>' + esc(r) + '</option>').join("") + '</select></div>').join("");
     }
-    bodyHtml += '<div class="dp-card">' + qHtml + '</div>';
+    bodyHtml += '<div class="dp-card">' + dpWirHtml(it.wir || (dp.firmaInfo && (dp.firmaInfo.wir || dp.firmaInfo.name))) + qHtml + '</div>';
   }
 
   const istLetzte = dp.idx === dp.items.length - 1;
@@ -10555,6 +10631,7 @@ function renderDpAuswertung() {
     '<div class="dp-card" style="text-align:center">' +
       '<div class="muted" style="font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.05em">Digitale Prüfung · Auswertung</div>' +
       '<div style="font-size:32px;font-weight:800;color:#1e3a5f;margin:6px 0">' + sumErr + ' von ' + sumMax + ' Punkten (' + pct + ' %)</div>' +
+      dpWirListeHtml(dp.items.map(it => it.wir).concat(dp.items.some(it => it.wir) ? [] : [dp.firmaInfo && (dp.firmaInfo.wir || dp.firmaInfo.name)])) +
       '<div class="dp-notice" style="text-align:left;margin-top:10px">' + esc(DP_RECHT_HINWEIS) + '</div>' +
       '<table class="dp-res-tbl"><thead><tr><th>Aufgabe</th><th>Status</th><th>Punkte</th></tr></thead><tbody>' +
         rows.map(r => '<tr><td>' + esc(r.it.titel) + '</td><td>' + (r.res.ok ? '<span class="dp-badge-ok">Richtig</span>' : '<span class="dp-badge-bad">Offen / Falsch</span>') + '</td><td><b>' + r.res.err + ' / ' + r.res.max + '</b></td></tr>').join("") +
