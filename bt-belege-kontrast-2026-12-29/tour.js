@@ -375,19 +375,20 @@
     const w = box.querySelector("#bt-tour-weiter"); if (w) w.focus({ preventScroll: true });
   }
 
+  let tourAusloeser = null;
   function start(art) {
     if (T) ende(true);
     const schritte = (art === "start" ? startSchritte() : art === "theorie" ? theorieSchritte() : aufgabenSchritte()).filter(s => !s.ziel || s.ziel());
     if (!schritte.length) return;
     if (art === "aufgabe") sitzungMerken();
     if (art === "aufgabe") neuHierWeg();
-    T = { art, schritte, i: 0, ziel: null, vorher: document.activeElement };
+    T = { art, schritte, i: 0, ziel: null, vorher: document.activeElement, ausloeser: tourAusloeser };
     document.body.classList.add("bt-tour-an");
     zeigen(0);
   }
   function ende(ohneMerken) {
     if (!T) return;
-    const vorher = T.vorher, art = T.art;
+    const vorher = T.vorher, art = T.art, Taus = T.ausloeser;
     T = null;
     hlWeg();
     ausschnittWeg();
@@ -396,7 +397,19 @@
     if (!ohneMerken) merken();
     if (art === "aufgabe") sitzungMerken();
     setTimeout(neuHierPruefen, 0);
-    try { if (art === "aufgabe") { const k = document.getElementById("sogehts-knopf"); if (k) k.focus({ preventScroll: true }); } else if (vorher && vorher.focus) vorher.focus({ preventScroll: true }); } catch (e) { }
+    const fokusZurueck = () => {
+    try {
+      const aus = Taus;
+      let ziel = null;
+      if (aus && document.contains(aus)) ziel = aus;
+      else if (aus && aus.classList && aus.classList.contains("neu-hier")) ziel = document.querySelector(".neu-hier");
+      else if (vorher && vorher !== document.body && document.contains(vorher)) ziel = vorher;
+      if (!ziel && art === "aufgabe") ziel = document.getElementById("sogehts-knopf") || document.querySelector(".neu-hier");
+      if (ziel && ziel.focus) ziel.focus({ preventScroll: true });
+    } catch (e) { }
+    };
+    fokusZurueck();
+    setTimeout(fokusZurueck, 30);
   }
 
   function autoStart() {
@@ -419,6 +432,7 @@
     const k = ev.target && ev.target.closest && ev.target.closest("#sogehts-knopf, .neu-hier");
     if (!k) return;
     ev.preventDefault();
+    tourAusloeser = k;
     start("aufgabe");
   }, true);
 

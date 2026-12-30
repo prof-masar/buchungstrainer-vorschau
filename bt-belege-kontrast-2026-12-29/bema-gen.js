@@ -1350,6 +1350,32 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
 
 
+
+  function duFormText(s) {
+    if (typeof s !== "string" || s.indexOf("Sie") < 0) return s;
+    const paare = [
+      ["Verbuchen Sie", "Verbuche"], ["verbuchen Sie", "verbuche"],
+      ["Buchen Sie", "Buche"], ["buchen Sie", "buche"],
+      ["Berechnen Sie", "Berechne"], ["berechnen Sie", "berechne"],
+      ["Ermitteln Sie", "Ermittle"], ["ermitteln Sie", "ermittle"],
+      ["Ziehen Sie", "Zieh"], ["ziehen Sie", "zieh"],
+      ["rechnen Sie", "rechne"], ["Rechnen Sie", "Rechne"],
+      ["zählen Sie", "zähle"], ["Zählen Sie", "Zähle"],
+      ["Geben Sie", "Gib"], ["geben Sie", "gib"],
+      ["Achten Sie", "Achte"], ["achten Sie", "achte"]
+    ];
+    for (const [a, b] of paare) s = s.split(a).join(b);
+    return s;
+  }
+  function duFormWert(v) {
+    if (typeof v === "string") return duFormText(v);
+    if (Array.isArray(v)) return v.map(duFormWert);
+    if (v && typeof v === "object") {
+      for (const k of Object.keys(v)) v[k] = duFormWert(v[k]);
+    }
+    return v;
+  }
+
   function generate(typId, opts) {
     const prevStufe = AKT_SCHWIERIGKEIT, prevBr = AKT_BRANCHE;
     const prevVon = AKT_DATUM_VON, prevBis = AKT_DATUM_BIS, prevJahr = AKT_JAHR;
@@ -1359,7 +1385,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       AKT_DATUM_BIS = opts.zeitraum.bis;
       AKT_JAHR = opts.zeitraum.jahr || opts.zeitraum.von.getFullYear();
     }
-    try { return generateCore(typId, opts); } finally {
+    try { const erg = generateCore(typId, opts); if (!(opts && opts.sieForm)) duFormWert(erg); return erg; } finally {
       AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
       AKT_DATUM_VON = prevVon; AKT_DATUM_BIS = prevBis; AKT_JAHR = prevJahr;
     }
@@ -1405,7 +1431,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     "5450": [{ bez: "Allzweckreiniger Profi, Liter", min: 1, max: 2.8, teilbar: true }],
     "7240": [{ bez: "Heizöl extra leicht, Liter", min: 0.8, max: 1.8, teilbar: true }],
     "7280": [{ bez: "Holzpellets, kg", min: 0.3, max: 0.6, teilbar: true }],
-    "7600": [{ bez: "Kopierpapier A4 80 g, kg", min: 1.2, max: 3, teilbar: true }]
+    "7600": [{ bez: "Kopierpapier A4 80 g, Blatt", min: 0.05, max: 0.15, teilbar: true }]
   };
   /* Liefert für einen Artikel einen Einzelpreis (Vielfaches von 0,05 €) im realistischen Bereich,
      sodass jeder Betrag glatt durch den Preis teilbar ist: ganze Menge, bei Maß-/Gewichtsartikeln
@@ -2696,8 +2722,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       ];
       loesung = [z("Soll", "5340", vNet), z("Soll", "7600", bNet), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
-      g = { was: "Eingangsrechnung über Verpackungs- und Büromaterial auf Vorrat (Lager) auf Ziel.",
-        konten: "Soll 1340, 1390 und 2500; Haben 33050.", art: "", steuer: "20 % Vorsteuer.", bg: "ER", warum: "Einkauf auf Vorrat wird auf den Bestandskonten 1340 und 1390 gebucht." };
+      g = { was: "Eingangsrechnung über Versandkartons, Luftpolsterfolie, Kopierpapier und Aktenordner für den laufenden Verbrauch, auf Ziel.",
+        konten: "Soll 5340, 7600 und 2500; Haben 33050.", art: "", steuer: "20 % Vorsteuer.", bg: "ER", warum: "Das Material wird laufend verbraucht und beim Einkauf sofort als Aufwand gebucht: 5340 und 7600." };
     }
 
     else {
@@ -3178,7 +3204,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const vermeideDat = [];
       for (let i = 0; i < plan.buchungen.length; i++) {
         const t = plan.buchungen[i];
-        const gen = generate(t.id, {
+        const gen = generate(t.id, { sieForm: true,
           seed: (opts.seed || 1) + g * 10007 + i * 911 + 3,
           twist: false,
           wir: wir,

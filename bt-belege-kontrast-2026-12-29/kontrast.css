@@ -814,3 +814,20 @@ body[data-sw-biom]:not(.beamer) .fehler-melden{
 }
 html.bf-kontrast body[data-sw-biom]:not(.beamer) .fehler-melden,
 html.bf-kontrast body[data-sw-biom]:not(.beamer) .fehler-melden a{background:#fff;color:#000;border-color:#000;}
+
+/* QA: fixe Statusleiste darf den Anfang des Fehlerfeedbacks am iPhone nicht verdecken */
+#fb{scroll-margin-top:calc(env(safe-area-inset-top, 0px) + 168px);}
+
+/* QA Kontrast */
+#fg-freigabe, p.fg-freigabe{color:#4b5563;}
+.rh-expr.empty{color:#4b5563;}
+#rzwert, .rzvz{border-color:#6b7280;}
+.bl.a4.afakarte{border-color:#9a4a12;}
+html.bf-kontrast .bf-knopf.bf-im-kopf, html.bf-kontrast .bf-knopf.bf-im-kopf .bf-knopf-txt{color:#000;}
+html.bf-kontrast .bf-knopf.bf-chrome, html.bf-kontrast .bf-knopf.bf-chrome .bf-knopf-txt{color:#fff;}
+
+@media (max-width:520px){
+  footer.foot .bf-rlinks a, footer.foot .bf-rlinks .ik-fuss, footer.foot .ik-fuss{
+    min-height:44px; display:inline-flex; align-items:center; padding:8px 6px;
+  }
+}
