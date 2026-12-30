@@ -1,0 +1,314 @@
+/* Einheitliche Lehrerwerkzeuge für projizierte Beamer-Ansichten (bt-beamer-vorteil-2026-12-30) */
+.bv-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.bv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 2px solid #1b5357;
+  background: #ffffff;
+  color: #143d40;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.bv-btn:hover { background: #eaf6f6; }
+.bv-btn:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
+.bv-btn.bv-aktiv {
+  background: #1b5357;
+  color: #ffffff;
+  border-color: #1b5357;
+}
+.bv-btn.bv-prim {
+  background: #1d5f63;
+  color: #ffffff;
+  border-color: #1d5f63;
+}
+.bv-btn.bv-prim:hover { background: #14474a; border-color: #14474a; }
+.bv-btn.bv-mark.bv-aktiv {
+  background: #92400e;
+  border-color: #92400e;
+  color: #ffffff;
+}
+.bv-hinweis {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #7c2d12;
+  background: #fef3c7;
+  border: 1px solid #d97706;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* Beamer-Kopf im LZK-Dialog (dunkler Hintergrund) */
+#dp-bm-backdrop .dp-bm-btn.bv-aktiv {
+  background: #f59e0b;
+  color: #111827;
+  border-color: #fbbf24;
+  font-weight: 800;
+}
+
+/* Markier-Modus: deutliche Hervorhebung für die letzte Reihe */
+body.bv-mark-an .bl .pos tr,
+body.bv-mark-an .bl .sum tr,
+body.bv-mark-an .bl .zb,
+body.bv-mark-an .bl .empf,
+body.bv-mark-an .bl .absender,
+body.bv-mark-an .bl .meta tr,
+body.bv-mark-an .bl.bon tr,
+body.bv-mark-an .bl.ka tr,
+body.bv-mark-an .bl h4,
+body.bv-mark-an #buchung .brow,
+body.bv-mark-an #lkloesung .lz,
+body.bv-mark-an #dp-bm-backdrop .dp-bm-bs-tbl tbody tr {
+  cursor: pointer;
+}
+body.bv-mark-an .bl .pos tr:hover,
+body.bv-mark-an .bl .sum tr:hover,
+body.bv-mark-an .bl .zb:hover,
+body.bv-mark-an .bl .empf:hover,
+body.bv-mark-an .bl .absender:hover,
+body.bv-mark-an .bl .meta tr:hover,
+body.bv-mark-an .bl.bon tr:hover,
+body.bv-mark-an .bl.ka tr:hover,
+body.bv-mark-an .bl h4:hover,
+body.bv-mark-an #buchung .brow:hover,
+body.bv-mark-an #lkloesung .lz:hover,
+body.bv-mark-an #dp-bm-backdrop .dp-bm-bs-tbl tbody tr:hover {
+  outline: 2px dashed #b45309;
+  outline-offset: 2px;
+}
+.bv-spot {
+  background: #fef08a !important;
+  outline: 4px solid #b45309 !important;
+  outline-offset: 2px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28);
+  position: relative;
+  z-index: 4;
+}
+tr.bv-spot > td,
+tr.bv-spot > th {
+  background: #fef08a !important;
+  color: #111827 !important;
+}
+
+/* Neu aufgedeckte Zeile bei „Schrittweise“ */
+.bv-neu-zeile {
+  background: #ecfdf5 !important;
+  outline: 3px solid #15803d;
+  outline-offset: 1px;
+  border-radius: 8px;
+}
+.bv-verdeckt {
+  display: none !important;
+}
+.bv-step-status {
+  font-size: 14px;
+  font-weight: 700;
+  color: #143d40;
+  background: #e6f4f4;
+  border: 1px solid #99c7c9;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+/* A/B/C/D-Kennzeichnung & lokale Klassen-Abstimmung */
+.bv-abc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 8px;
+  background: #1b5357;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  margin-right: 10px;
+  vertical-align: middle;
+  flex: 0 0 auto;
+}
+.lkd-opt.bv-mit-abc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bv-opt-zeile {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.bv-opt-zeile > .lkd-opt {
+  flex: 1 1 auto;
+}
+.bv-vote-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  background: #f1f5f9;
+  border: 2px solid #64748b;
+  border-radius: 12px;
+  padding: 4px 6px;
+}
+.bv-vote-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 2px solid #1b5357;
+  background: #ffffff;
+  color: #143d40;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  line-height: 1;
+}
+.bv-vote-btn:hover { background: #eaf6f6; }
+.bv-vote-btn:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
+.bv-vote-zahl {
+  min-width: 58px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.bv-vote-balken {
+  height: 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.bv-vote-fuell {
+  height: 100%;
+  background: #1b5357;
+  border-radius: 999px;
+  transition: width .2s ease;
+}
+.bv-vote-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bv-vote-summe {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lkd-opt.bv-richtig-mark {
+  background: #dcfce7 !important;
+  border-color: #15803d !important;
+  color: #14532d !important;
+}
+
+/* Theorie-Duell am Beamer: größere Darstellung aus der letzten Reihe */
+@media (min-width: 1100px) {
+  .lkd-ov .lkd-karte.lkd-duell {
+    max-width: 1140px;
+    padding: 24px 28px 28px;
+  }
+  .lkd-ov .lkd-frage {
+    font-size: 1.55rem;
+    line-height: 1.38;
+    margin: 14px 0 16px;
+  }
+  .lkd-ov .lkd-opt {
+    font-size: 1.2rem;
+    padding: 13px 16px;
+    min-height: 54px;
+  }
+  .lkd-ov .lkd-fb {
+    font-size: 1.12rem;
+    padding: 14px 16px;
+  }
+  .lkd-ov .bv-abc {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 18px;
+  }
+}
+
+/* LZK-Beamer-Dialog: Theorie-Optionen mit A/B/C/D und Abstimmung */
+#dp-bm-backdrop .dp-bm-opt-list li.bv-dp-opt {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#dp-bm-backdrop .bv-dp-opt-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#dp-bm-backdrop .bv-dp-opt-txt {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Live-Statistik-Kopfzeile */
+#lkloesung .bv-stat-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+#lkloesung .bv-stat-kopf h3 {
+  margin: 0;
+}
+
+/* Beamer-Bar Markier-Knopf kompakt & 44 px */
+.bm-bar .bv-btn {
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 14.5px;
+}
+
+@media (max-width: 720px) {
+  .bv-btn {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+  .bv-vote-zahl {
+    min-width: 44px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-btn,
+  .bv-vote-fuell {
+    transition: none !important;
+  }
+}
+
+#bmstage .bm-actions .bv-btn { min-height: 68px; }
