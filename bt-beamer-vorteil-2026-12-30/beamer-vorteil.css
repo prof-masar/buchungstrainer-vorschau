@@ -312,3 +312,155 @@ tr.bv-spot > th {
 }
 
 #bmstage .bm-actions .bv-btn { min-height: 68px; }
+
+/* ===== Nachbesserung 30.12.2026 ===== */
+/* Eigene Werkzeugzeile in der Beleg-Übung */
+.bv-werkzeuge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 2px solid #1b5357;
+  border-radius: 12px;
+  background: #f1f8f8;
+  flex: 0 0 auto;
+}
+.bv-werkzeuge-lab { font-weight: 800; color: #143d40; font-size: 15px; white-space: nowrap; }
+.bv-werkzeuge .bv-btn,
+#bmstage .bm .bv-werkzeuge .bv-btn {
+  flex: 0 0 auto;
+  min-height: 48px !important;
+  height: auto !important;
+  padding: 8px 16px !important;
+  font-size: 17px !important;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  background: #ffffff !important;
+  color: #143d40 !important;
+  border: 2px solid #1b5357 !important;
+}
+.bv-werkzeuge .bv-btn.bv-aktiv,
+#bmstage .bm .bv-werkzeuge .bv-btn.bv-aktiv {
+  background: #7c2d12 !important;
+  border-color: #7c2d12 !important;
+  color: #ffffff !important;
+}
+
+/* Duell: große Werkzeugknöpfe */
+.lkd-ov .bv-lkd-leiste .bv-btn.bv-gross {
+  min-height: 56px;
+  padding: 10px 22px;
+  font-size: 20px;
+  border-width: 2px;
+}
+
+/* Abstimmung mit Zahlenfeld */
+.bv-vote-box { padding: 4px 8px; gap: 8px; }
+.bv-vote-in {
+  width: 96px;
+  min-height: 56px;
+  font: inherit;
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  color: #0f172a;
+  background: #ffffff;
+  border: 2px solid #1b5357;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+.bv-vote-in:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
+.bv-vote-pct { min-width: 64px; font-size: 24px; font-weight: 800; color: #143d40; text-align: right; font-variant-numeric: tabular-nums; }
+.bv-vote-balken { height: 16px; margin-top: 6px; background: #dbe3ea; }
+.bv-vote-fuell { background: #1b5357; }
+.bv-vote-summe { font-size: 20px; }
+
+/* Live-Auswertung: Beleg nutzt die Breite, Musterlösung größer */
+#lkstat.bv-live-stat .lk-loes-links { overflow: auto; max-height: calc(100vh - 150px); }
+#lkstat.bv-live-stat .lk-loes-beleg .beleg-frame { overflow: hidden; }
+#lkstat.bv-live-stat #lkloesung .lz { font-size: 26px; line-height: 1.35; padding: 12px 14px; }
+#lkstat.bv-live-stat #lkloesung h3 { font-size: 28px; }
+#lkstat.bv-live-stat #lkloesung .lk-erkl p { font-size: 22px; }
+#lkstat.bv-live-stat #lkloesung .lk-fehlerbox li { font-size: 22px; }
+#lkstat.bv-live-stat .bv-btn { min-height: 48px; font-size: 17px; }
+@media (max-width: 1500px) {
+  #lkstat.bv-live-stat #lkloesung .lz { font-size: 21px; }
+  #lkstat.bv-live-stat #lkloesung .lk-erkl p { font-size: 18px; }
+}
+body.bv-mark-an #lkstat .lk-karte,
+body.bv-mark-an #lkstat .lk-erkl,
+body.bv-mark-an #lkstat .lk-fehlerbox {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.bv-mark-an #dp-bm-backdrop .dp-bm-stage,
+body.bv-mark-an #dp-bm-backdrop .dp-bm-angabe,
+body.bv-mark-an #dp-bm-backdrop .dp-bm-loesung {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.bv-mark-an .bm-fall-gross, body.bv-mark-an .bm-fallmini { cursor: pointer; }
+
+/* LZK: Werkzeuge in der rechten Spalte */
+#dp-bm-backdrop .bv-dp-werkzeuge { margin: 0; }
+#dp-bm-backdrop .bv-dp-werkzeuge .bv-btn { min-height: 48px; font-size: 17px; }
+
+/* LZK-Theorie: große Antwortkarten, doppelte Angabe rechts ausblenden */
+#dp-bm-backdrop.bv-theorie .dp-bm-angabe { display: none; }
+#dp-bm-backdrop.bv-theorie .dp-bm-stage { justify-content: flex-start; }
+#dp-bm-backdrop.bv-theorie .dp-bm-stage .dp-bm-frage { font-size: 36px !important; line-height: 1.3; margin: 6px 0 18px; }
+#dp-bm-backdrop.bv-theorie .dp-bm-opt-list { gap: 16px !important; margin-top: 8px; }
+#dp-bm-backdrop.bv-theorie .dp-bm-opt-list li {
+  font-size: 30px !important;
+  padding: 20px 24px !important;
+  border: 2px solid #94a3b8 !important;
+  border-radius: 16px !important;
+  background: #ffffff !important;
+  min-height: 76px;
+  box-sizing: border-box;
+}
+#dp-bm-backdrop.bv-theorie .bv-abc { width: 48px; height: 48px; min-width: 48px; font-size: 26px; }
+#dp-bm-backdrop.bv-theorie .dp-bm-loesung p, #dp-bm-backdrop.bv-theorie .dp-bm-loesung li { font-size: 26px !important; }
+#dp-bm-backdrop.bv-ohne-beleg .dp-bm-stage .dp-bm-frage { font-size: 32px !important; line-height: 1.35; }
+@media (max-width: 1500px) and (min-width: 1000px) {
+  #dp-bm-backdrop.bv-theorie .dp-bm-stage .dp-bm-frage { font-size: 28px !important; }
+  #dp-bm-backdrop.bv-theorie .dp-bm-opt-list li { font-size: 23px !important; padding: 14px 18px !important; min-height: 60px; }
+  #dp-bm-backdrop.bv-ohne-beleg .dp-bm-stage .dp-bm-frage { font-size: 25px !important; }
+}
+@media (max-width: 999px) {
+  #dp-bm-backdrop.bv-theorie .dp-bm-stage .dp-bm-frage { font-size: 22px !important; }
+  #dp-bm-backdrop.bv-theorie .dp-bm-opt-list li { font-size: 19px !important; padding: 12px 14px !important; min-height: 52px; }
+}
+
+/* Balken und Prozent groß, aus der letzten Reihe lesbar */
+.bv-vote-balken { height: 26px; margin-top: 8px; background: #d3dde6; border: 1px solid #94a3b8; }
+.bv-vote-fuell { background: #155e63; }
+.bv-vote-pct { font-size: 30px; min-width: 78px; }
+.bv-vote-in { font-size: 32px; width: 104px; min-height: 60px; }
+.lkd-ov .bv-lkd-leiste .bv-btn.bv-gross { min-height: 60px; font-size: 22px; padding: 10px 26px; }
+
+/* Beim Markieren die anklickbaren orangen Rahmen am Beleg ausblenden */
+body.bv-mark-an .bm-bhit,
+body.bv-mark-an #lkov .bm-bhit,
+body.bv-mark-an #dp-bm-backdrop .bm-bhit {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* LZK-Theorie: Antwortkarten nutzen die Höhe */
+@media (min-width: 1501px) {
+  #dp-bm-backdrop.bv-theorie .dp-bm-opt-list li { font-size: 34px !important; padding: 26px 28px !important; min-height: 96px; }
+  #dp-bm-backdrop.bv-theorie .dp-bm-opt-list { gap: 22px !important; }
+}
+
+@media (max-width: 700px) {
+  .bv-opt-zeile { flex-wrap: wrap; }
+  .bv-opt-zeile > .lkd-opt { flex: 1 1 100%; }
+  .bv-opt-zeile > .bv-vote-box { margin-left: auto; }
+  .lkd-opt.bv-mit-abc { overflow-wrap: anywhere; word-break: normal; hyphens: auto; }
+}

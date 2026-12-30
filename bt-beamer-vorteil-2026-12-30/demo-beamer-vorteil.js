@@ -124,6 +124,41 @@
       return;
     }
 
+
+    if (demo === "ohne-beleg") {
+      if (typeof DATA !== "object" || !DATA || !DATA.aufgaben || typeof starte !== "function") return setTimeout(starteDemo, 80);
+      const liste = DATA.aufgaben.filter(a => a && !(a.beleg || a.zusatzbeleg) && a.typ !== "qs0" && Array.isArray(a.loesung) && a.loesung.length >= 2).slice(0, 4);
+      if (!liste.length) return;
+      S.bmModus = "ohne";
+      S.lehrerModus = "solo";
+      S.lehrerScreen = "klasse";
+      starte(liste.map(a => a.id));
+      return;
+    }
+
+    if (demo === "lzk-ohne-beleg") {
+      if (!window.BEMA || typeof dpKlassePayloadBauen !== "function" || typeof renderDpKlasseLive !== "function" || typeof dpAufgabeBeamerOeffnen !== "function") return setTimeout(starteDemo, 80);
+      const obs = (BEMA.OHNE_BELEG_THEMEN || []).slice(0, 2).map(t => ({ id: t.id, titel: t.titel, n: 1 }));
+      const pack = BEMA.schularbeitErzeugen({ punkteModus: "jefall", punkteJeFall: 3, themen: [], ohneBeleg: obs, theorieAnzahl: 0, schwierigkeit: "mittel", sprache: "einfach", seed: 20261230 });
+      const grp = (pack && pack.gruppen && pack.gruppen[0]) || pack || {};
+      const items = (grp.ohneBeleg || []).map((ob, idx) => ({
+        art: "ob", titel: "Ohne Beleg " + (idx + 1), punkte: 3, text: ob.text || ob.angabe || "",
+        konten: dpKontenListe(ob.loesung || [], ob.ablenker || [], ob.einheit, ob),
+        loesung: (ob.loesung || []).map(l => ({ seite: l.seite, konto: String(l.konto), betrag: Number(l.betrag) })),
+        ans: { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }] }
+      }));
+      if (!items.length) return;
+      const payload = dpKlassePayloadBauen({ code: "2AHW-DEMO", klasseId: 999, klasseName: "2AHW (Beispiel)", titel: "Lernzielkontrolle · 2AHW (Beispiel)", firmaInfo: grp.firmaInfo || pack.firmaInfo || null, items });
+      const abgaben = 18;
+      S.dpKlasse = { payload, apiAktiv: true, pruefungId: 999, apiToken: null, ablauf: new Date(Date.now() + 2 * 3600 * 1000).toISOString(),
+        aufbewahrungBis: new Date(Date.now() + 23 * 3600 * 1000).toISOString(), beendet: true, beendetAm: new Date().toISOString(), sortModus: "schwer", hinweis: "",
+        stats: { abgaben, gesperrt: false, zuWenige: false, schnittPunkte: 4.1, schnittProzent: 68, aufgaben: payload.items.map((it, i) => ({ idx: i, richtig: 10, abgaben, punkteSumme: 36 })) } };
+      S.lehrerScreen = "dp-klasse";
+      renderDpKlasseLive();
+      setTimeout(() => dpAufgabeBeamerOeffnen(0), 120);
+      return;
+    }
+
     if (demo === "lzk-beleg" || demo === "lzk-theorie") {
       if (!window.BEMA || typeof dpKlassePayloadBauen !== "function" || typeof renderDpKlasseLive !== "function" || typeof dpAufgabeBeamerOeffnen !== "function") {
         return setTimeout(starteDemo, 80);
