@@ -115,7 +115,7 @@
         }).join("") +
         '<button type="button" class="pb-add" data-pb-add="' + s + '">+ Zeile im ' + s + '</button></div>';
     };
-    return '<div class="pb-maske"><div class="pb-kopf"><h3>Ihr Buchungssatz' + (opts.punkte ? ' (' + esc(it.punkte) + ' P.)' : '') + '</h3>' +
+    return '<div class="pb-maske"><div class="pb-kopf"><h3>Ihr Buchungssatz' + (opts.punkte && it.punkteModus !== 'ohne' ? ' (' + esc(it.punkteModus ? String(Number(it.punkte || 0)).replace('.', ',') : it.punkte) + ' P.)' : '') + '</h3>' +
       (opts.kontenplan ? '<button type="button" class="pb-kp" id="dp-kp">Kontenplan</button>' : '') +
       '</div>' + seite("Soll") + seite("Haben") + '</div>';
   }

@@ -240,3 +240,63 @@ html.bf-ruhig #lehrerstart .zr-gruppe *{transition:none !important;animation:non
   #lehrerstart #dp-karte .zr-gruppe > .sa-niveau-lbl{grid-column:1 / -1}
   #lehrerstart #dp-karte .zr-gruppe > select.sa-firma-sel{width:100%}
 }
+
+
+/* Lernzielkontrolle: eigene Punkte. */
+#lehrerstart #dp-karte .dp-eigen-punkte{
+  flex:0 0 100%;width:100%;min-width:0;box-sizing:border-box;
+  margin:4px 0 0;padding:12px;border:1px solid #7d6a55;border-radius:10px;
+  background:#fff;color:#1f2e40;
+}
+#lehrerstart #dp-karte .dp-eigen-punkte[hidden]{display:none!important}
+#lehrerstart #dp-karte .dp-eigen-punkte legend{font-weight:700;padding:0 6px;color:#1f2e40}
+#lehrerstart #dp-karte .dp-eigen-hinweis{margin:0 0 12px;font-size:14px;line-height:1.4;color:#3f4d5a}
+#lehrerstart #dp-karte .dp-eigen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+#lehrerstart #dp-karte .dp-eigen-feld{display:flex;flex-direction:column;min-width:0;gap:6px}
+#lehrerstart #dp-karte .dp-eigen-feld label{
+  display:block;min-height:2.8em;font-size:14px;font-weight:600;line-height:1.4;
+  color:#1f2e40;overflow-wrap:anywhere;
+}
+#lehrerstart #dp-karte .dp-eigen-input{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px;width:100%;max-width:280px}
+#lehrerstart #dp-karte .dp-eigen-input button,
+#lehrerstart #dp-karte .dp-eigen-input input{
+  box-sizing:border-box;width:100%;min-width:0;height:44px;min-height:44px;
+  margin:0;padding:4px;border:1px solid #6b5b49;border-radius:8px;
+  font:inherit;font-size:16px;line-height:1.2;text-align:center;
+}
+#lehrerstart #dp-karte .dp-eigen-input button{min-width:44px;background:#f3ede3;color:#1f2e40;font-size:20px;font-weight:700;cursor:pointer}
+#lehrerstart #dp-karte .dp-eigen-input input{background:#fff;color:#1f2e40}
+#lehrerstart #dp-karte .dp-eigen-input input:focus-visible,
+#lehrerstart #dp-karte .dp-eigen-input button:focus-visible,
+#lehrerstart #dp-punkte-sel:focus-visible{outline:3px solid #1d4ed8;outline-offset:1px}
+#lehrerstart #dp-karte .dp-eigen-err{margin:0;color:#a31515;font-size:13.5px;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+#lehrerstart #dp-karte .dp-eigen-err:empty{display:none}
+#lehrerstart #dp-karte .dp-eigen-input input[aria-invalid="true"]{border:2px solid #a31515;background:#fff7f7}
+.dp-erg-pkt:empty{display:none}
+html.bf-kontrast #lehrerstart #dp-karte .dp-eigen-punkte,
+html.bf-kontrast #lehrerstart #dp-karte .dp-eigen-punkte label{color:#000;border-color:#000}
+html.bf-kontrast #lehrerstart #dp-karte .dp-eigen-punkte label{border:0}
+@media(max-width:1100px){
+  #lehrerstart #dp-karte .dp-eigen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:699px){
+  #lehrerstart #dp-karte .dp-eigen-punkte{padding:10px 8px}
+  #lehrerstart #dp-karte .dp-eigen-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  #lehrerstart #dp-karte .dp-eigen-feld label{min-height:0}
+  #lehrerstart #dp-karte .dp-eigen-input{max-width:none}
+  #lehrerstart #dp-karte .sa-niveau-grp:has(#dp-ob-sel),
+  #lehrerstart #dp-karte .sa-niveau-grp:has(#dp-ob-einfach-sel){width:100%;min-width:0}
+  #lehrerstart #dp-karte #dp-ob-sel,
+  #lehrerstart #dp-karte #dp-ob-einfach-sel{
+    width:100%;min-width:0;min-height:44px;box-sizing:border-box;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #lehrerstart #dp-karte .dp-eigen-punkte *{transition:none!important;animation:none!important}
+}
+html.bf-ruhig #lehrerstart #dp-karte .dp-eigen-punkte *{transition:none!important;animation:none!important}
+
+/* Alle Auswahlfelder der Lernzielkontrolle sind mindestens 44 px hoch. */
+#lehrerstart #dp-karte .sa-niveau-grp > select.sa-firma-sel:not(.zr-gruppe *){
+  box-sizing:border-box;height:auto;min-height:44px;max-width:100%;
+}

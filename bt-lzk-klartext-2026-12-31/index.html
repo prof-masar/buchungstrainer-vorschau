@@ -2435,7 +2435,7 @@ html.bf-ruhig .lw-bar.lw-fb-fehler{border-color:#e11d48}
 <script src="bf.js?v=paket-20261229b"></script>
 <script src="kopf.js?v=paket-20261229b"></script>
 <script src="tastatur.js?v=paket-20261229b"></script>
-<script src="pruefung-buchung.js?v=20261230-maske3"></script>
+<script src="pruefung-buchung.js?v=20261231-punkte2"></script>
 <script src="bema-gen.js?v=belege-kontrast-20261229-3"></script>
 <script src="startlektion.js?v=paket-20261229b"></script>
 <script src="lizenz-test.js?v=paket-20261229b"></script>
@@ -12593,7 +12593,7 @@ html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:no
         return a.length === b.length && a.every((v, i) => v === b[i]);
       };
       const ok = cmp(sollOk, ans.Soll) && cmp(habOk, ans.Haben);
-      return { ok, punkte: ok ? (it.punkte || 3) : 0 };
+      return { ok, punkte: ok ? (it.punkteModus ? Number(it.punkte || 0) : (it.punkte || 3)) : 0 };
     }
     const q = it.q || {};
     let ok = false;
@@ -12614,7 +12614,7 @@ html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:no
     } else if (q.typ === "zuordnung" && Array.isArray(q.paare)) { ok = q.paare.every((p, i) => (ans.map && ans.map[i]) === (Array.isArray(p) ? p[1] : (p.antwort || ""))); }
     else if (q.typ === "zahl") ok = isFinite(normNum(ans.val)) && Math.abs(normNum(ans.val) - Number(q.richtig)) <= (Number(q.toleranz) || 0.05);
     else ok = String(ans.val || "").trim().toLowerCase() === String(q.richtig || "").trim().toLowerCase();
-    return { ok, punkte: ok ? (it.punkte || 1) : 0 };
+    return { ok, punkte: ok ? (it.punkteModus ? Number(it.punkte || 0) : (it.punkte || 1)) : 0 };
   }
   async function abgeben(pl, viaApi, ergebnisse){
     try { localStorage.setItem(dpKey(pl), "1"); } catch (e) {}
@@ -12728,7 +12728,7 @@ html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:no
       root.innerHTML = "<div class=\"bdp-wrap\">" +
         "<div class=\"bdp-top\"><div><h1>" + esc(pl.titel || "Lernzielkontrolle") + "</h1><div style=\"font-size:12.5px;opacity:.88\">Lernzielkontrolle · ohne Tipps · ohne Musterlösung · ohne Fortschritts-Sync</div></div><span class=\"bdp-badge\">Code: " + esc(pl.code) + " · Aufgabe " + (idx+1) + " / " + pl.items.length + "</span></div>" +
         "<div class=\"bdp-prog\"><div style=\"width:" + pct + "%\"></div></div>" +
-        "<div class=\"bdp-card\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:8px\"><strong>" + esc(it.titel) + "</strong><span style=\"font-size:13px;color:#475569\">" + it.punkte + " Pkt.</span></div>" + body +
+        "<div class=\"bdp-card\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:8px\"><strong>" + esc(it.titel) + "</strong>" + (pl.punkteModus === "ohne" ? "" : "<span style='font-size:13px;color:#475569;white-space:nowrap'>" + esc(pl.punkteModus ? String(Number(it.punkte || 0)).replace(".", ",") : it.punkte) + " Pkt.</span>") + "</div>" + body +
         "<div class=\"bdp-nav\">" +
           (idx > 0 ? "<button type=\"button\" class=\"bdp-btn\" id=\"bdp-prev\">← Zurück</button>" : "<span></span>") +
           (idx < pl.items.length - 1 ? "<button type=\"button\" class=\"bdp-btn pri\" id=\"bdp-next\">Weiter →</button>" : "<button type=\"button\" class=\"bdp-btn pri\" id=\"bdp-submit\">Lernzielkontrolle abgeben</button>") +
@@ -12751,15 +12751,20 @@ html.bf-ruhig #app .sd-stn.sd-tf,html.bf-ruhig #app .sd-stn.sd-tf *{animation:no
       const bs = root.querySelector("#bdp-submit"); if (bs) bs.onclick = async () => {
         const erg = pl.items.map((x, i) => evalItem(x, answers[i]));
         const abgRes = await abgeben(pl, viaApi, erg);
-        const sum = erg.reduce((a, b) => a + b.punkte, 0), max = pl.maxPunkte || pl.items.reduce((a, b) => a + (b.punkte || 1), 0);
+        const sum = erg.reduce((a, b) => a + b.punkte, 0), max = pl.punkteModus ? pl.items.reduce((a, b) => a + Number(b.punkte || 0), 0) : (pl.maxPunkte || pl.items.reduce((a, b) => a + (b.punkte || 1), 0));
         const p = max > 0 ? Math.round((sum / max) * 100) : 0;
+        const dpZ = n => pl.punkteModus ? String(Math.round(Number(n || 0) * 100) / 100).replace(".", ",") : String(n);
+        const dpRichtig = erg.filter(e => e.ok).length;
+        const dpErgebnis = pl.punkteModus === "ohne"
+          ? Math.round(dpRichtig / pl.items.length * 100) + " % richtig (" + dpRichtig + " von " + pl.items.length + " Aufgaben)"
+          : dpZ(sum) + " von " + dpZ(max) + " Punkten (" + p + " %)";
         const abgHinw = (abgRes && abgRes.abgelehntBeendet)
           ? "Die Lernzielkontrolle war bereits beendet – diese Abgabe wurde nicht mehr gezählt. Dein Ergebnis bleibt nur lokal auf diesem Gerät sichtbar."
           : "Dein Ergebnis wird nicht personenbezogen gespeichert.";
         root.innerHTML = "<div class=\"bdp-wrap\"><div class=\"bdp-top\"><div><h1>Ergebnis (nur lokal auf diesem Gerät)</h1><div style=\"font-size:12.5px;opacity:.88\">" + ((abgRes && abgRes.abgelehntBeendet) ? "Lernzielkontrolle bereits beendet · nicht mehr übermittelt" : "Keine Musterlösung · anonyme Aufgaben-Auswertung übermittelt") + "</div></div><span class=\"bdp-badge\">Code: " + esc(pl.code) + "</span></div>" +
-          "<div class=\"bdp-card\"><h2 style=\"margin:0 0 6px\">" + sum + " von " + max + " Punkten (" + p + " %)</h2><p style=\"color:#475569;margin:0 0 12px\">" + abgHinw + "</p>" +
+          "<div class=\"bdp-card\"><h2 style=\"margin:0 0 6px\">" + dpErgebnis + "</h2><p style=\"color:#475569;margin:0 0 12px\">" + abgHinw + "</p>" +
           [...new Set(pl.items.map(y => bdpWirFuer(pl, y)).filter(Boolean))].map(bdpWirHtml).join("") +
-          pl.items.map((x, i) => "<div class=\"bdp-res-row\"><span><strong>" + (i+1) + ". " + esc(x.titel) + "</strong></span><span class=\"" + (erg[i].ok ? "bdp-ok" : "bdp-no") + "\">" + (erg[i].ok ? "✓ Richtig" : "✗ Falsch") + " (" + erg[i].punkte + " / " + x.punkte + " Pkt.)</span></div>").join("") +
+          pl.items.map((x, i) => "<div class=\"bdp-res-row\"><span><strong>" + (i+1) + ". " + esc(x.titel) + "</strong></span><span class=\"" + (erg[i].ok ? "bdp-ok" : "bdp-no") + "\">" + (erg[i].ok ? "✓ Richtig" : "✗ Falsch") + (pl.punkteModus === "ohne" ? "" : " (" + dpZ(erg[i].punkte) + " / " + dpZ(x.punkte) + " Pkt.)") + "</span></div>").join("") +
           "<p style=\"margin:14px 0 0\"><a class=\"bdp-zurueck\" href=\"" + esc(location.pathname) + "\">Zurück zum Buchungstrainer</a></p></div></div>";
         abgegeben = true;
       };

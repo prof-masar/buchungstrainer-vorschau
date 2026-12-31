@@ -61,6 +61,34 @@
   }
 
   function starteDemo() {
+    if (demo === "lzk-halbe-punkte" || demo === "lzk-ohne-punkte") {
+      if (!window.BEMA || typeof lsDigitalePruefungOeffnen !== "function") return setTimeout(starteDemo, 80);
+      const modus = demo === "lzk-ohne-punkte" ? "ohne" : "eigen";
+      S.lsDP = null;
+      lsDigitalePruefungOeffnen();
+      Object.assign(S.lsDP, { punkte: modus, n: { "qs-01": 2 }, obCount: 1, obEinfach: 1, theorie: 1,
+        eigenPunkte: { beleg: "3,5", obRechnen: "5", obEinfach: "2,5", theorie: "1,5" } });
+      renderDigitalePruefung();
+      // Nur das selbstständige Testen erzeugt hier die Beispielaufgaben; kein Serverzugriff.
+      const hub = LS_HUB.status;
+      LS_HUB.status = "";
+      renderDigitalePruefung();
+      document.getElementById("dp-selbst").click();
+      LS_HUB.status = hub;
+      if (!S.dp) return;
+      const payload = dpKlassePayloadBauen({ code: "2AHW-DEMO", klasseId: 999, klasseName: "2AHW (Beispiel)",
+        titel: "Lernzielkontrolle · 2AHW (Beispiel)", firmaInfo: S.dp.firmaInfo, items: S.dp.items, punkteModus: modus });
+      S.dp = null;
+      const stats = { abgaben: 10, gesperrt: false, zuWenige: false, schnittPunkte: 12.5, schnittProzent: 78,
+        aufgaben: payload.items.map((it, i) => ({ idx: i, richtig: i === 1 ? 0 : 10, abgaben: 10, punkteSumme: i === 1 ? 0 : 10 * it.punkte })) };
+      S.dpKlasse = { payload, apiAktiv: true, pruefungId: 999, apiToken: null,
+        ablauf: new Date(Date.now() + 2 * 3600 * 1000).toISOString(),
+        aufbewahrungBis: new Date(Date.now() + 23 * 3600 * 1000).toISOString(),
+        beendet: true, beendetAm: new Date().toISOString(), sortModus: "nummer", hinweis: "", stats };
+      S.lehrerScreen = "dp-klasse";
+      renderDpKlasseLive();
+      return;
+    }
     if (demo === "lzk-zusammenstellen" || demo === "lzk-punkte" || demo === "schularbeit-zusammenstellen") {
       if (demo === "schularbeit-zusammenstellen") lsSchularbeitOeffnen();
       else lsDigitalePruefungOeffnen();
@@ -68,6 +96,11 @@
         const sel = demo === "lzk-punkte" ? '[data-dp-t="qs-36"]' : '[data-sa="qs-36"]';
         const t = document.querySelector(sel);
         if (t) t.click();
+        if (demo === "lzk-punkte") {
+          const setze = (id, wert) => { const e = document.getElementById(id); e.value = wert; e.dispatchEvent(new Event("change", { bubbles: true })); };
+          setze("dp-ob-sel", "1"); setze("dp-ob-einfach-sel", "1"); setze("dp-tf-sel", "1");
+          setze("dp-punkte-sel", "eigen");
+        }
         const h = document.getElementById(demo === "lzk-punkte" ? "dp-punkte-sel" : "sa-punkte");
         if (h) setTimeout(() => h.scrollIntoView({ block: "center" }), 200);
       }
