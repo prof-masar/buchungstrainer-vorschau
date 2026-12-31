@@ -1698,6 +1698,235 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     else if (/gutschrift/i.test(typ)) wahl.push("kopf-rechts");
     return wahl[h % wahl.length];
   }
+
+  /* Personenkonten je Firmenwelt, Option 2: jede Firma hat genau ein Personenkonto. */
+  const PK_BASIS = {
+    "20010": { name: "Kammfeder Fitness e.U.", adresse: "Meidlinger Hauptstraße 40, 1120 Wien", uid: "ATU90800313" },
+    "20020": { name: "Atemweide Yoga & Pilates e.U.", adresse: "Neubaugasse 33, 1070 Wien", uid: "ATU90800322" },
+    "20030": { name: "Innquell Möbelmanufaktur GmbH", adresse: "Innstraße 27, 4910 Ried im Innkreis", uid: "ATU90800037" },
+    "33010": { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" },
+    "33020": { name: "Schallkern Audio GmbH", adresse: "Wienerbergstraße 49, 1120 Wien", uid: "ATU90800126" },
+    "33030": { name: "Tauernlogistik Spedition GmbH", adresse: "Ostbahnstraße 14, 2320 Schwechat", uid: "ATU90800135" },
+    "33040": { name: "Wachaustern Transport AG", adresse: "Hafenstraße 22, 3500 Krems an der Donau", uid: "ATU90800144" },
+    "33050": { name: "Kammerstapel Großhandel GmbH", adresse: "Großmarktstraße 6, 1230 Wien", uid: "ATU90800153" },
+    "33070": { name: "Pultmacher Bürobedarf GmbH", adresse: "Mariahilfer Straße 190, 1150 Wien", uid: "ATU90800171" },
+    "33080": { name: "Murbogen Frachtlogistik GmbH", adresse: "Puchstraße 47, 8020 Graz", uid: "ATU90800246" },
+    "33090": { name: "Kieselfahrt Transporte e.U.", adresse: "Salzburger Straße 212, 4600 Wels", uid: "ATU90800257" }
+  };
+  const PK_EDV = { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" };
+  function pkKopie(basis, extra) {
+    const o = {};
+    Object.keys(basis).forEach(function (k) { o[k] = basis[k]; });
+    if (extra) Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
+    return o;
+  }
+  function pkAusBranche(branche, extra) {
+    const bp = BRANCHEN_PARTNER[branche] || {};
+    const o = pkKopie(PK_BASIS);
+    ["20010", "20020", "20030", "33010", "33020"].forEach(function (k) {
+      if (bp[k]) o[k] = { name: bp[k].name, adresse: bp[k].adresse || "", uid: bp[k].uid || "" };
+    });
+    if (extra) Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
+    return o;
+  }
+  const PK_WELTEN = {
+    ohmreich: pkKopie(PK_BASIS),
+    gipfelgriff: pkAusBranche("outdoor", { "33060": PK_EDV }),
+    innquell: pkAusBranche("moebel", { "33060": PK_EDV }),
+    federwerk: pkAusBranche("buero", { "33060": PK_EDV }),
+    kornblatt: pkAusBranche("feinkost", { "33060": PK_EDV })
+  };
+  function pkWeltKey(wir) {
+    const s = String((wir && (wir.name || wir.wir)) || wir || "");
+    if (/Gipfelgriff/i.test(s)) return "gipfelgriff";
+    if (/Innquell|Wohnstudio/i.test(s)) return "innquell";
+    if (/Federwerk/i.test(s)) return "federwerk";
+    if (/Kornblatt/i.test(s)) return "kornblatt";
+    return "ohmreich";
+  }
+  function pkPlan(wir) {
+    const welt = PK_WELTEN[pkWeltKey(wir)] || PK_WELTEN.ohmreich;
+    return Object.keys(welt).sort().map(function (nr) {
+      return { nr: nr, name: welt[nr].name, art: nr.indexOf("20") === 0 ? "Kunde" : "Lieferant" };
+    });
+  }
+  function pkName(nr, wir) {
+    const welt = PK_WELTEN[pkWeltKey(wir)] || PK_WELTEN.ohmreich;
+    const e = welt[String(nr)];
+    return e ? e.name : "";
+  }
+  function pkIstPerson(nr) { return /^(20|33)\d{3}$/.test(String(nr || "")); }
+  function pkWirName(wir) {
+    if (!wir) return "";
+    if (typeof wir === "string") return wir.split(",")[0].trim();
+    return String(wir.name || wir.wir || "").split(",")[0].trim();
+  }
+  function pkSammelnNamen(konto) {
+    const namen = [];
+    const add = function (n) { if (n && namen.indexOf(n) < 0) namen.push(n); };
+    if (PK_BASIS[konto]) add(PK_BASIS[konto].name);
+    Object.keys(BRANCHEN_PARTNER).forEach(function (b) {
+      const p = BRANCHEN_PARTNER[b] && BRANCHEN_PARTNER[b][konto];
+      if (p) add(p.name);
+    });
+    Object.keys(VF_ALT).forEach(function (basis) {
+      const liste = VF_ALT[basis] || [];
+      const passt = (PK_BASIS[konto] && PK_BASIS[konto].name === basis) || Object.keys(BRANCHEN_PARTNER).some(function (b) {
+        const p = BRANCHEN_PARTNER[b] && BRANCHEN_PARTNER[b][konto];
+        return p && p.name === basis;
+      });
+      if (passt) liste.forEach(function (x) { add(x.name); });
+    });
+    return namen;
+  }
+  function pkTextErsetzen(s, paare) {
+    for (let i = 0; i < paare.length; i++) {
+      if (paare[i].alt && s.indexOf(paare[i].alt) >= 0) s = s.split(paare[i].alt).join(paare[i].neu);
+    }
+    return s;
+  }
+  function pkWalk(x, paare, ziel, tiefe, wirName) {
+    if (!x || typeof x !== "object" || tiefe > 10) return;
+    if (Array.isArray(x)) {
+      for (let i = 0; i < x.length; i++) {
+        if (typeof x[i] === "string") x[i] = pkTextErsetzen(x[i], paare);
+        else pkWalk(x[i], paare, ziel, tiefe + 1, wirName);
+      }
+      return;
+    }
+    const vorher = typeof x.name === "string" ? x.name : "";
+    const treffer = vorher && vorher !== wirName && paare.some(function (p) { return p.alt === vorher; });
+    Object.keys(x).forEach(function (k) {
+      const v = x[k];
+      if (typeof v === "string") {
+        if (k === "name" && v === wirName) return;
+        x[k] = pkTextErsetzen(v, paare);
+      } else if (v && typeof v === "object") pkWalk(v, paare, ziel, tiefe + 1, wirName);
+    });
+    if (treffer && ziel) {
+      x.name = ziel.name;
+      if (typeof x.adresse === "string") x.adresse = ziel.adresse;
+      if (typeof x.uid === "string" && x.uid) x.uid = ziel.uid;
+    }
+  }
+  function pkKontoErsetzen(x, alt, neu, tiefe) {
+    if (!x || typeof x !== "object" || tiefe > 10 || alt === neu) return;
+    if (Array.isArray(x)) { x.forEach(function (y) { pkKontoErsetzen(y, alt, neu, tiefe + 1); }); return; }
+    Object.keys(x).forEach(function (k) {
+      const v = x[k];
+      if (typeof v === "string") {
+        if ((k === "konto" || k === "nummer") && v === alt) x[k] = neu;
+        else x[k] = v.replace(new RegExp("\\b" + alt + "\\b", "g"), neu);
+      } else if (typeof v === "number" && (k === "konto" || k === "nummer") && String(v) === alt) x[k] = neu;
+      else if (v && typeof v === "object") pkKontoErsetzen(v, alt, neu, tiefe + 1);
+    });
+  }
+  function pkGebuchte(loesung) {
+    const out = [];
+    (loesung || []).forEach(function (l) {
+      const k = String((l && l.konto) || "");
+      if (pkIstPerson(k) && out.indexOf(k) < 0) out.push(k);
+    });
+    return out;
+  }
+  function pkPaare(quellen, ziel, wirName, konto, weltKey) {
+    const paare = [];
+    quellen.forEach(function (n) {
+      if (!n || n === ziel.name || n === wirName) return;
+      if (VF_WIR.indexOf(n) >= 0 && n !== "Innquell Möbelmanufaktur GmbH") return;
+      if (n === "Innquell Möbelmanufaktur GmbH" && wirName === n) return;
+      if (!paare.some(function (p) { return p.alt === n; })) paare.push({ alt: n, neu: ziel.name });
+    });
+    paare.sort(function (a, b) { return b.alt.length - a.alt.length; });
+    return paare;
+  }
+  function personenkontenFestlegen(erg) {
+    if (!erg || !erg.fall) return erg;
+    const fall = erg.fall;
+    const wirName = pkWirName(fall.wir);
+    const key = pkWeltKey(fall.wir);
+    const welt = PK_WELTEN[key] || PK_WELTEN.ohmreich;
+    const gebucht = pkGebuchte(fall.loesung);
+    if (!gebucht.length && fall.partner && pkIstPerson(fall.partner.konto)) gebucht.push(String(fall.partner.konto));
+    if (!gebucht.length) return erg;
+    const altKonto = gebucht[0];
+    let neuKonto = altKonto;
+    const typ = String(fall.geschaeftstyp_id || "");
+    if (key !== "ohmreich" && altKonto === "33010" && typ === "E19_er_anlage_gwg" && welt["33060"]) neuKonto = "33060";
+    const ziel = welt[neuKonto] || welt[altKonto];
+    if (!ziel) return erg;
+    const quellen = pkSammelnNamen(altKonto);
+    if (fall.partner && fall.partner.name) quellen.push(fall.partner.name);
+    (fall.loesung || []).forEach(function (l) {
+      if (pkIstPerson(l.konto) && l.bezeichnung) quellen.push(l.bezeichnung);
+    });
+    const paare = pkPaare(quellen, ziel, wirName, altKonto, key);
+    if (paare.length) {
+      pkWalk(fall, paare, ziel, 0, wirName);
+      if (erg.aufgabe && erg.aufgabe !== fall) pkWalk(erg.aufgabe, paare, ziel, 0, wirName);
+      if (erg.typ) pkWalk(erg.typ, paare, ziel, 0, wirName);
+    }
+    if (fall.partner) {
+      fall.partner.name = ziel.name;
+      fall.partner.adresse = ziel.adresse;
+      fall.partner.uid = ziel.uid;
+      fall.partner.konto = neuKonto;
+    }
+    function fixLoesung(ls) {
+      (ls || []).forEach(function (l) {
+        if (String(l.konto) === altKonto || String(l.konto) === neuKonto) {
+          l.konto = neuKonto;
+          l.bezeichnung = ziel.name;
+        }
+      });
+    }
+    fixLoesung(fall.loesung);
+    if (erg.aufgabe) fixLoesung(erg.aufgabe.loesung);
+    if (erg.aufgabe && erg.aufgabe.bema) fixLoesung(erg.aufgabe.bema.loesung);
+    if (wirName && ziel.name !== wirName) {
+      const altLabel = altKonto + " " + wirName;
+      const neuLabel = neuKonto + " " + ziel.name;
+      const swap = function (x, tiefe) {
+        if (!x || typeof x !== "object" || tiefe > 10) return;
+        if (Array.isArray(x)) { x.forEach(function (y) { swap(y, tiefe + 1); }); return; }
+        Object.keys(x).forEach(function (k) {
+          if (k === "wir" || k === "wirSatz") return;
+          const v = x[k];
+          if (typeof v === "string" && v.indexOf(altLabel) >= 0) x[k] = v.split(altLabel).join(neuLabel);
+          else if (v && typeof v === "object") swap(v, tiefe + 1);
+        });
+      };
+      swap(fall, 0);
+      if (erg.aufgabe && erg.aufgabe !== fall) swap(erg.aufgabe, 0);
+    }
+    if (neuKonto !== altKonto) {
+      pkKontoErsetzen(fall, altKonto, neuKonto, 0);
+      if (erg.aufgabe && erg.aufgabe !== fall) pkKontoErsetzen(erg.aufgabe, altKonto, neuKonto, 0);
+      if (erg.typ) pkKontoErsetzen(erg.typ, altKonto, neuKonto, 0);
+    }
+    return erg;
+  }
+  function pkOhneBelegFestlegen(f, wir) {
+    if (!f) return f;
+    const wirName = pkWirName(wir || f.wir);
+    const key = pkWeltKey(wir || f.wir);
+    const welt = PK_WELTEN[key] || PK_WELTEN.ohmreich;
+    const gebucht = pkGebuchte(f.loesung);
+    if (!gebucht.length) return f;
+    gebucht.forEach(function (konto) {
+      const ziel = welt[konto];
+      if (!ziel) return;
+      const quellen = pkSammelnNamen(konto);
+      (f.loesung || []).forEach(function (l) { if (String(l.konto) === konto && l.bezeichnung) quellen.push(l.bezeichnung); });
+      const paare = pkPaare(quellen, ziel, wirName, konto, key);
+      if (paare.length) pkWalk(f, paare, ziel, 0, wirName);
+      (f.loesung || []).forEach(function (l) {
+        if (String(l.konto) === konto) l.bezeichnung = ziel.name;
+      });
+    });
+    return f;
+  }
+
   function vielfaltAnwenden(erg, opts) {
     if (!erg || !erg.ok || !erg.fall) return erg;
     const a = erg.aufgabe || {};
@@ -1921,6 +2150,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       }
       if (!(opts && opts.sieForm)) duFormWert(erg);
       vielfaltAnwenden(erg, opts);
+      personenkontenFestlegen(erg);
       return erg;
     } finally {
       VF_PREIS_KONTEXT = prevPreisKontext; VF_PREIS_ZAEHLER = prevPreisZaehler; VF_PREIS_KEIN_KLEIN = prevKeinKlein; VF_PREIS_RABATT = prevPreisRabatt; AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
@@ -4416,7 +4646,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const out = [];
     auswahl.forEach(function (t) {
       for (let i = 0; i < t.n; i++) {
-        const f = ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr, wir: opts.wir, jahr: opts.jahr });
+        const f = pkOhneBelegFestlegen(ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr, wir: opts.wir, jahr: opts.jahr }), opts.wir);
         f.punkteVergeben = modus === "frei" ? null : f.punkteStandard;
         f.punkte = f.punkteVergeben;
         f.schwierigkeit = stufe;
@@ -4428,7 +4658,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
 
   global.BEMA = {
-    r2: r2, cents: cents, euro: euro, kontoName: kontoName,
+    r2: r2, cents: cents, euro: euro, kontoName: kontoName, pkPlan: pkPlan, pkName: pkName, pkWeltKey: pkWeltKey,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
     hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH,

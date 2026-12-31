@@ -3261,7 +3261,140 @@ function menge(x) { return Number.isInteger(x) ? String(x) : String(x).replace("
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const kontoSort = (x, y) => String(x).localeCompare(String(y), "de");
 DATA.konten.sort((a, b) => kontoSort(a.nummer, b.nummer));
-const KONTO = {}; DATA.konten.forEach(k => KONTO[k.nummer] = k.name);
+const KONTO_BASIS = {}; DATA.konten.forEach(k => KONTO_BASIS[k.nummer] = k.name);
+
+function pkWirAusAufgabe(a) {
+  if (!a) return "";
+  if (a.bema && a.bema.wir) return a.bema.wir.name || a.bema.wir.wir || a.bema.wir;
+  return a.wir || "";
+}
+function pkAktuellesWir() {
+  try {
+    if (window.BT_PK_WIR) return window.BT_PK_WIR;
+    if (typeof S === "object" && S && S.cur && S.cur.a) {
+      const w = pkWirAusAufgabe(S.cur.a);
+      if (w) return w;
+    }
+    const sel = document.getElementById("sa-firma-sel") || document.getElementById("dp-firma-sel");
+    if (sel && sel.value && sel.value !== "auto") return sel.value;
+  } catch (e) {}
+  return "Ohmreich Elektrofachhandel GmbH";
+}
+function pkNameUi(nr, wir) {
+  if (window.BEMA && typeof BEMA.pkName === "function") return BEMA.pkName(nr, wir || pkAktuellesWir()) || "";
+  return "";
+}
+function pkPlanUi(wir) {
+  if (window.BEMA && typeof BEMA.pkPlan === "function") return BEMA.pkPlan(wir || pkAktuellesWir()) || [];
+  return [];
+}
+function pkIstPersonUi(nr) { return /^(20|33)\d{3}$/.test(String(nr || "")); }
+const KONTO = new Proxy(KONTO_BASIS, {
+  get(t, nr) {
+    if (typeof nr === "string" && pkIstPersonUi(nr)) {
+      const n = pkNameUi(nr);
+      if (n) return n;
+      if (nr === "33060") return undefined;
+    }
+    return t[nr];
+  },
+  has(t, nr) {
+    if (typeof nr === "string" && pkIstPersonUi(nr)) {
+      if (pkNameUi(nr)) return true;
+      if (nr === "33060") return false;
+    }
+    return nr in t;
+  },
+  ownKeys(t) {
+    const keys = Object.keys(t).filter(k => k !== "33060");
+    const plan = pkPlanUi();
+    plan.forEach(p => { if (!keys.includes(p.nr)) keys.push(p.nr); });
+    return keys;
+  },
+  getOwnPropertyDescriptor(t, nr) {
+    if (typeof nr === "string" && nr === "33060") {
+      const n = pkNameUi(nr);
+      if (!n) return undefined;
+      return { value: n, enumerable: true, configurable: true, writable: true };
+    }
+    const d = Object.getOwnPropertyDescriptor(t, nr);
+    if (d && typeof nr === "string" && pkIstPersonUi(nr)) {
+      const n = pkNameUi(nr);
+      if (n) return Object.assign({}, d, { value: n });
+    }
+    return d;
+  }
+});
+
+function pkPdfPfad() {
+  const key = (window.BEMA && BEMA.pkWeltKey) ? BEMA.pkWeltKey(pkAktuellesWir()) : "ohmreich";
+  if (key === "ohmreich") return "docs/Kontenplan_Buchungstrainer.pdf";
+  return "docs/Kontenplan_" + key + ".pdf";
+}
+
+
+function pkStatischeAufgabenAnpassen() {
+  if (!window.BEMA || typeof BEMA.pkPlan !== "function" || typeof DATA !== "object") return;
+  const basis = {
+    "20010": "Kammfeder Fitness e.U.", "20020": "Atemweide Yoga & Pilates e.U.", "20030": "Innquell Möbelmanufaktur GmbH",
+    "33010": "Nadelstrom Elektronik Großhandel GmbH", "33020": "Schallkern Audio GmbH", "33030": "Tauernlogistik Spedition GmbH",
+    "33040": "Wachaustern Transport AG", "33050": "Kammerstapel Großhandel GmbH", "33070": "Pultmacher Bürobedarf GmbH",
+    "33080": "Murbogen Frachtlogistik GmbH", "33090": "Kieselfahrt Transporte e.U."
+  };
+  const kurz = n => String(n || "").replace(/\s*(e\.U\.|GmbH|AG|KG|OG)\s*$/i, "").replace(/,.*$/, "").trim();
+  (DATA.aufgaben || []).forEach(a => {
+    if (!a || a.bema || String(a.id || "").indexOf("QV-") === 0) return;
+    const wir = String(a.wir || "");
+    const wirName = wir.split(",")[0].trim();
+    const plan = {};
+    BEMA.pkPlan(wir).forEach(p => { plan[p.nr] = p.name; });
+    const gebucht = [...new Set((a.loesung || []).map(l => String(l.konto)).filter(k => /^(20|33)\d{3}$/.test(k)))];
+    gebucht.forEach(konto => {
+      const ziel = plan[konto];
+      const alt = basis[konto];
+      if (!ziel || !alt || ziel === alt) return;
+      const paare = [[alt, ziel]];
+      const ak = kurz(alt), zk = kurz(ziel);
+      if (ak && ak !== alt && ak !== wirName && ziel.indexOf(ak) !== 0) paare.push([ak, zk || ziel]);
+      const walk = (x, tiefe) => {
+        if (!x || typeof x !== "object" || tiefe > 6) return;
+        if (Array.isArray(x)) { x.forEach(y => walk(y, tiefe + 1)); return; }
+        Object.keys(x).forEach(k => {
+          if (k === "wir") return;
+          const v = x[k];
+          if (typeof v === "string") {
+            let s = v;
+            paare.forEach(([von, nach]) => {
+              if (von && s.indexOf(von) >= 0) {
+                if (von === wirName) return;
+                s = s.split(von).join(nach);
+              }
+            });
+            x[k] = s;
+          } else if (v && typeof v === "object") walk(v, tiefe + 1);
+        });
+      };
+      walk(a, 0);
+      (a.loesung || []).forEach(l => { if (String(l.konto) === konto) l.bezeichnung = ziel; });
+    });
+  });
+}
+pkStatischeAufgabenAnpassen();
+
+function pkKontenNummern() {
+  const plan = pkPlanUi();
+  const erlaubt = new Set(plan.map(p => p.nr));
+  const out = [];
+  DATA.konten.forEach(k => {
+    const nr = String(k.nummer);
+    if (pkIstPersonUi(nr) && erlaubt.size && !erlaubt.has(nr)) return;
+    out.push(nr);
+    if (nr === "33050" && erlaubt.has("33060") && !out.includes("33060")) out.push("33060");
+  });
+  if (erlaubt.has("33060") && !out.includes("33060")) out.push("33060");
+  return out;
+}
+
 const KONTO_POS = {}; DATA.konten.forEach((k, i) => KONTO_POS[k.nummer] = i);
 const AUFG = {}; DATA.aufgaben.forEach(a => AUFG[a.id] = a);
 const EINHEITEN = DATA.einheiten.slice().sort((a, b) => a.nr - b.nr);
@@ -6953,12 +7086,22 @@ const KP_PLAN = {
 let kpOffen = false, kpVonLink = null, kpStateGeschoben = false;
 function kpIstHash() { return location.hash === "#kontenplan"; }
 function kpHtml() {
-  const pdf = (typeof CONFIG === "object" && CONFIG.kontenplanPdf) ? CONFIG.kontenplanPdf : "docs/Kontenplan_Buchungstrainer.pdf";
+  const pdf = pkPdfPfad();
   let h = `<div class="kpkopf"><button type="button" class="kpzu" id="kpzu">Zurück</button><h2 id="kptitel">Kontenplan Buchungstrainer</h2></div><div class="kpliste" id="kpliste">`;
   h += `<p class="kpleit">${esc(KP_PLAN.leit)}</p>` + KP_PLAN.intro.map(p => `<p>${esc(p)}</p>`).join("");
   KP_PLAN.klassen.forEach(kl => {
     h += `<section class="kpkl"><h3>${esc(kl.titel)} <span class="kpart">${esc(kl.art)}</span></h3><ul>`;
+    const zeilen = [];
     kl.konten.forEach(k => {
+      const typ = k[3] || "";
+      if (typ === "person") {
+        const name = pkNameUi(k[0]);
+        if (!name) return;
+        zeilen.push([k[0], name, k[2], typ]);
+        if (k[0] === "33050" && pkNameUi("33060")) zeilen.push(["33060", pkNameUi("33060"), "Personenkonto eines Lieferanten.", "person"]);
+      } else zeilen.push(k);
+    });
+    zeilen.forEach(k => {
       const typ = k[3] || "", nr = typ === "sammel" ? (k[0] + " ◇") : k[0];
       h += `<li class="${typ === "sammel" ? "kpsammel" : typ === "person" ? "kppers" : ""}"><span class="kpnr">${esc(nr)}</span><div><div class="kpname">${esc(k[1])}</div><p class="kpverw">${esc(k[2])}</p></div></li>`;
     });
@@ -7923,7 +8066,7 @@ function stufenText(a) {
 }
 /* Leicht: Lösungskonten + 3 bis 4 Ablenker (nach Kontonummer wie im Kontenplan). Mittel/Schwer: alle Konten. */
 function stufenKonten(a) {
-  if (stufeLesen() !== "leicht") return DATA.konten.map(k => k.nummer);
+  if (stufeLesen() !== "leicht") return pkKontenNummern();
   const loes = [...new Set(a.loesung.map(l => l.konto))].filter(k => KONTO[k]);
   const abl = [...new Set(a.ablenker || [])].filter(k => KONTO[k] && !loes.includes(k));
   if (abl.length < 3) {
@@ -7933,7 +8076,7 @@ function stufenKonten(a) {
       (x.ablenker || []).forEach(k => pool.set(k, (pool.get(k) || 0) + 1));
     });
     const kandidaten = [...pool.keys()].sort((x, y) => pool.get(y) - pool.get(x) || kontoSort(x, y))
-      .concat(DATA.konten.map(k => k.nummer));
+      .concat(pkKontenNummern());
     for (const k of kandidaten) { if (abl.length >= 3) break; if (KONTO[k] && !loes.includes(k) && !abl.includes(k)) abl.push(k); }
   }
   return loes.concat(abl.slice(0, 4)).sort(kontoSort);
