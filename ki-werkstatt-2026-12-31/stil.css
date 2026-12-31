@@ -1,0 +1,133 @@
+/* KI-Werkstatt · Prototyp */
+:root{
+  --bg:#f4f7fb;
+  --karte:#ffffff;
+  --text:#1c2834;
+  --leise:#3e5163;
+  --linie:#5d7388;
+  --blau:#1f4e79;
+  --blau-dunkel:#163a5c;
+  --blau-hell:#e7f0f8;
+  --gruen:#1d5c40;
+  --gruen-hell:#e7f4ee;
+  --gold:#8a5a12;
+  --gold-hell:#fbf3e4;
+  --rand:#6d8296;
+  --fokus:#0b3d6e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Calibri, Carlito, "Segoe UI", system-ui, sans-serif}
+button,input,select{font:inherit}
+a{color:var(--blau)}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--blau);padding:12px 16px;z-index:20}
+.skip:focus{left:8px;top:8px}
+.kopf{background:var(--blau);color:#fff}
+.kopf-innen,.fuss-innen,main{max-width:1120px;margin:0 auto;padding:14px 16px}
+.kopf-innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.klein{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#d6e6f5}
+.titel{margin:0;font-size:1.2rem;font-weight:750}
+.demo-marke{margin:0;background:#fff;color:var(--blau-dunkel);border:2px solid #f0c36a;border-radius:999px;padding:6px 12px;font-weight:750;font-size:.88rem}
+main{padding-top:18px;padding-bottom:32px;min-height:60vh}
+h1{font-size:1.55rem;line-height:1.2;margin:0 0 8px}
+h2{font-size:1.15rem;margin:0 0 8px}
+p{margin:0 0 10px}
+.karte{background:var(--karte);border:1.5px solid var(--rand);border-radius:16px;padding:18px 16px;box-shadow:0 6px 20px rgba(22,58,92,.06)}
+.lead{color:var(--leise)}
+.hinweis{background:var(--gold-hell);border:1.5px solid #8a6a32;border-radius:12px;padding:12px 14px;margin:12px 0}
+.knopf{
+  appearance:none;min-height:44px;padding:8px 14px;border-radius:11px;
+  border:1.5px solid var(--blau);background:#fff;color:var(--blau-dunkel);
+  font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.knopf:hover{background:var(--blau-hell)}
+.knopf-primaer{background:var(--blau);color:#fff;border-color:var(--blau)}
+.knopf-primaer:hover{background:var(--blau-dunkel)}
+.knopf:focus-visible,input:focus-visible,select:focus-visible,[contenteditable]:focus-visible,summary:focus-visible{
+  outline:3px solid var(--fokus);outline-offset:2px;
+}
+.aktionen{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.feld{display:grid;gap:6px;margin:0 0 14px}
+.feld > span,.gruppe-titel{font-weight:750}
+select,input[type="text"]{
+  min-height:44px;border:1.5px solid var(--rand);border-radius:10px;padding:8px 10px;background:#fff;color:var(--text);width:100%;
+}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}
+.wahl label{
+  min-height:44px;display:inline-flex;align-items:center;gap:8px;
+  border:1.5px solid var(--rand);border-radius:11px;padding:6px 12px;background:#fff;cursor:pointer;
+}
+.wahl input{width:18px;height:18px;accent-color:var(--blau)}
+.kapitel{display:grid;gap:8px}
+.kapitel label{
+  min-height:44px;display:flex;align-items:center;gap:10px;
+  border:1.5px solid var(--rand);border-radius:11px;padding:6px 12px;background:#fff;cursor:pointer;
+}
+.raster{display:grid;gap:14px}
+@media (min-width:800px){
+  .raster.zwei{grid-template-columns:1fr 1fr}
+}
+.meldung{color:#7a2e12;font-weight:700}
+.laden{display:flex;align-items:center;gap:12px;padding:18px;border:1.5px solid var(--rand);border-radius:14px;background:#fff}
+.punkt{width:14px;height:14px;border-radius:50%;background:var(--blau);animation:puls 1s ease-in-out infinite}
+@keyframes puls{50%{transform:scale(.55);opacity:.45}}
+.aufgabe{background:#fff;border:1.5px solid var(--rand);border-radius:16px;padding:14px;margin:0 0 14px}
+.aufgabe-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:flex-start}
+.siegel{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--gruen-hell);color:var(--gruen);border:1.5px solid var(--gruen);
+  border-radius:999px;padding:6px 10px;font-weight:750;font-size:.86rem;
+}
+.ki-marke{display:inline-block;background:var(--gold-hell);color:#6a4510;border:1.5px solid #8a6a32;border-radius:999px;padding:4px 10px;font-weight:750;font-size:.84rem}
+.meta{color:var(--leise);font-size:.92rem}
+.editierbar{border:1.5px dashed var(--rand);border-radius:10px;padding:8px 10px;background:#fbfdff}
+.editierbar[contenteditable="true"]{border-style:solid;background:#fff}
+.werkzeuge{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.beleg{border:1px solid #8aa0b5;border-radius:8px;padding:10px 12px;margin-top:10px;background:#fff;font-size:.95rem;overflow-x:auto;max-width:100%}
+.beleg h3{margin:0 0 6px;font-size:1.05rem;color:var(--blau)}
+.beleg table{width:100%;border-collapse:collapse;margin-top:8px}
+.beleg th,.beleg td{border-bottom:1px solid #c5d2de;padding:5px 4px;text-align:left;vertical-align:top}
+.beleg td.zahl,.beleg th.zahl{text-align:right;white-space:nowrap}
+.beleg .summe{font-weight:750}
+.fall{margin-top:10px;padding:10px 12px;border-left:4px solid var(--blau);background:var(--blau-hell)}
+.loesung{margin-top:10px}
+.loesung table{width:100%;border-collapse:collapse}
+.loesung th,.loesung td{border:1px solid #8aa0b5;padding:5px 6px;text-align:left}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs .knopf[aria-pressed="true"], .wahl .knopf[aria-pressed="true"], .werkzeuge .knopf[aria-pressed="true"]{background:var(--blau);color:#fff}
+.seite{
+  overflow-x:auto;
+  background:#fff;color:#1c2834;width:min(100%, 794px);margin:0 auto 18px;
+  border:1px solid #8aa0b5;box-shadow:0 8px 24px rgba(22,58,92,.08);
+  padding:28px 32px 36px;font-family:Calibri, Carlito, "Segoe UI", sans-serif;
+}
+.seite .art{text-align:right;color:#595959;font-size:.85rem;margin:0}
+.seite h2.sa-titel{color:#1f4e79;font-size:1.25rem;margin:0 0 4px}
+.seite .sub{color:#555;font-size:.92rem;margin:0 0 8px}
+.nametab{width:100%;border-collapse:collapse;margin:0 0 10px}
+.nametab td{border:1.5px solid #000;padding:6px 8px;vertical-align:top}
+.nametab .pkt{color:#1f4e79;font-weight:750}
+.firma{display:grid;grid-template-columns:92px 1fr;border:1px solid #c5d8cc;margin:0 0 10px}
+.firma .logo{display:flex;align-items:center;justify-content:center;font-weight:750;color:#1f4e79;padding:8px;border-right:1px solid #c5d8cc}
+.firma .ft{background:#f5f9f6;padding:8px 10px;font-size:.92rem}
+.sa-aufgabe{margin:12px 0}
+.sa-aufgabe h3{font-size:1rem;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+.linien{border-bottom:1px solid #b7c3cf;height:22px}
+.fuss{border-top:1px solid #c5d2de;background:#fff;color:var(--leise);font-size:.92rem}
+.korrektur-hinweis{font-weight:750;color:var(--text)}
+.live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.foerder{background:var(--blau-hell);border-radius:10px;padding:8px 10px;margin-top:8px}
+@media (max-width:480px){
+  .seite{padding:16px 12px 22px}
+  .firma{grid-template-columns:1fr}
+  h1{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .punkt{animation:none}
+}
+@media print{
+  .kopf,.fuss,.tabs,.werkzeuge,.aktionen,.no-print{display:none !important}
+  body{background:#fff}
+  .seite{box-shadow:none;border:none;width:auto}
+}
