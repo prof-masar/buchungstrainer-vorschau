@@ -167,7 +167,7 @@
     beamerPos[aktuell] = pos;
 
     const werkzeug = $("#werkzeug", art);
-    const einstiegsTeile = [".fakten-reihe", ".lernziel", "details.begriffe", ".situation", ".einstieg-aktion"].map(q => $(q, art)).filter(Boolean);
+    const einstiegsTeile = [".fakten-reihe", ".lernziel", ".situation", ".einstieg-aktion"].map(q => $(q, art)).filter(Boolean);
     const werkzeugKopf = Array.from(werkzeug.children).filter(c => !c.classList.contains("schritt"));
     const schritte = $$("#werkzeug .schritt", art);
     const ab = $("#abschluss", art);
@@ -308,9 +308,6 @@
     if (a.fakten && a.fakten.length) {
       h += '<div class="fakten-reihe">' + a.fakten.map(f => '<span class="fakt-chip">' + esc(f) + '</span>').join('') + '</div>';
     }
-    h += '<details class="begriffe" open><summary>Begriffs-Check vorab (' + a.begriffe.length + ' Begriffe)</summary><div class="begriffe-inhalt"><dl>';
-    a.begriffe.forEach(([t, d]) => { h += "<dt>" + t + "</dt><dd>" + d + "</dd>"; });
-    h += "</dl></div></details>";
     h += '<div class="situation"><h2>Ausgangssituation</h2>' + a.situation.map(p => "<p>" + p + "</p>").join("") + "</div>";
     h += '<p class="lernziel"><strong>Ziel:</strong> ' + a.lernziel + "</p>";
     h += '<div class="einstieg-aktion"><button type="button" class="knopf knopf-primaer knopf-gross" id="btn-los-gehts">Mit Schritt 1 starten →</button></div>';
@@ -322,6 +319,7 @@
     const los = $("#btn-los-gehts");
     if (los) los.addEventListener("click", () => beamerGehen(1));
     werkzeuge[id]($("#werkzeug"), sitzung[id]);
+    kurzErklaeren($("#werkzeug"));
     abschlussZeigen(id);
     beamerAnwenden();
     document.title = "Auftrag " + id + ": " + a.titel + " · BW-Praxis Kaufvertrag";
@@ -335,6 +333,291 @@
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
+  /* ---------- Kurze Erklärungen direkt beim jeweiligen Schritt ---------- */
+  const KURZ_ERKLAERT = {
+  "a1-s1": "<strong>Anpreisung:</strong> unverbindliche Werbung an alle. <strong>Verbindliches Angebot:</strong> vollständiges Angebot an eine bestimmte Person, an das sich der Verkäufer halten will. <strong>Freizeichnungsklausel:</strong> Zusatz wie „freibleibend“, der diese Bindung aufhebt.",
+  "a1-s2": "<strong>Bindungsfrist:</strong> So lange muss sich der Verkäufer an sein Angebot halten.",
+  "a1-s3": "Die <strong>Bindungsfrist</strong> kann ausdrücklich genannt werden. Regeln für mündliche und schriftliche Angebote: <button type='button' class='begriff rb-glossar' data-begriff='Bindungsfrist' aria-haspopup='dialog'>Bindungsfrist im Glossar</button>",
+  "a1-s4": "Zu den <strong>Mindestbestandteilen</strong> eines Kaufvertrags gehören Käufer, Verkäufer, Ware, Menge und Preis. Beide Seiten müssen sich darüber einig sein.",
+  "a2-s1": "Der <strong>Bezugspreis</strong> zeigt, was die Ware das Café wirklich kostet. <strong>Rabatt</strong> ist ein Preisnachlass, zum Beispiel bei einer großen Menge. <strong>Skonto</strong> gibt es bei rascher Zahlung. Bei <strong>frei Haus</strong> fallen keine Versandkosten an.<ol><li><strong>Listenpreis</strong> (Menge × Einzelpreis)</li><li>− Rabatt = <strong>Zielpreis</strong></li><li>− Skonto (vom Zielpreis) = <strong>Barpreis</strong></li><li>+ Versandkosten = <strong>Bezugspreis</strong></li></ol>",
+  "a2-s2": "Beim <strong>Angebotsvergleich</strong> zählen nicht nur Zahlen, sondern auch zum Beispiel Qualität, Lieferzeit und Zahlungsziel.",
+  "a2-s3": "Mit deiner <strong>Bestellung</strong> erklärst du verbindlich, dass du kaufen willst. Stimmt sie genau mit einem verbindlichen Angebot überein, ist der Vertrag abgeschlossen. Bei einem unverbindlichen Angebot oder einer abweichenden Bestellung braucht es eine <strong>Auftragsbestätigung</strong> des Verkäufers.",
+  "a3-s1": "Der <strong>Lieferschein</strong> zeigt, welche Ware wirklich geliefert wurde. Mit der <strong>Rechnung</strong> fordert der Verkäufer die Zahlung.",
+  "a3-s2": "<strong>Umsatzsteuer</strong> kommt zum Nettopreis dazu und ergibt den Bruttopreis. In Österreich beträgt sie meist 20 %, für die meisten Lebensmittel wie Kaffeebohnen 10 %.",
+  "a3-s3": "Mit einer <strong>SEPA-Überweisung</strong> zahlst du von Konto zu Konto. Du brauchst den Namen des Empfängers, die <strong>IBAN</strong> (internationale Kontonummer), den Betrag und eine Zahlungsreferenz, meist die Rechnungsnummer.",
+  "a4-s1": "<strong>Lieferverzug:</strong> Der Verkäufer liefert nicht rechtzeitig. Beim <strong>Fixgeschäft</strong> ist der Termin ausdrücklich als „fix“ vereinbart oder ergibt sich klar aus dem Anlass.",
+  "a4-s2": "Ein <strong>gewöhnliches Geschäft</strong> hat keinen fixen Termin. Eine <strong>Nachfrist</strong> ist eine zusätzliche, angemessene Frist, die du der anderen Seite gibst.",
+  "a4-s3": "<strong>Zahlungsverzug:</strong> Eine fällige Rechnung wird nicht rechtzeitig bezahlt. <strong>B2B</strong> bedeutet: zwei Unternehmen machen miteinander Geschäfte. Beim Mahnen beginnt man freundlich und wird danach deutlicher.",
+  "a4-s4": "Ist ein Unternehmen bei einem anderen Unternehmen im Zahlungsverzug, darf der Gläubiger zusätzlich <strong>€ 40,00 Betreibungskostenpauschale</strong> verlangen (§ 458 UGB). Weitere Gebühren, die nicht vereinbart sind, darf er nicht einfach verrechnen.",
+  "a5-s1": "Bei einem <strong>Mangel</strong> ist die Ware nicht so, wie vereinbart oder üblich. Einen <strong>offenen Mangel</strong> sieht man sofort, ein <strong>versteckter Mangel</strong> zeigt sich erst später. Zwischen Unternehmen (<strong>B2B</strong>) müssen Mängel rasch schriftlich gemeldet werden (<strong>Rügepflicht</strong>, § 377 UGB).",
+  "a5-s2": "Mit einer <strong>Mängelrüge</strong> teilst du dem Verkäufer den Mangel mit. Zuerst kannst du eine Reparatur oder einen Austausch verlangen (<strong>primäre Behelfe</strong>).",
+  "a5-s3": "<strong>B2C</strong> bedeutet: Ein Unternehmen verkauft an eine Privatperson. Aufgrund der <strong>Gewährleistung</strong> steht der Verkäufer bei beweglichen Sachen 2 Jahre lang für Mängel ein, die bei der Übergabe schon angelegt waren. Bei der <strong>Beweislastumkehr</strong> muss der Verkäufer beweisen, dass die Ware bei der Übergabe in Ordnung war.",
+  "a5-s4": "Eine <strong>Garantie</strong> ist ein freiwilliges Extra, meist vom Hersteller. Die gesetzliche Gewährleistung gegenüber dem Verkäufer bleibt davon unberührt.",
+  "a6-s1": "Das <strong>FAGG</strong> schützt Privatpersonen beim Einkauf auf Distanz, zum Beispiel im Online-Shop. Kauft eine Privatperson bei einem Unternehmen, nennt man das <strong>B2C</strong>. Die <strong>Button-Lösung</strong> verlangt, dass der Bestell-Button klar auf die Zahlungspflicht hinweist (§ 8 Abs. 2 FAGG).",
+  "a6-s2": "Mit dem <strong>Rücktrittsrecht</strong> können Privatpersonen einen Online-Kauf ohne Angabe von Gründen beenden. Dafür haben sie 14 Kalendertage ab Erhalt der Ware; am letzten Tag genügt es, den Rücktritt abzuschicken.",
+  "a6-s3": "Das FAGG gilt nur für Privatpersonen (<strong>B2C</strong>), nicht für Einkäufe zwischen Unternehmen (<strong>B2B</strong>). Kein Rücktrittsrecht gibt es außerdem etwa bei Sonderanfertigungen.",
+  "a6-s4": "Das Rücktrittsrecht hat <strong>Ausnahmen</strong> (§ 18 FAGG), zum Beispiel bei schnell verderblichen Waren, Sonderanfertigungen und entsiegelten Waren, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zurückgegeben werden können."
+};
+
+  function kurzErklaeren(w) {
+    $$(".schritt", w).forEach(sec => {
+      const text = KURZ_ERKLAERT[sec.id];
+      if (!text) return;
+      const d = document.createElement("div");
+      d.className = "kurz-erklaert";
+      d.innerHTML = text;
+      const titel = $(".schritt-titel", sec);
+      if (titel) titel.after(d); else sec.prepend(d);
+    });
+  }
+
+  /* ---------- Freiwilliger Rückblick nach jedem Auftrag ---------- */
+  const RUECKBLICK = {
+  "1": [
+    [
+      "Anpreisung",
+      "Im Flugblatt der Donauperle steht: Bio-Espresso für alle Kaffeeliebhaber um € 21,90.",
+      "Ein Flugblatt richtet sich an alle. Deshalb ist diese Werbung unverbindlich.",
+      "Eine Anpreisung ist unverbindliche Werbung an alle."
+    ],
+    [
+      "Verbindliches Angebot",
+      "Die Alpenbohne schickt dem Café Lindenhof ein persönliches Angebot über 40 kg Kaffee mit Preis, Menge und Frist – ohne einschränkenden Zusatz.",
+      "Die Alpenbohne will sich gegenüber dem Café an dieses vollständige Angebot halten.",
+      "Ein verbindliches Angebot richtet sich an eine bestimmte Person und enthält alle wichtigen Angaben."
+    ],
+    [
+      "Freizeichnungsklausel",
+      "Die Wiener Espressotechnik GmbH schreibt in ihrem persönlichen Angebot zur Barista 200: „Dieses Angebot ist freibleibend.“",
+      "Mit dem Zusatz „freibleibend“ hebt der Verkäufer die Bindung an sein Angebot auf.",
+      "Eine Freizeichnungsklausel ist ein Zusatz, mit dem der Verkäufer die Bindung an sein Angebot aufhebt."
+    ],
+    [
+      "Bindungsfrist",
+      "Am Ende des Angebots der Alpenbohne steht: „Dieses Angebot ist gültig bis 19.03.2027.“",
+      "Das Datum gibt an, bis wann die Alpenbohne an ihr Angebot gebunden ist.",
+      "Die Bindungsfrist sagt, wie lange der Verkäufer an sein Angebot gebunden ist."
+    ]
+  ],
+  "2": [
+    [
+      "Rabatt",
+      "Südhang gibt Miriam wegen der größeren Kaffeemenge einen Nachlass von 8 %.",
+      "Dieser Nachlass wird direkt vom Listenpreis abgezogen.",
+      "Ein Rabatt ist ein Preisnachlass, zum Beispiel bei einer großen Menge."
+    ],
+    [
+      "Skonto",
+      "Miriam zahlt Südhang innerhalb von 7 Tagen und darf deshalb 3 % vom Zielpreis abziehen.",
+      "Diesen Nachlass bekommt Miriam, weil sie rasch zahlt.",
+      "Skonto ist ein Nachlass für rasche Zahlung."
+    ],
+    [
+      "frei Haus",
+      "Südhang liefert die 38 kg Kaffee ins Café. Für Miriam fallen keine Versandkosten an.",
+      "Bei „frei Haus“ ist die Lieferung im Preis enthalten.",
+      "„frei Haus“ bedeutet, dass keine Versandkosten dazukommen."
+    ],
+    [
+      "Bezugspreis",
+      "Bei Alpenbohne zieht Miriam vom Listenpreis Rabatt und Skonto ab und zählt € 28,00 Versand dazu. Jetzt weiß sie, was die Kaffeebohnen das Café wirklich kosten.",
+      "Der Bezugspreis umfasst den Preis nach allen Nachlässen und die Kosten für die Lieferung.",
+      "Der Bezugspreis ist der Preis nach Rabatt und Skonto plus Versand- und andere Bezugskosten."
+    ]
+  ],
+  "3": [
+    [
+      "Lieferschein",
+      "Mit den Kaffeebohnen kommt ein Papier an: 38 kg Bio-Espressobohnen. Es zeigt die gelieferte Menge und fordert kein Geld.",
+      "Dieses Papier begleitet die Ware und zeigt, was wirklich angekommen ist.",
+      "Der Lieferschein zeigt, welche Ware in welcher Menge geliefert wurde."
+    ],
+    [
+      "Rechnung",
+      "Südhang schickt Miriam am 22.03.2027 per E-Mail die Aufforderung, € 961,40 für die korrigierte Lieferung zu bezahlen.",
+      "Mit diesem Dokument fordert der Verkäufer die Zahlung.",
+      "Mit der Rechnung fordert der Verkäufer die Zahlung."
+    ],
+    [
+      "Umsatzsteuer",
+      "Südhang rechnet auf € 874,00 netto für die Kaffeebohnen weitere 10 %, also € 87,40, dazu.",
+      "Für Kaffeebohnen gilt in Österreich der ermäßigte Steuersatz von 10 %.",
+      "Die Umsatzsteuer ist eine Steuer auf Lieferungen."
+    ],
+    [
+      "SEPA-Überweisung",
+      "Miriam zahlt am 26.03.2027 vom Konto des Cafés auf das Konto von Südhang und gibt die IBAN und die Nummer RE-2027-0889-K an.",
+      "So kommt das Geld ohne Bargeld zum richtigen Empfänger, und Südhang kann die Zahlung zuordnen.",
+      "Mit einer SEPA-Überweisung zahlst du bargeldlos von Konto zu Konto."
+    ]
+  ],
+  "4": [
+    [
+      "Fixgeschäft",
+      "Die 120 Brioches sollten fix am 10.04.2027 bis 07:30 Uhr für das Eröffnungsfrühstück da sein. Als sie fehlen, endet der Vertrag ohne zusätzliche Frist.",
+      "Der Zeitpunkt war hier entscheidend. Deshalb braucht es keine Nachfrist (§ 919 ABGB).",
+      "Bei einem Fixgeschäft ist der Termin so wichtig, dass der Vertrag bei Verspätung ohne Nachfrist endet."
+    ],
+    [
+      "Nachfrist",
+      "Die 500 Papierservietten sollten etwa am 14.04.2027 kommen. Bevor Miriam vom Vertrag zurücktritt, gibt sie dem Lieferanten noch einige Tage Zeit.",
+      "Beim gewöhnlichen Geschäft bekommt der Lieferant zuerst noch eine angemessene zusätzliche Frist (§ 918 ABGB).",
+      "Eine Nachfrist ist eine zusätzliche, angemessene Frist."
+    ],
+    [
+      "Zahlungsverzug",
+      "Die Agentur Stadtpark OG hat die € 480,00 für das Café noch immer nicht bezahlt, obwohl der Betrag am 16.04.2027 fällig war.",
+      "Hier ist die Kundenseite mit einer fälligen Zahlung in Verzug.",
+      "Beim Zahlungsverzug wird eine fällige Zahlung nicht rechtzeitig geleistet."
+    ],
+    [
+      "Betreibungskostenpauschale",
+      "In der letzten Mahnung an die Agentur Stadtpark OG verlangt Miriam zusätzlich die gesetzlichen € 40,00 nach § 458 UGB.",
+      "Diese € 40,00 darf das Café verlangen, weil die Agentur ebenfalls ein Unternehmen ist.",
+      "Die Betreibungskostenpauschale von € 40,00 gilt bei Zahlungsverzug zwischen Unternehmen."
+    ]
+  ],
+  "5": [
+    [
+      "Versteckter Mangel",
+      "Die neue Kaffeemühle sieht bei der Übergabe gut aus. Erst nach drei Tagen blockiert das Motorlager.",
+      "Diesen Mangel konnte Miriam bei der Übergabe nicht sehen.",
+      "Ein versteckter Mangel zeigt sich erst später."
+    ],
+    [
+      "Mängelrüge",
+      "Noch am 22.04.2027 schreibt Miriam der Wiener Espressotechnik GmbH schriftlich, dass die Kaffeemühle defekt ist.",
+      "Mit dieser schriftlichen Mitteilung erfüllt Miriam als Unternehmerin ihre Pflicht nach § 377 UGB.",
+      "Mit einer Mängelrüge meldet man dem Verkäufer einen Mangel."
+    ],
+    [
+      "Gewährleistung",
+      "Miriams privater Stabmixer geht nach fünf Monaten kaputt. Der Verkäufer muss nach dem Gesetz dafür einstehen und ihn reparieren oder austauschen.",
+      "Die gesetzliche Gewährleistung richtet sich gegen den Verkäufer und gilt bei beweglichen Sachen 2 Jahre.",
+      "Bei der Gewährleistung steht der Verkäufer nach dem Gesetz für Mängel ein."
+    ],
+    [
+      "Garantie",
+      "Ein Hersteller verspricht freiwillig drei Jahre für den Motor. Dafür legt er eigene Bedingungen fest, zum Beispiel den Originalkarton.",
+      "Eine Garantie ist ein freiwilliges Extra und schränkt die gesetzliche Gewährleistung nicht ein.",
+      "Eine Garantie ist ein freiwilliges Extra, meist vom Hersteller."
+    ]
+  ],
+  "6": [
+    [
+      "Button-Lösung",
+      "Bevor Miriam den Rucksack online bestellt, klickt sie auf den letzten Button. Dieser muss eindeutig zeigen, dass sie bezahlen muss.",
+      "Ein klarer Button wie „zahlungspflichtig bestellen“ schützt Privatpersonen vor ungewollten Käufen (§ 8 Abs. 2 FAGG).",
+      "Die Button-Lösung verlangt einen Bestell-Button, der klar auf die Zahlungspflicht hinweist."
+    ],
+    [
+      "Rücktrittsrecht",
+      "Der private Rucksack passt leider nicht. Miriam kann den Online-Kauf bis 26.05.2027 ohne Angabe von Gründen beenden.",
+      "Miriam hat als Privatperson 14 Kalendertage ab Erhalt der Ware Zeit.",
+      "Das Rücktrittsrecht erlaubt es, einen Vertrag ohne Angabe von Gründen zu beenden."
+    ],
+    [
+      "B2C",
+      "Miriam kauft den Freizeit-Rucksack für sich privat im Online-Shop.",
+      "Hier kauft eine Privatperson bei einem Unternehmen und ist durch das FAGG geschützt.",
+      "B2C ist ein Geschäft zwischen einem Unternehmen und einer Privatperson."
+    ],
+    [
+      "B2B",
+      "Das Café Lindenhof bestellt bei der PackWien Handels GmbH 200 bedruckte Papiertüten für den Betrieb.",
+      "Hier kauft ein Unternehmen bei einem anderen Unternehmen. Das FAGG gilt dafür nicht.",
+      "B2B ist ein Geschäft zwischen zwei Unternehmen."
+    ]
+  ]
+};
+
+  function rueckblickHtml(id) {
+    return '<section class="rueckblick" id="rueckblick" aria-labelledby="rueckblick-titel-' + id + '">' +
+      '<h4 id="rueckblick-titel-' + id + '" tabindex="-1">Was du heute im Café gelernt hast</h4>' +
+      '<p class="rb-intro">Schau in Ruhe auf diesen Auftrag zurück. Du kannst auch jederzeit weitergehen.</p>' +
+      '<div class="rb-inhalt"></div></section>';
+  }
+
+  function rueckblickBinden(box, id) {
+    const root = $("#rueckblick", box);
+    const items = RUECKBLICK[id];
+    if (!root || !items) return;
+    const inhalt = $(".rb-inhalt", root);
+    if (!sitzung[id]) sitzung[id] = {};
+    if (!sitzung[id].rueckblick) sitzung[id].rueckblick = { index: 0, richtig: false, hinweis: "", zu: false };
+    const z = sitzung[id].rueckblick;
+
+    function zeichnen(fokus) {
+      if (z.zu) {
+        inhalt.innerHTML = '<p>Du kannst den Rückblick jederzeit wieder öffnen.</p>' +
+          '<button type="button" class="knopf rb-oeffnen" aria-expanded="false">Rückblick öffnen</button>';
+        $(".rb-oeffnen", inhalt).addEventListener("click", () => { z.zu = false; zeichnen(true); });
+      } else if (z.index >= items.length) {
+        inhalt.innerHTML = '<p class="rb-ende">Schön, dass du zurückgeblickt hast! Das nimmst du mit:</p>' +
+          '<ul class="rb-liste">' + items.map(it => '<li><strong>' + esc(it[0]) + ':</strong> ' + esc(it[2]) + '</li>').join("") + '</ul>';
+      } else {
+        const it = items[z.index];
+        // Der passende Begriff steht nicht immer an derselben Stelle.
+        const positionen = [2, 0, 3, 1];
+        const folge = items.map((_, i) => i).filter(i => i !== z.index);
+        folge.splice(positionen[z.index % positionen.length], 0, z.index);
+        const letzte = z.index === items.length - 1;
+        inhalt.innerHTML =
+          '<p class="rb-beispiel" id="rb-beispiel" tabindex="-1">' + esc(it[1]) + '</p>' +
+          '<p class="rb-frage" id="rb-frage">Welcher Begriff passt dazu?</p>' +
+          '<div class="rb-wahl" role="group" aria-labelledby="rb-beispiel rb-frage">' +
+          folge.map(i => '<button type="button" class="rb-term' + (z.richtig && i === z.index ? ' passt' : '') +
+            '" data-rb="' + i + '">' + esc(items[i][0]) + (z.richtig && i === z.index ? ' ✓' : '') + '</button>').join("") +
+          '</div>' +
+          '<p class="rb-feedback' + (z.hinweis ? (z.richtig ? ' gut' : ' hilfe') : '') + '" role="status" aria-live="polite">' + esc(z.hinweis) + '</p>' +
+          '<div class="rb-aktionen">' +
+          (z.richtig ? '<button type="button" class="knopf rb-weiter">' + (letzte ? "Rückblick abschließen" : "Nächstes Beispiel →") + '</button>' : '') +
+          '<button type="button" class="knopf rb-auslassen" aria-expanded="true">Rückblick auslassen</button>' +
+          '</div>';
+        $$(".rb-term", inhalt).forEach(b => b.addEventListener("click", () => {
+          if (z.richtig) return;
+          const i = Number(b.dataset.rb);
+          const fb = $(".rb-feedback", inhalt);
+          if (i === z.index) {
+            z.richtig = true;
+            z.hinweis = "Genau! " + it[2];
+            b.classList.add("passt");
+            b.textContent = it[0] + " ✓";
+            fb.className = "rb-feedback gut";
+            fb.textContent = z.hinweis;
+            const n = document.createElement("button");
+            n.type = "button";
+            n.className = "knopf rb-weiter";
+            n.textContent = letzte ? "Rückblick abschließen" : "Nächstes Beispiel →";
+            $(".rb-aktionen", inhalt).prepend(n);
+            naechstes(n);
+          } else {
+            z.hinweis = items[i][3] + " Überleg noch einmal in Ruhe und probier es gern noch einmal.";
+            fb.className = "rb-feedback hilfe";
+            fb.textContent = z.hinweis;
+          }
+        }));
+        function naechstes(n) {
+          n.addEventListener("click", () => {
+            z.index++;
+            z.richtig = false;
+            z.hinweis = "";
+            zeichnen(true);
+          });
+        }
+        const n = $(".rb-weiter", inhalt);
+        if (n) naechstes(n);
+        $(".rb-auslassen", inhalt).addEventListener("click", () => { z.zu = true; zeichnen(true); });
+      }
+      $(".rb-intro", root).hidden = z.zu || z.index >= items.length;
+      if (fokus) {
+        const f = $(".rb-beispiel", inhalt) || $(".rb-oeffnen", inhalt) || $("#rueckblick-titel-" + id, box);
+        if (f) f.focus();
+      }
+    }
+    zeichnen(false);
+  }
+
   function abschlussZeigen(id) {
     const box = $("#abschluss");
     if (!box) return;
@@ -346,11 +629,13 @@
     h += '<p class="merksatz"><strong>Merksatz:</strong> ' + a.merksatz + "</p>";
     h += '<p class="ausbau-meldung">' + esc((SZ.NEU[id] && SZ.NEU[id].text) || "") + "</p>";
     if (stufe === 6) h += '<p><span class="abzeichen">★ Abzeichen: Kaufvertrag-Profi</span></p>';
+    h += rueckblickHtml(id);
     h += '<div class="weiter-reihe">';
     const naechster = D.auftraege.find(x => !istErledigt(x.id));
     if (naechster) h += '<button type="button" class="knopf knopf-primaer" data-weiter="' + naechster.id + '">Weiter zu Auftrag ' + naechster.id + "</button>";
     h += '<button type="button" class="knopf" data-zur-uebersicht2>Zur Übersicht</button></div></section>';
     box.innerHTML = h;
+    rueckblickBinden(box, id);
     const w = $("[data-weiter]", box);
     if (w) w.addEventListener("click", () => auftragOeffnen(Number(w.dataset.weiter)));
     $("[data-zur-uebersicht2]", box).addEventListener("click", () => { uebersicht(); fokusSetzen("#start-titel"); });
@@ -852,7 +1137,7 @@
         pruefen();
       } else if (zeigen) {
         const uniq = Array.from(new Set(fehler));
-        feedback(s1, "schlecht", "<p>Noch nicht alles richtig. Die rot markierten Felder stimmen noch nicht oder sind leer.</p>" + uniq.map(t => "<p>" + t + "</p>").join("") + "<p>Schau dir das Schema im Begriffs-Check noch einmal an und rechne Schritt für Schritt.</p>");
+        feedback(s1, "schlecht", "<p>Noch nicht alles richtig. Die rot markierten Felder stimmen noch nicht oder sind leer.</p>" + uniq.map(t => "<p>" + t + "</p>").join("") + "<p>Schau dir das Rechenschema am Anfang dieses Schrittes noch einmal an und rechne Schritt für Schritt.</p>");
         ansage("Noch nicht alles richtig. " + uniq.map(strip).join(" "));
       }
       return alle;

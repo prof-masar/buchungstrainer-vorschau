@@ -56,13 +56,6 @@ window.BW_DATEN = {
       werkzeug: "Vertrags-Prüfer",
       fakten: ["3 Schriftstücke", "Bindungsfrist", "Mindestbestandteile"],
       lernziel: "Unverbindliche Anpreisung und verbindliches Angebot unterscheiden, Freizeichnungsklauseln und Bindungsfristen sicher prüfen.",
-      begriffe: [
-        ["Anpreisung", "Werbung an die Allgemeinheit (Flugblatt, Schaufenster, Katalog). <strong>Rechtlich unverbindlich</strong>."],
-        ["Verbindliches Angebot (Offert)", "Erklärung an eine <strong>bestimmte Person</strong> mit Bindungswillen und allen wesentlichen Angaben."],
-        ["Freizeichnungsklausel", "Zusatz wie <em>„freibleibend“</em> oder <em>„solange der Vorrat reicht“</em> – hebt die Bindung auf."],
-        ["Bindungsfrist", "<em>Mündlich / Telefon:</em> nur <strong>sofort</strong>.<br><em>Schriftlich / E-Mail:</em> vereinbarte Frist (<em>befristetes Angebot</em>) oder angemessene Antwortzeit."],
-        ["Mindestbestandteile", "Käufer, Verkäufer, Ware (Art/Qualität), Menge, Preis und Willensübereinstimmung."]
-      ],
       situation: [
         "Auf Miriams Schreibtisch liegen <strong>drei Schriftstücke</strong> für die Café-Eröffnung.",
         "Prüfe vor der Bestellung: Welches Schreiben bindet den Verkäufer wirklich – und welches nicht?"
@@ -77,12 +70,6 @@ window.BW_DATEN = {
       werkzeug: "Angebots-Vergleichsrechner",
       fakten: ["40 kg Bio-Espresso", "2 Lieferanten", "Bezugspreis netto"],
       lernziel: "Zwei Angebote über den Bezugspreis vergleichen, qualitative Kriterien abwägen und die Bestellung rechtlich einordnen.",
-      begriffe: [
-        ["Angebotsvergleich", "<strong>Quantitativ</strong> (Zahlen → Bezugspreis) und <strong>qualitativ</strong> (Qualität, Lieferzeit, Zuverlässigkeit, Zahlungsziel)."],
-        ["Bezugspreiskalkulation (netto)", "<ol><li><strong>Listenpreis</strong> (Menge × Einzelpreis)</li><li>− <strong>Rabatt</strong> = <strong>Zielpreis</strong></li><li>− <strong>Skonto</strong> = <strong>Barpreis</strong></li><li>+ <strong>Bezugskosten</strong> (bei <em>„frei Haus“</em> € 0,00) = <strong>Bezugspreis</strong></li></ol>"],
-        ["Bestellung", "Verbindliche Willenserklärung. Stimmt sie genau mit einem verbindlichen Angebot überein, gilt der Vertrag sofort."],
-        ["Auftragsbestätigung", "Schriftliche Annahme des Verkäufers – nötig bei unverbindlichem Angebot oder abweichender Bestellung."]
-      ],
       situation: [
         "Miriam braucht <strong>40 kg Bio-Espressobohnen</strong> und hat zwei verbindliche Angebote: <strong>Alpenbohne (A)</strong> und <strong>Südhang (B)</strong>.",
         "Angebot A wirkt mit € 24,00/kg günstiger als B (€ 25,00/kg) – stimmt das auch nach Rabatt, Skonto und Versand?"
@@ -97,12 +84,6 @@ window.BW_DATEN = {
       werkzeug: "Beleg-Scanner & SEPA",
       fakten: ["22.03.2027", "38 kg statt 40 kg", "3 % Skonto"],
       lernziel: "Lieferschein und Rechnung abgleichen, Fehler am Beleg erkennen und die SEPA-Überweisung mit Skonto korrekt ausfüllen.",
-      begriffe: [
-        ["Lieferschein", "<strong>Warenbegleitdokument</strong>: zeigt Art und tatsächliche Menge. Meist ohne Preise, keine Zahlungsaufforderung."],
-        ["Rechnung (Faktura)", "<strong>Zahlungsaufforderung</strong> und Buchungsbeleg – muss zu Lieferschein und Bestellung passen."],
-        ["Umsatzsteuer (Österreich)", "Normalsteuersatz <strong>20 %</strong>, ermäßigter Satz für die meisten Lebensmittel (auch Kaffeebohnen): <strong>10 %</strong>."],
-        ["SEPA-Überweisung", "Überweisung mit <strong>IBAN</strong>, Empfängername, Betrag und <strong>Zahlungsreferenz</strong> (Rechnungsnummer)."]
-      ],
       situation: [
         "Am <strong>22.03.2027</strong> liefert Südhang statt 40 kg nur <strong>38 kg</strong> (2 kg nicht lagernd, es bleibt bei 38 kg).",
         "Am Nachmittag kommt die Rechnung per E-Mail – und der Betrag wirkt viel zu hoch. Finde die Fehler!"
@@ -117,12 +98,6 @@ window.BW_DATEN = {
       werkzeug: "Verzugs-Entscheider & Mahnbrief",
       fakten: ["Fixtermin 10.04.", "€ 480,00 offen", "§ 458 UGB (€ 40)"],
       lernziel: "Gewöhnliches Geschäft und Fixgeschäft unterscheiden und im B2B-Zahlungsverzug sauber stufenweise mahnen.",
-      begriffe: [
-        ["Lieferverzug", "<strong>Gewöhnliches Geschäft:</strong> angemessene Nachfrist setzen, danach Rücktritt möglich.<br><strong>Fixgeschäft:</strong> Termin „fix“ oder ergibt sich klar aus dem Anlass – Vertrag <strong>zerfällt sofort</strong> ohne Nachfrist (§ 919 ABGB)."],
-        ["Zahlungsverzug", "Der Käufer zahlt eine fällige Rechnung nicht fristgerecht."],
-        ["Mahnstufen", "<ol><li><strong>Zahlungserinnerung</strong> (freundlich)</li><li><strong>1. Mahnung</strong> (sachlich, klare Frist)</li><li><strong>2. / letzte Mahnung</strong> (letzte Frist, Inkasso/Klage)</li></ol>"],
-        ["§ 458 UGB (B2B)", "Zwischen Unternehmen stehen dem Gläubiger zusätzlich <strong>€ 40,00</strong> Betreibungskostenpauschale zu."]
-      ],
       situation: [
         "<strong>1. Lieferverzug:</strong> 120 Bio-Brioches waren <em>fix bis 10.04.2027, 07:30 Uhr</em> bestellt – um 08:15 Uhr ist niemand da.",
         "<strong>2. Zahlungsverzug:</strong> Die <em>Agentur Stadtpark OG</em> schuldet <strong>€ 480,00 brutto</strong> (fällig am 16.04.2027) trotz Erinnerung."
@@ -137,12 +112,6 @@ window.BW_DATEN = {
       werkzeug: "Mängel-Prüfer & Mängelrüge",
       fakten: ["Kaffeemühle B2B", "Stabmixer B2C", "§ 377 UGB · VGG"],
       lernziel: "Offene und versteckte Mängel unterscheiden, die B2B-Rügepflicht anwenden und Gewährleistung von Garantie abgrenzen.",
-      begriffe: [
-        ["Offener vs. versteckter Mangel", "<em>Offen:</em> sofort bei Übergabe sichtbar. <em>Versteckt:</em> zeigt sich erst später im Gebrauch."],
-        ["B2B-Rügepflicht (§ 377 UGB)", "Unternehmen müssen Ware prüfen und Mängel <strong>binnen angemessener Frist schriftlich rügen</strong> – sonst gehen Ansprüche verloren."],
-        ["Gewährleistung (gegen Verkäufer)", "<strong>2 Jahre</strong> (beweglich). Im <strong>B2C (VGG)</strong>: <strong>12 Monate Beweislastumkehr</strong>.<br><em>1. Stufe (primär):</em> Verbesserung oder Austausch. <em>2. Stufe (sekundär):</em> Preisminderung oder Vertragsauflösung."],
-        ["Garantie", "<strong>Freiwilliges</strong> Extra (meist vom Hersteller) – schränkt die gesetzliche Gewährleistung nie ein."]
-      ],
       situation: [
         "<strong>Fall 1 (B2B):</strong> Neue Kaffeemühle <em>GrindMaster Pro</em> (€ 660,00 brutto, geliefert 19.04.2027) – nach 3 Tagen blockiert das Motorlager.",
         "<strong>Fall 2 (B2C):</strong> Miriams privater Stabmixer (€ 79,00) streikt nach 5 Monaten – der Verkäufer verweist an den Hersteller."
@@ -157,13 +126,6 @@ window.BW_DATEN = {
       werkzeug: "Online-Shop-Check",
       fakten: ["14 Tage FAGG", "Button-Lösung", "B2C vs. B2B"],
       lernziel: "Rücktrittsrecht im Online-Handel (FAGG), Button-Lösung, Fristberechnung, Ausnahmen und B2C vs. B2B sicher anwenden.",
-      begriffe: [
-        ["Fernabsatz (FAGG)", "Online-Verträge zwischen <strong>Unternehmer</strong> und <strong>Privatperson (B2C)</strong>."],
-        ["Rücktrittsrecht", "<strong>14 Kalendertage</strong> ab Erhalt der Ware <strong>ohne Grund</strong> (Absendung am letzten Tag genügt)."],
-        ["Button-Lösung (§ 8 Abs. 2 FAGG)", "Bestell-Button muss klar auf Zahlungspflicht hinweisen (z. B. <em>„zahlungspflichtig bestellen“</em>)."],
-        ["Ausnahmen (§ 18 FAGG)", "Kein Rücktritt bei <strong>Sonderanfertigungen</strong>, <strong>schnell verderblichen Waren</strong> oder entsiegelten <strong>Hygieneartikeln</strong>."],
-        ["B2C vs. B2B", "Das FAGG schützt <strong>nur Privatpersonen (B2C)</strong> – nicht geschäftliche Einkäufe (B2B)."]
-      ],
       situation: [
         "<strong>1. Privat (B2C):</strong> Freizeit-Rucksack (€ 89,90 brutto), geliefert am <strong>Mittwoch, 12.05.2027</strong> – passt leider nicht.",
         "<strong>2. Fürs Café (B2B):</strong> <strong>200 bedruckte Papiertüten</strong> mit Lindenhof-Logo (€ 204,00 brutto) – Farbe gefällt Miriam doch nicht."
