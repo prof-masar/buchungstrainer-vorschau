@@ -1501,20 +1501,23 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       { name: "Kontor Floridus Bürobedarf GmbH", adresse: "Donaufelder Straße 73, 1210 Wien", uid: "ATU90820862" }],
     "Saumland Bank AG": [
       { name: "Uferlicht Bank AG", adresse: "Opernring 14, 1010 Wien", uid: "ATU90820871", bic: "UFERATWW" },
-      { name: "Steinbogen Bank AG", adresse: "Schottengasse 9, 1010 Wien", uid: "ATU90820880", bic: "STEIATWW" },
-      { name: "Lindenkai Bank AG", adresse: "Landstraße 27, 4020 Linz", uid: "ATU90820899", bic: "LINDATWW" }]
+      { name: "Steinbogen Bank AG", adresse: "Schottengasse 9, 1010 Wien", uid: "ATU90820880", bic: "STBGATWW" },
+      { name: "Lindenkai Bank AG", adresse: "Landstraße 27, 4020 Linz", uid: "ATU90820899", bic: "LIKAATWW" }]
   };
 
-  const VF_BIC = { "Saumland Bank AG": "SAUMATWW", "Uferlicht Bank AG": "UFERATWW", "Steinbogen Bank AG": "STEIATWW", "Lindenkai Bank AG": "LINDATWW" };
+  const VF_BANKEN = {"Saumland Bank AG":{"blz":"98100","bic":"SAUMATWW"},"Praterbank AG":{"blz":"98200","bic":"PRATATWW"},"Uferlicht Bank AG":{"blz":"98101","bic":"UFERATWW"},"Steinbogen Bank AG":{"blz":"98102","bic":"STBGATWW"},"Lindenkai Bank AG":{"blz":"98103","bic":"LIKAATWW"}};
+  const VF_FIRM_BANKEN = {"Ohmreich Elektrofachhandel GmbH":"Saumland Bank AG","Gipfelgriff Sport e.U.":"Saumland Bank AG","Innquell Möbelmanufaktur GmbH":"Saumland Bank AG","Saumland Bank AG":"Saumland Bank AG","Nadelstrom Elektronik Großhandel GmbH":"Saumland Bank AG","Schallkern Audio GmbH":"Praterbank AG","Tauernlogistik Spedition GmbH":"Saumland Bank AG","Wachaustern Transport AG":"Praterbank AG","Kammerstapel Großhandel GmbH":"Saumland Bank AG","Glutader Energiehandel GmbH":"Praterbank AG","Pultmacher Bürobedarf GmbH":"Saumland Bank AG","Autohaus Spurweite GmbH":"Praterbank AG","Tankhain Tankstellen GmbH":"Saumland Bank AG","Raschfracht Zustelldienst GmbH":"Praterbank AG","Schildwacht Versicherungs-AG":"Saumland Bank AG","Kammfeder Fitness e.U.":"Praterbank AG","Atemweide Yoga & Pilates e.U.":"Saumland Bank AG","Café Messingflor e.U.":"Praterbank AG","Praterbank AG":"Praterbank AG","Funkkreis Telekom GmbH":"Saumland Bank AG","Ziffernhof Steuerberatung GmbH":"Praterbank AG","Mietkern Hausverwaltung GmbH":"Saumland Bank AG","Werkhalle Betriebsausstattung GmbH":"Praterbank AG","Murbogen Frachtlogistik GmbH":"Saumland Bank AG","Kieselfahrt Transporte e.U.":"Praterbank AG","Pfeilkurier Paketdienst GmbH":"Saumland Bank AG","Schaumkranz Reinigungsbedarf GmbH":"Praterbank AG","Ohmreich Elektrofachhandel e.U.":"Saumland Bank AG","Innquell Wohnstudio e.U.":"Saumland Bank AG","Federwerk Büro & Papier e.U.":"Saumland Bank AG","Kornblatt Feinkost e.U.":"Saumland Bank AG"};
+  const VF_BIC = {};
+  Object.keys(VF_BANKEN).forEach(function (n) { VF_BIC[n] = VF_BANKEN[n].bic; });
   function vfHash(s) {
     let h = 2166136261;
     s = String(s || "");
     for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
-  function vfIban(schluessel) {
+  function vfIban(schluessel, bankName) {
     const h1 = vfHash("iban|" + schluessel), h2 = vfHash("kto|" + schluessel);
-    const blz = String(90000 + (h1 % 9999)).padStart(5, "0");
+    const blz = (VF_BANKEN[bankName] || VF_BANKEN["Saumland Bank AG"]).blz;
     const kto = String(h2 % 100000000000).padStart(11, "0");
     const bban = blz + kto;
     const um = bban + "AT00";
@@ -1612,28 +1615,66 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       if (a && a !== erg.fall) vfErsetzen(a, paare, 0);
       if (erg.typ) vfErsetzen(erg.typ, paare, 0);
     }
+    /* Artikelbezeichnungen ohne fremde Markennamen; Beträge und Lösungen bleiben gleich. */
+    const neutraleArtikel = [
+      ["Fernseher Nadelstrom Bild 55 (NB-55)", "LED-Fernseher 55 Zoll", "Nadelstrom"],
+      ["Fernseher Nadelstrom Bild 65 (NB-65)", "LED-Fernseher 65 Zoll", "Nadelstrom"],
+      ["Nadelstrom Smartphone", "Smartphone 128 GB", "Nadelstrom"],
+      ["Nadelstrom Soundbar NS-210", "Soundbar mit Bluetooth", "Nadelstrom"],
+      ["Schallkern Kopfhörer SK-300, Sport", "Kopfhörer Sport, kabellos", "Schallkern"],
+      ["Schallkern Kopfhörer SK-300, kabellos", "Kopfhörer kabellos mit Bluetooth", "Schallkern"],
+      ["Business-Laptop ProBook 16", "Business-Laptop 16", ""],
+      ["Ergonomischer Bürostuhl ErgoLine", "Ergonomischer Bürostuhl mit Netzrücken", ""],
+      ["Laserdrucker ProPrint M404", "Laserdrucker M404", ""],
+      ["Notebook UltraSlim 14", "Notebook flach 14", ""],
+      ["Wanderschuhe Gore-Tex", "Wanderschuhe wasserdicht", ""],
+      ["Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", "Boxen Energieriegel Hafer (à 12 Stk.)", ""]
+    ];
+    const beteiligte = [];
+    if (erg.fall.partner && erg.fall.partner.name) beteiligte.push(erg.fall.partner.name);
+    [a.beleg, a.zusatzbeleg].forEach(function (b) {
+      if (b && b.aussteller && b.aussteller.name) beteiligte.push(b.aussteller.name);
+      if (b && b.empfaenger && b.empfaenger.name) beteiligte.push(b.empfaenger.name);
+    });
+    const artikelWechsel = neutraleArtikel.filter(function (x) {
+      return !x[2] || !beteiligte.some(function (n) { return n.indexOf(x[2] + " ") === 0; });
+    });
+    if (artikelWechsel.length) {
+      const gesehen = new Set();
+      const neutral = function (x) {
+        if (!x || typeof x !== "object" || gesehen.has(x)) return;
+        gesehen.add(x);
+        Object.keys(x).forEach(function (k) {
+          if (typeof x[k] === "string") {
+            artikelWechsel.forEach(function (w) { x[k] = x[k].split(w[0]).join(w[1]); });
+          } else neutral(x[k]);
+        });
+      };
+      neutral(erg.fall); neutral(a);
+    }
     [a.beleg, a.zusatzbeleg].forEach(function (b) {
       if (!b) return;
       b.layout = vfLayout(b, basis) || "standard";
       const aus = (b.aussteller && b.aussteller.name) || "";
       if (b.bankverbindung && b.bankverbindung.iban) {
-        b.bankverbindung.iban = vfIban("re|" + aus);
-        b.bankverbindung.bic = b.bankverbindung.bic || vfBic(aus);
-        b.bankverbindung.bank = b.bankverbindung.bank || vfBankName(aus);
+        const bank = vfBankName(aus);
+        b.bankverbindung.bank = bank;
+        b.bankverbindung.iban = vfIban("re|" + aus, bank);
+        b.bankverbindung.bic = VF_BANKEN[bank].bic;
       }
-      if (b.konto && b.konto.iban) b.konto.iban = vfIban("ka|" + (b.konto.inhaber || "") + "|" + aus);
-      if (b.konto && b.konto.bic && VF_BIC[aus]) b.konto.bic = VF_BIC[aus];
+      if (b.konto && b.konto.iban) {
+        const inhaber = b.konto.inhaber || (VF_BANKEN[aus] ? ((erg.fall.wir && erg.fall.wir.name) || aus) : aus);
+        const bank = VF_BANKEN[aus] ? aus : vfBankName(inhaber);
+        const gleicherHalter = VF_BANKEN[inhaber] || vfBankName(inhaber) === bank;
+        b.konto.iban = vfIban(gleicherHalter ? "re|" + inhaber : "ka|" + inhaber + "|" + bank, bank);
+        b.konto.bic = VF_BANKEN[bank].bic;
+      }
     });
     return erg;
   }
-  function vfBic(name) {
-    const h = vfHash("bic|" + name);
-    const L = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    let s = "";
-    for (let i = 0; i < 4; i++) s += L.charAt((h >>> (i * 5)) % 26);
-    return s + "ATWW";
-  }
   function vfBankName(name) {
+    if (VF_BANKEN[name]) return name;
+    if (VF_FIRM_BANKEN[name]) return VF_FIRM_BANKEN[name];
     const banken = ["Uferlicht Bank AG", "Steinbogen Bank AG", "Lindenkai Bank AG"];
     return banken[vfHash("bank|" + name) % banken.length];
   }
