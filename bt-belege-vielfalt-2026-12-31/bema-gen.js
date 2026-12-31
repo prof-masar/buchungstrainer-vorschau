@@ -85,7 +85,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       "33020": ["Etikettendrucker Kompakt", "Laminiergerät A4", "Ringordner A4 8 cm", "Kopierpapier A4 80 g (500 Blatt)", "Präsentationsmappe Leder", "Locher Metall schwer"],
       verkauf: ["Kopierpapier A4 80 g (500 Blatt)", "Tintenpatrone Schwarz XL", "Ringordner A4 8 cm", "Schreibtischlampe LED", "Tischrechner Solar 12-stellig", "Aktenvernichter P-4", "Etikettendrucker Kompakt", "Laminiergerät A4", "Präsentationsmappe Leder", "Locher Metall schwer"]
     },
-    /* Feinkost: Standard-20-%-Aufgaben nutzen ausschließlich echte österreichische 20-%-Artikel (Wein, Sekt, Spirituosen, Säfte, Non-Food-Feinkostzubehör). 10-%-Lebensmittel nur bei 10-%-Positionen! */
+    /* Feinkost: Standard-20-%-Aufgaben nutzen ausschließlich echte österreichische 20-%-Artikel (Wein, Sekt, Spirituosen, Non-Food-Feinkostzubehör). Säfte werden am Ende durch Geschenkverpackungen ersetzt. 10-%-Lebensmittel nur bei 10-%-Positionen! */
     feinkost: {
       "33010": ["Zweigelt Reserve 0,75 l", "Grüner Veltliner DAC 0,75 l", "Winzersekt Brut 0,75 l", "Apfelsaft naturtrüb 1 l", "Geschenkkorb Holz geflochten", "Schneidebrett Olivenholz", "Espressokocher Edelstahl"],
       "33020": ["Blaufränkisch Reserve 0,75 l", "Riesling Wachau DAC 0,75 l", "Marillenbrand 0,5 l", "Traubensaft rot 1 l", "Karaffe Kristallglas 1 l", "Käsemesser-Set Edelstahl", "Geschenkkorb Holz geflochten"],
@@ -1733,9 +1733,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     ohmreich: {
     "20010": { name: "Kammfeder Fitness e.U.", adresse: "Meidlinger Hauptstraße 40, 1120 Wien", uid: "ATU90800313" },
     "20020": { name: "Atemweide Yoga & Pilates e.U.", adresse: "Neubaugasse 33, 1070 Wien", uid: "ATU90800322" },
-    "20030": { name: "Innquell Möbelmanufaktur GmbH", adresse: "Innstraße 27, 4910 Ried im Innkreis", uid: "ATU90800037" },
+    "20030": { name: "Hotel Stadtgarten GmbH", adresse: "Rainerstraße 42, 5020 Salzburg", uid: "ATU90820534" },
     "20040": { name: "Bewegungsraum Fit & Gesund e.U.", adresse: "Favoritenstraße 88, 1100 Wien", uid: "ATU90820312" },
-    "20050": { name: "Sportstudio Krafthain GmbH", adresse: "Landstraßer Hauptstraße 120, 1030 Wien", uid: "ATU90820321" },
+    "20050": { name: "Planungsbüro Raumwerk GmbH", adresse: "Mariahilfer Straße 88, 1070 Wien", uid: "ATU90820400" },
     "20060": { name: "Yogastudio Atemraum e.U.", adresse: "Neustiftgasse 44, 1070 Wien", uid: "ATU90820330" },
     "33010": { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" },
     "33020": { name: "Schallkern Audio GmbH", adresse: "Wienerbergstraße 49, 1120 Wien", uid: "ATU90800126" },
@@ -1747,8 +1747,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     "33050": { name: "Kammerstapel Großhandel GmbH", adresse: "Großmarktstraße 6, 1230 Wien", uid: "ATU90800153" }
   },
     gipfelgriff: {
-    "20010": { name: "Kammfeder Fitness e.U.", adresse: "Meidlinger Hauptstraße 40, 1120 Wien", uid: "ATU90800313" },
-    "20020": { name: "Atemweide Yoga & Pilates e.U.", adresse: "Neubaugasse 33, 1070 Wien", uid: "ATU90800322" },
+    "20010": { name: "Sportstudio Krafthain GmbH", adresse: "Landstraßer Hauptstraße 120, 1030 Wien", uid: "ATU90820321" },
+    "20020": { name: "Pilatesstudio Balancehof GmbH", adresse: "Wiedner Hauptstraße 61, 1040 Wien", uid: "ATU90820349" },
     "20030": { name: "Dachstein Alpinschule GmbH", adresse: "Bahnhofstraße 19, 8970 Schladming", uid: "ATU90810139" },
     "20040": { name: "Bergschule Steinbock GmbH", adresse: "Ramsauer Straße 22, 8970 Schladming", uid: "ATU90820358" },
     "20050": { name: "Alpinschule Gipfelrast e.U.", adresse: "Dorfstraße 14, 8972 Ramsau am Dachstein", uid: "ATU90820367" },
@@ -2048,7 +2048,136 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       });
       if (neuKonto !== konto) pkKontoErsetzen(f, konto, neuKonto, 0);
     });
+    if (key === "kornblatt") pkRwTexte([f], [
+      ["Apfelsaft naturtrüb 1 l", "Geschenkbeutel aus Jute"],
+      ["Traubensaft rot 1 l", "Geschenkschachtel mit Schleife"]
+    ]);
     return f;
+  }
+
+  /* RW-Prüfung: passende Artikel, eigene Firmenwelt und eigene Bürolieferanten.
+     Nur Bezeichnungen und Partner ändern sich; Mengen, Beträge und Buchungen bleiben gleich. */
+  const PK_BAR_BUERO = {
+    ohmreich: { name: "Pultmacher Bürobedarf GmbH", adresse: "Mariahilfer Straße 190, 1150 Wien", uid: "ATU90800171" },
+    gipfelgriff: { name: "Kontorbedarf Lindenhof GmbH", adresse: "Landstraßer Hauptstraße 55, 1030 Wien", uid: "ATU90820826" },
+    innquell: { name: "Bürohaus Federkiel e.U.", adresse: "Wiedner Hauptstraße 39, 1040 Wien", uid: "ATU90820835" },
+    federwerk: PK_WELTEN.federwerk["33050"],
+    kornblatt: PK_WELTEN.kornblatt["33050"]
+  };
+  function pkRwTexte(roots, paare) {
+    if (!paare.length) return;
+    const gesehen = new Set();
+    const walk = function (x) {
+      if (!x || typeof x !== "object" || gesehen.has(x)) return;
+      gesehen.add(x);
+      Object.keys(x).forEach(function (k) {
+        if (k === "wir" || k === "wirSatz") return;
+        const v = x[k];
+        if (typeof v === "string") {
+          let s = v;
+          paare.forEach(function (p) { if (p[0] && s.indexOf(p[0]) >= 0) s = s.split(p[0]).join(p[1]); });
+          x[k] = s;
+        } else if (v && typeof v === "object") walk(v);
+      });
+    };
+    roots.forEach(walk);
+    return gesehen;
+  }
+  function pkRwKorrigieren(erg) {
+    if (!erg || !erg.fall) return erg;
+    const f = erg.fall, a = erg.aufgabe || {};
+    const key = pkWeltKey(f.wir || a.wir);
+    const welt = PK_WELTEN[key] || PK_WELTEN.ohmreich;
+    const typ = String(f.geschaeftstyp_id || "");
+    const roots = [f, a];
+    const ls = (f.loesung || []).map(function (l) { return String(l.konto); });
+    if (key === "kornblatt") {
+      pkRwTexte(roots, [
+        ["Apfelsaft naturtrüb 1 l", "Geschenkbeutel aus Jute"],
+        ["Traubensaft rot 1 l", "Geschenkschachtel mit Schleife"]
+      ]);
+    }
+    if (ls.indexOf("0620") >= 0 && ls.indexOf("7060") >= 0) {
+      pkRwTexte(roots, [
+        ["Monitor 27\" Full HD", "Etikettendrucker Netzwerk E200"],
+        ["Grafiktablett 16 Zoll", "Aktenvernichter P-4 Standgerät"],
+        ["Konferenzkamera 4K", "Dokumentenscanner Einzelblatt S1"]
+      ]);
+    }
+    [a.beleg, a.zusatzbeleg, f.beleg, f.zusatzbeleg].forEach(function (b) {
+      if (b && b.lieferant === "Innquell Möbelmanufaktur GmbH") b.lieferant = welt["33050"].name;
+    });
+
+    const barBuero = typ === "E19_bar_buero_reinigung" || typ === "E19_bar_debit_split" ||
+      (ls.indexOf("7600") >= 0 && ls.indexOf("2700") >= 0 && !pkGebuchte(f.loesung).length);
+    if (barBuero) {
+      const ziel = PK_BAR_BUERO[key];
+      const alt = (a.beleg && a.beleg.aussteller) || f.partner;
+      if (ziel && alt && alt.name) {
+        const paare = [];
+        if (alt.name !== ziel.name) paare.push([alt.name, ziel.name]);
+        if (alt.adresse && alt.adresse !== ziel.adresse) paare.push([alt.adresse, ziel.adresse]);
+        if (alt.uid && alt.uid !== ziel.uid) paare.push([alt.uid, ziel.uid]);
+        pkRwTexte(roots, paare);
+        [a.beleg, a.zusatzbeleg, f.beleg, f.zusatzbeleg].forEach(function (b) {
+          if (b && b.kasse && b.kasse.id) {
+            const initialen = ziel.name.split(" ").slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+            const plz = (ziel.adresse.match(/\b\d{4}\b/) || [""])[0];
+            b.kasse.id = initialen + "-" + plz + "-K01";
+          }
+        });
+      }
+    }
+    return erg;
+  }
+
+  function pkRwStatisch(a) {
+    if (!a) return a;
+    const wir = String(a.wir || "");
+    const wirName = wir.split(",")[0].trim();
+    const key = pkWeltKey(wir);
+    const welt = PK_WELTEN[key] || PK_WELTEN.ohmreich;
+    const ls = (a.loesung || []).map(function (l) { return String(l.konto); });
+    if (key === "kornblatt") pkRwTexte([a], [
+      ["Apfelsaft naturtrüb 1 l", "Geschenkbeutel aus Jute"],
+      ["Traubensaft rot 1 l", "Geschenkschachtel mit Schleife"]
+    ]);
+    if (ls.indexOf("0620") >= 0 && ls.indexOf("7060") >= 0) pkRwTexte([a], [
+      ["Monitor 27\" Full HD", "Etikettendrucker Netzwerk E200"],
+      ["Grafiktablett 16 Zoll", "Aktenvernichter P-4 Standgerät"],
+      ["Konferenzkamera 4K", "Dokumentenscanner Einzelblatt S1"]
+    ]);
+    [a.beleg, a.zusatzbeleg].forEach(function (b) {
+      if (b && b.lieferant === "Innquell Möbelmanufaktur GmbH") b.lieferant = welt["33050"].name;
+    });
+    if (key !== "innquell") {
+      const ziel = welt["20030"];
+      const kurz = ziel.name.replace(" GmbH", "");
+      pkRwTexte([a], [
+        ["Innquell Möbelmanufaktur GmbH", ziel.name],
+        ["Innquell Möbelmanufaktur", kurz],
+        ["Innquell", kurz]
+      ]);
+    }
+    [a.beleg, a.zusatzbeleg].forEach(function (b) {
+      if (!b) return;
+      ["aussteller", "empfaenger"].forEach(function (seite) {
+        const p = b[seite];
+        if (!p || !p.name || p.name === wirName) return;
+        ["20010", "20020", "20030"].forEach(function (nr) {
+          const alt = PK_BASIS[nr], ziel = welt[nr];
+          if (!ziel || p.name !== ziel.name || ziel.name === alt.name) return;
+          if (p.adresse === alt.adresse) {
+            p.adresse = ziel.adresse;
+            if (p.uid) p.uid = ziel.uid;
+          }
+        });
+      });
+    });
+    if (ls.indexOf("7600") >= 0 && ls.indexOf("2700") >= 0 && !pkGebuchte(a.loesung).length) {
+      pkRwKorrigieren({ fall: Object.assign({}, a, { wir: wir, geschaeftstyp_id: "" }), aufgabe: a });
+    }
+    return a;
   }
 
   function vielfaltAnwenden(erg, opts) {
@@ -2275,6 +2404,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       if (!(opts && opts.sieForm)) duFormWert(erg);
       vielfaltAnwenden(erg, opts);
       personenkontenFestlegen(erg, opts);
+      pkRwKorrigieren(erg);
       return erg;
     } finally {
       VF_PREIS_KONTEXT = prevPreisKontext; VF_PREIS_ZAEHLER = prevPreisZaehler; VF_PREIS_KEIN_KLEIN = prevKeinKlein; VF_PREIS_RABATT = prevPreisRabatt; AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
@@ -4782,7 +4912,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
 
   global.BEMA = {
-    r2: r2, cents: cents, euro: euro, kontoName: kontoName, pkPlan: pkPlan, pkName: pkName, pkWeltKey: pkWeltKey,
+    r2: r2, cents: cents, euro: euro, kontoName: kontoName, pkPlan: pkPlan, pkName: pkName, pkWeltKey: pkWeltKey, pkRwStatisch: pkRwStatisch,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
     hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH,

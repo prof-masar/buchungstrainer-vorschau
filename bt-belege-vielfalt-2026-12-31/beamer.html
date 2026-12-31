@@ -3920,6 +3920,25 @@ const kontoSort = (x, y) => String(x).localeCompare(String(y), "de");
 DATA.konten.sort((a, b) => kontoSort(a.nummer, b.nummer));
 const KONTO_BASIS = {}; DATA.konten.forEach(k => KONTO_BASIS[k.nummer] = k.name);
 
+function pkWirText(w) {
+  if (!w) return "";
+  if (typeof w === "object") return String(w.wir || w.name || "").trim();
+  return String(w).trim();
+}
+function pkLegendeHtml(wir) {
+  const w = pkWirText(wir);
+  if (!w || !window.BEMA || typeof BEMA.pkPlan !== "function") return "";
+  const plan = BEMA.pkPlan(w) || [];
+  if (!plan.length) return "";
+  const name = w.split(",")[0].trim();
+  const e = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  return '<details class="pk-legende" style="margin:10px 0;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#1d2430;text-align:left;font-size:14px;line-height:1.4;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere">' +
+    '<summary style="cursor:pointer;font-weight:700;min-height:28px;padding:3px 0">Personenkonten – ' + e(name) + '</summary>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 16px;margin-top:8px">' +
+    plan.map(p => '<div><b>' + e(p.nr) + '</b> ' + e(p.name) + ' <span style="color:#475569">(' + e(p.art) + ')</span></div>').join("") +
+    '</div></details>';
+}
+
 function pkWirAusAufgabe(a) {
   if (!a) return "";
   if (a.bema && a.bema.wir) return a.bema.wir.name || a.bema.wir.wir || a.bema.wir;
@@ -3928,6 +3947,12 @@ function pkWirAusAufgabe(a) {
 function pkAktuellesWir() {
   try {
     if (window.BT_PK_WIR) return window.BT_PK_WIR;
+    if (typeof S === "object" && S && S.dp && S.dp.items && S.lehrerScreen === "dp-lauf") {
+      const it = S.dp.items[S.dp.idx];
+      const w = pkWirText(it && (it.wir || (it.aufgabe && it.aufgabe.wir) || (it.fall && it.fall.wir))) ||
+                pkWirText(S.dp.firmaInfo && (S.dp.firmaInfo.wir || S.dp.firmaInfo.name));
+      if (w) return w;
+    }
     if (typeof S === "object" && S && S.cur && S.cur.a) {
       const w = pkWirAusAufgabe(S.cur.a);
       if (w) return w;
@@ -4054,6 +4079,7 @@ function pkStatischeAufgabenAnpassen() {
         swapNr(a, 0);
       }
     });
+    if (typeof BEMA.pkRwStatisch === "function") BEMA.pkRwStatisch(a);
   });
 }
 pkStatischeAufgabenAnpassen();
@@ -5017,6 +5043,7 @@ function kpIstHash() { return location.hash === "#kontenplan"; }
 function kpHtml() {
   const pdf = pkPdfPfad();
   let h = `<div class="kpkopf"><button type="button" class="kpzu" id="kpzu">Zurück</button><h2 id="kptitel">Kontenplan Buchungstrainer</h2></div><div class="kpliste" id="kpliste">`;
+  h += '<p class="pk-kp-firma"><b>Personenkonten von ' + esc(pkWirText(pkAktuellesWir()).split(',')[0].trim()) + '</b></p>';
   h += `<p class="kpleit">${esc(KP_PLAN.leit)}</p>` + KP_PLAN.intro.map(p => `<p>${esc(p)}</p>`).join("");
   KP_PLAN.klassen.forEach(kl => {
     h += `<section class="kpkl"><h3>${esc(kl.titel)} <span class="kpart">${esc(kl.art)}</span></h3><ul>`;
@@ -5051,8 +5078,10 @@ function kpHtml() {
 }
 function oeffneKontenplan(opt) {
   const v = $("#kpview"); if (!v) return;
-  if (!v.innerHTML) {
+  const pkWir = pkWirText(pkAktuellesWir());
+  if (!v.innerHTML || v.dataset.pkWir !== pkWir) {
     v.innerHTML = kpHtml();
+    v.dataset.pkWir = pkWir;
     $("#kpzu").onclick = () => schliesseKontenplan();
   }
   if (!kpOffen) {
@@ -5238,9 +5267,11 @@ function konfetti() {
 }
 function info(t) { const fb = $("#fb"); if (fb) { fb.innerHTML = `<div class="msg info">${esc(t)}</div>`; } }
 function loesungHtml(a, order) {
-  const z = l => `<div class="lz ${l.seite === "Soll" ? "s" : "h"}">${l.seite === "Haben" ? `<span class="an">an</span>` : ""}<span class="kt"><b>${esc(l.konto)}</b> ${esc(KONTO[l.konto] || "")}</span><span class="bt">${eur(l.betrag)}</span></div>`;
+  const wir = pkWirText(pkWirAusAufgabe(a));
+  const name = l => (wir && pkIstPersonUi(l.konto) && pkNameUi(l.konto, wir)) || KONTO[l.konto] || "";
+  const z = l => `<div class="lz ${l.seite === "Soll" ? "s" : "h"}">${l.seite === "Haben" ? `<span class="an">an</span>` : ""}<span class="kt"><b>${esc(l.konto)}</b> ${esc(name(l))}</span><span class="bt">${eur(l.betrag)}</span></div>`;
   const L = order && order.length === a.loesung.length ? order : a.loesung;
-  return L.filter(l => l.seite === "Soll").map(z).join("") + L.filter(l => l.seite === "Haben").map(z).join("");
+  return L.filter(l => l.seite === "Soll").map(z).join("") + L.filter(l => l.seite === "Haben").map(z).join("") + pkLegendeHtml(wir || pkAktuellesWir());
 }
 function andereSatz(n) {
   n = +n;
@@ -11142,6 +11173,12 @@ function renderDigitalePruefung() {
     items.forEach(it => {
       it.punkteModus = dpWahl;
       it.wir = wirText(it.aufgabe && it.aufgabe.wir) || wirText(it.fall && it.fall.wir) || gruppenWir;
+      if ((it.art === "beleg" || it.art === "ob") && it.wir && Array.isArray(it.konten)) {
+        const eigene = {};
+        BEMA.pkPlan(it.wir).forEach(p => { eigene[p.nr] = p.name; });
+        it.konten = it.konten.filter(pair => !pkIstPersonUi(pair[0]) || !!eigene[String(pair[0])])
+          .map(pair => [String(pair[0]), eigene[String(pair[0])] || pair[1]]);
+      }
     });
     dpEigenPakete.delete(cfg);
     if (modus === "klasse" && k) {
@@ -11531,7 +11568,8 @@ function dpLoesungBeamerHtml(it) {
     const hab = (it.loesung || []).filter(l => l.seite === "Haben");
     const kName = nr => {
       const k = String(nr || "");
-      const name = (typeof KONTO === "object" && KONTO && KONTO[k]) ? KONTO[k] : "";
+      const w = pkWirText(it.wir || (S.dpKlasse && S.dpKlasse.payload && S.dpKlasse.payload.wir));
+      const name = (w && pkIstPersonUi(k) && pkNameUi(k, w)) || ((typeof KONTO === "object" && KONTO && KONTO[k]) ? KONTO[k] : "");
       return name ? (k + " " + name) : k;
     };
     const betr = b => Number(b || 0).toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
@@ -11661,6 +11699,7 @@ function dpAufgabeBeamerOeffnen(itemIdx) {
         '<div class="dp-bm-stage">' + stageHtml + '</div>' +
         '<aside class="dp-bm-seite">' +
           dpWirHtml(wir) +
+          (it.art === "beleg" || it.art === "ob" ? pkLegendeHtml(wir) : '') +
           '<section class="dp-bm-angabe"><h3>Aufgabe</h3><p>' + esc(it.art === "beleg"
             ? (it.text || "Buchen Sie den Beleg.")
             : dpAufgabenInfo(it).inhalt || it.titel) + '</p></section>' +
@@ -12027,7 +12066,7 @@ function renderDpAufgabe() {
   }
 
   if (it.art === "beleg" || it.art === "ob") {
-    bodyHtml += '<div class="dp-card">' + BT_PRUEFUNG_BUCHUNG.html(it, it.ans, { kontenplan: true, punkte: dp.punkteModus !== "ohne" }) + '</div>';
+    bodyHtml += '<div class="dp-card">' + pkLegendeHtml(it.wir || (it.aufgabe && it.aufgabe.wir) || (it.fall && it.fall.wir) || (dp.firmaInfo && (dp.firmaInfo.wir || dp.firmaInfo.name))) + BT_PRUEFUNG_BUCHUNG.html(it, it.ans, { kontenplan: true, punkte: dp.punkteModus !== "ohne" }) + '</div>';
   } else if (it.art === "theorie") {
     const q = it.q || {};
     const typ = q.typ || "sc";
@@ -14098,7 +14137,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       "33020": ["Etikettendrucker Kompakt", "Laminiergerät A4", "Ringordner A4 8 cm", "Kopierpapier A4 80 g (500 Blatt)", "Präsentationsmappe Leder", "Locher Metall schwer"],
       verkauf: ["Kopierpapier A4 80 g (500 Blatt)", "Tintenpatrone Schwarz XL", "Ringordner A4 8 cm", "Schreibtischlampe LED", "Tischrechner Solar 12-stellig", "Aktenvernichter P-4", "Etikettendrucker Kompakt", "Laminiergerät A4", "Präsentationsmappe Leder", "Locher Metall schwer"]
     },
-    /* Feinkost: Standard-20-%-Aufgaben nutzen ausschließlich echte österreichische 20-%-Artikel (Wein, Sekt, Spirituosen, Säfte, Non-Food-Feinkostzubehör). 10-%-Lebensmittel nur bei 10-%-Positionen! */
+    /* Feinkost: Standard-20-%-Aufgaben nutzen ausschließlich echte österreichische 20-%-Artikel (Wein, Sekt, Spirituosen, Non-Food-Feinkostzubehör). Säfte werden am Ende durch Geschenkverpackungen ersetzt. 10-%-Lebensmittel nur bei 10-%-Positionen! */
     feinkost: {
       "33010": ["Zweigelt Reserve 0,75 l", "Grüner Veltliner DAC 0,75 l", "Winzersekt Brut 0,75 l", "Apfelsaft naturtrüb 1 l", "Geschenkkorb Holz geflochten", "Schneidebrett Olivenholz", "Espressokocher Edelstahl"],
       "33020": ["Blaufränkisch Reserve 0,75 l", "Riesling Wachau DAC 0,75 l", "Marillenbrand 0,5 l", "Traubensaft rot 1 l", "Karaffe Kristallglas 1 l", "Käsemesser-Set Edelstahl", "Geschenkkorb Holz geflochten"],
@@ -15735,9 +15774,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     ohmreich: {
     "20010": { name: "Kammfeder Fitness e.U.", adresse: "Meidlinger Hauptstraße 40, 1120 Wien", uid: "ATU90800313" },
     "20020": { name: "Atemweide Yoga & Pilates e.U.", adresse: "Neubaugasse 33, 1070 Wien", uid: "ATU90800322" },
-    "20030": { name: "Innquell Möbelmanufaktur GmbH", adresse: "Innstraße 27, 4910 Ried im Innkreis", uid: "ATU90800037" },
+    "20030": { name: "Hotel Stadtgarten GmbH", adresse: "Rainerstraße 42, 5020 Salzburg", uid: "ATU90820534" },
     "20040": { name: "Bewegungsraum Fit & Gesund e.U.", adresse: "Favoritenstraße 88, 1100 Wien", uid: "ATU90820312" },
-    "20050": { name: "Sportstudio Krafthain GmbH", adresse: "Landstraßer Hauptstraße 120, 1030 Wien", uid: "ATU90820321" },
+    "20050": { name: "Planungsbüro Raumwerk GmbH", adresse: "Mariahilfer Straße 88, 1070 Wien", uid: "ATU90820400" },
     "20060": { name: "Yogastudio Atemraum e.U.", adresse: "Neustiftgasse 44, 1070 Wien", uid: "ATU90820330" },
     "33010": { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" },
     "33020": { name: "Schallkern Audio GmbH", adresse: "Wienerbergstraße 49, 1120 Wien", uid: "ATU90800126" },
@@ -15749,8 +15788,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     "33050": { name: "Kammerstapel Großhandel GmbH", adresse: "Großmarktstraße 6, 1230 Wien", uid: "ATU90800153" }
   },
     gipfelgriff: {
-    "20010": { name: "Kammfeder Fitness e.U.", adresse: "Meidlinger Hauptstraße 40, 1120 Wien", uid: "ATU90800313" },
-    "20020": { name: "Atemweide Yoga & Pilates e.U.", adresse: "Neubaugasse 33, 1070 Wien", uid: "ATU90800322" },
+    "20010": { name: "Sportstudio Krafthain GmbH", adresse: "Landstraßer Hauptstraße 120, 1030 Wien", uid: "ATU90820321" },
+    "20020": { name: "Pilatesstudio Balancehof GmbH", adresse: "Wiedner Hauptstraße 61, 1040 Wien", uid: "ATU90820349" },
     "20030": { name: "Dachstein Alpinschule GmbH", adresse: "Bahnhofstraße 19, 8970 Schladming", uid: "ATU90810139" },
     "20040": { name: "Bergschule Steinbock GmbH", adresse: "Ramsauer Straße 22, 8970 Schladming", uid: "ATU90820358" },
     "20050": { name: "Alpinschule Gipfelrast e.U.", adresse: "Dorfstraße 14, 8972 Ramsau am Dachstein", uid: "ATU90820367" },
@@ -16050,7 +16089,136 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       });
       if (neuKonto !== konto) pkKontoErsetzen(f, konto, neuKonto, 0);
     });
+    if (key === "kornblatt") pkRwTexte([f], [
+      ["Apfelsaft naturtrüb 1 l", "Geschenkbeutel aus Jute"],
+      ["Traubensaft rot 1 l", "Geschenkschachtel mit Schleife"]
+    ]);
     return f;
+  }
+
+  /* RW-Prüfung: passende Artikel, eigene Firmenwelt und eigene Bürolieferanten.
+     Nur Bezeichnungen und Partner ändern sich; Mengen, Beträge und Buchungen bleiben gleich. */
+  const PK_BAR_BUERO = {
+    ohmreich: { name: "Pultmacher Bürobedarf GmbH", adresse: "Mariahilfer Straße 190, 1150 Wien", uid: "ATU90800171" },
+    gipfelgriff: { name: "Kontorbedarf Lindenhof GmbH", adresse: "Landstraßer Hauptstraße 55, 1030 Wien", uid: "ATU90820826" },
+    innquell: { name: "Bürohaus Federkiel e.U.", adresse: "Wiedner Hauptstraße 39, 1040 Wien", uid: "ATU90820835" },
+    federwerk: PK_WELTEN.federwerk["33050"],
+    kornblatt: PK_WELTEN.kornblatt["33050"]
+  };
+  function pkRwTexte(roots, paare) {
+    if (!paare.length) return;
+    const gesehen = new Set();
+    const walk = function (x) {
+      if (!x || typeof x !== "object" || gesehen.has(x)) return;
+      gesehen.add(x);
+      Object.keys(x).forEach(function (k) {
+        if (k === "wir" || k === "wirSatz") return;
+        const v = x[k];
+        if (typeof v === "string") {
+          let s = v;
+          paare.forEach(function (p) { if (p[0] && s.indexOf(p[0]) >= 0) s = s.split(p[0]).join(p[1]); });
+          x[k] = s;
+        } else if (v && typeof v === "object") walk(v);
+      });
+    };
+    roots.forEach(walk);
+    return gesehen;
+  }
+  function pkRwKorrigieren(erg) {
+    if (!erg || !erg.fall) return erg;
+    const f = erg.fall, a = erg.aufgabe || {};
+    const key = pkWeltKey(f.wir || a.wir);
+    const welt = PK_WELTEN[key] || PK_WELTEN.ohmreich;
+    const typ = String(f.geschaeftstyp_id || "");
+    const roots = [f, a];
+    const ls = (f.loesung || []).map(function (l) { return String(l.konto); });
+    if (key === "kornblatt") {
+      pkRwTexte(roots, [
+        ["Apfelsaft naturtrüb 1 l", "Geschenkbeutel aus Jute"],
+        ["Traubensaft rot 1 l", "Geschenkschachtel mit Schleife"]
+      ]);
+    }
+    if (ls.indexOf("0620") >= 0 && ls.indexOf("7060") >= 0) {
+      pkRwTexte(roots, [
+        ["Monitor 27\" Full HD", "Etikettendrucker Netzwerk E200"],
+        ["Grafiktablett 16 Zoll", "Aktenvernichter P-4 Standgerät"],
+        ["Konferenzkamera 4K", "Dokumentenscanner Einzelblatt S1"]
+      ]);
+    }
+    [a.beleg, a.zusatzbeleg, f.beleg, f.zusatzbeleg].forEach(function (b) {
+      if (b && b.lieferant === "Innquell Möbelmanufaktur GmbH") b.lieferant = welt["33050"].name;
+    });
+
+    const barBuero = typ === "E19_bar_buero_reinigung" || typ === "E19_bar_debit_split" ||
+      (ls.indexOf("7600") >= 0 && ls.indexOf("2700") >= 0 && !pkGebuchte(f.loesung).length);
+    if (barBuero) {
+      const ziel = PK_BAR_BUERO[key];
+      const alt = (a.beleg && a.beleg.aussteller) || f.partner;
+      if (ziel && alt && alt.name) {
+        const paare = [];
+        if (alt.name !== ziel.name) paare.push([alt.name, ziel.name]);
+        if (alt.adresse && alt.adresse !== ziel.adresse) paare.push([alt.adresse, ziel.adresse]);
+        if (alt.uid && alt.uid !== ziel.uid) paare.push([alt.uid, ziel.uid]);
+        pkRwTexte(roots, paare);
+        [a.beleg, a.zusatzbeleg, f.beleg, f.zusatzbeleg].forEach(function (b) {
+          if (b && b.kasse && b.kasse.id) {
+            const initialen = ziel.name.split(" ").slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+            const plz = (ziel.adresse.match(/\b\d{4}\b/) || [""])[0];
+            b.kasse.id = initialen + "-" + plz + "-K01";
+          }
+        });
+      }
+    }
+    return erg;
+  }
+
+  function pkRwStatisch(a) {
+    if (!a) return a;
+    const wir = String(a.wir || "");
+    const wirName = wir.split(",")[0].trim();
+    const key = pkWeltKey(wir);
+    const welt = PK_WELTEN[key] || PK_WELTEN.ohmreich;
+    const ls = (a.loesung || []).map(function (l) { return String(l.konto); });
+    if (key === "kornblatt") pkRwTexte([a], [
+      ["Apfelsaft naturtrüb 1 l", "Geschenkbeutel aus Jute"],
+      ["Traubensaft rot 1 l", "Geschenkschachtel mit Schleife"]
+    ]);
+    if (ls.indexOf("0620") >= 0 && ls.indexOf("7060") >= 0) pkRwTexte([a], [
+      ["Monitor 27\" Full HD", "Etikettendrucker Netzwerk E200"],
+      ["Grafiktablett 16 Zoll", "Aktenvernichter P-4 Standgerät"],
+      ["Konferenzkamera 4K", "Dokumentenscanner Einzelblatt S1"]
+    ]);
+    [a.beleg, a.zusatzbeleg].forEach(function (b) {
+      if (b && b.lieferant === "Innquell Möbelmanufaktur GmbH") b.lieferant = welt["33050"].name;
+    });
+    if (key !== "innquell") {
+      const ziel = welt["20030"];
+      const kurz = ziel.name.replace(" GmbH", "");
+      pkRwTexte([a], [
+        ["Innquell Möbelmanufaktur GmbH", ziel.name],
+        ["Innquell Möbelmanufaktur", kurz],
+        ["Innquell", kurz]
+      ]);
+    }
+    [a.beleg, a.zusatzbeleg].forEach(function (b) {
+      if (!b) return;
+      ["aussteller", "empfaenger"].forEach(function (seite) {
+        const p = b[seite];
+        if (!p || !p.name || p.name === wirName) return;
+        ["20010", "20020", "20030"].forEach(function (nr) {
+          const alt = PK_BASIS[nr], ziel = welt[nr];
+          if (!ziel || p.name !== ziel.name || ziel.name === alt.name) return;
+          if (p.adresse === alt.adresse) {
+            p.adresse = ziel.adresse;
+            if (p.uid) p.uid = ziel.uid;
+          }
+        });
+      });
+    });
+    if (ls.indexOf("7600") >= 0 && ls.indexOf("2700") >= 0 && !pkGebuchte(a.loesung).length) {
+      pkRwKorrigieren({ fall: Object.assign({}, a, { wir: wir, geschaeftstyp_id: "" }), aufgabe: a });
+    }
+    return a;
   }
 
   function vielfaltAnwenden(erg, opts) {
@@ -16277,6 +16445,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       if (!(opts && opts.sieForm)) duFormWert(erg);
       vielfaltAnwenden(erg, opts);
       personenkontenFestlegen(erg, opts);
+      pkRwKorrigieren(erg);
       return erg;
     } finally {
       VF_PREIS_KONTEXT = prevPreisKontext; VF_PREIS_ZAEHLER = prevPreisZaehler; VF_PREIS_KEIN_KLEIN = prevKeinKlein; VF_PREIS_RABATT = prevPreisRabatt; AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
@@ -19040,7 +19209,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
 
   global.BEMA = {
-    r2: r2, cents: cents, euro: euro, kontoName: kontoName, pkPlan: pkPlan, pkName: pkName, pkWeltKey: pkWeltKey,
+    r2: r2, cents: cents, euro: euro, kontoName: kontoName, pkPlan: pkPlan, pkName: pkName, pkWeltKey: pkWeltKey, pkRwStatisch: pkRwStatisch,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
     hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH, schularbeitErzeugen: schularbeitErzeugen, theorieFragenAuswaehlen: theorieFragenAuswaehlen, theoriePoolGroesse: theoriePoolGroesse, OHNE_BELEG_THEMEN: OHNE_BELEG_THEMEN, ohneBelegErzeugen: ohneBelegErzeugen, einfacheOhneBelegErzeugen: einfacheOhneBelegErzeugen, UNTERNEHMEN_PROFILE: UNTERNEHMEN_PROFILE, unternehmenInfo: unternehmenInfo, waehlePassendesUnternehmen: waehlePassendesUnternehmen, berechneZeitraum: berechneZeitraum,
@@ -19463,7 +19632,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
     const kopfTeile = [];
     if (teilLabel) kopfTeile.push([teilLabel + "  ·  ", { bold: true, color: C_GREY }]);
-    kopfTeile.push([info.name, { bold: true, color: accentHex }]);
+    kopfTeile.push(["Wir sind: " + info.name, { bold: true, color: accentHex }]);
     kopfTeile.push(["   ·   " + info.ort + " · " + info.branche, { color: C_GREY, size: 9 }]);
     const textXml = Pparts(kopfTeile, { size: 10.5, before: 0, after: 40, keepNext: true, keepLines: true }) +
       P(info.beschreibung || "", { size: 9.5, color: "1F2E40", before: 0, after: 0, line: 250, keepNext: true, keepLines: true });
@@ -19481,7 +19650,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (!global.BEMA || typeof BEMA.pkPlan !== "function") return "";
     const plan = BEMA.pkPlan(wir) || [];
     if (!plan.length) return "";
-    const name = String((wir && (wir.name || wir.wir)) || wir || "").split(",")[0].trim();
+    let name = String((wir && (wir.name || wir.wir)) || wir || "").split(",")[0].trim();
+    if (name.indexOf("Wir sind") === 0) {
+      name = name.slice(8).trim();
+      if (name.charAt(0) === ":") name = name.slice(1).trim();
+      if (!name.endsWith("e.U.") && name.endsWith(".")) name = name.slice(0, -1);
+    }
     let x = P("Personenkonten" + (name ? " – " + name : ""), { size: 10, bold: true, before: 40, after: 20, keepNext: true });
     plan.forEach(function (p) {
       x += P(p.nr + "  " + p.name + "  (" + p.art + ")", { size: 9, before: 0, after: 0, keepNext: true });
@@ -19513,7 +19687,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     } else if (opts.wirSatz) {
       s += P(wirSatzKurz(opts.wirSatz), { size: 10, after: 80, keepNext: true, keepLines: true });
     }
-    s += pkWordListe(opts.firmaInfo || opts.wirSatz || "");
+    s += pkWordListe(opts.firmaInfo || opts.wirSatz || opts.pkFirma || "");
     if (opts.anweisung !== false) {
       s += P(opts.anweisung || "Verbuche die Geschäftsfälle mit Angabe der Kontonummern.", { size: 10.5, after: 80, keepNext: true, keepLines: true });
     }
@@ -20247,6 +20421,25 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return out;
   }
 
+  function pkWordFirma(a) {
+    if (!a) return "";
+    const w = (a.fall && a.fall.wir) || (a.aufgabe && ((a.aufgabe.bema && a.aufgabe.bema.wir) || a.aufgabe.wir)) ||
+      (a.bema && a.bema.wir) || a.wir || a.wirSatz || "";
+    let t = String((w && typeof w === "object" ? (w.name || w.wir) : w) || "").split(",")[0].trim();
+    if (t.indexOf("Wir sind") === 0) {
+      t = t.slice(8).trim();
+      if (t.charAt(0) === ":") t = t.slice(1).trim();
+      if (!t.endsWith("e.U.") && t.endsWith(".")) t = t.slice(0, -1);
+    }
+    return t;
+  }
+  function pkWordWechsel(stand, a) {
+    const neu = pkWordFirma(a);
+    if (!neu || stand.firma === neu) return "";
+    stand.firma = neu;
+    return P("Wir sind: " + neu, { size: 10.5, bold: true, before: 160, after: 40, keepNext: true }) + pkWordListe(neu);
+  }
+
   function whBodies(packW, gruppe, bilder, logoMap) {
     const loesungFaelle = packW.faelle || packW.buchungen || [];
     const fragen = packW.fragen || [];
@@ -20279,10 +20472,16 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       });
       const ohneBelegListe = packW.ohneBeleg || [];
       let teil2Gezeigt = false;
+      const firmenStand = { firma: pkWordFirma({ wir: packW.firmaInfo || wirSatz || "Ohmreich Elektrofachhandel GmbH" }) };
       loesungFaelle.forEach(function (a, i) {
         if (packW.firmaInfo2 && !teil2Gezeigt && a && a.fall && a.fall.wir && a.fall.wir.name === packW.firmaInfo2.name) {
           teil2Gezeigt = true;
           s += firmaKastenDocx(packW.firmaInfo2, (logoMap && logoMap[packW.firmaInfo2.name]) || null, images, "Teil 2");
+          s += P("Wir sind: " + packW.firmaInfo2.name, { size: 10.5, bold: true, before: 40, after: 40, keepNext: true });
+          s += pkWordListe(packW.firmaInfo2);
+          firmenStand.firma = pkWordFirma({ wir: packW.firmaInfo2 });
+        } else {
+          s += pkWordWechsel(firmenStand, a);
         }
         s += buchungsFall(a, i, istLoesung, packW, i === 0, !!belegDesFalls(a), labels[i], (bilder || [])[i], images);
       });
@@ -20291,6 +20490,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         s += abschnittKopf(obTitel);
       }
       ohneBelegListe.forEach(function (ob, i) {
+        s += pkWordWechsel(firmenStand, ob);
         s += ohneBelegFallDocx(ob, i, istLoesung, packW, i === 0);
       });
       if (fragen.length && (nBuch > 0 || ohneBelegListe.length > 0) && packW.generator) {
@@ -20367,7 +20567,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         ohnePunkte: ohnePunkte,
         wirSatz: wirSatz
       });
+      const firmenStand = { firma: pkWordFirma({ wir: wirSatz || "Ohmreich Elektrofachhandel GmbH" }) };
       faelle.forEach(function (a, i) {
+        s += pkWordWechsel(firmenStand, a);
         s += buchungsFall(a, i, istLoesung, packH, i === 0, mitBeleg, labels[i], (bilder || [])[i], images);
       });
       return { xml: s, images: images };
@@ -20543,9 +20745,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         ohnePunkte: true,
         ohneArt: !nur,
         nameTable: !!nur,
-        anweisung: nur ? undefined : false
+        anweisung: nur ? undefined : false,
+        pkFirma: pkWordFirma(ein[0]) || ""
       });
+      const firmenStand = { firma: pkWordFirma(ein[0]) || "Ohmreich Elektrofachhandel GmbH" };
       ein.forEach(function (e, i) {
+        s += pkWordWechsel(firmenStand, e);
         s += mitschriftFallXml(e, i, i === 0, labels[i], nur, bilder[i], images);
       });
       return { body: s, images: images };
@@ -20553,8 +20758,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const haupt = bodyFuer(nurAngabe);
     const nurDoc = nurAngabe ? haupt : bodyFuer(true);
     const loesungAlt = (function () {
-      let s = kopf({ loesung: true, titel: "Mitschrift", thema: "Buchhaltung", summe: null, anweisung: false });
+      let s = kopf({ loesung: true, titel: "Mitschrift", thema: "Buchhaltung", summe: null, anweisung: false, pkFirma: pkWordFirma(ein[0]) || "" });
+      const firmenStand = { firma: pkWordFirma(ein[0]) || "Ohmreich Elektrofachhandel GmbH" };
       ein.forEach(function (e, i) {
+        s += pkWordWechsel(firmenStand, e);
         s += aufgabeKopf(labels[i], null, i === 0);
         const n = normFall(e);
         const kurz = mitPersonenkonten(textOhneBuche(belegKurz(e)), n.loesung);

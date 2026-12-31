@@ -138,7 +138,7 @@
     el.innerHTML = '<div class="pb-d-kopf"><h3 class="' + (s === "Haben" ? "pb-h" : "") + '">' + s + ', Zeile ' + (i + 1) + ': Konto wählen</h3><button type="button" class="pb-close">× Schließen</button></div>' +
       '<div class="pb-such"><div class="pb-suchwrap"><input type="search" class="pb-filter" aria-label="Konto suchen" autocomplete="off" spellcheck="false" placeholder="Konto oder Nummer suchen …"><button type="button" class="pb-clear" aria-label="Suche leeren">×</button></div>' +
       (klassen.length > 1 ? '<div class="pb-chips" role="group" aria-label="Kontenklasse filtern"><button type="button" class="pb-chip" data-pb-kl="" aria-pressed="true">Alle</button>' + klassen.map(k => '<button type="button" class="pb-chip" data-pb-kl="' + esc(k) + '" aria-label="Klasse ' + esc(k) + '" aria-pressed="false">' + esc(k) + '</button>').join("") + '</div>' : '') +
-      '</div><div class="pb-list"></div>' +
+      '</div>' + (it.wir && typeof pkLegendeHtml === "function" ? pkLegendeHtml(it.wir) : '') + '<div class="pb-list"></div>' +
       (z.konto ? '<button type="button" class="pb-close pb-reset">Auswahl entfernen</button>' : '');
     document.body.appendChild(el);
     offenerDialog = { el, opener };
