@@ -1,0 +1,242 @@
+/* Layout alle Bildschirmgrößen, 31.12.2026.
+   Die Seitenleiste der Themenwahl wird in die Werkzeugleiste verschoben.
+   Die reservierte zweite Spalte (300px) bleibt sonst leer und quetscht auf dem Handy die Themen auf ca. 46px. */
+#lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:minmax(0,1fr)!important}
+#lehrerstart .ls-themen-layout,#lehrerstart .ls-themen-stufen,#lehrerstart .ta-wahl,#lehrerstart .ta-raster,#lehrerstart .ta-gebiet,#lehrerstart .ta-chips{min-width:0;max-width:100%}
+
+@media (max-width:700px){
+  #lehrerstart .ta-gebiet{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:stretch;
+  }
+  #lehrerstart .ta-gebiet-kopf{width:100%;max-width:100%;min-width:0}
+  #lehrerstart .ta-chips{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  #lehrerstart .ta-wahl .ls-lw-stn,
+  #lehrerstart .ta-wahl .ls-lw-boss{max-width:100%;min-width:0}
+  #lehrerstart .ta-wahl .ls-lw-wahl,
+  #lehrerstart .ta-wahl .ls-lw-boss{max-width:100%}
+  #lehrerstart .ta-wahl .ls-lw-name,
+  #lehrerstart .ta-wahl .ls-lw-boss-tx b{
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+  }
+  #lehrerstart .ta-leiste{max-width:100%}
+  #lehrerstart .ta-leiste .ls-themen-seite{
+    flex-wrap:wrap!important;
+    margin-left:0!important;
+    max-width:100%;
+  }
+}
+
+@media (max-width:768px){
+  #lkov{top:var(--bm-chrome-h,48px)!important}
+}
+
+@media (max-width:700px){
+  #lkov .lk-kopf-codewert{word-break:normal;overflow-wrap:normal;letter-spacing:.04em}
+}
+
+#lehrerstart.ls-themen-schirm .ls-zahl-step{min-width:44px;min-height:44px}
+
+/* Klickbare Belegfelder in allen Beamer-Ansichten: im Ruhezustand normaler Dokumenttext. */
+html body button.bm-bhit,
+html body .bl button.bm-hit,
+html body .beleg-frame button.bm-hit {
+  display:inline!important;
+  position:relative;
+  box-sizing:content-box!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:2px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:none;
+  color:inherit!important;
+  font:inherit!important;
+  font-weight:inherit!important;
+  line-height:inherit!important;
+  letter-spacing:inherit!important;
+  text-align:inherit!important;
+  white-space:inherit!important;
+  text-decoration:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:100%;
+  overflow:visible!important;
+  transform:none!important;
+  transition:none!important;
+  -webkit-appearance:none;
+  appearance:none;
+  cursor:pointer;
+  pointer-events:auto;
+}
+html body #lkov .bm-bhit > *,
+html body button.bm-bhit > * {
+  background-color:transparent!important;
+}
+html body .bl button.bm-hit > .bm-i,
+html body .beleg-frame button.bm-hit > .bm-i {
+  display:none!important;
+}
+html body button.bm-bhit:hover,
+html body button.bm-bhit:focus,
+html body button.bm-bhit:active,
+html body .bl button.bm-hit:hover,
+html body .bl button.bm-hit:focus,
+html body .bl button.bm-hit:active,
+html body .beleg-frame button.bm-hit:hover,
+html body .beleg-frame button.bm-hit:focus,
+html body .beleg-frame button.bm-hit:active {
+  background:#fff6c2!important;
+  color:#2a1c0e!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+html body button.bm-bhit::before,
+html body .bl button.bm-hit::before,
+html body button.bm-bhit::after,
+html body .bl button.bm-hit::after,
+html body .beleg-frame button.bm-hit::after {
+  content:none!important;
+  display:none!important;
+}
+/* Die Glühbirne liegt außerhalb des Textflusses, damit beim Hovern nichts springt. */
+html body button.bm-bhit:hover::after,
+html body button.bm-bhit:focus::after,
+html body button.bm-bhit:active::after,
+html body .bl button.bm-hit:hover::after,
+html body .bl button.bm-hit:focus::after,
+html body .bl button.bm-hit:active::after,
+html body .beleg-frame button.bm-hit:hover::after,
+html body .beleg-frame button.bm-hit:focus::after,
+html body .beleg-frame button.bm-hit:active::after {
+  content:"💡"!important;
+  display:inline-block!important;
+  position:absolute!important;
+  left:100%!important;
+  top:0!important;
+  margin:0 0 0 2px!important;
+  padding:0!important;
+  width:auto!important;
+  height:auto!important;
+  background:#fff6c2!important;
+  font-size:12px!important;
+  line-height:1!important;
+  pointer-events:none!important;
+  z-index:2!important;
+}
+html body button.bm-bhit:focus-visible,
+html body .bl button.bm-hit:focus-visible,
+html body .beleg-frame button.bm-hit:focus-visible,
+html.bf-an body button.bm-bhit:focus,
+html.bf-an body .bl button.bm-hit:focus,
+html.bf-kontrast body button.bm-bhit:focus,
+html.bf-kontrast body .bl button.bm-hit:focus {
+  outline:3px solid #111111!important;
+  outline-offset:2px!important;
+  box-shadow:none!important;
+}
+html.bf-kontrast body button.bm-bhit:focus-visible,
+html.bf-kontrast body button.bm-bhit:focus,
+html.bf-kontrast body .bl button.bm-hit:focus-visible,
+html.bf-kontrast body .bl button.bm-hit:focus {
+  outline:4px solid #000000!important;
+  outline-offset:2px!important;
+}
+
+
+/* Lernzielkontrolle und Schularbeit: Zeitraum in einer Zeile. */
+#lehrerstart .sa-niveau-grp.zr-gruppe{
+  flex:1 1 100%;width:100%;max-width:100%;min-width:0;
+  display:flex;flex-wrap:nowrap;align-items:center;gap:8px;
+}
+#lehrerstart .zr-gruppe > .sa-niveau-lbl{flex:0 0 auto;white-space:nowrap;line-height:1.3}
+#lehrerstart .zr-gruppe > select.sa-firma-sel{
+  width:auto;min-width:0;height:44px;min-height:44px;
+  padding:6px 10px;font-size:15px;line-height:1.2;
+  border-color:#7d6a55;background-color:#fff;color:#1f2e40;
+  text-overflow:ellipsis;
+}
+#lehrerstart .zr-gruppe > #dp-monat-sel,
+#lehrerstart .zr-gruppe > #sa-monat-sel{flex:0 1 250px;width:250px}
+#lehrerstart .zr-gruppe > #dp-jahr-sel,
+#lehrerstart .zr-gruppe > #sa-jahr-sel{flex:0 0 96px;width:96px}
+#lehrerstart .zr-gruppe > .sa-seg{
+  flex:0 0 auto;display:inline-flex;flex-wrap:nowrap;align-items:stretch;
+  gap:4px;padding:3px;min-width:0;margin:0;
+}
+#lehrerstart .zr-gruppe > .sa-seg > button{
+  flex:1 1 auto;min-width:44px;min-height:44px;height:44px;
+  padding:4px 12px;white-space:nowrap;line-height:1.15;
+}
+#lehrerstart .zr-gruppe > select,
+#lehrerstart .zr-gruppe > .sa-seg{align-self:center}
+#lehrerstart .zr-gruppe > select.sa-firma-sel{height:52px;min-height:52px}
+
+#lehrerstart .punkte-sonderregel{
+  flex:0 0 100%;width:100%;min-width:0;margin:0;
+  font-size:13.5px;line-height:1.4;color:#3f4d5a;overflow-wrap:anywhere;
+}
+#lehrerstart .punkte-sonderregel[hidden]{display:none !important}
+#lehrerstart #dp-punkte-sel{min-width:0;max-width:100%;min-height:44px}
+
+@media (max-width:699px){
+  #lehrerstart .sa-niveau-grp.zr-gruppe{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 88px;
+    grid-template-areas:
+      "label label"
+      "monat jahr"
+      "dauer dauer";
+    gap:8px;
+  }
+  #lehrerstart .zr-gruppe > .sa-niveau-lbl{grid-area:label}
+  #lehrerstart .zr-gruppe > #dp-monat-sel,
+  #lehrerstart .zr-gruppe > #sa-monat-sel{grid-area:monat;width:100%}
+  #lehrerstart .zr-gruppe > #dp-jahr-sel,
+  #lehrerstart .zr-gruppe > #sa-jahr-sel{grid-area:jahr;width:100%}
+  #lehrerstart .zr-gruppe > .sa-seg{grid-area:dauer;display:flex;width:100%}
+  #lehrerstart .zr-gruppe > select.sa-firma-sel{padding-left:8px;padding-right:6px;font-size:14px}
+  #lehrerstart .zr-gruppe > .sa-seg > button{padding-left:6px;padding-right:6px;font-size:14px}
+
+  /* Lange Themennamen bleiben innerhalb der Themenkarte. */
+  #lehrerstart.ls-sa-schirm .ta-wahl li.ls-lw-stn.sa-zeile{
+    max-width:100% !important;min-width:0;box-sizing:border-box;
+    display:inline-flex;flex-wrap:wrap;white-space:normal;
+  }
+  #lehrerstart.ls-sa-schirm .ta-wahl li.ls-lw-stn.sa-zeile .ls-lw-name{
+    flex:1 1 auto;min-width:0;max-width:100%;
+    white-space:normal !important;overflow-wrap:anywhere !important;
+  }
+}
+html.bf-kontrast #lehrerstart .punkte-sonderregel{color:#000}
+
+@media (prefers-reduced-motion:reduce){
+  #lehrerstart .zr-gruppe *{transition:none !important;animation:none !important}
+}
+html.bf-ruhig #lehrerstart .zr-gruppe *{transition:none !important;animation:none !important}
+
+#lehrerstart #dp-punkte-sel{width:100%}
+
+@media (min-width:1000px){
+  #lehrerstart #dp-karte .sa-niveau-grp.zr-gruppe{
+    display:grid;
+    grid-template-columns:minmax(180px,250px) auto 96px;
+    justify-content:start;
+    align-items:center;
+    gap:8px;
+  }
+  #lehrerstart #dp-karte .zr-gruppe > .sa-niveau-lbl{grid-column:1 / -1}
+  #lehrerstart #dp-karte .zr-gruppe > select.sa-firma-sel{width:100%}
+}

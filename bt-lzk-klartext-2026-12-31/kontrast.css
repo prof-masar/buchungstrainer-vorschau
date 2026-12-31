@@ -1,0 +1,983 @@
+/* =====================================================================
+   Kontrast WCAG 2.1 AA
+   Nur Darstellung. Texte, Funktionen und Server bleiben unverändert.
+   ===================================================================== */
+
+/* ---------- Beamer-Start: Schrift auf dem Biom-Bild auf ruhige Flächen ---------- */
+#lehrerstart .ls-kl-leiste > .ls-kl-titel,
+#lehrerstart .ls-kl-leiste > #ls-kl-mehr,
+#lehrerstart #ls-lizenz-link,
+#lehrerstart .ls-lead#ls-hub-lead {
+  background: rgba(255, 249, 236, .94) !important;
+  color: #2a1c0e !important;
+  border-radius: 10px;
+  padding: 3px 10px !important;
+  box-shadow: 0 1px 0 rgba(92, 53, 22, .35);
+}
+#lehrerstart .ls-kl-leiste > #ls-kl-mehr { color: #2a1c0e !important; font-weight: 800; }
+#lehrerstart #ls-lizenz-link { text-decoration-color: #2a1c0e; }
+#lehrerstart .ls-lead#ls-hub-lead { display: inline-block; font-weight: 700; }
+
+/* Graue Beschreibungen auf den Pergament-Startkarten: dunkler und größer */
+#lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+#bmstage #lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+#lehrerstart .ls-karte .ls-erkl,
+#lehrerstart .ls-ka-txt .ls-erkl,
+#lehrerstart #ls-ka-meta, #lehrerstart #ls-ka-meta span,
+#lehrerstart .ls-ka-label, #lehrerstart .ls-ka-hilfe, #lehrerstart .ls-gross-hinweis,
+#lehrerstart .ls-ka-frei-tx span {
+  color: #3b2a1a !important;
+}
+
+/* ---------- Graue Nebentexte dunkler (warmes Dunkelbraun, gut lesbar auf Pergament) ---------- */
+#lkklassenkarte .lk-klein, #lkklassehinweis, .lk-klein, .lk-tempo-info,
+#ls-zahl-max, .ls-zahl-max, #kh-themen-zahl, .kh-block-kopf span,
+.ls-lw-meta, .ls-mini-hinweis, .ls-th-ord-hinweis, .ls-einstieg-hilfe,
+.foot-privacy, footer.foot, footer.foot a, .muted, .sub {
+  color: #3b2a1a !important;
+}
+.foot-privacy { color: #3b2a1a !important; }
+
+/* Belege: Fußzeilen und Nebentext dunkler (auch in den kleinen Kacheln am Beamer) */
+.bl .fuss, .bl .fuss *, .bl .ruecksende, .bl .absender, .bl .kl, .fiktiv-hinweis, .uebungsbeleg-vermerk {
+  color: #333333 !important;
+}
+.bm-bhit { color: #2a2a2a !important; }
+
+/* Aktive Knöpfe im Beamer-Kopf: dunkles Türkis mit heller Schrift statt Braun auf Türkis */
+#bmchrome .bm-satzlage button.an,
+#bmchrome #lkbar button#lkzurtempo,
+#bmchrome button.lk-b.prim {
+  color: #fff8ea !important;
+}
+
+/* Häkchen auf den Lernweg-Stationen: dunklerer Kreis, damit das weiße Häkchen klar ist */
+.ls-lw-haken { background: #146b62 !important; color: #ffffff !important; }
+
+/* Stern im Stufen-Abzeichen der Schülerübung */
+.lw-sb-st { color: #7a4b00 !important; }
+
+/* ---------- Bedienelemente: Rahmen mindestens 3:1 gegen die Umgebung ---------- */
+.slot, button.slot { border-color: #7d6a55 !important; }
+button.add, .add { border-color: #7d6a55 !important; color: #3b2a1a !important; }
+.btn, button.btn, #lsfg-alle, #lsfg-keine, .ls-th-std-btn, #bm-loesung, .tippbtn,
+#lsf-neu, #lsf-av-einzel, #bf-zu, #kb-vollbild, #kb-beenden, #bz-minus, #bz-plus, #thema-video, .tippmore,
+#lkzu, #lkende, #lkloesch, #ls-klasse-gross, .bema-tabstrip button, .ls-th-mv, .hilfknopf {
+  border-color: #7d6a55 !important;
+}
+input, select, textarea { border-color: #7d6a55; }
+#anmform input, #schluessel { border-color: #7d6a55 !important; }
+#lkov .lk-kachel, .lk-kachel { border-color: #8a5a24 !important; }
+#start-neu-hier { border-color: #2f6b3c !important; }
+
+/* Lernweg-Schilder, die als Knopf dienen (Prüfung, Schularbeit): Rahmen erkennbar */
+li.ls-lw-stn.ls-lw-menge, li.ls-lw-stn[role="button"] { border-color: #7d6a55 !important; }
+
+/* Aktive Knöpfe im dunklen Beamer-Kopf: heller Rand, damit der Knopf sich vom Holz abhebt */
+#bmchrome .bm-satzlage button.an,
+#bmchrome #lkbar button#lkzurtempo,
+#bmchrome button.lk-b.prim { box-shadow: 0 0 0 2px #fff6e4, 0 3px 0 #5a3a16 !important; }
+
+/* Kleine graue Beschriftungen am Beamer etwas größer (nur breite Bildschirme, iPhone-Karten bleiben gleich hoch) */
+@media (min-width: 1000px) {
+  #lehrerstart .ls-kl-leiste > .ls-kl-titel,
+  #lehrerstart #ls-lizenz-link,
+  #lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+  #bmstage #lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+  #lehrerstart #ls-ka-meta, #lehrerstart #ls-ka-meta span,
+  #lkklassenkarte .lk-klein, #lkklassehinweis,
+  #lehrerstart .ls-lead#ls-hub-lead { font-size: 16px !important; }
+  #lehrerstart .ls-ka-gr-titel, #bmstage #lehrerstart .ls-ka-gr-titel { font-size: 15px !important; }
+}
+
+/* =====================================================================
+   Hoher Kontrast (Schalter „Hoher Kontrast“ in der Barrierefreiheit)
+   Schwarz auf Weiß, kräftige Rahmen, Biom-Bilder ausgeschaltet.
+   ===================================================================== */
+html.bf-kontrast body,
+html.bf-kontrast body.beamer,
+html.bf-kontrast body.ls-hub,
+html.bf-kontrast #bmstage,
+html.bf-kontrast #lehrerstart,
+html.bf-kontrast #lkov,
+html.bf-kontrast .lkd-ov,
+html.bf-kontrast .qs-gebiet,
+html.bf-kontrast .sw-biom {
+  background-image: none !important;
+}
+html.bf-kontrast body, html.bf-kontrast body.beamer, html.bf-kontrast body.ls-hub { background-color: #ffffff !important; color: #000000 !important; }
+html.bf-kontrast #bmstage, html.bf-kontrast #lehrerstart, html.bf-kontrast #lkov { background-color: #ffffff !important; }
+html.bf-kontrast #lehrerstart .ls-kopf,
+html.bf-kontrast #lehrerstart .ls-kopf *,
+html.bf-kontrast .ls-ka-gr-titel,
+html.bf-kontrast #bmchrome, html.bf-kontrast #bmchrome * {
+  text-shadow: none !important;
+}
+html.bf-kontrast #lehrerstart .ls-kopf,
+html.bf-kontrast #lehrerstart.ls-start-hub > .ls-kopf,
+html.bf-kontrast .ls-ka-gr-titel,
+html.bf-kontrast #bmchrome {
+  background: #000000 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: #000000 !important;
+}
+html.bf-kontrast #lehrerstart .ls-kopf h1, html.bf-kontrast #lehrerstart .ls-kopf .ls-marke, html.bf-kontrast #lehrerstart .ls-kopf .ls-marke span,
+html.bf-kontrast #lehrerstart .ls-h1, html.bf-kontrast #lehrerstart .ls-kopf p, html.bf-kontrast .ls-ka-gr-titel { color: #ffffff !important; }
+html.bf-kontrast #lehrerstart .ls-kopf button,
+html.bf-kontrast #bmchrome button {
+  background: #ffffff !important; background-image: none !important; color: #000000 !important; border: 2px solid #ffffff !important;
+}
+html.bf-kontrast #lehrerstart .ls-karte,
+html.bf-kontrast #lehrerstart .ls-ka-code,
+html.bf-kontrast #lehrerstart .ls-th-karte,
+html.bf-kontrast #lehrerstart .ls-zahl,
+html.bf-kontrast #lehrerstart .ls-lw-wahl,
+html.bf-kontrast #lehrerstart .ls-lw-station,
+html.bf-kontrast #lehrerstart .ls-lw-boss,
+html.bf-kontrast #lehrerstart .ls-th-zeile,
+html.bf-kontrast #lehrerstart .leb-karte,
+html.bf-kontrast #lehrerstart .dp-card,
+html.bf-kontrast #lkov .lk-kachel,
+html.bf-kontrast #lkov .lk-karte,
+html.bf-kontrast .lkd-karte,
+html.bf-kontrast .kb-wrap,
+html.bf-kontrast .qs-karte, html.bf-kontrast .boss-karte, html.bf-kontrast .lw-schild, html.bf-kontrast .qs-station {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  box-shadow: none !important;
+}
+html.bf-kontrast #lehrerstart .ls-karte *,
+html.bf-kontrast #lehrerstart .ls-erkl,
+html.bf-kontrast #lehrerstart .ls-lead,
+html.bf-kontrast #lehrerstart .ls-kl-titel,
+html.bf-kontrast #lehrerstart #ls-lizenz-link,
+html.bf-kontrast #lehrerstart #ls-kl-mehr,
+html.bf-kontrast #lkklassenkarte .lk-klein,
+html.bf-kontrast #lkklassehinweis,
+html.bf-kontrast .lk-klein {
+  color: #000000 !important;
+}
+html.bf-kontrast #lehrerstart .ls-kl-leiste > .ls-kl-titel,
+html.bf-kontrast #lehrerstart .ls-kl-leiste > #ls-kl-mehr,
+html.bf-kontrast #lehrerstart #ls-lizenz-link,
+html.bf-kontrast #lehrerstart .ls-lead#ls-hub-lead {
+  background: #ffffff !important; color: #000000 !important; box-shadow: none !important; border: 1px solid #000000;
+}
+html.bf-kontrast #lehrerstart .ls-kl-chip,
+html.bf-kontrast #lehrerstart .ls-kl-plus,
+html.bf-kontrast #lehrerstart button {
+  border-color: #000000 !important;
+}
+html.bf-kontrast a { color: #003399 !important; text-decoration: underline !important; }
+html.bf-kontrast .slot, html.bf-kontrast button.slot, html.bf-kontrast button.add, html.bf-kontrast .btn,
+html.bf-kontrast input, html.bf-kontrast select, html.bf-kontrast textarea,
+html.bf-kontrast li.ls-lw-stn[role="button"], html.bf-kontrast .ls-th-mv, html.bf-kontrast #lkov .lk-kachel {
+  border-color: #000000 !important;
+}
+html.bf-kontrast .ls-lw-linie, html.bf-kontrast .ls-lw-weg svg path { stroke: #000000 !important; }
+html.bf-kontrast .bl, html.bf-kontrast .bl * { text-shadow: none !important; }
+
+/* Systemeinstellung „Mehr Kontrast“: gleiche kontrastreiche Darstellung */
+@media (prefers-contrast: more) {
+  html:not(.bf-kontrast-aus) body,
+  html:not(.bf-kontrast-aus) body.beamer,
+  html:not(.bf-kontrast-aus) #bmstage,
+  html:not(.bf-kontrast-aus) #lehrerstart,
+  html:not(.bf-kontrast-aus) #lkov,
+  html:not(.bf-kontrast-aus) .lkd-ov {
+    background-image: none !important;
+  }
+  html:not(.bf-kontrast-aus) body, html:not(.bf-kontrast-aus) body.beamer { background-color: #ffffff !important; color: #000000 !important; }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-karte,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-ka-code,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-lw-wahl,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-th-zeile,
+  html:not(.bf-kontrast-aus) #lkov .lk-kachel,
+  html:not(.bf-kontrast-aus) #lkov .lk-karte,
+  html:not(.bf-kontrast-aus) .lkd-karte,
+  html:not(.bf-kontrast-aus) .kb-wrap {
+    background: #ffffff !important; background-image: none !important; color: #000000 !important;
+    border: 2px solid #000000 !important; box-shadow: none !important;
+  }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-erkl,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kl-titel,
+  html:not(.bf-kontrast-aus) #lehrerstart #ls-lizenz-link,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-lead,
+  html:not(.bf-kontrast-aus) .lk-klein { color: #000000 !important; }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kopf,
+  html:not(.bf-kontrast-aus) .ls-ka-gr-titel { background: #000000 !important; background-image: none !important; color: #ffffff !important; }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kopf h1, html:not(.bf-kontrast-aus) #lehrerstart .ls-kopf .ls-marke span,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-h1, html:not(.bf-kontrast-aus) #lehrerstart .ls-kopf p { color: #ffffff !important; }
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kl-leiste > .ls-kl-titel,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-kl-leiste > #ls-kl-mehr,
+  html:not(.bf-kontrast-aus) #lehrerstart #ls-lizenz-link,
+  html:not(.bf-kontrast-aus) #lehrerstart .ls-lead#ls-hub-lead { background: #ffffff !important; color: #000000 !important; border: 1px solid #000000; }
+  html:not(.bf-kontrast-aus) .slot, html:not(.bf-kontrast-aus) button.add, html:not(.bf-kontrast-aus) .btn,
+  html:not(.bf-kontrast-aus) input, html:not(.bf-kontrast-aus) select, html:not(.bf-kontrast-aus) textarea { border-color: #000000 !important; }
+  html:not(.bf-kontrast-aus) a { text-decoration: underline !important; }
+}
+
+/* Hoher Kontrast: Nachschärfung */
+html.bf-kontrast #bmchrome button *, html.bf-kontrast #lehrerstart .ls-kopf button *,
+html.bf-kontrast #bmchrome button span, html.bf-kontrast #lkbar button, html.bf-kontrast #lkbar button * { color: #000000 !important; }
+html.bf-kontrast #bmchrome button svg, html.bf-kontrast #lehrerstart .ls-kopf button svg { stroke: #000000 !important; }
+html.bf-kontrast img.sw-biom-bg, html.bf-kontrast .sw-biom-bg { display: none !important; }
+html.bf-kontrast .sw-zone, html.bf-kontrast .sw-zone::after, html.bf-kontrast .sw-zone::before { background: #ffffff !important; background-image: none !important; }
+html.bf-kontrast .kb-monster-zone, html.bf-kontrast .lkd-seite-links, html.bf-kontrast .lkd-karte, html.bf-kontrast #lkov .kb-wrap,
+html.bf-kontrast section.kb-arena, html.bf-kontrast .kb-karte, html.bf-kontrast #lkbelege, html.bf-kontrast .lk-karte,
+html.bf-kontrast #lkklassenkarte, html.bf-kontrast #lkov .lk-kopf, html.bf-kontrast .lk-kachel-bild {
+  background: #ffffff !important; background-image: none !important; color: #000000 !important;
+}
+html.bf-kontrast #lkbelege, html.bf-kontrast .lk-karte, html.bf-kontrast .kb-karte, html.bf-kontrast #lkov .kb-wrap { border: 2px solid #000000 !important; }
+html.bf-kontrast #lkov .lk-kopf *, html.bf-kontrast #lkklassenkarte * { color: #000000 !important; }
+html.bf-kontrast #lkov .lk-kopf button, html.bf-kontrast #lkov .lk-kopf button * { color: #000000 !important; background: #ffffff !important; border-color: #000000 !important; }
+html.bf-kontrast #lehrerstart .ls-ka-code, html.bf-kontrast #lehrerstart .ls-ka-code * { background-image: none; }
+html.bf-kontrast #lehrerstart .ls-kl-chip { background: #ffffff !important; color: #000000 !important; border: 2px solid #000000 !important; }
+html.bf-kontrast #lehrerstart .ls-kl-chip[aria-pressed="true"], html.bf-kontrast #lehrerstart .ls-kl-chip.aktiv { background: #000000 !important; color: #ffffff !important; }
+html.bf-kontrast #lehrerstart .ls-kl-chip[aria-pressed="true"] * { color: #ffffff !important; }
+@media (prefers-contrast: more) {
+  html img.sw-biom-bg { display: none !important; }
+  html .sw-zone, html .sw-zone::after { background: #ffffff !important; background-image: none !important; }
+  html .kb-monster-zone, html .lkd-seite-links, html #lkbelege, html .lk-karte, html .kb-karte, html #lkklassenkarte { background: #ffffff !important; background-image: none !important; color: #000000 !important; }
+  html #bmchrome button, html #bmchrome button * { color: #000000 !important; }
+  html #bmchrome button { background: #ffffff !important; }
+}
+
+html.bf-kontrast #lkov .kb-buehne > .kb-arena > .kb-monster-zone,
+html.bf-kontrast #lkov .kb-arena .kb-monster-zone,
+html.bf-kontrast #lkd-ov .lkd-duell .lkd-seite-links,
+html.bf-kontrast .lkd-seite-links {
+  background: #ffffff !important; background-image: none !important; border-color: #000000 !important;
+}
+html.bf-kontrast #lkov .lk-kachel, html.bf-kontrast #lkov .lk-karte, html.bf-kontrast #lkov #lkbelege,
+html.bf-kontrast #lkov .lk-klassenkarte, html.bf-kontrast #lkov .lk-spalte > div {
+  background: #ffffff !important; background-image: none !important; border-color: #000000 !important;
+}
+@media (prefers-contrast: more) {
+  html #lkov .kb-buehne > .kb-arena > .kb-monster-zone, html #lkd-ov .lkd-duell .lkd-seite-links { background: #ffffff !important; background-image: none !important; border-color: #000000 !important; }
+  html #lkov .lk-kachel, html #lkov #lkbelege, html #lkov .lk-karte { background: #ffffff !important; background-image: none !important; border-color: #000000 !important; }
+}
+
+/* Hoher Kontrast und Systemeinstellung „Mehr Kontrast“: Pergamentflächen weiß, Rahmen schwarz */
+html.bf-kontrast #lehrerstart .ls-karte.ls-ka-k,
+html.bf-kontrast #lehrerstart.ls-start-hub .ls-karte,
+html.bf-kontrast #lehrerstart .ls-ka-code,
+html.bf-kontrast #lehrerstart section.ls-ka-code,
+html.bf-kontrast #lehrerstart .ls-lw-wahl,
+html.bf-kontrast #lehrerstart button.ls-lw-wahl,
+html.bf-kontrast #lehrerstart .ls-themen-seite,
+html.bf-kontrast #lehrerstart .ls-zahl,
+html.bf-kontrast #lehrerstart #ls-lw-preview {
+  background: #ffffff !important; background-image: none !important; border-color: #000000 !important; color: #000000 !important;
+}
+@media (prefers-contrast: more) {
+  html body #lehrerstart .ls-karte,
+  html body #lehrerstart .ls-karte.ls-ka-k,
+  html body #lehrerstart .ls-ka-code,
+  html body #lehrerstart .ls-lw-wahl,
+  html body #lehrerstart .ls-themen-seite,
+  html body #lehrerstart .ls-zahl,
+  html body #lehrerstart #ls-lw-preview,
+  html body #lehrerstart .ls-th-zeile,
+  html body #lkov .lk-kachel,
+  html body #lkov #lkbelege {
+    background: #ffffff !important; background-image: none !important; border-color: #000000 !important; color: #000000 !important; box-shadow: none !important;
+  }
+  html body #lehrerstart .ls-kopf, html body #lehrerstart .ls-ka-gr-titel { background: #000000 !important; background-image: none !important; color: #ffffff !important; }
+  html body #lehrerstart .ls-kopf .ls-marke span, html body #lehrerstart .ls-kopf h1 { color: #ffffff !important; }
+  html body #lehrerstart .ls-erkl, html body #lehrerstart .ls-kl-titel, html body #lehrerstart #ls-lizenz-link { color: #000000 !important; }
+}
+
+/* Abschluss: Gruppenüberschriften im hohen Kontrast schwarz mit weißer Schrift (spätere Spielwelt-Regel färbte sie braun) */
+html.bf-kontrast #lehrerstart .ls-ka-gr-titel,
+html.bf-kontrast #lehrerstart.ls-start-hub .ls-ka-gr-titel,
+html.bf-kontrast #bmstage #lehrerstart .ls-ka-gr-titel {
+  background: #000000 !important; background-image: none !important; color: #ffffff !important;
+  border-color: #000000 !important; text-shadow: none !important;
+}
+@media (prefers-contrast: more) {
+  html body #lehrerstart .ls-ka-gr-titel,
+  html body #lehrerstart.ls-start-hub .ls-ka-gr-titel { background: #000000 !important; background-image: none !important; color: #ffffff !important; }
+}
+
+/* Barrierefrei-Modus: kein Raster aus Rahmen um Lernweg-Zeilen und Lernweg-Boxen.
+   Nur die Schilder und Medaillons (die sichtbaren Bedienelemente) behalten ihren Rahmen. */
+html.bf-kontrast #app .qs-kachel.sd-stn,
+html.bf-kontrast #lehrerstart li.ls-lw-stn.ls-thema,
+html.bf-kontrast #lehrerstart .ls-lw-preview,
+html.bf-kontrast #lehrerstart .ls-lw-wahlkarte,
+html.bf-kontrast #lehrerstart .ls-th-karte.ls-lw-wahlkarte {
+  border-color: transparent !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+html.bf-kontrast #app .qs-kachel.sd-stn .sd-txt {
+  border: 2px solid #000000 !important;
+  background: #ffffff !important;
+}
+@media (prefers-contrast: more) {
+  html #app .qs-kachel.sd-stn,
+  html #lehrerstart li.ls-lw-stn.ls-thema,
+  html #lehrerstart .ls-lw-preview,
+  html #lehrerstart .ls-th-karte.ls-lw-wahlkarte {
+    border-color: transparent !important; outline: none !important; box-shadow: none !important;
+  }
+  html #app .qs-kachel.sd-stn .sd-txt { border: 2px solid #000000 !important; background: #ffffff !important; }
+}
+
+/* Sichtbarer Tastatur-Fokus: 3 px dunkler Rahmen plus heller Ring, dadurch auch über Bildern mindestens 3:1 */
+:focus-visible,
+html body :focus-visible,
+html body button:focus-visible,
+html body a:focus-visible,
+html body [tabindex]:focus-visible,
+html body summary:focus-visible {
+  outline: 3px solid #111111 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+html.bf-kontrast :focus-visible,
+html.bf-kontrast body :focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 7px #ffd400 !important;
+}
+#bmchrome :focus-visible,
+#bmchrome button:focus-visible,
+#lehrerstart .ls-kopf :focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #111111 !important;
+}
+
+/* ===== Ende des Lernwegs (Schüler-App), beide Modi ===== */
+/* „Ganzen Lernweg frei üben“: vollwertiger Knopf im Spielwelt-Stil, größer und kontrastreich */
+#app button.sd-frei-btn,
+button.sd-frei-btn {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  color: #fff8ea !important;
+  background: linear-gradient(180deg, #1f7a70 0%, #14615a 100%) !important;
+  border: 2px solid #5a3a16 !important;
+  border-radius: 14px !important;
+  padding: 10px 22px !important;
+  min-height: 48px !important;
+  box-shadow: 0 3px 0 #5a3a16, inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+  text-shadow: none !important;
+}
+#app button.sd-frei-btn.aktiv,
+button.sd-frei-btn.aktiv {
+  color: #2a1c0e !important;
+  background: linear-gradient(180deg, #fbe7b2 0%, #f1d28a 100%) !important;
+  border-color: #5a3a16 !important;
+}
+/* Beschriftungen auf Boss-, Superboss- und Theorie-Karten: dunkel und etwas größer (auch gesperrt) */
+.boss-karte .boss-karte-kicker,
+.boss-karte.gesperrt .boss-karte-kicker,
+.boss-karte.offen .boss-karte-kicker,
+.boss-karte.boss-super .boss-karte-kicker,
+.boss-karte.boss-super.gesperrt .boss-karte-kicker {
+  color: #3b2a1a !important;
+  font-size: 13px !important;
+  opacity: 1 !important;
+}
+.boss-karte.besiegt .boss-karte-kicker { color: #0f5132 !important; }
+#app .sd-stn.sd-tf .sd-tf-kicker,
+#app .sd-stn.sd-tf.zu .sd-tf-kicker {
+  color: #3b2a1a !important;
+  font-size: 13px !important;
+  opacity: 1 !important;
+}
+/* Superboss-Schloss: normale Badge-Größe wie bei den anderen Bossen (die Handy-Regel vergrößerte jedes SVG im Symbolfeld) */
+.boss-karte.boss-super .boss-karte-ico .boss-karte-badge svg.sd-schloss,
+.boss-karte.boss-super .boss-karte-badge svg.sd-schloss {
+  width: 14px !important;
+  height: 14px !important;
+}
+.boss-karte.boss-super .boss-karte-badge { width: 24px !important; height: 24px !important; }
+/* Superboss-Karte: rundum gleicher Rahmen statt abgeschnitten wirkendem lila Balken oben */
+.boss-karte.boss-super {
+  border: 3px solid #8a4e0a !important;
+}
+/* Barrierefrei-Modus: Superboss und Boss-Karten schwarz umrandet, Schloss dunkel auf weiß */
+html.bf-kontrast .boss-karte.boss-super,
+html.bf-kontrast .boss-karte { border: 2px solid #000000 !important; }
+html.bf-kontrast .boss-karte .boss-karte-badge { background: #ffffff !important; border: 2px solid #000000 !important; color: #000000 !important; }
+html.bf-kontrast .boss-karte .boss-karte-kicker,
+html.bf-kontrast #app .sd-stn.sd-tf .sd-tf-kicker { color: #000000 !important; }
+html.bf-kontrast #app button.sd-frei-btn,
+html.bf-kontrast button.sd-frei-btn { background: #000000 !important; color: #ffffff !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+html.bf-kontrast #app button.sd-frei-btn.aktiv { background: #ffffff !important; color: #000000 !important; }
+@media (prefers-contrast: more) {
+  html .boss-karte.boss-super, html .boss-karte { border: 2px solid #000000 !important; }
+  html .boss-karte .boss-karte-badge { background: #ffffff !important; border: 2px solid #000000 !important; color: #000000 !important; }
+  html .boss-karte .boss-karte-kicker, html #app .sd-stn.sd-tf .sd-tf-kicker { color: #000000 !important; }
+  html #app button.sd-frei-btn { background: #000000 !important; color: #ffffff !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+}
+
+/* Profi-Abzweigung „Mit Klassencode“: Rahmen und Schrift deutlich erkennbar */
+#app button.sd-profi-btn,
+button.sd-profi-btn.zu {
+  border: 2px solid #4f5d6b !important;
+  color: #2f3b47 !important;
+  background: #f4f7f9 !important;
+}
+#app button.sd-profi-btn svg { color: #2f3b47 !important; }
+html.bf-kontrast #app button.sd-profi-btn { border: 2px solid #000000 !important; color: #000000 !important; background: #ffffff !important; }
+
+/* Tastatur-Fokus setzt sich gegen die spätere Regel html.tn-tastatur durch: 3 px dunkel plus heller Ring (auch über Bildern) */
+html.tn-tastatur :focus-visible,
+html.tn-tastatur .tn-fokus:focus,
+html.tn-tastatur body :focus-visible,
+html body *:focus-visible {
+  outline: 3px solid #111111 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+html.bf-kontrast.tn-tastatur :focus-visible,
+html.bf-kontrast body *:focus-visible {
+  outline: 4px solid #000000 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 7px #ffd400 !important;
+}
+html.tn-tastatur #bmchrome *:focus-visible,
+html.tn-tastatur #lkbar *:focus-visible,
+html.tn-tastatur #lehrerstart .ls-kopf *:focus-visible,
+html body #bmchrome *:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #111111 !important;
+}
+
+/* Heller Ring um den Fokusrahmen, auch gegen spätere Inline-Regeln */
+html.tn-tastatur body *:focus-visible,
+html.tn-tastatur body *.tn-fokus:focus,
+html body * *:focus-visible {
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+html.bf-kontrast body * *:focus-visible,
+html.bf-kontrast.tn-tastatur body *:focus-visible {
+  box-shadow: 0 0 0 7px #ffd400 !important;
+}
+html.tn-tastatur body #bmchrome *:focus-visible,
+html.tn-tastatur body #lkbar *:focus-visible,
+html.tn-tastatur body #lehrerstart .ls-kopf *:focus-visible {
+  box-shadow: 0 0 0 6px #111111 !important;
+}
+
+/* Startkarten am Beamer: eigener Kartenschatten wird beim Fokus durch den hellen Ring ersetzt */
+html.tn-tastatur body #lehrerstart .ls-karte.ls-ka-k:focus-visible,
+html.tn-tastatur body #lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k:focus-visible,
+html.tn-tastatur body #lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k:focus-visible,
+html body #lehrerstart .ls-karte:focus-visible {
+  box-shadow: 0 0 0 6px #ffffff !important;
+}
+html.bf-kontrast body #lehrerstart .ls-karte:focus-visible,
+html.bf-kontrast body #lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k:focus-visible {
+  box-shadow: 0 0 0 7px #ffd400 !important;
+}
+
+
+/* =====================================================================
+   Belege: dunklere Schrift in allen Vorlagen, am Beamer und in Kacheln.
+   Nur Farben und Schriftstärken; Hierarchie bleibt über Fettung und Größe.
+   ===================================================================== */
+html .bl { color: #1a1a1a; }
+
+/* Beschriftungen dunkelgrau, Werte kräftiger */
+html .bl.a4 .meta td:first-child,
+html .bl.inv .invmeta td:first-child,
+html .bl.ka .kinfo td:nth-child(odd),
+html .bl .pos-ust,
+html .bl td .pos-ust,
+html .bl.ka tr.saldo td {
+  color: #3d3d3d !important;
+  font-weight: 500;
+}
+html .bl.a4 .meta td:last-child,
+html .bl.inv .invmeta td:last-child {
+  color: #111111;
+  font-weight: 600;
+}
+/* Kontoauszug: lange Adressen behalten ihren bisherigen Umbruch */
+html .bl.ka .kinfo td:nth-child(even) { color: #111111; }
+html .bl.ka tr.saldo td { font-weight: 400; }
+html .bl.ka tr.saldo.neu td { color: #111111 !important; font-weight: 700; }
+
+html .bl.a4 .pos th,
+html .bl.a4 th,
+html .bl.ka th {
+  color: #1a1a1a !important;
+  font-weight: 700;
+}
+html .bl.a4 .lead,
+html .bl.inv .lead,
+html .bl.ka .info,
+html .bl.ka .kinfo,
+html .bl.bon .steuer,
+html .bl .q-sign,
+html .bl [style*="color:#555"] {
+  color: #333333 !important;
+}
+html .bl .fuss, html .bl .fuss *, html .bl.ka .kfuss, html .bl.ka .kfuss *,
+html .bl .ruecksende, html .bl .kl, html .bl .fiktiv-hinweis,
+html .bl .uebungsbeleg-vermerk {
+  color: #333333 !important;
+}
+html .bl.a4 .absender { color: #2e2e2e !important; }
+html .bl.a4 .absender b { color: #111111 !important; }
+html .bl.bon .steuer tr:first-child td { font-weight: 700; }
+
+/* Farbige Beträge behalten Rot bzw. Grün, nur dunkler */
+html .bl.ka .neg, html .bl.a4 .pos td.neg { color: #922222; }
+html .bl.ka .pos, html .bl.a4 .pos td.pos { color: #145e2b; }
+
+/* Stempel ist lesbarer Text (E 1 usw.) */
+html .bl .stempel { color: #1f3d85; opacity: 1; }
+
+/* Eigenbelege, Mahnungen, Inventur */
+html .bl.eigenbeleg .eb-meta td:first-child,
+html .bl.eigenbeleg .eb-unterschrift,
+html .bl.eigenbeleg .eb-bewertung,
+html .bl.mahnung .mahn-hinweis,
+html .bl .mahn-hinweis,
+html .mahnung .mahn-hinweis { color: #333333 !important; }
+html .bl.inv-eb .invband { background-color: #944007; }
+html .bl .invband[data-beleg-tip]:hover,
+html .bl .invband[data-beleg-tip]:focus-visible,
+html .bl .invband[data-beleg-tip][aria-expanded="true"] { filter: none; }
+
+/* Anlagenkarte */
+html .bl.afakarte .ak-titel { color: #943c0b; }
+html .bl.afakarte .ak-meta td:first-child { color: #5c351c; }
+html .bl.afakarte .ak-box-h { color: #7a300a; }
+html .bl.afakarte .ak-box.ok .ak-box-h { color: #155335; }
+html .bl.afakarte .ak-box.bad .ak-box-h { color: #872323; }
+html .bl.afakarte .ak-box-v.leer { color: #3d3d3d; }
+html .bl.afakarte .ak-fuss { color: #333333 !important; }
+html .bl.afakarte .ak-in::placeholder { color: #4a403a; opacity: 1; }
+
+/* Vereinfachte Belege der Startlektion */
+html .qs0-beleg .meta,
+html .qs0-beleg .fuss,
+html .qs0-beleg .fikt,
+html #bmstage .qs0-beleg .meta,
+html #bmstage .qs0-beleg .fuss,
+html #bmstage .qs0-beleg .fikt {
+  color: #333333 !important;
+}
+
+/* Firmenfarben der Dokumenttitel, dunkel genug für Beamer und Miniaturen */
+html .bl.a4[style*="--bc:#8A4B08"] h4:not(.ak-titel):not(.eb-titel),
+html .bl.a4[style*="--bc:#8a4b08"] h4:not(.ak-titel):not(.eb-titel) { color: #7f4507; }
+html .bl.a4[style*="--bc:#0077B1"] h4:not(.ak-titel):not(.eb-titel),
+html .bl.a4[style*="--bc:#0077b1"] h4:not(.ak-titel):not(.eb-titel) { color: #005883; }
+html .bl.a4[style*="--bc:#577E2E"] h4:not(.ak-titel):not(.eb-titel),
+html .bl.a4[style*="--bc:#577e2e"] h4:not(.ak-titel):not(.eb-titel) { color: #3f5b21; }
+html .bl.a4[style*="--bc:#C23E15"] h4:not(.ak-titel):not(.eb-titel),
+html .bl.a4[style*="--bc:#c23e15"] h4:not(.ak-titel):not(.eb-titel) { color: #973010; }
+
+html.bf-kontrast .bl .fuss, html.bf-kontrast .bl .fuss *,
+html.bf-kontrast .bl .ruecksende, html.bf-kontrast .bl.ka .kfuss {
+ color: #222222 !important;
+}
+@media (prefers-contrast: more) {
+ html:not(.bf-kontrast-aus) .bl.a4 .meta td:first-child,
+ html:not(.bf-kontrast-aus) .bl.inv .invmeta td:first-child,
+ html:not(.bf-kontrast-aus) .bl.ka .kinfo td:nth-child(odd) {
+   color: #222222 !important;
+ }
+}
+
+/* Handy: Superboss-Bild (Bilanz-Koloss) und Beschriftung nebeneinander, Karte nicht höher */
+@media (max-width: 859px) {
+ html body #app .boss-karte.boss-super {
+   display: flex; flex-wrap: nowrap; align-items: center;
+   gap: 16px; padding-left: 12px; padding-right: 10px;
+ }
+ html body #app .boss-karte.boss-super .boss-karte-ico {
+   flex: 0 0 80px; width: 80px !important; height: 66px !important;
+   min-width: 80px; margin: 0;
+ }
+ html body #app .boss-karte.boss-super .boss-karte-ico .boss-super-svg {
+   width: 80px !important; height: 80px !important;
+ }
+ html body #app .boss-karte.boss-super .boss-karte-badge {
+   right: -3px; bottom: -5px;
+ }
+ html body #app .boss-karte.boss-super .boss-karte-tx { flex: 1 1 0; min-width: 0; margin: 0; }
+ html body #app .boss-karte.boss-super .boss-karte-kicker { letter-spacing: 0 !important; }
+}
+@media (max-width: 359px) {
+ html body #app .boss-karte.boss-super { gap: 12px; padding-left: 10px; padding-right: 8px; }
+ html body #app .boss-karte.boss-super .boss-karte-ico {
+   flex-basis: 60px; width: 60px !important; min-width: 60px;
+ }
+ html body #app .boss-karte.boss-super .boss-karte-ico .boss-super-svg {
+   width: 60px !important; height: 60px !important;
+ }
+}
+
+/* Große Bildschirme: Lernweg nutzt mehr Breite, Schilder und Medaillons wachsen mit.
+   Handy und Beamer bleiben unverändert. */
+@media (min-width: 1400px) {
+ html body:not(.beamer).qs-start-sicht #app.qs-start {
+   max-width: clamp(1180px, calc(70vw + 200px), 2000px);
+ }
+ html body:not(.beamer) #app.qs-start #qs-themen .sw-zone { padding-top: clamp(18.36px, calc(10.86px + 0.5741vw), 25.56px); padding-bottom: clamp(10.20px, calc(6.03px + 0.3190vw), 14.20px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-reihe:not(.sd-tf-reihe) { padding-top: clamp(10.20px, calc(6.03px + 0.3190vw), 14.20px); gap: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-reihe .sd-stn.qs-kachel:not(.sd-tf) { width: clamp(224.40px, calc(132.76px + 7.0172vw), 312.40px); flex: 0 1 clamp(224.40px, calc(132.76px + 7.0172vw), 312.40px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-reihe .sd-stn:not(.sd-tf) .sd-txt { max-width: clamp(220.32px, calc(130.34px + 6.8897vw), 306.72px); padding: clamp(3.06px, calc(1.81px + 0.0957vw), 4.26px) clamp(8.16px, calc(4.83px + 0.2552vw), 11.36px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn h3 { font-size: clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn .sd-hier { font-size: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px) !important; padding: clamp(2.04px, calc(1.21px + 0.0638vw), 2.84px) clamp(9.18px, calc(5.43px + 0.2871vw), 12.78px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-tf-kicker { font-size: clamp(13.26px, calc(7.84px + 0.4147vw), 18.46px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-tf-sieg { font-size: clamp(13.38px, calc(7.92px + 0.4185vw), 18.63px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-tf-tipp { font-size: clamp(13.06px, calc(7.72px + 0.4083vw), 18.18px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn .sd-dot { width: clamp(57.12px, calc(33.79px + 1.7862vw), 79.52px); height: clamp(57.12px, calc(33.79px + 1.7862vw), 79.52px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.aktuell .sd-dot { width: clamp(67.32px, calc(39.83px + 2.1052vw), 93.72px); height: clamp(67.32px, calc(39.83px + 2.1052vw), 93.72px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-dot .sd-svg { width: clamp(27.54px, calc(16.29px + 0.8612vw), 38.34px); height: clamp(27.54px, calc(16.29px + 0.8612vw), 38.34px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-dot-zu { width: clamp(22.44px, calc(13.28px + 0.7017vw), 31.24px); height: clamp(22.44px, calc(13.28px + 0.7017vw), 31.24px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-dot-zu svg { width: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px); height: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-st .sterne .stern { width: clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px); height: clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-tf-reihe .sd-stn.sd-tf { width: clamp(265.20px, calc(156.90px + 8.2931vw), 369.20px); flex: 0 1 clamp(265.20px, calc(156.90px + 8.2931vw), 369.20px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-tf-reihe .sd-stn.sd-tf .sd-txt { max-width: clamp(255.00px, calc(150.86px + 7.9741vw), 355.00px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-dot .tf-mon-3d,
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-stn.sd-tf .sd-dot .tf-mon-svg { width: clamp(48.96px, calc(28.97px + 1.5310vw), 68.16px); height: clamp(48.96px, calc(28.97px + 1.5310vw), 68.16px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-tf-haken { width: clamp(22.44px, calc(13.28px + 0.7017vw), 31.24px); height: clamp(22.44px, calc(13.28px + 0.7017vw), 31.24px); font-size: clamp(13.26px, calc(7.84px + 0.4147vw), 18.46px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-etappe-t { font-size: clamp(15.67px, calc(9.27px + 0.4899vw), 21.81px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-etappe-nr { font-size: clamp(11.75px, calc(6.95px + 0.3674vw), 16.36px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-weg-box .boss-karte { width: clamp(326.40px, calc(193.10px + 10.2069vw), 454.40px); max-width: clamp(326.40px, calc(193.10px + 10.2069vw), 454.40px); padding: clamp(12.24px, calc(7.24px + 0.3828vw), 17.04px) clamp(14.28px, calc(8.45px + 0.4466vw), 19.88px); gap: clamp(14.28px, calc(8.45px + 0.4466vw), 19.88px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .sd-weg-box .boss-karte.boss-super { width: clamp(377.40px, calc(223.28px + 11.8017vw), 525.40px); max-width: clamp(377.40px, calc(223.28px + 11.8017vw), 525.40px); padding: clamp(14.28px, calc(8.45px + 0.4466vw), 19.88px) clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px); gap: clamp(16.32px, calc(9.66px + 0.5103vw), 22.72px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-kicker { font-size: clamp(13.26px, calc(7.84px + 0.4147vw), 18.46px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-name { font-size: clamp(17.14px, calc(10.14px + 0.5359vw), 23.86px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte.boss-super .boss-karte-name { font-size: clamp(21.22px, calc(12.55px + 0.6634vw), 29.54px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-sub { font-size: clamp(13.55px, calc(8.01px + 0.4236vw), 18.86px); }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-ico,
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-ico .boss-3d { width: clamp(65.28px, calc(38.62px + 2.0414vw), 90.88px) !important; height: clamp(65.28px, calc(38.62px + 2.0414vw), 90.88px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte.boss-super .boss-karte-ico,
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte.boss-super .boss-karte-ico .boss-3d { width: clamp(93.84px, calc(55.52px + 2.9345vw), 130.64px) !important; height: clamp(93.84px, calc(55.52px + 2.9345vw), 130.64px) !important; }
+ html body:not(.beamer) #app.qs-start #qs-themen .boss-karte .boss-karte-badge { width: clamp(24.48px, calc(14.48px + 0.7655vw), 34.08px); height: clamp(24.48px, calc(14.48px + 0.7655vw), 34.08px); }
+}
+
+/* Übungen ohne Beleg am Desktop: Angabe und Rechenhilfe links, Buchungssatz rechts */
+@media (min-width: 1000px) {
+ html body #app .ul-layout.ohne-beleg > .lw-ohne-beleg-wrap,
+ html body .ul-layout.ohne-beleg > .lw-ohne-beleg-wrap {
+   grid-column: 1;
+   grid-row: 1 / span 3;
+   min-width: 0;
+   width: auto;
+ }
+ html body .ul-layout.ohne-beleg > .lw-ohne-beleg-wrap > .ob-links {
+   width: auto;
+   max-width: none;
+   box-sizing: border-box;
+ }
+ html body .ul-layout.ohne-beleg > .lw-ohne-beleg-wrap ~ #buchung {
+   grid-column: 2;
+   grid-row: 1 / span 3;
+ }
+}
+
+/* Startkarte ab dem ersten Bild sichtbar; die kurze Bewegung bleibt erhalten */
+@keyframes btSkSofort {
+  from { opacity: .72; transform: translateY(8px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+#sk-ov { animation-name: none; }
+#sk-ov .sk-dlg { animation: btSkSofort .16s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  #sk-ov, #sk-ov .sk-dlg { animation: none !important; }
+}
+html.bf-ruhig #sk-ov, html.bf-ruhig #sk-ov .sk-dlg { animation: none !important; }
+
+/* ===== Runde 2: Spielwelt-Stil in Übung, Ergebnis, Theorie-Duell und Kontenplan (nur Schüleransicht) ===== */
+body[data-sw-biom="1"]{--bk-akzent:#235c2b;--bk-dunkel:#173f1e;--bk-hell:#e4efd5;--bk-holz:#79502a;--bk-holzhell:#c69a58;--sw-grund:#f3f1df;--sw-bild:url("biome/biom-1-markt-bg-480.webp")}
+body[data-sw-biom="2"]{--bk-akzent:#0a527d;--bk-dunkel:#073754;--bk-hell:#dceef5;--bk-holz:#28617a;--bk-holzhell:#c6ad7b;--sw-grund:#e6f0f6;--sw-bild:url("biome/biom-2-hafen-bg-480.webp")}
+body[data-sw-biom="3"]{--bk-akzent:#075c60;--bk-dunkel:#054044;--bk-hell:#dcefed;--bk-holz:#476d69;--bk-holzhell:#e4d4a9;--sw-grund:#e9f1ec;--sw-bild:url("biome/biom-3-bank-bg-480.webp")}
+body[data-sw-biom="4"]{--bk-akzent:#943b16;--bk-dunkel:#65280f;--bk-hell:#f7dfc1;--bk-holz:#94552c;--bk-holzhell:#e3b77b;--sw-grund:#f8efe0;--sw-bild:url("biome/biom-4-mahnung-bg-480.webp")}
+body[data-sw-biom="5"]{--bk-akzent:#344c73;--bk-dunkel:#223351;--bk-hell:#e0e7f1;--bk-holz:#46556c;--bk-holzhell:#b8c2ce;--sw-grund:#edf0f5;--sw-bild:url("biome/biom-5-amt-bg-480.webp")}
+body[data-sw-biom="6"]{--bk-akzent:#75450c;--bk-dunkel:#4e2d08;--bk-hell:#f1dfb8;--bk-holz:#80501f;--bk-holzhell:#d6aa60;--sw-grund:#f7f0dc;--sw-bild:url("biome/biom-6-lager-bg-480.webp")}
+body[data-sw-biom="7"]{--bk-akzent:#5c2d91;--bk-dunkel:#3d1c65;--bk-hell:#eadff5;--bk-holz:#50366f;--bk-holzhell:#d4b0ef;--sw-grund:#f1ebf7;--sw-bild:url("biome/biom-7-zitadelle-bg-480.webp")}
+@media (min-width:700px){
+ body[data-sw-biom="1"]{--sw-bild:url("biome/biom-1-markt-bg-960.webp")}
+ body[data-sw-biom="2"]{--sw-bild:url("biome/biom-2-hafen-bg-960.webp")}
+ body[data-sw-biom="3"]{--sw-bild:url("biome/biom-3-bank-bg-960.webp")}
+ body[data-sw-biom="4"]{--sw-bild:url("biome/biom-4-mahnung-bg-960.webp")}
+ body[data-sw-biom="5"]{--sw-bild:url("biome/biom-5-amt-bg-960.webp")}
+ body[data-sw-biom="6"]{--sw-bild:url("biome/biom-6-lager-bg-960.webp")}
+ body[data-sw-biom="7"]{--sw-bild:url("biome/biom-7-zitadelle-bg-960.webp")}
+}
+
+/* Hintergrund: vorgerendert gedimmt und weichgezeichnet, kein Live-Blur */
+body[data-sw-biom]:not(.beamer){
+ background-color:var(--sw-grund);
+ background-image:var(--sw-bild);
+ background-size:cover;
+ background-position:center top;
+ background-repeat:no-repeat;
+ background-attachment:scroll;
+}
+html.bf-kontrast body[data-sw-biom]:not(.beamer),
+html.bf-an body[data-sw-biom]:not(.beamer){background-image:none;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer){background-color:#ffffff;}
+
+/* Kopfzeile: Pergament mit Holzleiste */
+body[data-sw-biom]:not(.beamer) header.top{
+ background:#fff8e8;
+ border-bottom:3px solid var(--bk-holz);
+ box-shadow:0 2px 0 var(--bk-holzhell);
+}
+
+/* Karten: heller, klarer Grund mit Holzrahmen */
+body[data-sw-biom]:not(.beamer) #app .card,
+body[data-sw-biom]:not(.beamer) #app .lw-bar,
+body[data-sw-biom]:not(.beamer) #app .tf-karte,
+body[data-sw-biom]:not(.beamer) #app .tf-gegner{
+ background-color:#fffdf7;
+ border:2.5px solid var(--bk-holz);
+ box-shadow:0 0 0 1.5px var(--bk-holzhell),0 4px 12px rgba(35,22,10,.14);
+}
+body[data-sw-biom]:not(.beamer) #app .lw-bar{border-radius:16px;}
+body[data-sw-biom]:not(.beamer) #app #buchung,
+body[data-sw-biom]:not(.beamer) #app .bs-auftrag-karte,
+body[data-sw-biom]:not(.beamer) #app #aufgabe.card{background-color:#fffefb;}
+
+/* Knöpfe */
+body[data-sw-biom]:not(.beamer) .btn.primary:not(:disabled),
+body[data-sw-biom]:not(.beamer) .kpzu{
+ background:linear-gradient(180deg,var(--bk-akzent) 0%,var(--bk-dunkel) 100%);
+ border-color:var(--bk-dunkel);
+ color:#fff;
+ box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18);
+}
+body[data-sw-biom]:not(.beamer) #app .hilfknopf{
+ background:#fff8e8;
+ border-color:var(--bk-holz);
+ color:#302417;
+}
+body[data-sw-biom]:not(.beamer) #app .hilfknopf.an{background:var(--bk-hell);}
+
+/* Untere Leiste ohne Weichzeichner */
+body[data-sw-biom]:not(.beamer) .sticky{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fffaf0;border-top:3px solid var(--bk-holz);}
+
+/* Ergebnis- und Stern-Karte */
+body[data-sw-biom]:not(.beamer) .lw-ende-ov{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(30,22,12,.5);}
+body[data-sw-biom]:not(.beamer) .lw-ende-ov .lw-ende{
+ background:
+  radial-gradient(ellipse at 20% 10%,#fffdf3 0%,transparent 70%),
+  linear-gradient(180deg,#fff9e9 0%,#f8eaca 65%,#efdcb4 100%);
+ border:4px solid var(--bk-holz);
+ box-shadow:0 0 0 2px var(--bk-holzhell),0 0 0 4px var(--bk-dunkel),0 20px 50px rgba(35,22,10,.4);
+ color:#302417;
+}
+body[data-sw-biom]:not(.beamer) .lw-ende-ov .lw-ende-kicker{color:var(--bk-dunkel);}
+
+/* Kontenplan */
+body[data-sw-biom]:not(.beamer) .kpview{background:#fbf6ea;}
+body[data-sw-biom]:not(.beamer) .kpview .kpkopf{background:#fff8e8;border-bottom:3px solid var(--bk-holz);box-shadow:0 2px 0 var(--bk-holzhell);}
+body[data-sw-biom]:not(.beamer) .kpview .kpliste{color:#1d2430;}
+
+/* Hochkontrast: klare Schwarz-Weiß-Darstellung, keine Holzfarben */
+html.bf-kontrast body[data-sw-biom]:not(.beamer) header.top,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .kpview .kpkopf{background:#ffffff;border-bottom:2px solid #000;box-shadow:none;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .card,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .lw-bar,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .tf-karte,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .tf-gegner,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .lw-ende-ov .lw-ende{background:#ffffff;background-image:none;border:2px solid #000;box-shadow:none;color:#000;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .btn.primary:not(:disabled),
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .kpzu{background:#000;background-image:none;border-color:#000;color:#fff;box-shadow:none;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) #app .hilfknopf{background:#fff;border-color:#000;color:#000;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .sticky{background:#fff;border-top:2px solid #000;}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .kpview{background:#fff;}
+@media (forced-colors:active){
+ body[data-sw-biom]:not(.beamer){background-image:none;}
+}
+
+/* „Fehler melden“ liegt direkt auf dem Biom-Hintergrund: heller Grund für AA */
+body[data-sw-biom]:not(.beamer) .fehler-melden,
+body[data-sw-biom]:not(.beamer) .fehler-melden a{
+ background:#fffaf0;
+ color:#302417;
+}
+body[data-sw-biom]:not(.beamer) .fehler-melden{
+ width:max-content;
+ margin-left:auto;
+ padding:2px 8px;
+ border-radius:8px;
+ border:1px solid var(--bk-holz);
+}
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .fehler-melden,
+html.bf-kontrast body[data-sw-biom]:not(.beamer) .fehler-melden a{background:#fff;color:#000;border-color:#000;}
+
+/* QA: fixe Statusleiste darf den Anfang des Fehlerfeedbacks am iPhone nicht verdecken */
+#fb{scroll-margin-top:calc(env(safe-area-inset-top, 0px) + 168px);}
+
+/* QA Kontrast */
+#fg-freigabe, p.fg-freigabe{color:#4b5563;}
+.rh-expr.empty{color:#4b5563;}
+#rzwert, .rzvz{border-color:#6b7280;}
+.bl.a4.afakarte{border-color:#9a4a12;}
+html.bf-kontrast .bf-knopf.bf-im-kopf, html.bf-kontrast .bf-knopf.bf-im-kopf .bf-knopf-txt{color:#000;}
+html.bf-kontrast .bf-knopf.bf-chrome, html.bf-kontrast .bf-knopf.bf-chrome .bf-knopf-txt{color:#fff;}
+
+@media (max-width:520px){
+  footer.foot .bf-rlinks a, footer.foot .bf-rlinks .ik-fuss, footer.foot .ik-fuss{
+    min-height:44px; display:inline-flex; align-items:center; padding:8px 6px;
+  }
+}
+
+/* Beamer: Fußzeile auf ruhiger Pergamentfläche */
+html body.beamer #lehrerstart > footer.foot{
+ box-sizing:border-box;
+ background:#fff8e8 !important;
+ color:#302417 !important;
+ border:3px solid #8a5424 !important;
+ border-radius:18px;
+ padding:14px 12px 8px;
+ margin-top:20px;
+ margin-bottom:8px;
+ box-shadow:0 4px 0 #5c3516;
+ line-height:1.5;
+ text-shadow:none;
+ overflow-wrap:break-word;
+}
+html body.beamer #lehrerstart > footer.foot a,
+html body.beamer #lehrerstart > footer.foot a:visited,
+html body.beamer #lehrerstart > footer.foot .ik-fuss{
+ color:#125d58 !important;
+ text-decoration:underline;
+ text-decoration-color:currentColor;
+ text-underline-offset:2px;
+ max-width:100%;
+ white-space:normal;
+}
+html body.beamer #lehrerstart > footer.foot a:hover,
+html body.beamer #lehrerstart > footer.foot .ik-fuss:hover{color:#0b3f3c !important;}
+html body.beamer #lehrerstart > footer.foot a:focus-visible,
+html body.beamer #lehrerstart > footer.foot .ik-fuss:focus-visible{outline:3px solid #302417;outline-offset:1px;border-radius:4px;}
+@media (min-width:701px){
+ html body.beamer #lehrerstart > footer.foot{padding:18px 24px 12px;}
+}
+html body.beamer #lehrerstart.ls-start-hub #bvt-leiste .vt-leiste-k span,
+html body.beamer #lehrerstart.ls-start-hub #bvt-leiste .bvt-hinweis{
+ color:#3b2a1a !important;
+ font-size:14px;
+ text-shadow:none;
+}
+/* Falls kein Kopfbereich vorhanden ist: Knopf im normalen Seitenfluss */
+html body.beamer #bt-neu-hier.fest{
+ position:static !important;
+ display:flex;
+ width:max-content;
+ max-width:calc(100% - 32px);
+ margin:12px 16px calc(16px + env(safe-area-inset-bottom,0px)) auto;
+ z-index:auto;
+}
+html.bf-kontrast body.beamer #lehrerstart > footer.foot{
+ background:#fff !important;color:#000 !important;border:2px solid #000 !important;box-shadow:none;
+}
+html.bf-kontrast body.beamer #lehrerstart > footer.foot a,
+html.bf-kontrast body.beamer #lehrerstart > footer.foot a:visited,
+html.bf-kontrast body.beamer #lehrerstart > footer.foot .ik-fuss,
+html.bf-kontrast body.beamer #lehrerstart.ls-start-hub #bvt-leiste .vt-leiste-k span,
+html.bf-kontrast body.beamer #lehrerstart.ls-start-hub #bvt-leiste .bvt-hinweis{color:#000 !important;}
+@media print{
+ html body.beamer #lehrerstart > footer.foot{background:#fff !important;box-shadow:none;}
+}
+
+/* Ausgewählte Themen: die dunkle Auswahlfarbe der Themenauswahl wieder sichtbar machen */
+html:not(.bf-kontrast) body.beamer #lehrerstart .ta-wahl .ls-thema.an button.ls-lw-wahl{
+ background:#1f6f66 !important;
+ border-color:#144c46 !important;
+ color:#fff !important;
+ box-shadow:0 2px 0 #144c46 !important;
+}
+html:not(.bf-kontrast) body.beamer #lehrerstart .ta-wahl .ls-thema.an button.ls-lw-wahl .ls-lw-name{color:#fff !important;}
+html.bf-kontrast body.beamer #lehrerstart .ta-wahl .ls-thema.an button.ls-lw-wahl{
+ background:#fff !important;color:#000 !important;border:3px solid #000 !important;box-shadow:none !important;
+}
+html.bf-kontrast body.beamer #lehrerstart .ta-wahl .ls-thema.an button.ls-lw-wahl .ls-lw-name{color:#000 !important;}
+@media (prefers-contrast:more){
+ html:not(.bf-kontrast) body.beamer #lehrerstart .ta-wahl .ls-thema.an button.ls-lw-wahl{
+  background:#fff !important;color:#000 !important;border:3px solid #000 !important;box-shadow:none !important;
+ }
+ html:not(.bf-kontrast) body.beamer #lehrerstart .ta-wahl .ls-thema.an button.ls-lw-wahl .ls-lw-name{color:#000 !important;}
+}
+
+/* Weitere Nebentexte auf Pergament mit mindestens 4,5:1 */
+html body.beamer #lehrerstart #bvt-leiste button#bvt-auf,
+html body.beamer #lehrerstart #bvt-leiste button#bvt-auf span,
+html body.beamer #lehrerstart #dp-karte button#dp-selbst{color:#125d58 !important;}
+html body.beamer #lehrerstart .lsf-av-ds{color:#3b2a1a !important;}
+html.bf-kontrast body.beamer #lehrerstart #bvt-leiste button#bvt-auf,
+html.bf-kontrast body.beamer #lehrerstart #bvt-leiste button#bvt-auf span,
+html.bf-kontrast body.beamer #lehrerstart #dp-karte button#dp-selbst,
+html.bf-kontrast body.beamer #lehrerstart .lsf-av-ds{color:#000 !important;}
+
+
+/* Übungsansicht am Handy: Hilfeleiste für Lehrkräfte und Schüler gleich weit von beiden Kartenrändern */
+@media (max-width:700px){
+ html body #app .ul-layout.mit-beleg > #aufgabe{
+   padding-left:16px !important;
+   padding-right:16px !important;
+ }
+ html body #app .ul-layout.mit-beleg > #aufgabe > .ul-angabe{
+   min-width:0;
+   max-width:100%;
+ }
+ html body #app #aufgabe #hilfzeile.hilfzeile{
+   box-sizing:border-box;
+   width:100%;
+   min-width:0;
+   max-width:100%;
+   margin-left:0;
+   margin-right:0;
+   gap:5px;
+   flex-wrap:nowrap;
+ }
+ html body #app #aufgabe #hilfzeile .hilfknopf,
+ html body #app #aufgabe #hilfzeile .sg-neu-wrap{
+   box-sizing:border-box;
+   min-width:0;
+   flex:1 1 auto;
+ }
+ html body #app #aufgabe #hilfzeile .hilfknopf{
+   padding:5px 3px;
+   gap:3px;
+   font-size:.84rem;
+   white-space:normal;
+   overflow-wrap:normal;
+ }
+ html body #app #aufgabe #hilfzeile .hilfknopf svg{
+   flex-shrink:0;
+   width:14px;
+   height:14px;
+ }
+ html body #app #aufgabe #hilfzeile .hk-haupt{gap:3px;}
+ html body #app #aufgabe #hilfzeile > .bi-knopf{
+   flex:0 0 28px;
+   width:28px;
+   min-width:28px;
+ }
+}
+@media (max-width:340px){
+ html body #app #aufgabe #hilfzeile .hilfknopf,
+ html body #app #aufgabe #hilfzeile .hk-haupt{
+   flex-direction:column;
+   justify-content:center;
+   gap:2px;
+ }
+}
+@media (max-width:700px){
+ html.bf-gross body #app #aufgabe #hilfzeile .hilfknopf,
+ html.bf-gross body #app #aufgabe #hilfzeile .hk-haupt{
+   flex-direction:column;
+   justify-content:center;
+   gap:2px;
+ }
+}
