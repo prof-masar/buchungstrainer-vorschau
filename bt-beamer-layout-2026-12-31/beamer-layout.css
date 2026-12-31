@@ -45,3 +45,112 @@
 }
 
 #lehrerstart.ls-themen-schirm .ls-zahl-step{min-width:44px;min-height:44px}
+
+/* Klickbare Belegfelder in allen Beamer-Ansichten: im Ruhezustand normaler Dokumenttext. */
+html body button.bm-bhit,
+html body .bl button.bm-hit,
+html body .beleg-frame button.bm-hit {
+  display:inline!important;
+  position:relative;
+  box-sizing:content-box!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:2px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  outline:none;
+  color:inherit!important;
+  font:inherit!important;
+  font-weight:inherit!important;
+  line-height:inherit!important;
+  letter-spacing:inherit!important;
+  text-align:inherit!important;
+  white-space:inherit!important;
+  text-decoration:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:100%;
+  overflow:visible!important;
+  transform:none!important;
+  transition:none!important;
+  -webkit-appearance:none;
+  appearance:none;
+  cursor:pointer;
+  pointer-events:auto;
+}
+html body #lkov .bm-bhit > *,
+html body button.bm-bhit > * {
+  background-color:transparent!important;
+}
+html body .bl button.bm-hit > .bm-i,
+html body .beleg-frame button.bm-hit > .bm-i {
+  display:none!important;
+}
+html body button.bm-bhit:hover,
+html body button.bm-bhit:focus,
+html body button.bm-bhit:active,
+html body .bl button.bm-hit:hover,
+html body .bl button.bm-hit:focus,
+html body .bl button.bm-hit:active,
+html body .beleg-frame button.bm-hit:hover,
+html body .beleg-frame button.bm-hit:focus,
+html body .beleg-frame button.bm-hit:active {
+  background:#fff6c2!important;
+  color:#2a1c0e!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+html body button.bm-bhit::before,
+html body .bl button.bm-hit::before,
+html body button.bm-bhit::after,
+html body .bl button.bm-hit::after,
+html body .beleg-frame button.bm-hit::after {
+  content:none!important;
+  display:none!important;
+}
+/* Die Glühbirne liegt außerhalb des Textflusses, damit beim Hovern nichts springt. */
+html body button.bm-bhit:hover::after,
+html body button.bm-bhit:focus::after,
+html body button.bm-bhit:active::after,
+html body .bl button.bm-hit:hover::after,
+html body .bl button.bm-hit:focus::after,
+html body .bl button.bm-hit:active::after,
+html body .beleg-frame button.bm-hit:hover::after,
+html body .beleg-frame button.bm-hit:focus::after,
+html body .beleg-frame button.bm-hit:active::after {
+  content:"💡"!important;
+  display:inline-block!important;
+  position:absolute!important;
+  left:100%!important;
+  top:0!important;
+  margin:0 0 0 2px!important;
+  padding:0!important;
+  width:auto!important;
+  height:auto!important;
+  background:#fff6c2!important;
+  font-size:12px!important;
+  line-height:1!important;
+  pointer-events:none!important;
+  z-index:2!important;
+}
+html body button.bm-bhit:focus-visible,
+html body .bl button.bm-hit:focus-visible,
+html body .beleg-frame button.bm-hit:focus-visible,
+html.bf-an body button.bm-bhit:focus,
+html.bf-an body .bl button.bm-hit:focus,
+html.bf-kontrast body button.bm-bhit:focus,
+html.bf-kontrast body .bl button.bm-hit:focus {
+  outline:3px solid #111111!important;
+  outline-offset:2px!important;
+  box-shadow:none!important;
+}
+html.bf-kontrast body button.bm-bhit:focus-visible,
+html.bf-kontrast body button.bm-bhit:focus,
+html.bf-kontrast body .bl button.bm-hit:focus-visible,
+html.bf-kontrast body .bl button.bm-hit:focus {
+  outline:4px solid #000000!important;
+  outline-offset:2px!important;
+}

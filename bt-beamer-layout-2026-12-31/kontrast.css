@@ -68,7 +68,6 @@ button.add, .add { border-color: #7d6a55 !important; color: #3b2a1a !important; 
 input, select, textarea { border-color: #7d6a55; }
 #anmform input, #schluessel { border-color: #7d6a55 !important; }
 #lkov .lk-kachel, .lk-kachel { border-color: #8a5a24 !important; }
-#lkov .bm-bhit, .bm-bhit { border-color: #8a5a24 !important; }
 #start-neu-hier { border-color: #2f6b3c !important; }
 
 /* Lernweg-Schilder, die als Knopf dienen (Prüfung, Schularbeit): Rahmen erkennbar */

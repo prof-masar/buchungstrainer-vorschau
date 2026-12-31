@@ -188,12 +188,6 @@ body.beamer .bm-bar button {
   color: #143f3a !important;
   font-weight: 900 !important;
 }
-#lkov .bm-bhit {
-  background: linear-gradient(180deg, #fffaf0, #f7e8c8) !important;
-  border: 2px solid #c4964a !important;
-  border-radius: 16px !important;
-  box-shadow: 0 4px 0 #8a5424 !important;
-}
 #lkov .bm-bhit img, #lkov .bm-bhit canvas {
   background: #fffefb !important;
 }
@@ -309,10 +303,6 @@ html.bf-ruhig .lkd-ov * { animation: none !important; transition: none !importan
   z-index: 1;
 }
 
-#lkov .bm-bhit,
-#lkov .bm-bhit > * {
-  background-color: #fff8ea !important;
-}
 #lkov .bm-bhit img, #lkov .bm-bhit canvas, #lkov .bm-bhit .beleg {
   background: #fffefb !important;
 }
