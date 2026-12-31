@@ -421,7 +421,14 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       beschreibung: vorlage.replace("{NAME}", aktName)
     };
   }
-  function waehlePassendesUnternehmen(typIds, obIds, bevorzugt, rng) {
+  function automatischeWelt(seed) {
+    const keys = Object.keys(UNTERNEHMEN_PROFILE);
+    const n = seed != null && isFinite(Number(seed)) ? Number(seed) : Date.now();
+    const r = mulberry((Math.floor(n) ^ 0x5bd1e995) >>> 0);
+    r();
+    return UNTERNEHMEN_PROFILE[pick(r, keys)].wir;
+  }
+  function waehlePassendesUnternehmen(typIds, obIds, bevorzugt, rng, seed) {
     const ids = typIds || [];
     const oids = obIds || [];
     const brauchtEU = ids.some(function (id) { return /eigenverbrauch|privatsteuer/i.test(String(id)); }) || oids.indexOf("ob_privat") >= 0;
@@ -438,7 +445,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         const euKeys = keys.filter(function (k) { return UNTERNEHMEN_PROFILE[k].einzelunternehmen; });
         basisKey = rng ? pick(rng, euKeys) : euKeys[0];
       } else {
-        basisKey = "Ohmreich Elektrofachhandel GmbH";
+        basisKey = pick(rng || mulberry(((typeof seed === "number" ? seed : Date.now()) ^ 0x5bd1e995) >>> 0), keys);
       }
     }
     const p = UNTERNEHMEN_PROFILE[basisKey];
@@ -462,7 +469,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return wirStr || WIR_HANDEL;
   }
   function wirFuerTypen(ids, preferred, rng) {
-    if (ids.some(typIstHandelsware)) return WIR_HANDEL;
+    if (ids.some(typIstHandelsware)) {
+      if (preferred && preferred !== "auto") return preferred;
+      return UNTERNEHMEN_PROFILE[pick(rng, Object.keys(UNTERNEHMEN_PROFILE))].wir;
+    }
     if (ids.every(function (id) { return /E16_/.test(id); })) {
       if (preferred && brancheKey(preferred) === "gastro") return preferred;
       return "Gipfelgriff Sport e.U., Outdoor-Sporthandel";
@@ -2525,7 +2535,13 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const einheit = typ.einheit;
     const v = Object.assign({}, typ.variierbar || {}, opts.variierbar || {});
     if (opts.art != null) v.art = Array.isArray(opts.art) ? opts.art.slice() : [opts.art];
-    let wirStr = wirAnpassenAnTyp(typId, opts.wir || defaultWir(rng, typId === "E2_eigenverbrauch"), !!opts.fixWir);
+    let wirStr;
+    if (typIstHandelsware(typId)) {
+      if (opts.wir && opts.wir !== "auto") wirStr = typeof opts.wir === "object" ? (opts.wir.wir || opts.wir.name) : opts.wir;
+      else wirStr = automatischeWelt(opts.seed);
+    } else {
+      wirStr = wirAnpassenAnTyp(typId, (opts.wir && opts.wir !== "auto" ? opts.wir : defaultWir(rng, typId === "E2_eigenverbrauch")), !!opts.fixWir);
+    }
     if (typId === "E2_eigenverbrauch" && !opts.fixWir) {
       const eu = wirObjekt(wirStr);
       if (!eu.einzelunternehmen) wirStr = defaultWir(rng, true);
@@ -4044,7 +4060,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const id = typId || (map && map.typId);
     if (!id || map.verboten) return { ok: false, fehler: (map && map.grund) || "Kein Geschäftstyp für die Hausübung." };
     const rng0 = mulberry(opts.seed || 4242);
-    const wir = wirFuerTypen([id], (opts.wir || (basis && basis.wir) || defaultWir(rng0, id === "E2_eigenverbrauch")), rng0);
+    const wir = wirFuerTypen([id], (opts.wir || (basis && basis.wir) ||
+      (typIstHandelsware(id) ? automatischeWelt(opts.seed || 4242) : defaultWir(rng0, id === "E2_eigenverbrauch"))), rng0);
     const nummern = new Set();
     const vermeideDat = [];
     const falls = [];

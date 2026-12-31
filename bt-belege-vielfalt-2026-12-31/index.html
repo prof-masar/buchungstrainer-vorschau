@@ -2451,7 +2451,7 @@ html.bf-ruhig .lw-bar.lw-fb-fehler{border-color:#e11d48}
 <script src="kopf.js?v=paket-20261229b"></script>
 <script src="tastatur.js?v=paket-20261229b"></script>
 <script src="pruefung-buchung.js?v=20261231-punkte2"></script>
-<script src="bema-gen.js?v=erster-partner-20261231"></script>
+<script src="bema-gen.js?v=fuenf-firmen-20261231"></script>
 <script src="startlektion.js?v=paket-20261229b"></script>
 <script src="lizenz-test.js?v=paket-20261229b"></script>
 <script>
@@ -4799,6 +4799,14 @@ function qsMischPlanKarten(ids, n, zufall, belegArt) {
       const seed = seedBasis + attempts * 9973 + k * 17;
       k++; attempts++;
       const opts = { seed: seed, twist: false, vermeidePartner: partnerZyklus.slice(), vermeideBetrag: betragMerk.slice(-6) };
+      const karten = (ids || []).map(qsKachel).filter(Boolean);
+      const gebundene = karten.length === 1 && (karten[0].wir || karten[0].firma);
+      if (gebundene && gebundene !== "auto") { opts.wir = gebundene; opts.fixWir = true; }
+      else if (zufall && typeof BEMA.typIstHandelsware === "function" && BEMA.typIstHandelsware(typId) && BEMA.UNTERNEHMEN_PROFILE) {
+        const profile = Object.values(BEMA.UNTERNEHMEN_PROFILE);
+        opts.wir = profile[Math.floor(Math.random() * profile.length)].wir;
+        opts.fixWir = true;
+      }
       if (/^E10_mahnung_/.test(typId) && arten && arten.length) opts.art = arten;
       let g = BEMA.generate(typId, opts);
       if (!g || !g.ok || !g.aufgabe) continue;
@@ -4946,14 +4954,14 @@ function qsErstenPartnerZiehen(id, r) {
         return r;
       }
 
-      /* Handelsgeschäfte sind im Generator auf Ohmreich festgelegt: vorhandene
-         Firmenwelten der eigenen Aufgaben ergänzen. Andere Themen wechseln bereits zufällig. */
+      /* Freies Üben verteilt Handelsgeschäfte gleichmäßig auf alle fünf Firmenwelten. */
       const handel = typeof BEMA.typIstHandelsware === "function" && BEMA.typIstHandelsware(typId);
-      const welten = handel ? eigeneWelten.slice() : [];
+      const gebunden = k.wir || k.firma || "";
+      const welten = gebunden && gebunden !== "auto" ? [gebunden] : (handel ? profile.map(x => x.wir) : []);
       const defaultProfil = profile.find(x => x.name === (g.fall.wir && g.fall.wir.name) || (g.fall.wir && x.euName === g.fall.wir.name));
-      if (defaultProfil && welten.indexOf(defaultProfil.wir) < 0) welten.push(defaultProfil.wir);
+      if (!(gebunden && gebunden !== "auto") && defaultProfil && welten.indexOf(defaultProfil.wir) < 0) welten.push(defaultProfil.wir);
       let opts = Object.assign({}, basis);
-      if (welten.length > 1) {
+      if (welten.length > 1 || (gebunden && gebunden !== "auto" && welten.length === 1)) {
         opts.wir = welten[Math.floor(Math.random() * welten.length)];
         opts.fixWir = true;
         if (!defaultProfil || opts.wir !== defaultProfil.wir || (g.fall.wir && g.fall.wir.name !== defaultProfil.name)) {
@@ -5012,7 +5020,32 @@ function qsErstenPartnerZiehen(id, r) {
   return r;
 }
 function laufPlanArt(id, n, art) {
-  return qsErstenPartnerZiehen(id, laufPlanArtBasis(id, n, art));
+  const basis = laufPlanArtBasis(id, n, art);
+  let r = qsErstenPartnerZiehen(id, basis);
+  try {
+    const k = qsKachel(id);
+    if (!k || k.typ === "auswahl" || !r || !r.ids || r.ids.length < 2 || typeof BEMA.typIstHandelsware !== "function") return r;
+    const typen = qsTypenDerQuellen(qsVorrat([id]));
+    if (!typen.length || !typen.some(t => BEMA.typIstHandelsware(t))) return r;
+    const ids = r.ids.slice(), ersatz = (r.ersatz || []).slice();
+    for (let i = 1; i < ids.length; i++) {
+      const a = qsAufgById(ids[i]);
+      if (!a) continue;
+      const m = typeof BEMA.typIdFuerAufgabe === "function" ? BEMA.typIdFuerAufgabe(a) : null;
+      const t = (a.bema && a.bema.geschaeftstyp_id) || (m && (m.typId || m.id));
+      if (!t || !BEMA.typIstHandelsware(t)) continue;
+      const alt = ids[i];
+      const teil = qsErstenPartnerZiehen(id, { ids: [alt], ersatz: ersatz.indexOf(alt) >= 0 ? [alt] : [] });
+      const neu = teil.ids[0];
+      if (neu !== alt && ids.indexOf(neu) < 0) {
+        ids[i] = neu;
+        const e = ersatz.indexOf(alt);
+        if (e >= 0) ersatz[e] = neu;
+      }
+    }
+    r = Object.assign({}, r, { ids: ids, ersatz: ersatz });
+  } catch (e) { /* bisheriger Plan bleibt nutzbar */ }
+  return r;
 }
 
 function laufPlanArtBasis(id, n, art) {
