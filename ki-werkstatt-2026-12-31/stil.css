@@ -135,3 +135,4 @@ select,input[type="text"]{
 .teil{margin-top:14px;padding-top:10px;border-top:1px solid #c5d2de}
 .teil>h3,.teil>h4{margin:0 0 6px;font-size:1rem}
 .frage{margin:8px 0}
+.editierbar,.aufgabentext{white-space:pre-line}

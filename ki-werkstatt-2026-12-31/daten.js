@@ -373,6 +373,17 @@ window.KW_DATEN = (function () {
       else { pos = [[3, "Monitor 27 Zoll", 350]]; rabatt = 10; }
     }
     beleg(f, v, { partner: partner, konto: "7060", positionen: pos, rabatt: rabatt });
+    const kaeufer = [
+      { satz: "Die Kanzlei Leitner", name: "Kanzlei Leitner", ort: "Graz", adr: "Herrengasse 14, 8010 Graz", branche: "Rechtsberatung" },
+      { satz: "Die Pension Alpenblick e.U.", name: "Pension Alpenblick e.U.", ort: "Salzburg", adr: "5020 Salzburg", branche: "Beherbergung" },
+      { satz: "Die Bäckerei Donaukorn GmbH", name: "Bäckerei Donaukorn GmbH", ort: "Linz", adr: "4020 Linz", branche: "Bäckerei" }
+    ][v];
+    const anzahl = pos[0][0];
+    const monito = anzahl === 1 ? "einen Monitor" : (anzahl === 2 ? "zwei" : "drei") + " Monitore";
+    f.wir = kaeufer.name + ", " + kaeufer.ort;
+    f.branche = kaeufer.branche;
+    f.beleg.an = kaeufer.name + ", " + kaeufer.adr;
+    f.text = kaeufer.satz + " kauft " + monito + " für das eigene Büro." + String.fromCharCode(10) + f.text;
     f.zusatzOptionen = [];
     f.hinweis = "Liegt der Nettobetrag bei höchstens € 1.000,00, ist es ein geringwertiges Wirtschaftsgut. Es wird sofort als Aufwand gebucht: 7060 Abschreibungen geringwertiger Wirtschaftsgüter und 2500 Vorsteuer an das Lieferantenkonto.";
     return f;

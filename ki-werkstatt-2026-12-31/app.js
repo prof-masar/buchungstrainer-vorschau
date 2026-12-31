@@ -278,7 +278,7 @@
 
   function teilHtml(t, i, j, editierbar) {
     const attr = editierbar ? ' data-text="' + i + '" data-teil="' + j + '"' + (t.bearbeitet ? ' contenteditable="true"' : "") : "";
-    return (editierbar ? '<div class="editierbar"' + attr + ">" + esc(t.text) + "</div>" : "<p>" + esc(t.text) + "</p>") +
+    return (editierbar ? '<div class="editierbar"' + attr + ">" + esc(t.text) + "</div>" : '<p class="aufgabentext">' + esc(t.text) + "</p>") +
       (t.beleg ? belegHtml(t.beleg) : "") +
       (t.fall ? '<p class="fall">' + esc(t.fall) + "</p>" : "") +
       rechnungenVon(t).map(r => '<p class="frage">' + esc(r.frage) + " (1 P)</p>").join("");
@@ -529,6 +529,7 @@
     if (art === "einfach") {
       return baueSatz(0, zustand.schwierigkeit, 0).map(k => {
         teileVon(k).forEach(t => {
+          if (D.aufgabe(t.vorlageId).basis === "gwg") return;
           t.text = t.text
             .replace("Die Rechnung wird später bezahlt.", "Der Betrieb bezahlt später.")
             .replace("Berücksichtigen Sie den Rabatt auf der Rechnung.", "Ziehen Sie den Rabatt auf der Rechnung ab.")
@@ -698,7 +699,7 @@
     const farbe = opt.farbe ? '<w:color w:val="' + opt.farbe + '"/>' : "";
     const sz = opt.gross ? "28" : "22";
     const jc = opt.rechts ? '<w:jc w:val="right"/>' : "";
-    return '<w:p><w:pPr>' + jc + '</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>' + b + farbe + '<w:sz w:val="' + sz + '"/></w:rPr><w:t xml:space="preserve">' + esc(text) + "</w:t></w:r></w:p>";
+    return '<w:p><w:pPr>' + jc + '</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>' + b + farbe + '<w:sz w:val="' + sz + '"/></w:rPr><w:t xml:space="preserve">' + String(text).split(String.fromCharCode(10)).map(esc).join("</w:t><w:br/><w:t xml:space='preserve'>") + "</w:t></w:r></w:p>";
   }
   function docxLaden(liste, loesung) {
     const summe = summePunkte(liste);
