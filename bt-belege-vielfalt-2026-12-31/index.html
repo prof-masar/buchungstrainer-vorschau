@@ -3423,8 +3423,8 @@ function pkStatischeAufgabenAnpassen() {
 }
 pkStatischeAufgabenAnpassen();
 
-function pkKontenNummern() {
-  const plan = pkPlanUi();
+function pkKontenNummern(wir) {
+  const plan = pkPlanUi(pkWirText(wir));
   const erlaubt = new Set(plan.map(p => p.nr));
   const out = [];
   DATA.konten.forEach(k => {
@@ -8119,9 +8119,16 @@ function stufenText(a) {
 }
 /* Leicht: Lösungskonten + 3 bis 4 Ablenker (nach Kontonummer wie im Kontenplan). Mittel/Schwer: alle Konten. */
 function stufenKonten(a) {
-  if (stufeLesen() !== "leicht") return pkKontenNummern();
-  const loes = [...new Set(a.loesung.map(l => l.konto))].filter(k => KONTO[k]);
-  const abl = [...new Set(a.ablenker || [])].filter(k => KONTO[k] && !loes.includes(k));
+  // Beim Rendern kann S.cur noch die vorherige Aufgabe einer anderen Firma enthalten.
+  const wir = pkWirText(pkWirAusAufgabe(a)) || pkAktuellesWir();
+  const vorhanden = k => {
+    if (pkIstPersonUi(k)) return !!(BEMA && typeof BEMA.pkName === "function" && BEMA.pkName(k, wir));
+    const base = KONTO[k];
+    return !!base;
+  };
+  if (stufeLesen() !== "leicht") return pkKontenNummern(wir);
+  const loes = [...new Set(a.loesung.map(l => l.konto))].filter(vorhanden);
+  const abl = [...new Set(a.ablenker || [])].filter(k => vorhanden(k) && !loes.includes(k));
   if (abl.length < 3) {
     const pool = new Map();
     DATA.aufgaben.filter(x => x.einheit === a.einheit).forEach(x => {
@@ -8129,8 +8136,8 @@ function stufenKonten(a) {
       (x.ablenker || []).forEach(k => pool.set(k, (pool.get(k) || 0) + 1));
     });
     const kandidaten = [...pool.keys()].sort((x, y) => pool.get(y) - pool.get(x) || kontoSort(x, y))
-      .concat(pkKontenNummern());
-    for (const k of kandidaten) { if (abl.length >= 3) break; if (KONTO[k] && !loes.includes(k) && !abl.includes(k)) abl.push(k); }
+      .concat(pkKontenNummern(wir));
+    for (const k of kandidaten) { if (abl.length >= 3) break; if (vorhanden(k) && !loes.includes(k) && !abl.includes(k)) abl.push(k); }
   }
   return loes.concat(abl.slice(0, 4)).sort(kontoSort);
 }
@@ -9594,7 +9601,17 @@ function openSheet(seite, i, art, uebernahme) {
   let zielSeite = seite === "Haben" ? "Haben" : "Soll";
   const r = istUeb ? { konto: null, betrag: null } : c.rows[seite][i];
   const sc = zielSeite === "Soll" ? "s" : "h";
-  const sortiert = art === "konto" ? c.konten.slice().sort(kontoSort) : [];
+  let auswahlKonten = art === "konto" ? c.konten.slice() : [];
+  if (art === "konto") {
+    const wir = pkWirText(pkWirAusAufgabe(c.a)) || pkAktuellesWir();
+    const plan = pkPlanUi(wir);
+    if (plan.length) {
+      const eigene = new Set(plan.map(p => p.nr));
+      auswahlKonten = auswahlKonten.filter(k => !pkIstPersonUi(k) || eigene.has(String(k)));
+      if (stufeLesen() !== "leicht") plan.forEach(p => { if (!auswahlKonten.map(String).includes(p.nr)) auswahlKonten.push(p.nr); });
+    }
+  }
+  const sortiert = auswahlKonten.sort(kontoSort);
   const kopfTitel = istUeb
     ? `${esc(eur(uebernahme.betrag))} übernehmen in …`
     : `<span class="${sc}">${seite}</span>, Zeile ${i + 1}: ${art === "konto" ? "Konto wählen" : "Betrag wählen"}`;
