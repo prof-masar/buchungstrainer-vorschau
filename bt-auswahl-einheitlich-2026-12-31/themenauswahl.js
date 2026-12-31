@@ -187,6 +187,7 @@
       klon.classList.add("ta-weiter-knopf");
       klon.addEventListener("click", function () { btn.click(); });
       leiste.appendChild(klon);
+      if (window.BT_AUSWAHL && BT_AUSWAHL.untereLeisteErstellen && karte.closest("#dp-karte, #sa-karte")) klon.remove();
     }
     karte.appendChild(leiste);
   }

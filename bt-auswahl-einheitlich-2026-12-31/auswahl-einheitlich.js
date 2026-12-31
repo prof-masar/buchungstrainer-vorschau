@@ -257,6 +257,8 @@
     );
     if (hatAltWerte && !st.vorauswahlFertig) {
       init(st, alleThemen);
+      st.mischung = [70, 20, 10];
+      st.mischungAngepasst = true;
       st.manuellGeaendert = true;
       st.vorauswahlKlasse = kId;
       st.vorauswahlFertig = true;
@@ -285,7 +287,9 @@
         anzahl: gew.length,
         gekuerzt: passend.length > limit
       };
-      syncAbgeleitet(st, alleThemen);
+      st.mischung = [70, 20, 10];
+      st.mischungAngepasst = false;
+      mixVerteilen(st, alleThemen);
       return;
     }
     init(st, alleThemen);
@@ -320,6 +324,81 @@
   function vorauswahlHinweisHtml(prefix, st, klasse) {
     return '<p class="bt-aw-vorauswahl" id="' + prefix + '-aw-vorauswahl">' + esc(vorauswahlMitMarkierung(st, klasse)) + '</p>';
   }
+
+
+  const themenOffen = { dp: false, sa: false };
+  const themenZahlen = { dp: 0, sa: 0 };
+
+  function themenKlappenHtml(prefix, inhalt, st) {
+    const n = Object.keys((st && st.auswahl) || {}).length;
+    themenZahlen[prefix] = n;
+    const offen = !!themenOffen[prefix];
+    return '<button type="button" class="bt-aw-themen-toggle" id="' + prefix + '-aw-themen-toggle" data-aw-klappen="' + prefix + '" aria-expanded="' + offen + '" aria-controls="' + prefix + '-aw-themen-body">' +
+      '<span class="bt-aw-themen-text">' + n + (n === 1 ? ' Thema gewählt' : ' Themen gewählt') + ' · ' + (offen ? 'Einklappen' : 'Bearbeiten') + '</span>' +
+      '<span class="bt-aw-themen-pfeil" aria-hidden="true">▾</span></button>' +
+      '<div class="bt-aw-themen-body" id="' + prefix + '-aw-themen-body"' + (offen ? '' : ' hidden') + '>' + inhalt + '</div>';
+  }
+
+  function themenZuruecksetzen(prefix) { themenOffen[prefix] = false; }
+
+  function themenKnopfZeigen(prefix) {
+    const btn = document.getElementById(prefix + "-aw-themen-toggle");
+    if (!btn) return;
+    const n = themenZahlen[prefix], offen = !!themenOffen[prefix];
+    const text = n + (n === 1 ? " Thema gewählt" : " Themen gewählt") + " · " + (offen ? "Einklappen" : "Bearbeiten");
+    const label = btn.querySelector(".bt-aw-themen-text");
+    if (label.textContent !== text) label.textContent = text;
+    btn.setAttribute("aria-expanded", String(offen));
+    document.getElementById(prefix + "-aw-themen-body").hidden = !offen;
+  }
+
+  function themenKlappenAktualisieren(prefix, kz) {
+    themenZahlen[prefix] = kz.themenAnz;
+    themenKnopfZeigen(prefix);
+    if (prefix === "dp") {
+      const start = document.getElementById("dp-start");
+      if (start) {
+        const ohneKlasse = start.dataset.ohneKlasse === "1";
+        const text = ohneKlasse ? "Wähle zuerst am Startbildschirm eine Klasse aus." :
+          !kz.themenAnz ? "Wähle mindestens ein Thema." :
+          !kz.gesamt ? "Wähle mindestens eine Aufgabe." : "";
+        start.disabled = !!text;
+        const hinweis = document.getElementById("dp-start-hinweis");
+        if (hinweis) {
+          hinweis.textContent = text;
+          hinweis.hidden = !text;
+        }
+      }
+    }
+  }
+
+  function startLeisteSynchronisieren() {
+    const card = document.getElementById("dp-karte");
+    const start = document.getElementById("dp-start");
+    if (!card || !start) return;
+    card.querySelectorAll(".ta-weiter").forEach(function (leiste) {
+      const knopf = leiste.querySelector(".ta-weiter-knopf");
+      if (knopf && knopf.disabled !== start.disabled) knopf.disabled = start.disabled;
+      let hinweis = leiste.querySelector(".bt-aw-start-hinweis");
+      if (!hinweis) {
+        hinweis = document.createElement("span");
+        hinweis.className = "bt-aw-start-hinweis";
+        leiste.insertBefore(hinweis, knopf || null);
+      }
+      const original = document.getElementById("dp-start-hinweis");
+      const text = original && !original.hidden ? original.textContent : "";
+      if (hinweis.textContent !== text) hinweis.textContent = text;
+      if (hinweis.hidden !== !text) hinweis.hidden = !text;
+    });
+  }
+
+  document.addEventListener("click", function (ev) {
+    const btn = ev.target.closest && ev.target.closest("[data-aw-klappen]");
+    if (!btn) return;
+    const prefix = btn.dataset.awKlappen;
+    themenOffen[prefix] = !themenOffen[prefix];
+    themenKnopfZeigen(prefix);
+  });
 
   function ausAlterVorlage(v, alleThemen) {
     const temp = {
@@ -381,7 +460,7 @@
     };
   }
 
-  function themaUmschalten(st, alleThemen, topicId, maxGesamt) {
+  function themaUmschaltenBasis(st, alleThemen, topicId, maxGesamt) {
     init(st, alleThemen);
     const aw = st.auswahl;
     if (Object.prototype.hasOwnProperty.call(aw, topicId)) {
@@ -403,7 +482,7 @@
     return { ok: true, hinweis: "" };
   }
 
-  function detailSetzen(st, alleThemen, topicId, neueArt) {
+  function detailSetzenBasis(st, alleThemen, topicId, neueArt) {
     init(st, alleThemen);
     const aw = st.auswahl;
     if (!Object.prototype.hasOwnProperty.call(aw, topicId)) return { ok: false, hinweis: "" };
@@ -441,6 +520,20 @@
     st.manuellGeaendert = true;
     syncAbgeleitet(st, alleThemen);
     return { ok: true, hinweis: "" };
+  }
+
+  function themaUmschalten(st, alleThemen, topicId, maxGesamt) {
+    const res = themaUmschaltenBasis(st, alleThemen, topicId, maxGesamt);
+    if (res.ok && !st.mischungAngepasst) mixVerteilen(st, alleThemen);
+    return res;
+  }
+
+  function detailSetzen(st, alleThemen, topicId, neueArt) {
+    init(st, alleThemen);
+    const vorher = JSON.stringify(st.auswahl);
+    const res = detailSetzenBasis(st, alleThemen, topicId, neueArt);
+    if (res.ok && vorher !== JSON.stringify(st.auswahl)) st.mischungAngepasst = true;
+    return res;
   }
 
   function zaehlerAendern(st, alleThemen, kategorie, delta, opts) {
@@ -620,6 +713,269 @@
     return out;
   }
 
+
+  const MIX_KATS = ["beleg", "ob", "theorie"];
+  const MIX_NAMEN = ["Belege", "ohne Beleg", "Theorie"];
+
+  function mixWerte(st) {
+    const m = st && st.mischung;
+    if (Array.isArray(m) && m.length === 3 && m.every(function (x) { return Number.isFinite(Number(x)) && Number(x) >= 0; }) &&
+        Number(m[0]) + Number(m[1]) + Number(m[2]) === 100) return m.map(Number);
+    return [70, 20, 10];
+  }
+
+  function groessterRest(n, anteile) {
+    const genau = anteile.map(function (p) { return n * p / 100; });
+    const ganz = genau.map(function (x) { return Math.floor(x + 1e-9); });
+    let rest = n - ganz.reduce(function (a, b) { return a + b; }, 0);
+    const reihe = [0, 1, 2].sort(function (a, b) {
+      const d = (genau[b] - ganz[b]) - (genau[a] - ganz[a]);
+      return Math.abs(d) < 1e-8 ? a - b : d;
+    });
+    for (let i = 0; i < rest; i++) ganz[reihe[i]]++;
+    return ganz;
+  }
+
+  function mixVerteilen(st, alleThemen) {
+    const sel = gewaehlteThemen(st, alleThemen);
+    const pool = theoriePoolProEinheit();
+    const anteile = mixWerte(st);
+    st.mischung = anteile.slice();
+    const n = sel.length;
+    const ziel = groessterRest(n, anteile);
+    const graph = [];
+    function node() { graph.push([]); return graph.length - 1; }
+    function edge(u, v, cap, cost) {
+      const a = { to: v, rev: graph[v].length, cap: cap, cost: cost || 0 };
+      const b = { to: u, rev: graph[u].length + 0, cap: 0, cost: -(cost || 0) };
+      b.rev = graph[u].length;
+      graph[u].push(a);
+      graph[v].push(b);
+      return a;
+    }
+    const source = node(), sink = node();
+    const kats = [node(), node(), node()];
+    const einheiten = {};
+    const verbindungen = [];
+    sel.forEach(function (t) {
+      const f = faehigkeiten(t, pool);
+      const tn = node();
+      edge(source, tn, 1, 0);
+      // Bevorzugt Themen mit wenigen Alternativen für Aufgaben ohne Beleg oder Theorie nutzen.
+      if (f.beleg) verbindungen.push({ t: t, art: "beleg", e: edge(tn, kats[0], 1, 0) });
+      if (f.ob) verbindungen.push({ t: t, art: f.obStandard, e: edge(tn, kats[1], 1, f.arten.length * 0.001) });
+      if (f.theorie) {
+        if (einheiten[f.einheit] === undefined) {
+          einheiten[f.einheit] = node();
+          edge(einheiten[f.einheit], kats[2], pool[f.einheit] || 0, 0);
+        }
+        verbindungen.push({ t: t, art: "theorie", e: edge(tn, einheiten[f.einheit], 1, f.arten.length * 0.001) });
+      }
+    });
+
+    // Kosten jeder Aufgabenart: quadratische Abweichung von der gerundeten Zielzahl.
+    // Die Kosten können negativ sein; deshalb wird jede Kategorie schrittweise aufgebaut.
+    const kosten = [];
+    for (let k = 0; k < 3; k++) {
+      kosten[k] = [];
+      for (let c = 0; c < n; c++) {
+        let w = 2 * (c - ziel[k]) + 1;
+        if (anteile[k] === 0) w += 2 * n + 1;
+        kosten[k].push(w);
+      }
+    }
+    // Gleicher Aufschlag für alle Wege ermöglicht Dijkstra mit nichtnegativen Kosten.
+    let minimum = 0;
+    kosten.forEach(function (arr) { arr.forEach(function (w) { if (w < minimum) minimum = w; }); });
+    for (let k = 0; k < 3; k++) {
+      for (let c = 0; c < n; c++) edge(kats[k], sink, 1, kosten[k][c] - minimum);
+    }
+
+    // Successive shortest paths mit Potentialen.
+    const potential = new Array(graph.length).fill(0);
+    // Anfangspotentiale: nur Kanten über die Kategorien sind relevant.
+    // Da alle Themenkanten nichtnegative Kosten haben, genügt ein Start ohne negative Kanten.
+    for (let flow = 0; flow < n; flow++) {
+      const dist = new Array(graph.length).fill(Infinity);
+      const prevN = new Array(graph.length).fill(-1);
+      const prevE = new Array(graph.length).fill(-1);
+      const done = new Array(graph.length).fill(false);
+      dist[source] = 0;
+      for (;;) {
+        let u = -1;
+        for (let i = 0; i < graph.length; i++) {
+          if (!done[i] && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i;
+        }
+        if (u < 0) break;
+        done[u] = true;
+
+        graph[u].forEach(function (e, idx) {
+          if (e.cap <= 0) return;
+          const d = dist[u] + e.cost + potential[u] - potential[e.to];
+          if (d < dist[e.to] - 1e-9) {
+            dist[e.to] = d; prevN[e.to] = u; prevE[e.to] = idx;
+          }
+        });
+      }
+      if (prevN[sink] < 0) break;
+      for (let i = 0; i < graph.length; i++) {
+        if (dist[i] < Infinity) potential[i] += dist[i];
+        else potential[i] += dist[sink];
+      }
+      for (let v = sink; v !== source; v = prevN[v]) {
+        const e = graph[prevN[v]][prevE[v]];
+        e.cap--;
+        graph[v][e.rev].cap++;
+      }
+    }
+    sel.forEach(function (t) { st.auswahl[t.id] = "aus"; });
+    verbindungen.forEach(function (v) { if (v.e.cap === 0) st.auswahl[v.t.id] = v.art; });
+    syncAbgeleitet(st, alleThemen);
+  }
+
+  function mixVorlageLaden(st, v) {
+    st.mischung = mixWerte(v || {});
+    st.mischungAngepasst = !(v && Array.isArray(v.mischung) && v.mischungAngepasst === false);
+    if (!st.mischungAngepasst && v.mischung.length !== 3) st.mischungAngepasst = true;
+  }
+
+  function mixProzentText(m) {
+    return "Belege " + m[0] + " %, ohne Beleg " + m[1] + " %, Theorie " + m[2] + " %";
+  }
+
+  function mixErgebnis(kz) {
+    return kz.beleg + (kz.beleg === 1 ? " Beleg · " : " Belege · ") + kz.ob + " ohne Beleg · " + kz.theorie + " Theorie";
+  }
+
+  function mixHtml(prefix) {
+    return '<p class="bt-mix-info" id="' + prefix + '-mix-info">Verschiebe die beiden Griffe, um die Aufgabenarten zu mischen.</p>' +
+      '<div class="bt-mix" id="' + prefix + '-mix">' +
+        '<div class="bt-mix-leiste" aria-hidden="true"><span class="bt-mix-teil bt-mix-beleg"></span><span class="bt-mix-teil bt-mix-ob"></span><span class="bt-mix-teil bt-mix-theorie"></span></div>' +
+        [0, 1].map(function (i) {
+          return '<div class="bt-mix-griff bt-mix-griff-' + i + '" role="slider" tabindex="0" data-mix-griff="' + i + '" aria-orientation="horizontal" aria-label="' +
+            (i === 0 ? "Erster Griff: Grenze zwischen Belegen und Aufgaben ohne Beleg" : "Zweiter Griff: Grenze zwischen Aufgaben ohne Beleg und Theoriefragen") +
+            '" aria-describedby="' + prefix + '-mix-info" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + (i === 0 ? 70 : 90) + '"><span aria-hidden="true">' + (i + 1) + '</span></div>';
+        }).join("") +
+      '</div>' +
+      '<div class="bt-mix-legende" id="' + prefix + '-mix-legende"></div>' +
+      '<p class="bt-mix-ergebnis" id="' + prefix + '-mix-ergebnis" aria-live="polite"></p>' +
+      '<div class="bt-mix-aktion" id="' + prefix + '-mix-aktion" hidden><span id="' + prefix + '-mix-status"></span>' +
+        '<button type="button" class="btn bt-mix-reset" data-mix-reset>Auf 70 : 20 : 10 zurücksetzen</button></div>';
+  }
+
+  function mixRender(prefix, st, kz) {
+    const box = document.getElementById(prefix + "-mix");
+    if (!box) return;
+    const m = mixWerte(st);
+    const grenzen = [m[0], m[0] + m[1]];
+    box.querySelectorAll(".bt-mix-teil").forEach(function (el, i) { el.style.width = m[i] + "%"; });
+    box.querySelectorAll("[data-mix-griff]").forEach(function (el, i) {
+      const v = grenzen[i];
+      el.style.left = "calc(22px + (100% - 44px) * " + (v / 100) + " - 22px)";
+      el.setAttribute("aria-valuemin", String(i === 0 ? 0 : grenzen[0]));
+      el.setAttribute("aria-valuemax", String(i === 0 ? grenzen[1] : 100));
+      el.setAttribute("aria-valuenow", String(v));
+      el.setAttribute("aria-valuetext", mixProzentText(m) + (st.mischungAngepasst ? "; im Detail angepasst" : ""));
+    });
+    document.getElementById(prefix + "-mix-legende").innerHTML = m.map(function (p, i) {
+      return '<span><i class="bt-mix-' + MIX_KATS[i] + '" aria-hidden="true"></i>' + (i === 1 ? "Ohne Beleg" : MIX_NAMEN[i]) + " " + p + " %</span>";
+    }).join("");
+    const erg = document.getElementById(prefix + "-mix-ergebnis");
+    erg.textContent = kz.themenAnz ? mixErgebnis(kz) : "Wähle zuerst Themen aus.";
+
+    let abweichung = false;
+    if (kz.themenAnz && !st.mischungAngepasst) {
+      const ziel = groessterRest(kz.themenAnz, m);
+      abweichung = ziel[0] !== kz.beleg || ziel[1] !== kz.ob || ziel[2] !== kz.theorie;
+    }
+    const aktion = document.getElementById(prefix + "-mix-aktion");
+    const standard = m[0] === 70 && m[1] === 20 && m[2] === 10;
+    aktion.hidden = !st.mischungAngepasst && standard;
+    document.getElementById(prefix + "-mix-status").textContent = st.mischungAngepasst ? "angepasst" : "";
+    const info = document.getElementById(prefix + "-mix-info");
+    info.textContent = st.mischungAngepasst
+      ? "Deine Auswahl unter „Im Detail festlegen“ gilt. Wenn du den Regler verschiebst, wird neu verteilt."
+      : abweichung
+        ? "Die Verteilung wurde an die verfügbaren Aufgabenarten angepasst."
+        : "Verschiebe die beiden Griffe, um die Aufgabenarten zu mischen.";
+  }
+
+  function mixBinden(prefix, st, alleThemen, onChange) {
+    const panel = document.getElementById(prefix + "-aw-panel");
+    const box = document.getElementById(prefix + "-mix");
+    if (!panel || !box) return;
+    let drag = null;
+
+    function setzen(i, wert) {
+      const m = mixWerte(st);
+      const old = [m[0], m[0] + m[1]];
+      const min = i === 0 ? 0 : old[0];
+      const max = i === 0 ? old[1] : 100;
+      const v = Math.max(min, Math.min(max, Math.round(wert)));
+      if (v === old[i] && !st.mischungAngepasst) return;
+      old[i] = v;
+      st.mischung = [old[0], old[1] - old[0], 100 - old[1]];
+      st.mischungAngepasst = false;
+      st.manuellGeaendert = true;
+      mixVerteilen(st, alleThemen);
+      onChange("");
+    }
+
+    box.addEventListener("pointerdown", function (ev) {
+      const h = ev.target.closest("[data-mix-griff]");
+      if (!h || (ev.pointerType === "mouse" && ev.button !== 0)) return;
+      ev.preventDefault();
+      h.focus({ preventScroll: true });
+      drag = {
+        id: ev.pointerId, i: Number(h.dataset.mixGriff), x: ev.clientX,
+        start: Number(h.getAttribute("aria-valuenow")),
+        width: box.querySelector(".bt-mix-leiste").getBoundingClientRect().width
+      };
+      box.setPointerCapture(ev.pointerId);
+    });
+    box.addEventListener("pointermove", function (ev) {
+      if (!drag || ev.pointerId !== drag.id || !drag.width) return;
+      const delta = (ev.clientX - drag.x) / drag.width * 100;
+      if (Math.abs(ev.clientX - drag.x) < 2) return;
+      setzen(drag.i, Math.round((drag.start + delta) / 5) * 5);
+    });
+    function ende(ev) {
+      if (drag && ev.pointerId === drag.id) drag = null;
+    }
+    box.addEventListener("pointerup", ende);
+    box.addEventListener("pointercancel", ende);
+    box.addEventListener("lostpointercapture", ende);
+
+    box.addEventListener("keydown", function (ev) {
+      const h = ev.target.closest("[data-mix-griff]");
+      if (!h) return;
+      const i = Number(h.dataset.mixGriff);
+      const v = Number(h.getAttribute("aria-valuenow"));
+      let neu;
+      switch (ev.key) {
+        case "ArrowRight": case "ArrowUp": neu = v + 5; break;
+        case "ArrowLeft": case "ArrowDown": neu = v - 5; break;
+        case "PageUp": neu = v + 10; break;
+        case "PageDown": neu = v - 10; break;
+        case "Home": neu = Number(h.getAttribute("aria-valuemin")); break;
+        case "End": neu = Number(h.getAttribute("aria-valuemax")); break;
+        default: return;
+      }
+      ev.preventDefault();
+      setzen(i, neu);
+    });
+
+    panel.addEventListener("click", function (ev) {
+      if (!ev.target.closest("[data-mix-reset]")) return;
+      st.mischung = [70, 20, 10];
+      st.mischungAngepasst = false;
+      st.manuellGeaendert = true;
+      mixVerteilen(st, alleThemen);
+      onChange("");
+      box.querySelector("[data-mix-griff]").focus({ preventScroll: true });
+    });
+  }
+
   function zaehlerKarteHtml(prefix, kat, label) {
     return (
       '<div class="bt-aw-karte" data-aw-kat="' + kat + '">' +
@@ -640,21 +996,13 @@
     return (
       '<div class="bt-aw-panel" id="' + prefix + '-aw-panel">' +
         '<div class="bt-aw-kopf">' +
-          '<h3 class="bt-aw-titel">Anzahl der Aufgaben</h3>' +
-          '<span class="bt-aw-stand" id="' + prefix + '-aw-stand" aria-live="polite"></span>' +
-        '</div>' +
-        '<div class="bt-aw-grid" role="group" aria-label="Anzahl nach Aufgabenart">' +
-          zaehlerKarteHtml(prefix, "beleg", "Belege") +
-          zaehlerKarteHtml(prefix, "ob", "Aufgaben ohne Beleg") +
-          zaehlerKarteHtml(prefix, "theorie", "Theoriefragen") +
-        '</div>' +
+          '<h3 class="bt-aw-titel">Mischung der Aufgaben</h3>' +
+          '<span class="bt-aw-stand" id="' + prefix + '-aw-stand"></span>' +
+        '</div>' + mixHtml(prefix) +
         '<p class="bt-aw-hinweis" id="' + prefix + '-aw-hinweis" role="status" aria-live="polite" hidden></p>' +
         '<details class="bt-aw-detail" id="' + prefix + '-aw-detail">' +
-          '<summary class="bt-aw-detail-sum">' +
-            '<span class="bt-aw-detail-titel">Im Detail festlegen</span>' +
-            '<span class="bt-aw-detail-meta" id="' + prefix + '-aw-detail-meta"></span>' +
-          '</summary>' +
-          '<div class="bt-aw-detail-body" id="' + prefix + '-aw-detail-body"></div>' +
+          '<summary class="bt-aw-detail-sum"><span class="bt-aw-detail-titel">Im Detail festlegen</span></summary>' +
+          '<div class="bt-aw-detail-body" id="' + prefix + '-aw-detail-body"><p class="bt-aw-detail-meta" id="' + prefix + '-aw-detail-meta"></p><div id="' + prefix + '-aw-detail-liste"></div></div>' +
         '</details>' +
       '</div>'
     );
@@ -663,6 +1011,8 @@
   function renderBlock(prefix, st, alleThemen, hinweis) {
     init(st, alleThemen);
     const kz = kennzahlen(st, alleThemen);
+    themenKlappenAktualisieren(prefix, kz);
+    startLeisteSynchronisieren(); untereLeisteAktualisieren(prefix, st, kz);
     const sel = gewaehlteThemen(st, alleThemen);
     const $i = function (id) { return document.getElementById(id); };
     const panel = $i(prefix + "-aw-panel");
@@ -675,6 +1025,7 @@
       else stand.textContent = kz.gesamt + " von " + kz.themenAnz + " gewählten Themen belegt";
     }
 
+    mixRender(prefix, st, kz);
     const werte = { beleg: kz.beleg, ob: kz.ob, theorie: kz.theorie };
     const maxWerte = { beleg: kz.maxBeleg, ob: kz.maxOb, theorie: kz.maxTheorie };
     ["beleg", "ob", "theorie"].forEach(function (kat) {
@@ -712,7 +1063,7 @@
       }
     }
 
-    const body = $i(prefix + "-aw-detail-body");
+    const body = $i(prefix + "-aw-detail-liste");
     if (body) {
       if (!sel.length) {
         body.innerHTML = '<p class="bt-aw-leer">Wähle oben mindestens ein Thema aus. Dann kannst du hier für jedes Thema die Aufgabenart festlegen.</p>';
@@ -737,9 +1088,109 @@
     return kz;
   }
 
+
+  const MONATE = ["Jänner","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  let untereBeobachter = null;
+
+  function untereLeisteErstellen(prefix) {
+    const card = document.getElementById(prefix + "-karte");
+    const host = document.getElementById("lehrerstart");
+    const start = document.getElementById(prefix === "dp" ? "dp-start" : "sa-los");
+    if (!card || !host || !start) return;
+    let bar = document.getElementById(prefix + "-aw-unten");
+    if (bar) return;
+    bar = document.createElement("div");
+    bar.className = "bt-aw-unten";
+    bar.id = prefix + "-aw-unten";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", prefix === "dp" ? "Lernzielkontrolle starten" : "Schularbeit erstellen");
+    bar.innerHTML = '<div class="bt-aw-unten-innen"><div class="bt-aw-unten-text"><span class="bt-aw-unten-summe" aria-live="polite"></span>' +
+      '<span class="bt-aw-unten-meldung" role="status" hidden></span></div></div>';
+    const inside = bar.firstChild;
+    const text = inside.querySelector(".bt-aw-unten-text");
+    if (prefix === "dp") {
+      const h = document.getElementById("dp-start-hinweis");
+      if (h) text.appendChild(h);
+    } else {
+      const h = document.createElement("span");
+      h.id = "sa-start-hinweis";
+      h.className = "bt-aw-start-hinweis";
+      h.hidden = true;
+      text.appendChild(h);
+      start.setAttribute("aria-describedby", h.id);
+      start.addEventListener("click", function (ev) {
+        if (start.disabled) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+      }, true);
+    }
+    inside.appendChild(start);
+    host.appendChild(bar);
+
+    const meldung = bar.querySelector(".bt-aw-unten-meldung");
+    const error = document.getElementById(prefix === "dp" ? "dp-err" : "sa-msg");
+    const status = prefix === "sa" ? document.getElementById("sa-status") : null;
+    const feedback = function () {
+      const errText = error && !error.hidden ? error.textContent.trim() : "";
+      const statusText = status ? status.textContent.trim() : "";
+      const t = errText || statusText;
+      if (meldung.textContent !== t) meldung.textContent = t;
+      meldung.hidden = !t;
+      meldung.classList.toggle("ist-fehler", !!errText);
+    };
+    if (untereBeobachter) {
+      untereBeobachter.forEach(function (o) { o.disconnect(); });
+    }
+    untereBeobachter = [];
+    const mo = new MutationObserver(feedback);
+    [error, status].forEach(function (el) {
+      if (el) mo.observe(el, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    });
+    untereBeobachter.push(mo);
+    function abstand() {
+      const h = Math.ceil(bar.getBoundingClientRect().height);
+      host.style.setProperty("--bt-aw-unten-hoehe", (h + 20) + "px");
+      document.documentElement.style.setProperty("--bt-aw-scroll", (h + 12) + "px");
+    }
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(abstand);
+      ro.observe(bar);
+      untereBeobachter.push(ro);
+    }
+    abstand();
+  }
+
+  function untereLeisteAktualisieren(prefix, st, kz) {
+    const disabled = !kz.themenAnz || !kz.gesamt;
+    if (prefix === "sa") {
+      const start = document.getElementById("sa-los");
+      if (start) start.disabled = disabled;
+    }
+    const bar = document.getElementById(prefix + "-aw-unten");
+    if (!bar) return;
+    const m = document.getElementById(prefix + "-monat-sel");
+    const y = document.getElementById(prefix + "-jahr-sel");
+    const monat = Number(st.monat || (m && m.value));
+    const jahr = st.jahr || (y && y.value);
+    const teile = [
+      kz.themenAnz + (kz.themenAnz === 1 ? " Thema" : " Themen"),
+      kz.beleg + (kz.beleg === 1 ? " Beleg" : " Belege"),
+      kz.ob + " ohne Beleg",
+      kz.theorie + " Theorie"
+    ];
+    if (monat >= 1 && monat <= 12) teile.push(MONATE[monat - 1] + " " + jahr);
+    const sum = bar.querySelector(".bt-aw-unten-summe");
+    const text = teile.join(" · ");
+    if (sum.textContent !== text) sum.textContent = text;
+    if (prefix === "sa") {
+      const h = document.getElementById("sa-start-hinweis");
+      h.textContent = !kz.themenAnz ? "Wähle mindestens ein Thema." : !kz.gesamt ? "Wähle mindestens eine Aufgabe." : "";
+      h.hidden = !disabled;
+    }
+  }
+
   function binden(prefix, st, alleThemen, onChange) {
     const panel = document.getElementById(prefix + "-aw-panel");
     if (!panel) return;
+    mixBinden(prefix, st, alleThemen, onChange);
     panel.addEventListener("click", function (ev) {
       const btn = ev.target.closest("[data-aw-act]");
       if (btn) {
@@ -749,8 +1200,13 @@
       }
       const pill = ev.target.closest("[data-aw-tid][data-aw-art]");
       if (pill) {
-        const res = detailSetzen(st, alleThemen, pill.dataset.awTid, pill.dataset.awArt);
+        const tid = pill.dataset.awTid, art = pill.dataset.awArt;
+        const res = detailSetzen(st, alleThemen, tid, art);
         onChange(res.hinweis || "");
+        const wieder = Array.from(panel.querySelectorAll("[data-aw-tid]")).find(function (el) {
+          return el.dataset.awTid === tid && el.dataset.awArt === art;
+        });
+        if (wieder) wieder.focus({ preventScroll: true });
       }
     });
   }
@@ -770,7 +1226,13 @@
     vorauswahlText: vorauswahlText,
     vorauswahlMitMarkierung: vorauswahlMitMarkierung,
     vorauswahlHinweisHtml: vorauswahlHinweisHtml,
+    themenKlappenHtml: themenKlappenHtml,
+    themenZuruecksetzen: themenZuruecksetzen,
+    untereLeisteErstellen: untereLeisteErstellen, startLeisteSynchronisieren: startLeisteSynchronisieren,
     ausAlterVorlage: ausAlterVorlage,
+    mixVerteilen: mixVerteilen,
+    mixVorlageLaden: mixVorlageLaden,
+    groessterRest: groessterRest,
     kennzahlen: kennzahlen,
     syncAbgeleitet: syncAbgeleitet,
     themaUmschalten: themaUmschalten,

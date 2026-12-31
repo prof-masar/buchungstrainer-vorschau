@@ -3288,7 +3288,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <link rel="stylesheet" href="beamer-neu.css?v=paket-20261229b">
 <link rel="stylesheet" href="kontrast.css?v=20261230-hilfe2" id="kontrast-css">
 <link rel="stylesheet" href="themenauswahl.css?v=20261231-themen1">
-<link rel="stylesheet" href="auswahl-einheitlich.css?v=20261231-aw2">
+<link rel="stylesheet" href="auswahl-einheitlich.css?v=20261231-aw3">
 <link rel="stylesheet" href="beamer-vorteil.css?v=20261230-3">
 <style id="dp-lzk-layout">
 /* Lernzielkontrolle: Auswertung und Besprechung am Beamer */
@@ -8854,7 +8854,11 @@ function lsKaCodeHtml(k) {
    Zum Wiedereinschalten einfach auf true setzen. */
 const LS_MODI_SICHTBAR = { einheit: false, gemeinsam: false };
 /* Schlichte Linien-Symbole (inline, 48 × 48, ohne externe Quellen) für die Kacheln der Klassenansicht */
+const BT_KACHEL_SYMBOLE = {"solo": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 31 L24 8 L46 8 L46 30 Z\" fill=\"#f2d8a5\" stroke=\"none\"/><path d=\"M16 33 L25 9 M16 36 L44 30\" fill=\"none\" stroke=\"#9b4f25\" stroke-dasharray=\"1.5 3\"/><path d=\"M23 4 H45 Q47 4 47 6 Q47 8 45 8 H23 Q21 8 21 6 Q21 4 23 4 Z\" fill=\"#e8bd79\" /><path d=\"M24 8 H45 V28 H24 Z\" fill=\"#fff8e8\" /><path d=\"M28 14 H40 M28 19 H37 M28 24 H33\" fill=\"none\" stroke=\"#9b4f25\"/><rect x=\"3\" y=\"29\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#e8bd79\"/><circle cx=\"17\" cy=\"35\" r=\"3.5\" fill=\"#fff8e8\"/><path d=\"M7 34 H10 M8 41 V44 M19 41 V44 M34 28 V43 M28 44 H40\" fill=\"none\" /></svg>", "lzk": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"4\" width=\"23\" height=\"36\" rx=\"4\" fill=\"#e8bd79\"/><rect x=\"15\" y=\"9\" width=\"17\" height=\"25\" rx=\"1.5\" fill=\"#fff8e8\" stroke-width=\"1.2\"/><path d=\"M21 6.5 H26\" fill=\"none\" stroke-width=\"1.4\"/><path d=\"M12 23 C12 20 8 20 7 23 L7 32 C7 35 9 37 11 39 L16 45 H32 L37 37 C39 34 37 31 34 32 L29 36 H23 C20 36 19 33 22 32 L29 29 C32 27 30 24 27 25 L19 28 L16 30 C14 30 12 28 12 26 Z\" fill=\"#f0cf9d\" /><path d=\"M32 18 H37 Q39 18 39 20 Q39 22 36 22 H35 M32 23 H36\" fill=\"#e8bd79\" /><circle cx=\"36\" cy=\"12\" r=\"8\" fill=\"#e2efd6\" stroke=\"#26713d\"/><path d=\"M32 12 L35 15 L40 9\" fill=\"none\" stroke=\"#26713d\" stroke-width=\"2.6\"/></svg>", "sa": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 8 H29 L34 13 V37 H10 Z\" fill=\"#e8bd79\" /><path d=\"M6 4 H25 L30 9 V34 H6 Z\" fill=\"#fff8e8\" /><path d=\"M25 4 V9 H30\" fill=\"none\" /><path d=\"M11 12 H22 M11 17 H20 M11 22 H18\" fill=\"none\" /><path d=\"M34 5 L39 2 L43 7 L29 25 L23 27 L25 20 Z\" fill=\"#e8bd79\" stroke=\"#9b4f25\"/><path d=\"M25 20 L29 25\" fill=\"none\" stroke=\"#9b4f25\"/><path d=\"M25 28 H42 V34 H25 Z\" fill=\"#fff8e8\" /><rect x=\"21\" y=\"33\" width=\"25\" height=\"10\" rx=\"2.5\" fill=\"#e8bd79\"/><path d=\"M26 39 H41 V46 H26 Z\" fill=\"#fff8e8\" /><path d=\"M29 42 H38\" fill=\"none\" stroke-width=\"1.3\"/><circle cx=\"42\" cy=\"36.5\" r=\".8\" fill=\"#5d391e\" stroke=\"none\"/></svg>"};
 function lsKaSym(name) {
+  const illustration = window.BT_VORSCHAU_SYMBOLE || BT_KACHEL_SYMBOLE;
+  if (illustration[name]) return illustration[name];
+
   const pfade = {
     solo: '<rect x="7" y="9" width="34" height="22" rx="3"/><path d="M24 31v7M16 38h16"/><path d="M21 15.5l8 4.5-8 4.5z"/>',
     tempo: '<path d="M30 41H11V7h20l7 7v8"/><path d="M31 7v7h7"/><path d="M16 17h9M16 24h12M16 31h6"/><path d="M39 25l4 4-12 12h-4v-4z"/>',
@@ -8886,8 +8890,8 @@ function lsKaModiHtml(k) {
     solo: kachel("ls-quick", "solo", "Am Beamer erklären", "Belege vorzeigen, ohne Schülergeräte."),
     tempo: kachel("ls-tempo", "tempo", "Übungsstunde starten", "Themen wählen, Klasse übt am eigenen Gerät."),
     hue: kachel("ls-ka-hue", "hue", "Hausübung", "Aufgaben vergeben und Rückmeldungen sehen."),
-    lzk: kachel("ls-lzk", "lzk", 'Lernzielkontrolle <span class="ls-ka-tag ls-ka-tag-digital">digital</span>', (function(){ const r = dpGespeicherteLaden(k); const st = r ? (r.beendet ? "letzte Auswertung verfügbar" : "läuft · zum Stand") : ""; return 'Digital · Klasse tippt am Gerät' + (st ? '<span class="ls-erkl-status">' + esc(st) + '</span>' : ''); })()),
-    sa: kachel("ls-sa", "sa", 'Schularbeitsgenerator <span class="ls-ka-tag ls-ka-tag-papier">Papier</span>', "Auf Papier · Word zum Ausdrucken"),
+    lzk: kachel("ls-lzk", "lzk", 'Lernzielkontrolle', (function(){ const r = dpGespeicherteLaden(k); const st = r ? (r.beendet ? "letzte Auswertung verfügbar" : "läuft · zum Stand") : ""; return 'Digital · Klasse tippt am Gerät' + (st ? '<span class="ls-erkl-status">' + esc(st) + '</span>' : ''); })()),
+    sa: kachel("ls-sa", "sa", 'Schularbeitsgenerator', "Auf Papier · Word zum Ausdrucken"),
     frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", "und Reihenfolge festlegen."),
     fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Anonymer Überblick über den Übungsstand.")
   };
@@ -8897,8 +8901,9 @@ function lsKaModiHtml(k) {
     { cls: "pruefen", titel: "Lernstand & Vorlagen", n: ["lzk", "sa"] },
     { cls: "zuhause", titel: "Hausübung & Fortschritt", n: ["hue", "fort"] }
   ];
+  const gespeicherteLzk = dpGespeicherteLaden(k);
   return `<nav class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" aria-label="Modi für die Klasse ${esc(k.name)}">
-      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel || "Basis für die Klasse"}">${g.titel ? `<p class="ls-ka-gr-titel">${g.titel}</p>` : ""}<div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
+      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel || "Basis für die Klasse"}">${g.titel ? `<p class="ls-ka-gr-titel">${g.titel}</p>` : ""}<div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div>${g.cls === "pruefen" && gespeicherteLzk ? dpReopenBannerHtml(gespeicherteLzk) : ""}</section>`).join("\n      ")}
     </nav>`;
 }
 function lsKlassenansichtHtml() {
@@ -8920,11 +8925,11 @@ function lsKlassenansichtHtml() {
       <span class="ls-ka-txt"><h2>Am Beamer erklären</h2>
       <p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-lzk" id="ls-lzk"><span class="ls-ka-ico">${lsKaSym("lzk")}</span>
-      <span class="ls-ka-txt"><h2>Lernzielkontrolle <span class="ls-ka-tag ls-ka-tag-digital">digital</span></h2>
+      <span class="ls-ka-txt"><h2>Lernzielkontrolle</h2>
       <p class="ls-erkl">Digital · Klasse tippt am Gerät</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-sa" id="ls-sa"><span class="ls-ka-ico">${lsKaSym("sa")}</span>
-      <span class="ls-ka-txt"><h2>Schularbeitsgenerator <span class="ls-ka-tag ls-ka-tag-papier">Papier</span></h2>
-      <p class="ls-erkl">Auf Papier · Word zum Ausdrucken</p></span></button></nav>`;
+      <span class="ls-ka-txt"><h2>Schularbeitsgenerator</h2>
+      <p class="ls-erkl">Auf Papier · Word zum Ausdrucken</p></span></button></nav>${(function(){ const r = dpGespeicherteLaden(null); return r ? dpReopenBannerHtml(r) : ''; })()}`;
 }
 /* ===== Band „Läuft gerade“ auf der Startansicht (Entwurf 15.12.2026) =====
    Zeigt, dass eine Stunde (Im eigenen Tempo, Lernzielkontrolle) offen ist: Modus, Klasse, Startzeit. „Zurückkehren“ öffnet die Live-Übersicht,
@@ -9029,6 +9034,13 @@ function lsModiBinden() {
   if ($m("ls-gemein") && LS_MODI_SICHTBAR.gemeinsam) $m("ls-gemein").onclick = () => geheThemen("live");
   if ($m("ls-tempo")) $m("ls-tempo").onclick = () => geheThemen("tempo");
   if ($m("ls-lzk")) $m("ls-lzk").onclick = () => lsDigitalePruefungOeffnen();
+  if ($m("dp-reopen-btn")) {
+    const klasse = lsHubKlasse();
+    $m("dp-reopen-btn").onclick = () => {
+      const rec = dpGespeicherteLaden(klasse);
+      if (rec) dpGespeicherteOeffnen(rec);
+    };
+  }
   if ($m("ls-sa")) $m("ls-sa").onclick = () => lsSchularbeitOeffnen();
   if ($m("ls-ka-fort")) $m("ls-ka-fort").onclick = () => { const k = lsHubKlasse(); if (k) lsFortschrittOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
   if ($m("ls-ka-hue")) $m("ls-ka-hue").onclick = () => { const k = lsHubKlasse(); if (k) lsKlasseHueOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
@@ -10340,6 +10352,7 @@ function lsDigitalePruefungOeffnen() {
     schwierigkeit: "mittel", sprache: "einfach", firma: "auto",
     monat: lsAktuellerZeitraum().monat, dauer: 1, jahr: lsAktuellerZeitraum().jahr
   };
+  if (window.BT_AUSWAHL) BT_AUSWAHL.themenZuruecksetzen("dp");
   S.dp = null;
   S.lehrerScreen = "dp-konfig";
   renderDigitalePruefung();
@@ -10376,13 +10389,10 @@ function renderDigitalePruefung() {
   Object.keys(cfg.auswahl || {}).forEach(id => { dpCounts[id] = 1; });
   const stufen = (window.BT_AUSWAHL ? BT_AUSWAHL.vorauswahlHinweisHtml("dp", cfg, k) : "") +
     '<div class="ls-th-karte ls-lw-wahlkarte ta-einzeln">' + lsLwPfadHtml(dpFrei, { wahl: true, liste: alle, bossWahl: false, mengen: { attr: "data-dp-t", einzeln: true, counts: dpCounts }, meta: "Tippe Themen an oder ab. Pro Thema gibt es höchstens eine Aufgabe." }) + '</div>';
-  const gespeicherte = dpGespeicherteLaden(k);
-  const reopenHtml = gespeicherte ? dpReopenBannerHtml(gespeicherte) : "";
   app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
     '<div class="ls-kopf"><h1 class="ls-h1">Lernzielkontrolle</h1>' +
       '<p class="ls-lead">Themen antippen, Aufteilung und Punkte wählen – fertig.</p>' +
       '<div class="leb-aktionen"><button type="button" class="btn" id="dp-zurueck">' + (k ? "Zurück zur Klasse" : "Zurück") + '</button></div></div>' +
-    reopenHtml +
     '<section class="leb-karte sa-karte" id="dp-karte">' +
 
       '<div class="sa-niveau-panel">' +
@@ -10412,7 +10422,7 @@ function renderDigitalePruefung() {
           '</div>' +
         '</div>' +
       '</div>' +
-      '<fieldset class="sa-themen"><legend>Themen</legend>' + stufen + '</fieldset>' +
+      '<fieldset class="sa-themen"><legend>Themen</legend>' + (window.BT_AUSWAHL ? BT_AUSWAHL.themenKlappenHtml("dp", stufen, cfg) : stufen) + '</fieldset>' +
       (window.BT_AUSWAHL ? BT_AUSWAHL.blockHtml("dp") : "") +
       '<div class="sa-niveau-panel" style="margin-top:12px"><div class="sa-niveau-grid">' +
         '<div class="sa-niveau-grp"><label class="sa-niveau-lbl" for="dp-punkte-sel">Punkte</label><select class="sa-firma-sel" id="dp-punkte-sel" aria-describedby="dp-punkte-hint">' +
@@ -10429,11 +10439,13 @@ function renderDigitalePruefung() {
       '</div>' +
       '<div class="leb-aktionen dp-start-row" style="margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
         (k
-          ? ('<button type="button" class="btn primary" id="dp-start">Lernzielkontrolle für ' + esc(k.name) + ' starten</button>' +
+          ? ('<button type="button" class="btn primary" id="dp-start" aria-describedby="dp-start-hinweis">Lernzielkontrolle starten</button>' +
+             '<span class="bt-aw-start-hinweis" id="dp-start-hinweis" hidden></span>' +
              '<button type="button" class="linkbtn" id="dp-selbst">Kurz selbst testen</button>')
-          : '<button type="button" class="btn primary" id="dp-selbst">Kurz selbst testen</button>') +
+          : ('<button type="button" class="btn primary" id="dp-start" data-ohne-klasse="1" disabled aria-describedby="dp-start-hinweis">Lernzielkontrolle starten</button>' +
+             '<span class="bt-aw-start-hinweis" id="dp-start-hinweis">Wähle zuerst am Startbildschirm eine Klasse aus.</span>' +
+             '<button type="button" class="linkbtn" id="dp-selbst">Kurz selbst testen</button>')) +
       '</div>' +
-      (k ? '' : '<p class="dp-mode-hint" id="dp-ohne-klasse" style="margin-top:8px">Für den Klassen-Durchlauf wähle zuerst am Startbildschirm eine Klasse aus.</p>') +
     '</section></div>';
 
   const $i = id => document.getElementById(id);
@@ -10674,7 +10686,6 @@ function renderDigitalePruefung() {
   lsLwWegZeichnen();
   if (window.BT_AUSWAHL) BT_AUSWAHL.binden("dp", cfg, alle, h => { dpAwHinweis = h; dpSync(); });
   $i("dp-zurueck").onclick = () => { S.lehrerScreen = "hub"; renderLehrerHub(); };
-  if ($i("dp-reopen-btn") && gespeicherte) $i("dp-reopen-btn").onclick = () => dpGespeicherteOeffnen(gespeicherte);
   document.querySelectorAll("#dp-stufe-seg button").forEach(b => b.onclick = () => {
     cfg.schwierigkeit = b.dataset.dpSt;
     document.querySelectorAll("#dp-stufe-seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
@@ -10724,6 +10735,10 @@ function renderDigitalePruefung() {
 
   const dpStarten = modus => {
     if (dpStartPending) return;
+    if (modus === "klasse") {
+      const stand = window.BT_AUSWAHL ? BT_AUSWAHL.kennzahlen(cfg, alle) : null;
+      if (!k || (stand && !stand.gesamt)) return;
+    }
     if (dpPunkteWahl(cfg) === "eigen" && btZielLesen(cfg).fehler) {
       $i("dp-err").textContent = "Bitte korrigieren Sie die Zielsumme oder löschen Sie den Inhalt des Feldes.";
       $i("dp-err").hidden = false;
@@ -10840,9 +10855,10 @@ function renderDigitalePruefung() {
     S.lehrerScreen = "dp-lauf";
     renderDpAufgabe();
   };
-  if ($i("dp-start")) $i("dp-start").onclick = () => dpStarten("klasse");
+  if ($i("dp-start")) $i("dp-start").onclick = () => { if (!$i("dp-start").disabled) dpStarten("klasse"); };
   if ($i("dp-selbst")) $i("dp-selbst").onclick = () => dpStarten("solo");
   btZielBinden("dp", cfg, () => dpZielAnzeigen());
+  if (window.BT_AUSWAHL) BT_AUSWAHL.untereLeisteErstellen("dp");
   dpSync();
 }
 
@@ -11882,8 +11898,9 @@ function renderDpAuswertung() {
 
 function lsSchularbeitOeffnen() {
   const saAktZr = lsAktuellerZeitraum();
-  S.lsSA = S.lsSA || { format: "schularbeit", nr: "", n: {}, ob: {}, punkte: "jefall", je: 3, theorie: 0, theorieFill50: false, schwierigkeit: "mittel", sprache: "einfach", firma: "auto", monat: saAktZr.monat, dauer: 1, jahr: saAktZr.jahr };
+  S.lsSA = S.lsSA || { format: "schularbeit", nr: "", n: {}, ob: {}, punkte: "vorschlag", je: 3, theorie: 0, theorieFill50: false, schwierigkeit: "mittel", sprache: "einfach", firma: "auto", monat: saAktZr.monat, dauer: 1, jahr: saAktZr.jahr };
   S.lsSA.ob = S.lsSA.ob || {};
+  if (window.BT_AUSWAHL) BT_AUSWAHL.themenZuruecksetzen("sa");
   S.lehrerScreen = "schularbeit";
   renderSchularbeit();
 }
@@ -12133,7 +12150,7 @@ function renderSchularbeit() {
           </div>
         </div>
       </div>
-      <fieldset class="sa-themen"><legend>Themen</legend>${stufen}${fehlt.length ? '<p class="ls-mini-hinweis">Ohne neue Belegvarianten: ' + esc(fehlt.join(", ")) + '.</p>' : ""}</fieldset>
+      <fieldset class="sa-themen"><legend>Themen</legend>${window.BT_AUSWAHL ? BT_AUSWAHL.themenKlappenHtml("sa", stufen, se) : stufen}${fehlt.length ? '<p class="ls-mini-hinweis">Ohne neue Belegvarianten: ' + esc(fehlt.join(", ")) + '.</p>' : ""}</fieldset>
       ${window.BT_AUSWAHL ? BT_AUSWAHL.blockHtml("sa") : ""}
       <div class="sa-opt-panel">
         <div class="sa-opt">
@@ -12571,7 +12588,7 @@ function renderSchularbeit() {
             belegSeed: v.belegSeed, obSeed: v.obSeed, tfSeed: v.tfSeed,
             lastRef: { belegSeed: v.belegSeed, obSeed: v.obSeed, tfSeed: v.tfSeed, theorieIds: v.refTheorieIds || [] }
           });
-          if (window.BT_AUSWAHL) BT_AUSWAHL.syncAbgeleitet(se, nutzbar);
+          if (window.BT_AUSWAHL) { BT_AUSWAHL.mixVorlageLaden(se, v); BT_AUSWAHL.syncAbgeleitet(se, nutzbar); }
           se.zielsumme = v.zielsumme == null ? "" : String(v.zielsumme);
           se.zielEntfernt = !!v.zielEntfernt;
           if ($i("sa-punkte")) $i("sa-punkte").value = se.punkte;
@@ -12606,6 +12623,8 @@ function renderSchularbeit() {
       id: "v_" + Date.now(), name: nm, gespeichertAm: new Date().toISOString(),
       format: se.format || "schularbeit", nr: se.nr || "",
       auswahl: Object.assign({}, se.auswahl || {}),
+      mischung: (se.mischung || [70, 20, 10]).slice(),
+      mischungAngepasst: !!se.mischungAngepasst,
       n: btEineAufgabeJeThema(se.n), ob: Object.assign({}, se.ob || {}),
       obCount: se.obCount || 0, obEinfach: se.obEinfach || 0,
       punkte: se.punkte || "jefall", je: se.je || 3,
@@ -12645,7 +12664,7 @@ function renderSchularbeit() {
             firma: obj.firma || "auto", monat: obj.monat || 11, dauer: 1, jahr: obj.jahr || 2026,
             belegSeed: obj.belegSeed, obSeed: obj.obSeed, tfSeed: obj.tfSeed
           });
-          if (window.BT_AUSWAHL) BT_AUSWAHL.syncAbgeleitet(se, nutzbar);
+          if (window.BT_AUSWAHL) { BT_AUSWAHL.mixVorlageLaden(se, obj); BT_AUSWAHL.syncAbgeleitet(se, nutzbar); }
           if ($i("sa-punkte")) $i("sa-punkte").value = se.punkte;
           if ($i("sa-firma-sel")) $i("sa-firma-sel").value = se.firma;
           if ($i("sa-monat-sel")) $i("sa-monat-sel").value = String(se.monat);
@@ -12687,14 +12706,10 @@ function renderSchularbeit() {
       if (se.format === neu) return;
       se.format = neu;
       if (window.BT_AUSWAHL && Object.keys(se.auswahl || {}).length === 0) {
-        if (neu === "wiederholung") {
-          nutzbar.slice(0, 5).forEach(t => { se.auswahl[t.id] = "beleg"; });
-          BT_AUSWAHL.zaehlerAendern(se, nutzbar, "ob", 1);
-          BT_AUSWAHL.zaehlerAendern(se, nutzbar, "theorie", 1);
-        } else if (neu === "lernzielkontrolle") {
-          nutzbar.slice(0, 6).forEach(t => { se.auswahl[t.id] = "beleg"; });
-          BT_AUSWAHL.zaehlerAendern(se, nutzbar, "ob", 1);
-          BT_AUSWAHL.zaehlerAendern(se, nutzbar, "theorie", 2);
+        if (neu === "wiederholung" || neu === "lernzielkontrolle") {
+          nutzbar.slice(0, neu === "wiederholung" ? 5 : 6).forEach(t => { se.auswahl[t.id] = "beleg"; });
+          se.mischungAngepasst = false;
+          BT_AUSWAHL.mixVerteilen(se, nutzbar);
         }
       }
       saFormatSync(); zeigen();
@@ -12702,6 +12717,7 @@ function renderSchularbeit() {
   });
   if ($i("sa-nr-in")) $i("sa-nr-in").oninput = () => { se.nr = $i("sa-nr-in").value.replace(/[^0-9]/g, "").slice(0, 2); saFormatSync(); };
   saFormatSync();
+  if (window.BT_AUSWAHL) BT_AUSWAHL.untereLeisteErstellen("sa");
   zeigen();
   if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
 }
@@ -21969,7 +21985,7 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
       "themen-lzk": [{"ziel": null, "titel": "Lernzielkontrolle", "text": "Themen antippen und starten: Deine Klasse bearbeitet die Lernzielkontrolle auf ihren eigenen Geräten."}],
       "themen-gemeinsam": [{"ziel": null, "titel": "Gemeinsam üben", "text": "Themen antippen und starten. Deine Klasse bearbeitet mit dir denselben Beleg."}],
       "aufgabe": [{"ziel": null, "titel": "Gemeinsam erklären", "text": "Lest den Geschäftsfall gemeinsam und tragt Soll und Haben ein. Mit „Tipp“ gibt es Hilfe, mit „Prüfen“ seht ihr, ob die Buchung stimmt."}],
-      "sa": [{"ziel": null, "titel": "Schularbeitsgenerator", "text": "Themen antippen, Aufteilung wählen, fertig. Du bekommst Angabe und Lösung als Word-Datei, und jeder Klick bringt neue Aufgaben."}],
+      "sa": [{"ziel": null, "titel": "Schularbeitsgenerator", "text": "Wähle unter „Themen“ die gewünschten Themen und stelle mit dem Regler die Mischung der Aufgaben ein. Für jedes Thema gibt es eine Aufgabe. Du bekommst Angabe und Lösung als Word-Datei, und jeder Klick bringt neue Aufgaben."}],
       "hue": [{"ziel": null, "titel": "Hausübung", "text": "Tippe Themen oder einen Boss an und gib deiner Klasse die Hausübung. Bei normalen Themen wählst du die Anzahl der Belege und die Schwierigkeit."}],
       "freigabe": [{"ziel": null, "titel": "Themen freigeben", "text": "Hake die Themen für deine Klasse an und tippe auf „Speichern“. Mit den Pfeilen änderst du die Reihenfolge."}],
       "fortschritt": [{"ziel": null, "titel": "Fortschritt", "text": "Hier siehst du den Fortschritt deiner Klasse ohne Klarnamen. Mit „Einzelstand zeigen“ öffnest du den Stand einzelner Avatare."}],
@@ -22524,9 +22540,9 @@ const BVT = (() => {
   else boot();
 })();
 </script>
-<script src="auswahl-einheitlich.js?v=20261231-aw2"></script>
-<script src="themenauswahl.js?v=20261231-themen1"></script>
+<script src="auswahl-einheitlich.js?v=20261231-aw3"></script>
+<script src="themenauswahl.js?v=20261231-aw3"></script>
 <script src="beamer-vorteil.js?v=20261230-3"></script>
-<script src="demo-beamer-vorteil.js?v=aw1"></script>
+<script src="demo-beamer-vorteil.js?v=aw3"></script>
 </body>
 </html>

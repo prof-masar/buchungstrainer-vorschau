@@ -375,3 +375,250 @@ html.bf-kontrast #lehrerstart #dp-karte .ta-einzeln-thema.gesperrt .ls-lw-name::
 html.bf-kontrast #lehrerstart #sa-karte .ta-einzeln-thema.gesperrt .ls-lw-name::after {
   background: #000 !important;
 }
+
+
+/* Feedback 2: schlichte Themen, einklappbare Liste, einheitlicher App-Stil */
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) { color:#2a1c0e !important;background:#fff8e8 !important;border:3px solid #8a5424 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-niveau-panel,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-fmt-bar,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-panel,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-opt-panel,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-vorl-box,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-vorauswahl,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-hinweis,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-ziel,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-ziel-extra,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .dp-eigen-punkte { background:#fffaf0 !important;border:1.5px solid #8a5424 !important;border-radius:12px !important;color:#2a1c0e !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-ziel { padding:12px !important;margin-top:12px !important;box-sizing:border-box !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-fuss { background:#fffaf0 !important;border:1.5px solid #8a5424 !important;border-radius:12px !important;color:#2a1c0e !important;padding:12px !important;margin-top:14px !important;border-radius:12px !important;flex-wrap:wrap !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-titel,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-stand,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-klbl,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-zahl,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-dname,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-detail-sum,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-detail-titel,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-niveau-lbl,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-themen > legend,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-ziel label,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-ziel-text,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-ziel-text *,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-ziel-extra *,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-vorl-title,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-summe,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-summe-pkt { color:#3b2410 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-kmax,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-detail-meta,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-leer,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .muted,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-mini-hinweis,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-opt-hint,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .dp-eigen-hinweis,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .dp-eigen-leer { color:#5a432d !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-ziel-fehler { color:#a3261b !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-seg { background:#f3e5c8 !important;border:1.5px solid #a47b4b !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-seg button { background:transparent !important;color:#3b2410 !important;min-height:44px !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-seg button[aria-pressed="true"],
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-seg button.an,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-seg button.aktiv { background:#75451f !important;color:#fffaf0 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) select,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) textarea { background:#fffdf6 !important;border:1.5px solid #8a6844 !important;color:#2a1c0e !important;min-height:44px !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) input[type=checkbox],
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) input[type=radio] { accent-color:#75451f !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .btn:not(.primary),
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-btn,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-pill { background:#fffdf6 !important;color:#3b2410 !important;border:1.5px solid #8a6844 !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .btn:not(.primary):hover,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-btn:hover:not(:disabled),
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-pill:hover { background:#f3e5c8 !important;border-color:#75451f !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .btn.primary,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-pill.is-aktiv,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-pill.is-aktiv:hover { background:#75451f !important;color:#fffaf0 !important;border:1.5px solid #75451f !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .btn.primary:hover:not(:disabled) { background:#5e3517 !important;border-color:#5e3517 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .linkbtn { color:#603b1c !important;min-height:44px !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) button:disabled,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-btn.is-grenze { background:#eee4d2 !important;color:#665440 !important;border-color:#b6a185 !important;box-shadow:none !important;opacity:1 !important;cursor:not-allowed !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) button:focus-visible,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) select:focus-visible,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) input:focus-visible,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) summary:focus-visible { outline:3px solid #3b2410 !important;outline-offset:2px !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-detail { background:#fffdf6 !important;border:1.5px solid #a47b4b !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-detail-body,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-dzeile { border-color:#d9c4a3 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-karte { border-width:2px !important;border-style:solid !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-karte[data-aw-kat="beleg"] { background:#edf4e4 !important;border-color:#527d3c !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-karte[data-aw-kat="ob"] { background:#e8f1f7 !important;border-color:#3d7194 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-karte[data-aw-kat="theorie"] { background:#f1ebf7 !important;border-color:#795c9c !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) fieldset.sa-themen { min-width:0 !important;border:0 !important;padding:0 !important;margin:14px 0 0 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-themen-toggle { display:flex !important;width:100% !important;min-height:52px !important;align-items:center !important;justify-content:space-between !important;gap:10px !important;padding:10px 14px !important;box-sizing:border-box !important;background:#fffaf0 !important;color:#3b2410 !important;border:1.5px solid #8a5424 !important;border-radius:12px !important;font:inherit !important;font-size:16px !important;font-weight:700 !important;text-align:left !important;cursor:pointer !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-themen-toggle:hover { background:#f5e8cd !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-themen-pfeil { display:inline-block !important;transition:transform .15s ease !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-themen-toggle[aria-expanded="true"] .bt-aw-themen-pfeil { transform:rotate(180deg) !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-themen-body[hidden] { display:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-themen-body:not([hidden]) { display:block !important;margin-top:10px !important;animation:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-th-karte.ls-lw-wahlkarte.ta-einzeln { border:0 !important;background:transparent !important;padding:0 !important;box-shadow:none !important;margin:0 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-th-karte.ls-lw-wahlkarte.ta-einzeln .ls-lw-preview.ls-lw-wahlweg { border:0 !important;background:transparent !important;padding:0 !important;box-shadow:none !important;margin:0 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ta-leiste { background:transparent !important;padding:6px 0 !important;gap:8px !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ta-leiste button { min-height:44px !important;min-width:44px !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ta-anzahl { background:transparent !important;border:0 !important;color:#3b2410 !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ta-wahl.ta-einzeln .ta-raster { gap:8px !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ta-wahl.ta-einzeln .ta-gebiet { padding:8px !important;border-width:1.5px !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema { display:inline-flex !important;align-items:center !important;gap:8px !important;min-height:44px !important;min-width:44px !important;padding:6px 8px !important;border:0 !important;border-radius:8px !important;background:transparent !important;color:#2a1c0e !important;box-shadow:none !important;font-style:normal !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema:hover { background:rgba(255,255,255,.65) !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema[aria-pressed="true"] { background:rgba(255,253,246,.92) !important;border:0 !important;box-shadow:none !important;color:#2a1c0e !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema::before,
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema::after { content:none !important;display:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema .ls-lw-name { color:#2a1c0e !important;font-weight:600 !important;font-style:normal !important;opacity:1 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema[aria-pressed="true"] .ls-lw-name { font-weight:750 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema.gesperrt:not(.an) .ls-lw-name { color:#4b453a !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema .ta-schalter { border:1.5px solid #796c58 !important;background:#fffdf6 !important;color:#fffdf6 !important;border-radius:4px !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema[aria-pressed="true"] .ta-schalter { border-color:#75451f !important;background:#75451f !important;color:#fffdf6 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema:focus-visible { outline:3px solid #3b2410 !important;outline-offset:0 !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ta-weiter { background:#fffaf0 !important;border:0 !important;border-top:1.5px solid #8a5424 !important;flex-wrap:wrap !important;gap:8px 12px !important;box-shadow:none !important; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-start-hinweis { color:#5a432d !important;font-size:14px !important;font-weight:600 !important; }
+html:not(.bf-kontrast) #lehrerstart .dp-reopen-card { background:#fff8e8 !important;border:1.5px solid #8a5424 !important;color:#2a1c0e !important;margin:10px 0 0 !important; }
+html:not(.bf-kontrast) #lehrerstart .dp-reopen-txt strong,
+html:not(.bf-kontrast) #lehrerstart .dp-reopen-txt span { color:#3b2410 !important; }
+html:not(.bf-kontrast) #lehrerstart .dp-reopen-card .btn { background:#fffdf6 !important;color:#3b2410 !important;border:1.5px solid #8a6844 !important;min-height:44px !important; }
+
+@keyframes btAwEinblenden { from { opacity: .65; } to { opacity: 1; } }
+@media (max-width:600px) {
+ html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema {
+   flex:1 1 100%; width:100% !important;
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ #lehrerstart :is(#dp-karte,#sa-karte) *, #lehrerstart :is(#dp-karte,#sa-karte) *::before, #lehrerstart :is(#dp-karte,#sa-karte) *::after {
+   transition:none !important; animation:none !important; scroll-behavior:auto !important;
+ }
+}
+html.bf-ruhig #lehrerstart :is(#dp-karte,#sa-karte) *,
+html.bf-ruhig #lehrerstart :is(#dp-karte,#sa-karte) *::before,
+html.bf-ruhig #lehrerstart :is(#dp-karte,#sa-karte) *::after {
+ transition:none !important; animation:none !important; scroll-behavior:auto !important;
+}
+html #lehrerstart :is(#dp-karte,#sa-karte) .bt-aw-themen-body[hidden],
+html #lehrerstart :is(#dp-karte,#sa-karte) [hidden] { display:none !important; }
+
+html.bf-kontrast #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema { border:0 !important;box-shadow:none !important; }
+html.bf-kontrast #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-themen-toggle { background:#fff !important;color:#000 !important;border:2px solid #000 !important; }
+html.bf-kontrast #lehrerstart :is(#dp-karte, #sa-karte) [aria-pressed="true"].bt-aw-x { color:#000 !important; }
+html.bf-kontrast #lehrerstart :is(#dp-karte, #sa-karte) .bt-aw-karte { background:#fff !important;border:2px solid #000 !important;color:#000 !important; }
+html.bf-kontrast #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema .ta-schalter { border:2px solid #000 !important;background:#fff !important;color:#000 !important; }
+html.bf-kontrast #lehrerstart :is(#dp-karte, #sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema[aria-pressed="true"] .ta-schalter { border:2px solid #fff !important;background:#000 !important;color:#fff !important; }
+
+@media(forced-colors:active) {
+ html #lehrerstart :is(#dp-karte,#sa-karte) .ls-lw-wahlkarte.ta-wahl.ta-einzeln li.ls-lw-stn.sa-zeile.ta-einzeln-thema .ta-schalter {
+   border:2px solid ButtonText !important; color:ButtonText !important; background:Canvas !important;
+ }
+}
+
+
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte, #sa-karte) .sa-fuss .bt-ziel {
+ border:0 !important; border-top:1px solid #cbb28f !important; border-radius:0 !important;
+ padding:10px 0 0 !important; background:transparent !important;
+}
+
+/* Mischungs-Regler mit zwei Griffen */
+.bt-mix-info { margin:0; color:#5a432d; font-size:14px; line-height:1.4; }
+.bt-mix { position:relative; height:116px; margin:12px 0 2px; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.bt-mix-leiste { position:absolute; left:22px; right:22px; top:43px; height:30px; display:flex; overflow:hidden; border:1.5px solid #6e4c2b; border-radius:15px; box-sizing:border-box; background:#fffdf6; }
+.bt-mix-teil { display:block; height:100%; flex:0 0 auto; }
+.bt-mix-beleg { background:#dcebc9; }
+.bt-mix-ob { background:#cfe3f0; }
+.bt-mix-theorie { background:#e3d8f0; }
+.bt-mix-ob.bt-mix-teil,.bt-mix-theorie.bt-mix-teil { border-left:1.5px solid #6e4c2b; box-sizing:border-box; }
+html #lehrerstart :is(#dp-karte,#sa-karte) .bt-mix-griff {
+ position:absolute; width:44px; height:44px; box-sizing:border-box;
+ border-radius:50%; background:#fffdf6; color:#3b2410; border:2px solid #6e4c2b;
+ display:flex; align-items:center; justify-content:center; font-weight:800; font-size:16px;
+ cursor:ew-resize; touch-action:none; z-index:2; box-shadow:0 1px 3px rgba(59,36,16,.25);
+}
+.bt-mix-griff-0 { top:0; }
+.bt-mix-griff-1 { top:72px; }
+.bt-mix-griff::after { content:""; position:absolute; left:50%; width:2px; height:3px; background:#6e4c2b; pointer-events:none; }
+html #lehrerstart :is(#dp-karte,#sa-karte) .bt-mix-griff:focus-visible { outline:3px solid #111; outline-offset:2px; }
+.bt-mix-legende { display:flex; flex-wrap:wrap; gap:6px 16px; margin:8px 0; color:#3b2410; font-size:14px; font-weight:600; }
+.bt-mix-legende span { display:inline-flex; align-items:center; gap:6px; }
+.bt-mix-legende i { display:inline-block; width:13px; height:13px; border:1px solid #6e4c2b; border-radius:3px; }
+.bt-mix-ergebnis { margin:12px 0 0; font-size:16px; font-weight:750; color:#3b2410; white-space:nowrap; }
+.bt-mix-aktion { display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; margin-top:10px; }
+.bt-mix-aktion[hidden] { display:none !important; }
+#dp-mix-status,#sa-mix-status { color:#3b2410; font-size:14px; font-weight:700; }
+#dp-mix-status:not(:empty)::after,#sa-mix-status:not(:empty)::after { content:""; }
+.bt-aw-detail-body > .bt-aw-detail-meta { margin:0 0 8px; color:#5a432d; }
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte,#sa-karte) :is(.sa-vorl-btn) {
+ background:#fffdf6 !important; color:#3b2410 !important; border:1.5px solid #8a6844 !important;
+}
+html:not(.bf-kontrast) #lehrerstart :is(#dp-karte,#sa-karte) .sa-vorl-item { border-color:#cbb28f !important; color:#3b2410 !important; }
+.bt-aw-hinweis { margin-top:10px; }
+@media(max-width:360px) { .bt-mix-ergebnis { white-space:normal; } }
+html.bf-kontrast #lehrerstart :is(#dp-karte,#sa-karte) .bt-mix-griff { background:#fff; color:#000; border:2px solid #000; }
+html.bf-kontrast #lehrerstart :is(#dp-karte,#sa-karte) :is(.bt-mix-info,.bt-mix-legende,.bt-mix-ergebnis,.bt-mix-aktion) { color:#000 !important; }
+html.bf-kontrast .bt-mix-leiste { border:2px solid #000; }
+html.bf-kontrast .bt-mix-teil { border-right:1px solid #000; }
+@media(prefers-reduced-motion:reduce) { .bt-mix *, .bt-mix { transition:none !important; animation:none !important; } }
+
+html #lehrerstart .ls-ka-ico:has(.bt-ka-illu) {
+ width:60px !important; height:60px !important; flex:0 0 60px !important;
+ background:#fff8e8 !important; border:1.5px solid #b28b5d !important;
+ border-radius:16px !important; box-sizing:border-box;
+}
+html #lehrerstart .ls-ka-ico .ls-ka-sym.bt-ka-illu {
+ width:52px !important; height:52px !important; margin:0 !important;
+}
+html #lehrerstart .ls-ka-illu { color:#5d391e; }
+html.bf-kontrast #lehrerstart .bt-ka-illu { filter:none; }
+html.bf-kontrast #lehrerstart .ls-ka-ico:has(.bt-ka-illu) { background:#fff !important; border-color:#000 !important; }
+
+/* Feste Aktionsleiste am unteren Bildschirmrand */
+html #lehrerstart .bt-aw-unten {
+ position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important;
+ z-index:100 !important; box-sizing:border-box; width:100%;
+ padding:8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left));
+ background:#fff8e8; color:#3b2410; border-top:2px solid #8a5424;
+ box-shadow:0 -4px 14px rgba(59,36,16,.16);
+}
+.bt-aw-unten-innen { max-width:1120px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:8px 20px; }
+.bt-aw-unten-text { display:flex; flex-wrap:wrap; align-items:center; gap:2px 10px; min-width:0; flex:1 1 auto; }
+.bt-aw-unten-summe { font-size:14px; font-weight:700; line-height:1.3; color:#3b2410; }
+.bt-aw-unten-meldung { flex:1 1 100%; font-size:13.5px; line-height:1.3; color:#3b2410; max-height:64px; overflow:auto; }
+.bt-aw-unten-meldung.ist-fehler { color:#a3261b; font-weight:700; }
+html #lehrerstart .bt-aw-unten [hidden] { display:none !important; }
+html #lehrerstart .bt-aw-unten .bt-aw-start-hinweis { font-size:13.5px; color:#5a432d; font-weight:700; }
+html #lehrerstart .bt-aw-unten .btn.primary {
+ flex:0 0 auto; min-height:46px; padding:8px 20px; border:1.5px solid #75451f !important;
+ background:#75451f !important; color:#fffaf0 !important; border-radius:10px; font-weight:750; box-shadow:none !important;
+}
+html #lehrerstart .bt-aw-unten .btn.primary:hover:not(:disabled) { background:#5e3517 !important; }
+html #lehrerstart .bt-aw-unten .btn.primary:disabled {
+ background:#eee4d2 !important; color:#665440 !important; border-color:#a58d70 !important; cursor:not-allowed; opacity:1;
+}
+html #lehrerstart .bt-aw-unten .btn:focus-visible { outline:3px solid #111 !important; outline-offset:2px; }
+html #lehrerstart:has(.bt-aw-unten),
+body.beamer .bt-aw-unused { }
+html body #lehrerstart:has(> .bt-aw-unten) {
+ padding-bottom:var(--bt-aw-unten-hoehe, 150px) !important;
+ scroll-padding-bottom:var(--bt-aw-scroll, 140px) !important;
+ box-sizing:border-box;
+}
+html:has(#lehrerstart > .bt-aw-unten) { scroll-padding-bottom:var(--bt-aw-scroll, 140px); }
+html #lehrerstart :is(#dp-karte,#sa-karte) .ls-lw-wahlkarte .ta-weiter {
+ position:static !important; min-height:0 !important; padding:4px 0 !important;
+ border:0 !important; background:transparent !important;
+}
+html #lehrerstart :is(#dp-karte,#sa-karte) :is(button,input,select,summary,[role=slider]) {
+ scroll-margin-bottom:var(--bt-aw-scroll,140px);
+}
+@media(max-width:700px) {
+ .bt-aw-unten-innen { flex-direction:column; align-items:stretch; gap:6px; }
+ .bt-aw-unten-text { justify-content:center; text-align:center; }
+ .bt-aw-unten-summe { font-size:13px; }
+ html #lehrerstart .bt-aw-unten .btn.primary { width:100%; }
+}
+html.bf-kontrast #lehrerstart .bt-aw-unten { background:#fff; color:#000; border-color:#000; }
+html.bf-kontrast #lehrerstart .bt-aw-unten .bt-aw-unten-text * { color:#000 !important; }
+html.bf-kontrast #lehrerstart .bt-aw-unten .btn.primary { background:#000 !important; color:#fff !important; border:2px solid #000 !important; }
+html.bf-kontrast #lehrerstart .bt-aw-unten .btn.primary:disabled { background:#fff !important; color:#000 !important; }
+@media print { html #lehrerstart .bt-aw-unten { display:none !important; } }
