@@ -744,6 +744,68 @@
 
     const s1 = $("#a2-s1", w);
     const felder = $$("input[data-feld]", s1);
+    // Schmale Bildschirme: dieselben Eingabefelder in zwei Karten anordnen.
+    {
+      const tabelle = $("table.rechner", s1);
+      const rahmen = tabelle.parentElement;
+      const karten = document.createElement("div");
+      karten.className = "rechner-karten";
+      const zellen = [];
+      ["A", "B"].forEach((sp, i) => {
+        const karte = document.createElement("div");
+        karte.className = "rechner-karte";
+        karte.setAttribute("role", "group");
+        const titel = tabelle.querySelectorAll("thead th")[i + 1].textContent;
+        karte.setAttribute("aria-labelledby", "rechner-karte-" + sp);
+        const kopf = document.createElement("p");
+        kopf.className = "rechner-karte-titel";
+        kopf.id = "rechner-karte-" + sp;
+        kopf.textContent = titel;
+        karte.appendChild(kopf);
+        Array.from(tabelle.querySelectorAll("tbody tr")).forEach(tr => {
+          const zelle = tr.children[i + 1];
+          const zeile = document.createElement("div");
+          zeile.className = "rechner-karte-zeile" + (tr.className ? " " + tr.className : "");
+          const bez = document.createElement("span");
+          bez.className = "rechner-karte-label";
+          bez.innerHTML = tr.children[0].innerHTML;
+          const wert = document.createElement("div");
+          wert.className = "rechner-karte-wert";
+          if (zelle.querySelector("input")) bez.setAttribute("aria-hidden", "true");
+          zeile.append(bez, wert);
+          karte.appendChild(zeile);
+          zellen.push({ zelle, wert });
+        });
+        karten.appendChild(karte);
+      });
+      rahmen.after(karten);
+      const original = felder.slice();
+      const mobil = window.matchMedia("(max-width: 479.98px)");
+      let aktuell = null;
+      const anordnen = () => {
+        if (aktuell !== null && !karten.isConnected) {
+          mobil.removeEventListener("change", anordnen);
+          return;
+        }
+        if (aktuell === mobil.matches) return;
+        const fokus = document.activeElement;
+        aktuell = mobil.matches;
+        zellen.forEach(({ zelle, wert }) => {
+          const von = aktuell ? zelle : wert;
+          const nach = aktuell ? wert : zelle;
+          while (von.firstChild) nach.appendChild(von.firstChild);
+        });
+        rahmen.hidden = aktuell;
+        karten.hidden = !aktuell;
+        const neu = aktuell
+          ? original.filter(f => f.dataset.feld.endsWith("-A")).concat(original.filter(f => f.dataset.feld.endsWith("-B")))
+          : original;
+        felder.splice(0, felder.length, ...neu);
+        if (fokus && original.includes(fokus)) fokus.focus({ preventScroll: true });
+      };
+      anordnen();
+      mobil.addEventListener("change", anordnen);
+    }
     let letztesFeld = felder[0];
     felder.forEach(f => {
       f.addEventListener("focus", () => { letztesFeld = f; });
@@ -1109,7 +1171,7 @@
       [1, "Betreff &amp; Bezug", "„Letzte Mahnung – Offene Rechnung Nr. LH-2027-0018 vom 02.04.2027 (fällig am 16.04.2027)“"],
       [2, "Kundenverhalten und Internetbewertung", "„Sie sind extrem unzuverlässig! Wenn Sie nicht morgen zahlen, schreiben wir eine schlechte Bewertung im Internet.“"],
       [3, "Betrag inkl. § 458 UGB", "„Bitte überweisen Sie den offenen Rechnungsbetrag von € 480,00 zuzüglich der gesetzlichen Betreibungskostenpauschale gem. § 458 UGB in Höhe von € 40,00 (Gesamtbetrag: € 520,00) bis spätestens 11.05.2027.“"],
-      [4, "Zusätzliche Gebühr", "„Da Sie ein Unternehmen sind, verlangen wir pauschal € 150,00 Strafgebühr ohne Rechtsgrundlage.“"],
+      [4, "Zusätzliche Gebühr", "„Da Sie ein Unternehmen sind, verrechnen wir Ihnen zusätzlich pauschal € 150,00 Bearbeitungsgebühr.“"],
       [5, "Konsequenz sachlich benennen", "„Sollte bis zum 11.05.2027 kein Zahlungseingang erfolgen, sehen wir uns gezwungen, die Forderung ohne weitere Ankündigung gerichtlich bzw. über ein Inkassobüro geltend zu machen.“"]
     ];
     let gewaehlt = new Set(z.mahn || []);
@@ -1166,7 +1228,7 @@
       } else {
         let t = "<p>Der Brief ist noch nicht fertig. Gesucht sind genau 3 passende Bausteine.</p>";
         if (gewaehlt.has(2)) t += "<p>Baustein 2: Bleib im Geschäftsleben immer sachlich und rechtssicher – persönliche Vorwürfe oder Drohungen mit Bewertungen schaden dir selbst.</p>";
-        if (gewaehlt.has(4)) t += "<p>Baustein 4: Willkürliche Strafgebühren sind unzulässig. Im B2B-Verzug sieht § 458 UGB genau <strong>€ 40,00</strong> Betreibungskostenpauschale vor (zzgl. gesetzlicher Verzugszinsen).</p>";
+        if (gewaehlt.has(4)) t += "<p>Baustein 4: Diese zusätzliche Bearbeitungsgebühr ist nicht vereinbart und muss nicht bezahlt werden. Im B2B-Verzug sieht § 458 UGB genau <strong>€ 40,00</strong> Betreibungskostenpauschale vor (zzgl. gesetzlicher Verzugszinsen).</p>";
         feedback(s4, "schlecht", t);
         ansage(strip(t));
       }

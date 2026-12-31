@@ -910,3 +910,27 @@ body.beamer{font-size:17px}
     width:max(100%,44px);height:44px;transform:translate(-50%,-50%);
   }
 }
+
+/* Schmale Bildschirme: Bezugspreisrechner und Rechnungspositionen als Karten */
+.rechner-karten{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:8px 0}
+.rechner-karte{min-width:0;border:1px solid var(--rand-stark);border-radius:11px;background:#fff;overflow:hidden;color:var(--text)}
+.rechner-karte-titel{margin:0;padding:9px 10px;background:var(--kopf);color:#fff;font-weight:750}
+.rechner-karte-zeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--rand);font-size:.93rem;background:var(--karte-warm)}
+.rechner-karte-zeile:last-child{border-bottom:none}
+.rechner-karte-label{min-width:0;overflow-wrap:anywhere;font-weight:650}
+.rechner-karte-wert{min-width:0;text-align:right;overflow-wrap:anywhere}
+.rechner-karte .eingabe{min-width:0;padding:8px 6px;font-size:16px}
+.rechner-karte-zeile.summe{background:#fff}
+.rechner-karte-zeile.ergebnis{background:var(--gruen-hell)}
+.rechner-karte-zeile.ergebnis .rechner-karte-label{font-weight:800}
+
+@media (max-width:479.98px){
+  .positionen-wrap{overflow-x:visible}
+  .positionen-wrap table.positionen,.positionen-wrap table.positionen tbody{display:block;width:100%}
+  .positionen-wrap table.positionen tr,.positionen-wrap table.positionen td{display:block;width:100%;padding:0;border:0}
+  .positionen-wrap .zone{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;padding:8px;min-width:0}
+  .positionen-wrap .zone-text{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+  .positionen-wrap .zone-betrag{text-align:left}
+  .positionen-wrap .zone-marke{text-align:right;overflow-wrap:anywhere}
+}
+#a2-s1 .eingabe::placeholder{color:var(--text-leise);opacity:1}
