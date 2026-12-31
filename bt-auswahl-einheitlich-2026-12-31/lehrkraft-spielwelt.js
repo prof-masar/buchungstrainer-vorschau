@@ -141,7 +141,7 @@
     ov.querySelector(".lkd-station").focus();
   }
   function karteHtml(id) {
-    return '<button type="button" class="ls-karte ls-modus ls-ka-k lk-tf-karte" id="' + id + '"><span class="ls-ka-ico">' + bild("harpyie", 56) + '</span><span class="ls-ka-txt"><h2>Theorie-Duell am Beamer</h2><p class="ls-erkl">Gemeinsam gegen ein Theorie-Monster. Du startest frei.</p></span></button>';
+    return '<button type="button" class="ls-karte ls-modus ls-ka-k lk-tf-karte" id="' + id + '"><span class="ls-ka-ico" aria-hidden="true">' + bild("harpyie", 56) + '</span><span class="ls-ka-txt"><h2>Theorie-Duell am Beamer</h2><p class="ls-erkl">Gemeinsam gegen ein Theorie-Monster. Du startest frei.</p></span></button>';
   }
 
   function karten() {

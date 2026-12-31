@@ -562,7 +562,7 @@ html.bf-kontrast .bt-mix-teil { border-right:1px solid #000; }
 
 html #lehrerstart .ls-ka-ico:has(.bt-ka-illu) {
  width:60px !important; height:60px !important; flex:0 0 60px !important;
- background:#fff8e8 !important; border:1.5px solid #b28b5d !important;
+ background:#fff8e8 !important; border:1.5px solid #7c542c !important;
  border-radius:16px !important; box-sizing:border-box;
 }
 html #lehrerstart .ls-ka-ico .ls-ka-sym.bt-ka-illu {
@@ -622,3 +622,36 @@ html.bf-kontrast #lehrerstart .bt-aw-unten .bt-aw-unten-text * { color:#000 !imp
 html.bf-kontrast #lehrerstart .bt-aw-unten .btn.primary { background:#000 !important; color:#fff !important; border:2px solid #000 !important; }
 html.bf-kontrast #lehrerstart .bt-aw-unten .btn.primary:disabled { background:#fff !important; color:#000 !important; }
 @media print { html #lehrerstart .bt-aw-unten { display:none !important; } }
+
+/* Alle weiteren Symbole und Bilder im Lehrkraft-Menü im gleichen Rahmen */
+html body #lehrerstart#lehrerstart .ls-ka-ico:has(.bt-ka-illu, img, .lk-mon-img),
+html body #lehrerstart#lehrerstart .ls-ka-frei-ico:has(.bt-ka-illu) {
+ width:60px !important; height:60px !important; min-width:60px !important;
+ flex:0 0 60px !important; padding:0 !important; overflow:hidden;
+ background:#fff8e8 !important; border:1.5px solid #7c542c !important;
+ border-radius:16px !important; box-sizing:border-box;
+ box-shadow:none !important; display:inline-flex !important;
+ align-items:center !important; justify-content:center !important;
+}
+html body #lehrerstart :is(.ls-ka-ico,.ls-ka-frei-ico) .ls-ka-sym.bt-ka-illu {
+ width:52px !important; height:52px !important; margin:0 !important;
+}
+html body #lehrerstart .ls-ka-ico img,
+html body #lehrerstart .ls-lw-boss-ico img,
+html body #lehrerstart .ls-lw-boss-ico .lk-mon-img {
+ width:52px !important; height:52px !important; margin:0 !important;
+ padding:0 !important; background:#fff8e8 !important;
+ object-fit:cover !important; border:0 !important; border-radius:50% !important;
+}
+html body #lehrerstart#lehrerstart .ls-lw-boss-ico {
+ width:60px !important; height:60px !important; min-width:60px !important;
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+ background:#fff8e8 !important; border:1.5px solid #7c542c !important;
+ border-radius:16px !important; box-sizing:border-box; overflow:hidden;
+}
+html body #lehrerstart#lehrerstart .ls-lw-boss-ico svg {
+ width:48px !important; height:48px !important;
+}
+html.bf-kontrast body #lehrerstart#lehrerstart#lehrerstart :is(.ls-ka-ico,.ls-ka-frei-ico,.ls-lw-boss-ico):has(.bt-ka-illu,img,.lk-mon-img) {
+ background:#fff !important; border-color:#000 !important;
+}

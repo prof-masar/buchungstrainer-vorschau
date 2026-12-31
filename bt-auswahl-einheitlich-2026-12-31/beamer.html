@@ -3288,7 +3288,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <link rel="stylesheet" href="beamer-neu.css?v=paket-20261229b">
 <link rel="stylesheet" href="kontrast.css?v=20261230-hilfe2" id="kontrast-css">
 <link rel="stylesheet" href="themenauswahl.css?v=20261231-themen1">
-<link rel="stylesheet" href="auswahl-einheitlich.css?v=20261231-aw3">
+<link rel="stylesheet" href="auswahl-einheitlich.css?v=20261231-aw4">
 <link rel="stylesheet" href="beamer-vorteil.css?v=20261230-3">
 <style id="dp-lzk-layout">
 /* Lernzielkontrolle: Auswertung und Besprechung am Beamer */
@@ -3482,7 +3482,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=paket-20261229b"></script>
-<script src="lehrkraft-spielwelt.js?v=20261230-hilfe2"></script>
+<script src="lehrkraft-spielwelt.js?v=20261231-aw4"></script>
 <script src="avatar-liste.js?v=paket-20261229b"></script>
 <script src="boss-monster.js?v=paket-20261229b"></script>
 <script src="theoriefragen.js?v=paket-20261229b"></script>
@@ -8854,7 +8854,7 @@ function lsKaCodeHtml(k) {
    Zum Wiedereinschalten einfach auf true setzen. */
 const LS_MODI_SICHTBAR = { einheit: false, gemeinsam: false };
 /* Schlichte Linien-Symbole (inline, 48 × 48, ohne externe Quellen) für die Kacheln der Klassenansicht */
-const BT_KACHEL_SYMBOLE = {"solo": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 31 L24 8 L46 8 L46 30 Z\" fill=\"#f2d8a5\" stroke=\"none\"/><path d=\"M16 33 L25 9 M16 36 L44 30\" fill=\"none\" stroke=\"#9b4f25\" stroke-dasharray=\"1.5 3\"/><path d=\"M23 4 H45 Q47 4 47 6 Q47 8 45 8 H23 Q21 8 21 6 Q21 4 23 4 Z\" fill=\"#e8bd79\" /><path d=\"M24 8 H45 V28 H24 Z\" fill=\"#fff8e8\" /><path d=\"M28 14 H40 M28 19 H37 M28 24 H33\" fill=\"none\" stroke=\"#9b4f25\"/><rect x=\"3\" y=\"29\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#e8bd79\"/><circle cx=\"17\" cy=\"35\" r=\"3.5\" fill=\"#fff8e8\"/><path d=\"M7 34 H10 M8 41 V44 M19 41 V44 M34 28 V43 M28 44 H40\" fill=\"none\" /></svg>", "lzk": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"4\" width=\"23\" height=\"36\" rx=\"4\" fill=\"#e8bd79\"/><rect x=\"15\" y=\"9\" width=\"17\" height=\"25\" rx=\"1.5\" fill=\"#fff8e8\" stroke-width=\"1.2\"/><path d=\"M21 6.5 H26\" fill=\"none\" stroke-width=\"1.4\"/><path d=\"M12 23 C12 20 8 20 7 23 L7 32 C7 35 9 37 11 39 L16 45 H32 L37 37 C39 34 37 31 34 32 L29 36 H23 C20 36 19 33 22 32 L29 29 C32 27 30 24 27 25 L19 28 L16 30 C14 30 12 28 12 26 Z\" fill=\"#f0cf9d\" /><path d=\"M32 18 H37 Q39 18 39 20 Q39 22 36 22 H35 M32 23 H36\" fill=\"#e8bd79\" /><circle cx=\"36\" cy=\"12\" r=\"8\" fill=\"#e2efd6\" stroke=\"#26713d\"/><path d=\"M32 12 L35 15 L40 9\" fill=\"none\" stroke=\"#26713d\" stroke-width=\"2.6\"/></svg>", "sa": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 8 H29 L34 13 V37 H10 Z\" fill=\"#e8bd79\" /><path d=\"M6 4 H25 L30 9 V34 H6 Z\" fill=\"#fff8e8\" /><path d=\"M25 4 V9 H30\" fill=\"none\" /><path d=\"M11 12 H22 M11 17 H20 M11 22 H18\" fill=\"none\" /><path d=\"M34 5 L39 2 L43 7 L29 25 L23 27 L25 20 Z\" fill=\"#e8bd79\" stroke=\"#9b4f25\"/><path d=\"M25 20 L29 25\" fill=\"none\" stroke=\"#9b4f25\"/><path d=\"M25 28 H42 V34 H25 Z\" fill=\"#fff8e8\" /><rect x=\"21\" y=\"33\" width=\"25\" height=\"10\" rx=\"2.5\" fill=\"#e8bd79\"/><path d=\"M26 39 H41 V46 H26 Z\" fill=\"#fff8e8\" /><path d=\"M29 42 H38\" fill=\"none\" stroke-width=\"1.3\"/><circle cx=\"42\" cy=\"36.5\" r=\".8\" fill=\"#5d391e\" stroke=\"none\"/></svg>"};
+const BT_KACHEL_SYMBOLE = {"solo": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 31 L24 8 L46 8 L46 30 Z\" fill=\"#f2d8a5\" stroke=\"none\"/><path d=\"M16 33 L25 9 M16 36 L44 30\" fill=\"none\" stroke=\"#9b4f25\" stroke-dasharray=\"1.5 3\"/><path d=\"M23 4 H45 Q47 4 47 6 Q47 8 45 8 H23 Q21 8 21 6 Q21 4 23 4 Z\" fill=\"#e8bd79\" /><path d=\"M24 8 H45 V28 H24 Z\" fill=\"#fff8e8\" /><path d=\"M28 14 H40 M28 19 H37 M28 24 H33\" fill=\"none\" stroke=\"#9b4f25\"/><rect x=\"3\" y=\"29\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#e8bd79\"/><circle cx=\"17\" cy=\"35\" r=\"3.5\" fill=\"#fff8e8\"/><path d=\"M7 34 H10 M8 41 V44 M19 41 V44 M34 28 V43 M28 44 H40\" fill=\"none\" /></svg>", "lzk": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"4\" width=\"23\" height=\"36\" rx=\"4\" fill=\"#e8bd79\"/><rect x=\"15\" y=\"9\" width=\"17\" height=\"25\" rx=\"1.5\" fill=\"#fff8e8\" stroke-width=\"1.2\"/><path d=\"M21 6.5 H26\" fill=\"none\" stroke-width=\"1.4\"/><path d=\"M12 23 C12 20 8 20 7 23 L7 32 C7 35 9 37 11 39 L16 45 H32 L37 37 C39 34 37 31 34 32 L29 36 H23 C20 36 19 33 22 32 L29 29 C32 27 30 24 27 25 L19 28 L16 30 C14 30 12 28 12 26 Z\" fill=\"#f0cf9d\" /><path d=\"M32 18 H37 Q39 18 39 20 Q39 22 36 22 H35 M32 23 H36\" fill=\"#e8bd79\" /><circle cx=\"36\" cy=\"12\" r=\"8\" fill=\"#e2efd6\" stroke=\"#26713d\"/><path d=\"M32 12 L35 15 L40 9\" fill=\"none\" stroke=\"#26713d\" stroke-width=\"2.6\"/></svg>", "sa": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 8 H29 L34 13 V37 H10 Z\" fill=\"#e8bd79\" /><path d=\"M6 4 H25 L30 9 V34 H6 Z\" fill=\"#fff8e8\" /><path d=\"M25 4 V9 H30\" fill=\"none\" /><path d=\"M11 12 H22 M11 17 H20 M11 22 H18\" fill=\"none\" /><path d=\"M34 5 L39 2 L43 7 L29 25 L23 27 L25 20 Z\" fill=\"#e8bd79\" stroke=\"#9b4f25\"/><path d=\"M25 20 L29 25\" fill=\"none\" stroke=\"#9b4f25\"/><path d=\"M25 28 H42 V34 H25 Z\" fill=\"#fff8e8\" /><rect x=\"21\" y=\"33\" width=\"25\" height=\"10\" rx=\"2.5\" fill=\"#e8bd79\"/><path d=\"M26 39 H41 V46 H26 Z\" fill=\"#fff8e8\" /><path d=\"M29 42 H38\" fill=\"none\" stroke-width=\"1.3\"/><circle cx=\"42\" cy=\"36.5\" r=\".8\" fill=\"#5d391e\" stroke=\"none\"/></svg>", "tempo": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"10\" width=\"31\" height=\"23\" rx=\"3\" fill=\"#e8bd79\"/><rect x=\"6\" y=\"13\" width=\"25\" height=\"17\" rx=\"1\" fill=\"#fff8e8\"/><path d=\"M1 34 H34 L32 38 H4 Z\" fill=\"#fff8e8\" /><path d=\"M11 20 L9 22 L11 24 M19 18 H14 M14 25 H21\" fill=\"none\" stroke=\"#9b4f25\"/><rect x=\"29\" y=\"20\" width=\"16\" height=\"24\" rx=\"3\" fill=\"#e8bd79\"/><rect x=\"32\" y=\"24\" width=\"10\" height=\"15\" rx=\"1\" fill=\"#fff8e8\" stroke-width=\"1.2\"/><path d=\"M34 31 L36.5 34 L40 28\" fill=\"none\" stroke=\"#9b4f25\" stroke-width=\"2\"/><path d=\"M36 41.5 H38\" fill=\"none\" /><path d=\"M37 4 V7 M43 7 L41 9 M31 7 L33 9\" fill=\"none\" stroke=\"#9b4f25\"/></svg>", "gemein": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"4\" width=\"24\" height=\"19\" rx=\"3\" fill=\"#fff8e8\"/><path d=\"M17 10 H31 M17 15 H27\" fill=\"none\" stroke=\"#9b4f25\"/><path d=\"M24 23 V27 M10 27 H38 M10 27 V30 M38 27 V30\" fill=\"none\" /><circle cx=\"10\" cy=\"32\" r=\"4.5\" fill=\"#e8bd79\"/><circle cx=\"38\" cy=\"32\" r=\"4.5\" fill=\"#e8bd79\"/><path d=\"M3 44 V41 C3 35 17 35 17 41 V44 Z\" fill=\"#fff8e8\" /><path d=\"M31 44 V41 C31 35 45 35 45 41 V44 Z\" fill=\"#fff8e8\" /><circle cx=\"24\" cy=\"31\" r=\"5.5\" fill=\"#fff8e8\"/><path d=\"M15 45 V42 C15 34 33 34 33 42 V45 Z\" fill=\"#e8bd79\" /></svg>", "hue": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 10 V7 C18 2 30 2 30 7 V10\" fill=\"none\" /><rect x=\"9\" y=\"9\" width=\"29\" height=\"35\" rx=\"10\" fill=\"#e8bd79\"/><path d=\"M12 23 C12 13 35 13 35 23 V27 H12 Z\" fill=\"#fff8e8\" /><path d=\"M20 23 H27\" fill=\"none\" stroke=\"#9b4f25\"/><rect x=\"14\" y=\"30\" width=\"19\" height=\"11\" rx=\"3\" fill=\"#fff8e8\"/><path d=\"M5 27 C2 28 3 39 6 41 H9 M38 27 C42 27 42 30 42 31\" fill=\"none\" /><circle cx=\"37\" cy=\"35\" r=\"8\" fill=\"#fff8e8\"/><path d=\"M33 35 L36 38 L41 32\" fill=\"none\" stroke=\"#9b4f25\" stroke-width=\"2.3\"/></svg>", "frei": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 23 V13 C14 2 32 2 32 13 V15\" fill=\"none\" stroke-width=\"4.5\"/><path d=\"M14 23 V13 C14 2 32 2 32 13 V15\" fill=\"none\" stroke=\"#e8bd79\" stroke-width=\"1.8\"/><rect x=\"6\" y=\"21\" width=\"29\" height=\"23\" rx=\"5\" fill=\"#e8bd79\"/><circle cx=\"20.5\" cy=\"30\" r=\"3.2\" fill=\"#fff8e8\"/><path d=\"M20.5 33 V37\" fill=\"none\" stroke-width=\"2.5\"/><circle cx=\"38\" cy=\"20\" r=\"6.5\" fill=\"#fff8e8\" stroke=\"#9b4f25\"/><path d=\"M38 26 V43 L43 43 M38 36 H42\" fill=\"none\" stroke=\"#9b4f25\" stroke-width=\"2.3\"/></svg>", "fort": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"40\" height=\"39\" rx=\"5\" fill=\"#fff8e8\"/><rect x=\"10\" y=\"29\" width=\"7\" height=\"9\" rx=\"1\" fill=\"#e8bd79\"/><rect x=\"21\" y=\"23\" width=\"7\" height=\"15\" rx=\"1\" fill=\"#e8bd79\"/><rect x=\"32\" y=\"17\" width=\"7\" height=\"21\" rx=\"1\" fill=\"#e8bd79\"/><path d=\"M9 23 L18 16 L25 19 L37 9 M30 8 H38 V16\" fill=\"none\" stroke=\"#9b4f25\" stroke-width=\"2.4\"/></svg>", "einheit": "<svg class=\"ls-ka-sym bt-ka-illu\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"#5d391e\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"33\" width=\"34\" height=\"10\" rx=\"2\" fill=\"#e8bd79\"/><rect x=\"10\" y=\"22\" width=\"31\" height=\"10\" rx=\"2\" fill=\"#fff8e8\"/><path d=\"M6 12 L24 4 L42 12 L24 21 Z\" fill=\"#e8bd79\" /><path d=\"M13 16 V20 C17 24 31 24 35 20 V16\" fill=\"none\" /><path d=\"M42 12 V22\" fill=\"none\" stroke=\"#9b4f25\"/><path d=\"M15 27 H35 M13 38 H35\" fill=\"none\" stroke=\"#9b4f25\"/></svg>"};
 function lsKaSym(name) {
   const illustration = window.BT_VORSCHAU_SYMBOLE || BT_KACHEL_SYMBOLE;
   if (illustration[name]) return illustration[name];
@@ -8890,7 +8890,7 @@ function lsKaModiHtml(k) {
     solo: kachel("ls-quick", "solo", "Am Beamer erklären", "Belege vorzeigen, ohne Schülergeräte."),
     tempo: kachel("ls-tempo", "tempo", "Übungsstunde starten", "Themen wählen, Klasse übt am eigenen Gerät."),
     hue: kachel("ls-ka-hue", "hue", "Hausübung", "Aufgaben vergeben und Rückmeldungen sehen."),
-    lzk: kachel("ls-lzk", "lzk", 'Lernzielkontrolle', (function(){ const r = dpGespeicherteLaden(k); const st = r ? (r.beendet ? "letzte Auswertung verfügbar" : "läuft · zum Stand") : ""; return 'Digital · Klasse tippt am Gerät' + (st ? '<span class="ls-erkl-status">' + esc(st) + '</span>' : ''); })()),
+    lzk: kachel("ls-lzk", "lzk", 'Lernzielkontrolle', (function(){ const r = dpGespeicherteLaden(k); const st = r ? (r.beendet ? (dpHubLzkSichtbar(r) ? "letzte Auswertung verfügbar" : "") : "läuft · zum Stand") : ""; return 'Digital · Klasse tippt am Gerät' + (st ? '<span class="ls-erkl-status">' + esc(st) + '</span>' : ''); })()),
     sa: kachel("ls-sa", "sa", 'Schularbeitsgenerator', "Auf Papier · Word zum Ausdrucken"),
     frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", "und Reihenfolge festlegen."),
     fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Anonymer Überblick über den Übungsstand.")
@@ -8903,7 +8903,7 @@ function lsKaModiHtml(k) {
   ];
   const gespeicherteLzk = dpGespeicherteLaden(k);
   return `<nav class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" aria-label="Modi für die Klasse ${esc(k.name)}">
-      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel || "Basis für die Klasse"}">${g.titel ? `<p class="ls-ka-gr-titel">${g.titel}</p>` : ""}<div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div>${g.cls === "pruefen" && gespeicherteLzk ? dpReopenBannerHtml(gespeicherteLzk) : ""}</section>`).join("\n      ")}
+      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel || "Basis für die Klasse"}">${g.titel ? `<p class="ls-ka-gr-titel">${g.titel}</p>` : ""}<div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div>${g.cls === "pruefen" && dpHubLzkSichtbar(gespeicherteLzk) ? dpReopenBannerHtml(gespeicherteLzk) : ""}</section>`).join("\n      ")}
     </nav>`;
 }
 function lsKlassenansichtHtml() {
@@ -8929,7 +8929,7 @@ function lsKlassenansichtHtml() {
       <p class="ls-erkl">Digital · Klasse tippt am Gerät</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-sa" id="ls-sa"><span class="ls-ka-ico">${lsKaSym("sa")}</span>
       <span class="ls-ka-txt"><h2>Schularbeitsgenerator</h2>
-      <p class="ls-erkl">Auf Papier · Word zum Ausdrucken</p></span></button></nav>${(function(){ const r = dpGespeicherteLaden(null); return r ? dpReopenBannerHtml(r) : ''; })()}`;
+      <p class="ls-erkl">Auf Papier · Word zum Ausdrucken</p></span></button></nav>${(function(){ const r = dpGespeicherteLaden(null); return dpHubLzkSichtbar(r) ? dpReopenBannerHtml(r) : ''; })()}`;
 }
 /* ===== Band „Läuft gerade“ auf der Startansicht (Entwurf 15.12.2026) =====
    Zeigt, dass eine Stunde (Im eigenen Tempo, Lernzielkontrolle) offen ist: Modus, Klasse, Startzeit. „Zurückkehren“ öffnet die Live-Übersicht,
@@ -11070,6 +11070,18 @@ function dpGespeicherteLaden(klasse) {
   } catch (e) {}
   return null;
 }
+const DP_MIN_ABGABEN = 5;
+function dpAuswertungAnzeigbar(rec) {
+  if (!rec) return false;
+  const st = rec.stats || {};
+  const abg = Number(st.abgaben || 0);
+  return !!rec.beendet && !st.gesperrt && !st.zuWenige && abg >= DP_MIN_ABGABEN;
+}
+function dpHubLzkSichtbar(rec) {
+  if (!rec) return false;
+  if (!rec.beendet) return true;
+  return !dpIstAbgelaufenFrist(rec) && dpAuswertungAnzeigbar(rec);
+}
 function dpReopenBannerHtml(rec) {
   const abg = (rec.stats && Number(rec.stats.abgaben)) || 0;
   const bis = dpUhrzeitText(rec.aufbewahrungBis || ((dpZeitParsen(rec.erstelltAm) || 0) + DP_AUFBEW_MS));
@@ -11428,9 +11440,9 @@ function renderDpKlasseLive() {
   const st = dpk.stats || { abgaben: 0, gesperrt: !dpk.beendet, schnittPunkte: 0, schnittProzent: 0, aufgaben: [] };
   const baseUrl = new URL("index.html", location.href).href;
   const schuelerUrl = baseUrl + "?pruefung=" + encodeURIComponent(pl.code);
-  const DP_MIN = 5;
+  const DP_MIN = DP_MIN_ABGABEN;
   const abg = Number(st.abgaben || 0);
-  const auswertbar = !!dpk.beendet && !st.gesperrt && !st.zuWenige && abg >= DP_MIN;
+  const auswertbar = dpAuswertungAnzeigbar({ beendet: dpk.beendet, stats: st });
   const sortModus = dpk.sortModus === "nummer" ? "nummer" : "schwer";
   const aufbewBis = dpUhrzeitText(dpk.aufbewahrungBis || ((dpZeitParsen(pl.erstelltAm) || 0) + DP_AUFBEW_MS));
 
@@ -13097,17 +13109,17 @@ function renderKlassenScreen() {
   if (liveOk && info) {
     modi = `<div class="ls-modi" id="ls-modi">
       ${LS_MODI_SICHTBAR.gemeinsam ? `<button type="button" class="ls-karte ls-modus ls-gemein" id="ls-gemein">
-        ${lsSvgGemein()}
+        ${'<span class="ls-ka-ico" aria-hidden="true">' + lsKaSym('gemein') + '</span>'}
         <h2>Gemeinsam üben</h2>
         <p class="ls-erkl">${erklG}</p>
       </button>` : ""}
       <button type="button" class="ls-karte ls-modus ls-tempo" id="ls-tempo">
-        ${lsSvgTempo()}
+        ${'<span class="ls-ka-ico" aria-hidden="true">' + lsKaSym('tempo') + '</span>'}
         <h2>Übungsstunde starten</h2>
         <p class="ls-erkl">${erklT}</p>
       </button>
       <button type="button" class="ls-karte ls-modus ls-lzk" id="ls-lzk">
-        ${lsSvgLzk()}
+        ${'<span class="ls-ka-ico" aria-hidden="true">' + lsKaSym('lzk') + '</span>'}
         <h2>Lernzielkontrolle</h2>
         <p class="ls-erkl">${erklL}</p>
       </button>
@@ -22543,6 +22555,6 @@ const BVT = (() => {
 <script src="auswahl-einheitlich.js?v=20261231-aw3"></script>
 <script src="themenauswahl.js?v=20261231-aw3"></script>
 <script src="beamer-vorteil.js?v=20261230-3"></script>
-<script src="demo-beamer-vorteil.js?v=aw3"></script>
+<script src="demo-beamer-vorteil.js?v=aw4"></script>
 </body>
 </html>
