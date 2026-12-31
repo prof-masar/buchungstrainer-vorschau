@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vorschau: Einheitliche Auswahl, Vorauswahl, Zeitraum &amp; Kacheln</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f4f7f9; color: #0f172a; margin: 0; padding: 28px 16px; line-height: 1.45; }
+  main { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; color: #143d40; margin: 0 0 8px; }
+  .lead { color: #334155; margin: 0 0 22px; }
+  .liste { display: grid; gap: 12px; }
+  a.karte { display: block; background: #ffffff; border: 2px solid #94a3b8; border-radius: 14px; padding: 16px 18px; text-decoration: none; color: inherit; min-height: 44px; transition: border-color .15s, background .15s; }
+  a.karte:hover, a.karte:focus-visible { border-color: #143d40; background: #edf6f6; outline: 3px solid #d97706; outline-offset: 2px; }
+  .karte h2 { margin: 0 0 4px; font-size: 1.12rem; color: #143d40; }
+  .karte p { margin: 0; font-size: .95rem; color: #334155; }
+  @media (prefers-reduced-motion: reduce) { a.karte { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Vorschau: Einheitliche Auswahl &amp; Kacheln</h1>
+<p class="lead">Gemeinsame Themen- und Mengenauswahl für Lernzielkontrolle und Schularbeitsgenerator, Klassen-Vorauswahl, dynamischer Zeitraum (Europe/Vienna) und klare Kacheln „digital“ / „Papier“.</p>
+<nav class="liste" aria-label="Ansichten">
+  <a class="karte" href="beamer.html?demo=hub"><h2>Lehrkraft-Menü (Kacheln digital / Papier)</h2><p>Lernzielkontrolle (digital, mit Statuszeile) und Schularbeitsgenerator (Papier) mit eigenen Symbolen.</p></a>
+  <a class="karte" href="beamer.html?demo=lzk-zusammenstellen"><h2>Lernzielkontrolle</h2><p>Vorauswahl aus der Klassen-Freigabe, einheitlicher Anzahl-Block, „Im Detail festlegen“ und dynamischer Zeitraum.</p></a>
+  <a class="karte" href="beamer.html?demo=schularbeit-zusammenstellen"><h2>Schularbeitsgenerator</h2><p>Dieselbe einheitliche Auswahl, eigene Punkte mit 0,5-Schritten, Zielsumme, Vorlagen-Import und Word-Export.</p></a>
+</nav>
+</main>
+</body>
+</html>
