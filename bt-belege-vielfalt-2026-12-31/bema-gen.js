@@ -34,6 +34,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return (neg ? "−" : "") + w2 + "," + fr + " €";
   }
   function kontoName(nr) {
+    if (String(nr) === "5001" && !(((stamm() || {}).konten || []).some(function (x) { return x.nummer === "5001"; }))) return "Handelswareneinsatz 10 %";
     const k = ((stamm() || {}).konten || []).find(x => x.nummer === String(nr));
     if (k) return k.name;
     if (global.KONTO && global.KONTO[nr]) return global.KONTO[nr];
@@ -227,6 +228,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   let VF_PREIS_ZAEHLER = 0;
   function vfFestpreis(name) {
     const n = String(name || "").replace(/^Eigenverbrauch\s+/, "").replace(/^Rücksendung\s+/, "");
+    if (WG_CTX && WG_CTX.verkauf && WG_ARTIKEL[n]) return WG_ARTIKEL[n].vk;
     return Object.prototype.hasOwnProperty.call(VF_PREISE, n) ? VF_PREISE[n] : null;
   }
   function vfVariationswert(salz) {
@@ -267,6 +269,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return null;
   }
   function preisPasst(name, einzel) {
+    const wg = typeof WG_ARTIKEL !== "undefined" ? WG_ARTIKEL[String(name || "").replace(/^Eigenverbrauch\s+/, "").replace(/^Rücksendung\s+/, "")] : null;
+    if (wg && einzel != null && (Math.abs(Number(einzel) - wg.ek) < 0.005 || Math.abs(Number(einzel) - wg.vk) < 0.005)) return true;
     const s = preisspanneFuer(name);
     if (!s || einzel == null) return true;
     if (Number(einzel) < s[0] - 0.005 || Number(einzel) > s[1] + 0.005) return false;
@@ -499,6 +503,16 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   function wareFuer(rng, wirStr, partnerKonto, typId, fallback, aufwand, opts) {
     if (aufwand && typeof aufwand === "object" && !Array.isArray(aufwand)) { opts = aufwand; aufwand = undefined; }
     opts = opts || {};
+    if (WG_CTX && WG_CTX.liste.length && !aufwand) {
+      let wl = WG_CTX.liste;
+      const lo = opts.min != null ? opts.min : 0, hi = opts.max != null ? opts.max : Infinity;
+      const passend = wl.filter(function (n) {
+        const a = WG_ARTIKEL[n], p = WG_CTX.verkauf ? a.vk : a.ek;
+        return 2 * p <= hi + 1e-8 && p * 60 >= lo;
+      });
+      if (passend.length) wl = passend;
+      return wl[vfHash(VF_PREIS_KONTEXT + "|wg-wahl|" + typId + "|" + (VF_PREIS_ZAEHLER++)) % wl.length];
+    }
     const b = brancheKey(wirStr);
     const kat = WAREN[b] || WAREN.elektronik;
     const kto = partnerKonto ? String(partnerKonto) : "";
@@ -631,6 +645,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
   function positionFuer(rng, min, max, satz, vermeide, wirStr, kto, typId, fallback, opts) {
     opts = opts || {};
+    if (WG_CTX) {
+      const wg = wgPosition(rng, min, max, vermeide, !!opts.bar);
+      if (wg) return wg;
+    }
     const ziel = /^(E1_wareneinkauf_ziel|E2_warenverkauf_ziel|E5_sofortrabatt|E5_sofortrabatt_verkauf)$/.test(typId || "");
     if (ziel && !VF_PREIS_KEIN_KLEIN && vfVariationswert("klein|" + typId) < 0.22) {
       const rabatt = /E5_sofortrabatt/.test(typId);
@@ -954,7 +972,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       s = "Barzahlung (Kassabeleg) an " + p + ": Büromaterial (Druckerpapier) " + euro(p0 ? p0.einzelpreis : 150) + " netto und Reinigungsmittel " + euro(p1 ? p1.einzelpreis : 100) + " netto (beides sofortiger Verbrauch), je zuzüglich 20 % USt.";
     } else if (typ === "E19_er_teilzahlung") {
       const kassa = (fall.loesung || []).find(function (l) { return l.konto === "2700"; });
-      s = "Eingangsrechnung von " + p + ": Handelswaren " + euro(fall.netto) + " netto zuzüglich 20 % USt. Teilzahlung: " + euro(kassa ? kassa.betrag : 400) + " sofort bar, Rest auf Ziel.";
+      s = "Eingangsrechnung von " + p + ": Handelswaren " + euro(fall.netto) + " netto zuzüglich " + fall.ust_satz + " % USt. Teilzahlung: " + euro(kassa ? kassa.betrag : 400) + " sofort bar, Rest auf Ziel.";
     } else if (typ === "E19_ar_teilzahlung") {
       const kassa = (fall.loesung || []).find(function (l) { return l.konto === "2700"; });
       s = "Ausgangsrechnung an " + p + ": Handelswaren " + euro(fall.netto) + " netto zuzüglich 20 % USt. Teilzahlung: " + euro(kassa ? kassa.betrag : 600) + " sofort bar, Rest auf Ziel.";
@@ -971,7 +989,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const p0 = (fall.positionen || [])[0], p1 = (fall.positionen || [])[1];
       s = "Eingangsrechnung von " + p + " auf Ziel: Verkaufstresen " + euro(p0 ? p0.einzelpreis : 2200) + " netto und Kassenterminal " + euro(p1 ? p1.einzelpreis : 1300) + " netto, je zuzüglich 20 % USt.";
     } else if (typ === "E19_er_zwei_steuersaetze") {
-      s = "Eingangsrechnung von " + p + " auf Ziel: Energieriegel (10 % USt) und Sport-Trinkflaschen (20 % USt) für den Weiterverkauf, zusammen " + euro(fall.netto) + " netto.";
+      s = "Eingangsrechnung von " + p + " auf Ziel: " + (fall.positionen || []).map(function (q) { return q.menge + " Stück " + q.bezeichnung + " (" + q.ust_satz + " % USt)"; }).join(" und ") + " für den Weiterverkauf, zusammen " + euro(fall.netto) + " netto.";
     } else if (typ === "E19_bar_debit_split") {
       const kassa = (fall.loesung || []).find(function (l) { return l.konto === "2700"; });
       s = "Kassabon von " + p + ": Kopierpapier, Toner und Ordner für den sofortigen Verbrauch, " + euro(fall.brutto) + " inkl. 20 % USt. Wir zahlen " + euro(kassa ? kassa.betrag : 100) + " bar und den Rest mit der Firmen-Debitkarte.";
@@ -1969,6 +1987,339 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     paare.sort(function (a, b) { return b.alt.length - a.alt.length; });
     return paare;
   }
+  /* RW-Prüfung 4: Warengruppen je Lieferant und Kundentyp.
+     Jede Ware: [Bezeichnung, Einkaufspreis netto, Verkaufspreis netto, USt]. */
+  const WG_ARTIKEL = {};
+  const WG_GRUPPEN = {};
+  function wgGruppe(name, ust, liste) {
+    WG_GRUPPEN[name] = liste.map(function (x) {
+      const n = x[0], ek = x[1];
+      const vk = x[2] != null ? x[2] : r2(ek * (ek < 10 ? 1.6 : 1.5));
+      WG_ARTIKEL[n] = { ek: ek, vk: vk, ust: ust, gruppe: name };
+      VF_PREISE[n] = ek;
+      return n;
+    });
+  }
+  wgGruppe("Elektronik", 20, [
+    ["LED-Fernseher 55 Zoll",650,975],["LED-Fernseher 65 Zoll",900,1349],["Soundbar mit Bluetooth",160,249],
+    ["Spielkonsole",400,599],["Smartphone 128 GB",450,675],["HDMI-Kabel 2 m",10,15],
+    ["USB-C-Ladekabel",5,8],["Powerbank 20.000 mAh",25,39],["Ladegerät 65 W",25,37.5],
+    ["Mechanische Tastatur",80,120],["Webcam Full HD",60,90],["Externe SSD 2 TB",160,249]
+  ]);
+  wgGruppe("Audio", 20, [
+    ["Kopfhörer kabellos mit Bluetooth",80,120],["Kopfhörer Sport, kabellos",110,165],
+    ["Kopfhörer-Ersatzkabel",10,15],["Funk-Lautsprecher",60,90]
+  ]);
+  wgGruppe("Outdoor", 20, [
+    ["Tourenrucksack 35 l",110,165],["Trekkingstöcke Carbon",80,120],["Regenjacke Alpin",160,249],
+    ["Klettergurt Pro",60,90],["Kletterseil 60 m",120,179],["Kletterhelm",55,82.5],
+    ["Wanderschuhe wasserdicht",130,195],["Schlafsack Daune",160,249],["Isomatte Therm",60,90],
+    ["Karabiner Schraubverschluss",15,22.5]
+  ]);
+  wgGruppe("Fitness", 20, [
+    ["Yogamatte Kork",40,60],["Kettlebell 16 kg",50,75],["Gymnastikband Latex",10,15],
+    ["Pilatesball 65 cm",20,30],["Kurzhantel 4 kg",25,37.5]
+  ]);
+  wgGruppe("Holz & Massivholzmöbel", 20, [
+    ["Esstisch Eiche massiv",900,1350],["Eichenbank Massivholz",300,449],
+    ["Couchtisch Nussbaum",320,479],["Holzschemel Eiche",80,120]
+  ]);
+  wgGruppe("Leuchten & Wohnaccessoires", 20, [
+    ["Stehleuchte Messing",160,249],["Tischlampe Keramik",60,90],
+    ["Wandspiegel Holzrahmen",100,150],["Keramikvase glasiert",40,60]
+  ]);
+  wgGruppe("Möbel", 20, [
+    ["Polsterstuhl Samt",160,249],["Sideboard Wildeiche",650,975],
+    ["Regalwand Eiche",750,1125],["Armlehnstuhl Leder",320,479],["Esstisch Eiche massiv",900,1350],
+    ["Holzschemel Eiche",80,120]
+  ]);
+  wgGruppe("Büro & Papier", 20, [
+    ["Kopierpapier A4 80 g (500 Blatt)",5,8],["Tintenpatrone Schwarz XL",35,52.5],
+    ["Ringordner A4 8 cm",5,8],["Präsentationsmappe Leder",40,60],["Locher Metall schwer",20,30],
+    ["Tischrechner Solar 12-stellig",30,45]
+  ]);
+  wgGruppe("Wein & Sekt", 20, [
+    ["Zweigelt Reserve 0,75 l",20,30],["Grüner Veltliner DAC 0,75 l",16,24],
+    ["Winzersekt Brut 0,75 l",25,37.5],["Blaufränkisch Reserve 0,75 l",25,40],
+    ["Riesling Wachau DAC 0,75 l",30,45]
+  ]);
+  wgGruppe("Marillen 20 %", 20, [["Marillenbrand 0,35 l",30,45]]);
+  wgGruppe("Marillen 10 %", 10, [["Marillenmarmelade 250 g",5,8],["Marillenröster 400 g",6,9.6]]);
+  wgGruppe("Käse 10 %", 10, [["Bergkäse gereift 1 kg",25,37.5],["Almkäse 500 g",12,18]]);
+  wgGruppe("Feinkost 10 %", 10, [["Tiroler Speck 250 g",10,15],["Kürbiskernöl 250 ml",10,16]]);
+  wgGruppe("Sekt & Spirituosen Handel", 20, [["Weinbrand Wachau 0,7 l",28,42],["Grüner Veltliner DAC 0,75 l",16,24]]);
+
+  /* Lieferantenname -> Warengruppen. Die erste passende Regel gilt. */
+  const WG_LIEFERANTEN_TABELLE = [
+    { partner: "Spedition|Transport|logistik|Frachtlogistik|Donauhafen|Tauernlogistik|Ostwind Spedition|Kieselweg|Murtal", warengruppe: "Transport", gruppen: [] },
+    { partner: "Nadelstrom", welt: "ohmreich", warengruppe: "Elektronik", gruppen: ["Elektronik"] },
+    { partner: "Nadelstrom", warengruppe: "Büro-EDV für den eigenen Betrieb", gruppen: [] },
+    { partner: "Tischlerhof|Holzwerk|Möbelwerk", warengruppe: "Holz & Massivholzmöbel", gruppen: ["Holz & Massivholzmöbel"] },
+    { partner: "Wohnlicht", warengruppe: "Leuchten & Wohnaccessoires", gruppen: ["Leuchten & Wohnaccessoires"] },
+    { partner: "Eichenkron|Lindenraum", warengruppe: "Möbel", gruppen: ["Möbel"] },
+    { partner: "Alpenkäserei & Delikatessen", warengruppe: "Käse & Feinkost", gruppen: ["Käse 10 %","Feinkost 10 %"] },
+    { partner: "Käserei|käserei|Käse", warengruppe: "Käse", gruppen: ["Käse 10 %"] },
+    { partner: "Marillen", warengruppe: "Marillenprodukte", gruppen: ["Marillen 20 %","Marillen 10 %"] },
+    { partner: "Weinvertrieb|Weinberg", warengruppe: "Wein & Sekt", gruppen: ["Wein & Sekt"] },
+    { partner: "Schallkern|Klanghof", warengruppe: "Audio", gruppen: ["Audio"] },
+    { partner: "Elektronik|Silberfunken", warengruppe: "Elektronik", gruppen: ["Elektronik"] },
+    { partner: "Outdoor|Sport|Wander|Bergluft|Bergkamm|Gipfelwind", warengruppe: "Sport & Outdoor", gruppen: ["Outdoor","Fitness"] },
+    { partner: "Papier|Schreib|Donaupapier|Tintenquell|Ordnerwelt|Büroquell|Schreibtischwelt|Pultmacher", warengruppe: "Büro & Papier", gruppen: ["Büro & Papier"] },
+    { partner: "Wachau Genuss|Feinkostladen Talquelle", warengruppe: "Wein & Feinkost", gruppen: ["Wein & Sekt"] }
+  ];
+  const WG_KUNDEN_TABELLE = [
+    { kunde: "Hotel|Gasthof|Bistro", welt: "innquell", warengruppe: "Möbel", gruppen: ["Holz & Massivholzmöbel","Möbel"] },
+    { kunde: "Hotel|Gasthof|Café", welt: "kornblatt", warengruppe: "Wein, Käse & Feinkost", gruppen: ["Wein & Sekt","Marillen 20 %"] },
+    { kunde: "Steuerberatung|Kanzlei|Rechtsanwalt", warengruppe: "Büro & Papier", gruppen: ["Büro & Papier"] },
+    { kunde: "Alpin|Bergschule", warengruppe: "Outdoor-Ausrüstung", gruppen: ["Outdoor"] },
+    { kunde: "Fitness|Sportstudio|Yoga|Pilates|Bewegungsraum", welt: "gipfelgriff", warengruppe: "Fitnessausrüstung", gruppen: ["Fitness"] }
+  ];
+  const WG_WELT_GRUPPEN = {
+    ohmreich: ["Elektronik","Audio"],
+    gipfelgriff: ["Outdoor","Fitness"],
+    innquell: ["Holz & Massivholzmöbel","Leuchten & Wohnaccessoires","Möbel"],
+    federwerk: ["Büro & Papier"],
+    kornblatt: ["Wein & Sekt","Marillen 20 %"]
+  };
+  const WG_EINKAUF = ["E1_wareneinkauf_ziel","E1_wareneinkauf_bar","E1_ruecksendung_einkauf","E5_sofortrabatt","E7_eigene_firmenkarte","E19_er_teilzahlung","E16_material_weiterverkauf","E19_er_ware_verpackung","E19_er_zwei_steuersaetze"];
+  const WG_VERKAUF = ["E2_warenverkauf_ziel","E2_warenverkauf_bar","E2_ruecksendung_verkauf","E5_sofortrabatt_verkauf","E7_kunde_kreditkarte","E7_kunde_debitkarte","E19_ar_teilzahlung"];
+  const WG_EIN_10 = ["E1_wareneinkauf_ziel","E1_wareneinkauf_bar","E1_ruecksendung_einkauf","E5_sofortrabatt","E7_eigene_firmenkarte","E19_er_teilzahlung"];
+  let WG_CTX = null;
+
+  function wgRein(n) { return String(n || "").replace(/^Eigenverbrauch\s+/, "").replace(/^Rücksendung\s+/, ""); }
+  function wgEinzig(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function wgLieferRegel(key, name) {
+    return WG_LIEFERANTEN_TABELLE.find(function (r) {
+      return (!r.welt || r.welt === key) && new RegExp(r.partner).test(String(name || ""));
+    }) || null;
+  }
+  function wgKundenRegel(key, name) {
+    return WG_KUNDEN_TABELLE.find(function (r) {
+      return (!r.welt || r.welt === key) && new RegExp(r.kunde,"i").test(String(name || ""));
+    }) || null;
+  }
+  function wgArtikel(gruppen) {
+    return wgEinzig([].concat.apply([], (gruppen || []).map(function (g) { return WG_GRUPPEN[g] || []; })));
+  }
+  function wgBarPasst(n, verkauf) {
+    const a = WG_ARTIKEL[n];
+    if (!a) return false;
+    const p = verkauf ? a.vk : a.ek;
+    if (2 * p > preisregeln().bar[1]) return false;
+    const art = warenartVon(n);
+    return !art || preisregeln().barArten.indexOf(art) >= 0;
+  }
+  function wgListe(key, typ, name, satz) {
+    let gruppen;
+    if (WG_EINKAUF.indexOf(typ) >= 0 || /^33/.test(String(name || ""))) {
+      const r = wgLieferRegel(key, name);
+      gruppen = r ? r.gruppen : [];
+    } else if (WG_VERKAUF.indexOf(typ) >= 0) {
+      const r = wgKundenRegel(key, name);
+      gruppen = r ? r.gruppen : (WG_WELT_GRUPPEN[key] || []);
+    } else gruppen = WG_WELT_GRUPPEN[key] || [];
+    let l = wgArtikel(gruppen).filter(function (n) { return satz == null || WG_ARTIKEL[n].ust === satz; });
+    if (typ === "E1_wareneinkauf_bar" || typ === "E2_warenverkauf_bar")
+      l = l.filter(function (n) { return wgBarPasst(n, WG_VERKAUF.indexOf(typ) >= 0); });
+    return l;
+  }
+  function wgIstEinkaufspartner(typ) {
+    return WG_EINKAUF.indexOf(typ) >= 0 || ["E5_nachlass_lieferant","E8_lieferantenskonto"].indexOf(typ) >= 0;
+  }
+  function wgPartnerMoeglich(key, typ, nr) {
+    const p = PK_WELTEN[key] && PK_WELTEN[key][nr];
+    if (!p) return false;
+    if (wgIstEinkaufspartner(typ)) {
+      if (typ === "E19_er_zwei_steuersaetze" && key === "kornblatt") return /Marillen/.test(p.name);
+      const r = wgLieferRegel(key, p.name);
+      if (!r || !r.gruppen.length) return false;
+      if (typ === "E16_material_weiterverkauf") {
+        return wgArtikel(r.gruppen).some(function (n) { return WG_ARTIKEL[n].ust === 20 && WG_ARTIKEL[n].ek <= 300; });
+      }
+      if (WG_EINKAUF.indexOf(typ) >= 0) {
+        const zehn = PK_WELTEN[key] && key === "kornblatt" && WG_EIN_10.indexOf(typ) >= 0;
+        return wgListe(key, typ, p.name, 20).length > 0 || (zehn && wgListe(key, typ, p.name, 10).length > 0);
+      }
+      return wgArtikel(r.gruppen).some(function (n) { return WG_ARTIKEL[n].ust === 20; });
+    }
+    if (WG_VERKAUF.indexOf(typ) >= 0) return wgListe(key, typ, p.name, 20).length > 0;
+    return true;
+  }
+  function wgRelevanterTyp(key, typ) {
+    if (typ === "E19_er_zwei_steuersaetze") return key === "kornblatt";
+    return wgIstEinkaufspartner(typ) || WG_VERKAUF.indexOf(typ) >= 0;
+  }
+  function wgAuswahl(key, typ, auswahl) {
+    if (!wgRelevanterTyp(key, typ)) return auswahl;
+    if (["E16_material_weiterverkauf","E19_er_ware_verpackung","E19_er_zwei_steuersaetze"].indexOf(typ) >= 0)
+      auswahl = (PK_WAREN[key] || []).slice();
+    const l = auswahl.filter(function (nr) { return wgPartnerMoeglich(key, typ, String(nr)); });
+    return l.length ? l : auswahl;
+  }
+  function wgKontext(typ, opts, wir) {
+    if (WG_EINKAUF.indexOf(typ) < 0 && WG_VERKAUF.indexOf(typ) < 0 && typ !== "E2_eigenverbrauch") return null;
+    const key = pkWeltKey(wir);
+    if (typ === "E19_er_zwei_steuersaetze" && key !== "kornblatt") return null;
+    const verkauf = WG_VERKAUF.indexOf(typ) >= 0;
+    let nr = null;
+    if (typ !== "E2_eigenverbrauch") {
+      const basis = (verkauf ? PK_KUNDEN[key] : PK_WAREN[key]) || [];
+      const l = wgAuswahl(key, typ, basis.slice());
+      const idx = pkIndex(opts, null);
+      nr = l[idx % l.length];
+      if (opts && opts.pkPartnerKonto && l.indexOf(String(opts.pkPartnerKonto)) >= 0) nr = String(opts.pkPartnerKonto);
+    }
+    const name = nr && PK_WELTEN[key][nr] ? PK_WELTEN[key][nr].name : "";
+    let satz = 20;
+    if (key === "kornblatt" && WG_EIN_10.indexOf(typ) >= 0) {
+      const zehn = wgListe(key, typ, name, 10);
+      const zwanzig = wgListe(key, typ, name, 20);
+      if (zehn.length && (!zwanzig.length || vfHash("zehn|" + (opts && opts.seed) + "|" + typ) % 2 === 0)) satz = 10;
+    }
+    let liste = typ === "E2_eigenverbrauch" ? wgArtikel(WG_WELT_GRUPPEN[key]).filter(function (n) { return WG_ARTIKEL[n].ust === 20; }) : wgListe(key, typ, name, satz);
+    if (typ === "E16_material_weiterverkauf") {
+      const klein = liste.filter(function (n) { return WG_ARTIKEL[n].ek <= 300; });
+      if (klein.length) liste = klein;
+    }
+    return { key: key, typ: typ, nr: nr, name: name, verkauf: verkauf, satz: satz, liste: liste };
+  }
+  function wgPosition(rng, min, max, vermeide, bar) {
+    const c = WG_CTX;
+    if (!c || !c.liste.length) return null;
+    const start = vfHash(VF_PREIS_KONTEXT + "|wg|" + c.name + "|" + (VF_PREIS_ZAEHLER++)) % c.liste.length;
+    const P = preisregeln();
+    const avoid = new Set((vermeide || []).map(cents));
+    for (let durchgang = 0; durchgang < 2; durchgang++) {
+      for (let j = 0; j < c.liste.length; j++) {
+        const n = c.liste[(start + j) % c.liste.length];
+        const a = WG_ARTIKEL[n];
+        const p = c.verkauf ? a.vk : a.ek;
+        if (bar && !wgBarPasst(n, c.verkauf)) continue;
+        const elektronisch = !!warenartVon(n) && typIstHandelsware(c.typ);
+        const qMin = elektronisch ? P.menge[0] : 1;
+        const qMax = elektronisch ? P.menge[1] : Math.min(60, Math.max(12, Math.ceil(1500 / p)));
+        const qs = [];
+        for (let q = qMin; q <= qMax; q++) {
+          const net = r2(q * p);
+          if (net < min - 1e-8 || net > max + 1e-8) continue;
+          const nc = Math.round(net * 100);
+          if (c.satz === 20 && nc % 5) continue;
+          if (c.satz === 10 && nc % 10) continue;
+          if (/^E5_sofortrabatt/.test(c.typ) && nc % 20) continue;
+          if (durchgang === 0 && avoid.has(nc)) continue;
+          if (durchgang === 0 && /ziel$|sofortrabatt$|sofortrabatt_verkauf$/.test(c.typ) && p < 25 && net < 375) continue;
+          if (AKT_SCHWIERIGKEIT === "leicht" && durchgang === 0 && [1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60].indexOf(q) < 0) continue;
+          qs.push(q);
+        }
+        if (qs.length) {
+          const q = qs[vfHash(VF_PREIS_KONTEXT + "|wg-menge|" + n + "|" + (VF_PREIS_ZAEHLER++)) % qs.length];
+          return { ware: n, posi: { menge: q, einzelpreis: p, netto: r2(q * p), kleinRabatt: null } };
+        }
+      }
+    }
+    /* Kleine Belege: passende günstigere Einzelmenge, sofern die Prüfung sie zulässt. */
+    return null;
+  }
+
+  /* Prüft fertig erzeugte Aufgaben gegen die hinterlegte Tabelle. */
+  function wgVerstoesse(f, aufgabe) {
+    const out = [];
+    if (!f) return out;
+    const key = pkWeltKey(f.wir || (aufgabe && aufgabe.wir));
+    const typ = String(f.geschaeftstyp_id || f.typId || "");
+    const belege = [aufgabe && aufgabe.beleg, f.beleg, aufgabe && aufgabe.zusatzbeleg].filter(Boolean);
+    const namen = [];
+    if (f.partner && f.partner.name) namen.push(f.partner.name);
+    const wir = pkWirName(f.wir || (aufgabe && aufgabe.wir));
+    belege.forEach(function (b) {
+      [b.aussteller, b.empfaenger].forEach(function (p) { if (p && p.name && p.name !== wir) namen.push(p.name); });
+    });
+    const ls = f.loesung || [];
+    ls.forEach(function (l) { if (pkIstPerson(l.konto)) { const n = pkName(l.konto, f.wir || wir); if (n) namen.push(n); } });
+    const pos = (belege[0] && belege[0].positionen) || f.positionen || [];
+    const add = function (regel, detail) {
+      if (!out.some(function (x) { return x.regel === regel && x.detail === detail; })) out.push({ regel: regel, detail: detail });
+    };
+    const un = wgEinzig(namen);
+    const handels = WG_EINKAUF.indexOf(typ) >= 0 || WG_VERKAUF.indexOf(typ) >= 0;
+    const buchtWare = ls.some(function (l) { return ["5000","5001","4000"].indexOf(String(l.konto)) >= 0; });
+    const transportTyp = ["E3_bezugskosten","E4_versand_spedition","E4_paket_20","E4_paket_0"].indexOf(typ) >= 0;
+    const zahlungTyp = ["E6_zahlung_lieferant","E10_mahnung_lieferant"].indexOf(typ) >= 0;
+
+    un.forEach(function (name) {
+      const r = wgLieferRegel(key, name);
+      if (r && r.warengruppe === "Transport") {
+        if (handels || (!transportTyp && !zahlungTyp)) add("Spedition", name + " / " + typ);
+        else if (transportTyp && pos.some(function (p) { return WG_ARTIKEL[wgRein(p.bezeichnung)]; })) add("Spedition", name + " mit Ware");
+      }
+      if (/Nadelstrom/.test(name) && key !== "ohmreich") {
+        const edv = ls.some(function (l) { return ["0620","7060"].indexOf(String(l.konto)) >= 0; });
+        if (handels || buchtWare || (!edv && !zahlungTyp)) add("Nadelstrom", name + " / " + typ);
+        if (edv && pos.some(function (p) { return !/PC|Computer|Workstation|Laptop|Notebook|Drucker|druck|scanner|Scanner|Monitor|Tablet|Beamer|Server|Netzwerk|Router|Speicher|Kamera|Grafiktablett|Terminal|Plotter|Kopiergerät/i.test(String(p.bezeichnung || "")); }))
+          add("Nadelstrom", name + " ohne Büro-EDV");
+      }
+    });
+
+    const partner = (f.partner && f.partner.name) || "";
+    if (handels) {
+      pos.forEach(function (p, i) {
+        if (typ === "E19_er_ware_verpackung" && i > 0) return;
+        const n = wgRein(p.bezeichnung);
+        const a = WG_ARTIKEL[n];
+        let satz = p.ust_satz != null ? Number(p.ust_satz) : Number(f.ust_satz);
+        if (typ === "E19_er_zwei_steuersaetze" && key !== "kornblatt") {
+          if (!/Kammerstapel Großhandel|Bogenlicht Großhandel|Werkraum Handels|Büroquell Handels/.test(partner)) {
+            const r = wgLieferRegel(key, partner);
+            if (!r || wgArtikel(r.gruppen).indexOf(n) < 0) add("Lieferant & Ware", partner + ": " + n);
+          }
+        } else if (WG_EINKAUF.indexOf(typ) >= 0) {
+          const r = wgLieferRegel(key, partner);
+          if (!r || r.warengruppe === "Transport" || !r.gruppen.length || wgArtikel(r.gruppen).indexOf(n) < 0)
+            add("Lieferant & Ware", partner + ": " + n);
+        } else {
+          const r = wgKundenRegel(key, partner);
+          const erlaubt = wgArtikel(r ? r.gruppen : WG_WELT_GRUPPEN[key]);
+          if (erlaubt.indexOf(n) < 0) add("Kunde & Ware", partner + ": " + n);
+        }
+        if (a && p.einzelpreis != null) {
+          const soll = WG_VERKAUF.indexOf(typ) >= 0 ? a.vk : a.ek;
+          const preis = Number(p.einzelpreis);
+          if (Math.abs(preis - soll) > 0.005) add("Verkaufsaufschlag", n + ": " + preis + " statt " + soll);
+          if (WG_VERKAUF.indexOf(typ) >= 0 && (preis < a.ek * 1.3 - 0.005 || preis > a.ek * 1.8 + 0.005))
+            add("Verkaufsaufschlag", n + ": Aufschlag");
+          if (a.ust !== satz) add("Umsatzsteuer & Eigenverbrauch", n + ": " + satz + " %");
+        } else if (!a && WG_VERKAUF.indexOf(typ) >= 0) {
+          add("Verkaufsaufschlag", n + ": kein Einkaufspreis hinterlegt");
+        }
+        if (!a && WG_VERKAUF.indexOf(typ) < 0 && WG_ARTIKEL[wgBasisAlias(n)]) {
+          const b0 = WG_ARTIKEL[wgBasisAlias(n)];
+          if (Math.abs(Number(p.einzelpreis) - b0.ek) > .005) add("Verkaufsaufschlag", n);
+        }
+        if (WG_EINKAUF.indexOf(typ) >= 0) {
+          const fremd = key === "federwerk"
+            ? /Karaffe|Versandkarton|Luftpolster|Packband|Reiniger|Wischt/i
+            : /Karaffe|Versandkarton|Luftpolster|Packband|Paketklebeband|Produktkarton|Papiertragtasche|Geschenkbeutel|Kopierpapier|Tonerkartusche|Reiniger|Wischt|Kassenrolle/i;
+          if (fremd.test(n)) add("Umsatzsteuer & Eigenverbrauch", n + " als Handelsware");
+          if (key === "kornblatt" && /Käsemesser|Espressokocher|Schneidebrett|Geschenkkorb|Geschenkschachtel/.test(n))
+            add("Umsatzsteuer & Eigenverbrauch", n + " bei Kornblatt");
+        }
+        if (/Bergkäse|Almkäse|Marmelade|Marillenröster|Speck|Kürbiskernöl|Olivenöl|Honig|Fachbuch|Bildband/.test(n) && satz !== 10)
+          add("Umsatzsteuer & Eigenverbrauch", n + ": " + satz + " %");
+        if (satz === 4.9) add("Umsatzsteuer & Eigenverbrauch", n + ": 4,9 %");
+      });
+    } else if (["E5_nachlass_lieferant","E8_lieferantenskonto"].indexOf(typ) >= 0) {
+      const r = wgLieferRegel(key, partner);
+      if (r && (r.warengruppe === "Transport" || (/Nadelstrom/.test(partner) && key !== "ohmreich") ||
+          (r.gruppen.length && !wgArtikel(r.gruppen).some(function (n) { return WG_ARTIKEL[n].ust === Number(f.ust_satz || 20); }))))
+        add(r.warengruppe === "Transport" ? "Spedition" : (/Nadelstrom/.test(partner) ? "Nadelstrom" : "Lieferant & Ware"), partner + " / " + typ);
+    }
+    if (WG_EIN_10.indexOf(typ) >= 0 && Number(f.ust_satz) === 10 &&
+        !ls.some(function (l) { return String(l.konto) === "5001"; }))
+      add("Umsatzsteuer & Eigenverbrauch", "10 % ohne Konto 5001");
+    return out;
+  }
+  function wgBasisAlias(n) { return String(n || ""); }
+
   function personenkontenFestlegen(erg, opts) {
     if (!erg || !erg.fall) return erg;
     const fall = erg.fall;
@@ -1987,6 +2338,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       else if (altKonto === "33010" || altKonto === "33020") auswahl = (PK_WAREN[key] || PK_WAREN.ohmreich).slice();
     }
     if (!auswahl.length && welt[neuKonto]) auswahl = [neuKonto];
+    if (wgRelevanterTyp(key, typ) && gebucht.length <= 1 &&
+        (wgIstEinkaufspartner(typ) ? altKonto.indexOf("33") === 0 : altKonto.indexOf("20") === 0)) {
+      auswahl = wgAuswahl(key, typ, auswahl);
+      if (WG_CTX && WG_CTX.typ === typ && WG_CTX.nr && auswahl.indexOf(WG_CTX.nr) >= 0) neuKonto = WG_CTX.nr;
+      else if (auswahl.indexOf(neuKonto) < 0) neuKonto = auswahl[pkIndex(opts, fall) % auswahl.length];
+    }
     if (opts && opts.pkAlleLieferanten && typ === "E6_zahlung_lieferant" && gebucht.length <= 1)
       auswahl = (PK_WAREN[key] || PK_WAREN.ohmreich).concat(["33030"]);
     erg.pkAuswahl = auswahl;
@@ -2054,7 +2411,25 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (!gebucht.length) return f;
     gebucht.forEach(function (konto) {
       const typ = String(f.geschaeftstyp_id || f.typId || "");
-      const neuKonto = pkZielKonto(key, konto, typ, pkIndex(null, f, nr));
+      let neuKonto = pkZielKonto(key, konto, typ, pkIndex(null, f, nr));
+      if (String(konto).indexOf("33") === 0) {
+        if (typ === "ob_transport") neuKonto = "33030";
+        else {
+          const text = String(f.text || "");
+          const satz = /10\s*%\s*(USt|VSt|Vorsteuer)/.test(text) ? 10 : 20;
+          const kandidat = welt[neuKonto];
+          const r = kandidat && wgLieferRegel(key, kandidat.name);
+          const passt = function (nr2) {
+            const q = welt[nr2], rr = q && wgLieferRegel(key, q.name);
+            return !!rr && rr.warengruppe !== "Transport" && !!rr.gruppen.length &&
+              wgArtikel(rr.gruppen).some(function (n) { return WG_ARTIKEL[n].ust === satz; });
+          };
+          if (!r || !passt(neuKonto)) {
+            const l = (PK_WAREN[key] || []).filter(passt);
+            if (l.length) neuKonto = l[pkIndex(null, f, nr) % l.length];
+          }
+        }
+      }
       const ziel = welt[neuKonto] || welt[konto];
       if (!ziel) return;
       const quellen = pkSammelnNamen(konto);
@@ -2121,7 +2496,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (ls.indexOf("0620") >= 0 && ls.indexOf("7060") >= 0) {
       pkRwTexte(roots, [
         ["Monitor 27\" Full HD", "Etikettendrucker Netzwerk E200"],
-        ["Grafiktablett 16 Zoll", "Aktenvernichter P-4 Standgerät"],
+        ["Grafiktablett 16 Zoll", "Grafiktablett 12 Zoll USB"],
         ["Konferenzkamera 4K", "Dokumentenscanner Einzelblatt S1"]
       ]);
     }
@@ -2354,6 +2729,25 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
 
   function generate(typId, opts) {
+    const erg = generateMitWarengruppen(typId, opts);
+    if (!erg) return erg;
+    if ((erg.ok && !erg.wgVerstoesse) || opts && opts._wgKorrektur) return erg;
+    if (!erg.wgVerstoesse) return erg;
+    for (let i = 1; i <= 8; i++) {
+      const kopie = Object.assign({}, opts || {}, {
+        seed: (Number(opts && opts.seed) || 20261231) + i * 104729,
+        _wgKorrektur: true
+      });
+      if (!kopie.wir && erg.fall.wir) { kopie.wir = erg.fall.wir.wir || erg.fall.wir.name; kopie.fixWir = true; }
+      const neu = generateMitWarengruppen(typId, kopie);
+      if (neu && neu.ok && !neu.wgVerstoesse) {
+        neu.wgKorrigiert = erg.wgVerstoesse;
+        return neu;
+      }
+    }
+    return erg;
+  }
+  function generateMitWarengruppen(typId, opts) {
     const prevPreisKontext = VF_PREIS_KONTEXT, prevPreisZaehler = VF_PREIS_ZAEHLER;
     const prevKeinKlein = VF_PREIS_KEIN_KLEIN, prevPreisRabatt = VF_PREIS_RABATT;
     VF_PREIS_KONTEXT = [typId, opts && opts.seed != null ? opts.seed : Date.now(), opts && opts.wir || ""].join("|");
@@ -2426,8 +2820,13 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       vielfaltAnwenden(erg, opts);
       personenkontenFestlegen(erg, opts);
       pkRwKorrigieren(erg);
+      if (erg && erg.ok && erg.fall) {
+        const fehler = wgVerstoesse(erg.fall, erg.aufgabe);
+        if (fehler.length) erg.wgVerstoesse = fehler;
+      }
       return erg;
     } finally {
+      WG_CTX = null;
       VF_PREIS_KONTEXT = prevPreisKontext; VF_PREIS_ZAEHLER = prevPreisZaehler; VF_PREIS_KEIN_KLEIN = prevKeinKlein; VF_PREIS_RABATT = prevPreisRabatt; AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
       AKT_DATUM_VON = prevVon; AKT_DATUM_BIS = prevBis; AKT_JAHR = prevJahr;
     }
@@ -2548,6 +2947,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
     const wir = wirObjekt(wirStr);
     AKT_BRANCHE = brancheKey(wir.wir || wir.name);
+    WG_CTX = wgKontext(typId, opts, wir);
     let datum = opts.datum || verschiebeDatum(rng, opts.basisDatum || werktagImFenster(rng, opts.vermeideDatum || []));
     if (/E12_habenzinsen|E12_kest|E12_soll|E12_bank/.test(typId) && !opts.datum) datum = quartalsultimoImFenster();
     const twist = opts.twist === true ? true : !!opts.twist;
@@ -2816,7 +3216,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const ware = posPack.ware, posi = posPack.posi;
       const rab = posi.kleinRabatt != null
         ? { prozent: posi.kleinRabatt, betrag: r2(posi.netto * posi.kleinRabatt / 100) }
-        : rabattSauber(rng, posi.netto, (v.rabatt_prozent || [5, 15])[0], (v.rabatt_prozent || [5, 15])[1], 20);
+        : rabattSauber(rng, posi.netto, (v.rabatt_prozent || [5, 15])[0], (v.rabatt_prozent || [5, 15])[1], WG_CTX ? WG_CTX.satz : 20);
       setSteuer(r2(posi.netto - rab.betrag), 20);
       zahlungsweg = "ziel";
       beleggruppe = verkauf ? "AR" : "ER";
@@ -3756,8 +4156,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         outdoor: ["Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", "Sport-Trinkflasche 750 ml BPA-frei"],
         moebel: ["Bildband „Wohnen mit Massivholz“", "Tischlampe Keramik"],
         buero: ["Fachbuch „Praxis-Ratgeber Buchhaltung“", "Tischrechner Solar 12-stellig"],
-        feinkost: [pick(rng, ["Olivenöl extra vergine 0,5 l", "Bergkäse gereift 1 kg", "Bio-Blütenhonig 500 g", "Kaffeebohnen Arabica 1 kg"]),
-                   pick(rng, ["Zweigelt Reserve 0,75 l", "Grüner Veltliner DAC 0,75 l", "Winzersekt Brut 0,75 l", "Schneidebrett Olivenholz", "Espressokocher Edelstahl"])]
+        feinkost: [pick(rng, ["Marillenmarmelade 250 g", "Marillenröster 400 g"]), "Marillenbrand 0,35 l"]
       })[b19] || ["Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", "Sport-Trinkflasche 750 ml BPA-frei"];
       const ep10 = vfFestpreis(paar19[0]), ep20 = vfFestpreis(paar19[1]);
       const q10 = vfWahlZahl(Math.ceil(300 / ep10), Math.max(Math.ceil(300 / ep10), Math.floor(500 / ep10)), "10 prozent");
@@ -3847,6 +4246,36 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       return { ok: false, fehler: "Für das Thema „" + genThemenName(typId) + "“ können keine Aufgaben erstellt werden." };
     }
 
+    if (WG_CTX && WG_CTX.satz === 10) {
+      const altUst = ust, altBrutto = brutto;
+      ustSatz = 10;
+      ust = ustVonNetto(netto, 10);
+      brutto = r2(netto + ust);
+      loesung.forEach(function (l) {
+        if (String(l.konto) === "5000") { l.konto = "5001"; l.bezeichnung = "Handelswareneinsatz 10 %"; l.betrag = netto; }
+        else if (String(l.konto) === "2500") l.betrag = ust;
+        else if (typId !== "E19_er_teilzahlung") l.betrag = brutto;
+      });
+      if (typId === "E19_er_teilzahlung") {
+        const kassa = loesung.find(function (l) { return String(l.konto) === "2700"; });
+        const lieferant = loesung.find(function (l) { return pkIstPerson(l.konto); });
+        if (kassa && lieferant) {
+          lieferant.betrag = r2(brutto - kassa.betrag);
+          if (beleg && beleg.teilzahlung) beleg.teilzahlung.rest = lieferant.betrag;
+        }
+      }
+      if (beleg) {
+        beleg.ust_satz = 10; beleg.netto = netto; beleg.ust = ust; beleg.brutto = brutto;
+      }
+      Object.keys(g).forEach(function (k) {
+        if (typeof g[k] !== "string") return;
+        g[k] = g[k].split("Handelswareneinsatz 20 %").join("Handelswareneinsatz 10 %")
+          .split("20 %").join("10 %").split("5000").join("5001");
+        if (k === "steuer" && altUst !== ust) {
+          g[k] = g[k].split(euro(altUst)).join(euro(ust));
+        }
+      });
+    }
     if (!loesungOK(loesung)) {
       return { ok: false, fehler: "Soll ≠ Haben oder verbotenes Konto beim Thema „" + genThemenName(typId) + "“", loesung: loesung };
     }
@@ -4940,6 +5369,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
 
   global.BEMA = {
+    warengruppenPruefen: wgVerstoesse,
+    warengruppenTabelle: { lieferanten: WG_LIEFERANTEN_TABELLE, kunden: WG_KUNDEN_TABELLE, gruppen: WG_GRUPPEN, artikel: WG_ARTIKEL },
     r2: r2, cents: cents, euro: euro, kontoName: kontoName, pkPlan: pkPlan, pkName: pkName, pkWeltKey: pkWeltKey, pkRwStatisch: pkRwStatisch,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
