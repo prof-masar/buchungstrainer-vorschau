@@ -1,0 +1,47 @@
+/* Layout alle Bildschirmgrößen, 31.12.2026.
+   Die Seitenleiste der Themenwahl wird in die Werkzeugleiste verschoben.
+   Die reservierte zweite Spalte (300px) bleibt sonst leer und quetscht auf dem Handy die Themen auf ca. 46px. */
+#lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:minmax(0,1fr)!important}
+#lehrerstart .ls-themen-layout,#lehrerstart .ls-themen-stufen,#lehrerstart .ta-wahl,#lehrerstart .ta-raster,#lehrerstart .ta-gebiet,#lehrerstart .ta-chips{min-width:0;max-width:100%}
+
+@media (max-width:700px){
+  #lehrerstart .ta-gebiet{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:stretch;
+  }
+  #lehrerstart .ta-gebiet-kopf{width:100%;max-width:100%;min-width:0}
+  #lehrerstart .ta-chips{
+    display:flex!important;
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  #lehrerstart .ta-wahl .ls-lw-stn,
+  #lehrerstart .ta-wahl .ls-lw-boss{max-width:100%;min-width:0}
+  #lehrerstart .ta-wahl .ls-lw-wahl,
+  #lehrerstart .ta-wahl .ls-lw-boss{max-width:100%}
+  #lehrerstart .ta-wahl .ls-lw-name,
+  #lehrerstart .ta-wahl .ls-lw-boss-tx b{
+    white-space:normal!important;
+    overflow-wrap:anywhere;
+  }
+  #lehrerstart .ta-leiste{max-width:100%}
+  #lehrerstart .ta-leiste .ls-themen-seite{
+    flex-wrap:wrap!important;
+    margin-left:0!important;
+    max-width:100%;
+  }
+}
+
+@media (max-width:768px){
+  #lkov{top:var(--bm-chrome-h,48px)!important}
+}
+
+@media (max-width:700px){
+  #lkov .lk-kopf-codewert{word-break:normal;overflow-wrap:normal;letter-spacing:.04em}
+}
+
+#lehrerstart.ls-themen-schirm .ls-zahl-step{min-width:44px;min-height:44px}

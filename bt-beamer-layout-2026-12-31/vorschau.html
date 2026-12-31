@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorschau: Lehrerwerkzeuge in Beamer-Ansichten</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f4f7f8; color: #1d2430; margin: 0; padding: 28px 18px 48px; line-height: 1.5; }
+  main { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; color: #143d40; margin: 0 0 8px; }
+  .lead { color: #3d4757; margin: 0 0 22px; }
+  .liste { display: grid; gap: 12px; }
+  a.karte { display: block; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 16px 18px; text-decoration: none; color: inherit; min-height: 44px; transition: border-color .15s, background .15s; }
+  a.karte:hover, a.karte:focus-visible { border-color: #1b5357; background: #f0f9f9; outline: 3px solid #d97706; outline-offset: 2px; }
+  .karte h2 { margin: 0 0 4px; font-size: 1.12rem; color: #143d40; }
+  .karte p { margin: 0; font-size: .95rem; color: #334155; }
+  .hinw { margin-top: 24px; font-size: .9rem; color: #475569; }
+  @media (prefers-reduced-motion: reduce) { a.karte { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vorschau: Beamer-Layout auf allen Bildschirmgrößen</h1>
+  <p class="lead">Die Beamer-Ansicht lässt sich ohne Server öffnen. Über die Startseite kommt man zur Themenwahl.</p>
+  <nav class="liste" aria-label="Geänderte Beamer-Ansichten">
+    <a class="karte" href="beamer.html">
+      <h2>Startseite und Themenwahl</h2>
+      <p>Klassen-Startseite, Themenwahl, Duell, Boss und Lernzielkontrolle.</p>
+    </a>
+    <a class="karte" href="beamer.html?demo=beleg">
+      <h2>1. Beleg-Übung am Beamer (Solo, Gemeinsam üben &amp; Tempo-Beleg)</h2>
+      <p>Neu: „Schrittweise“ deckt den Buchungssatz Zeile für Zeile auf; „Markieren“ hebt Belegstellen und Buchungszeilen für die letzte Reihe hervor.</p>
+    </a>
+    <a class="karte" href="beamer.html?demo=duell">
+      <h2>2. Theorie-Duell am Beamer</h2>
+      <p>Neu: A/B/C/D-Kennzeichnung, lokale Handzeichen-Abstimmung („Abstimmen“), „Lösung zeigen“ ohne Herzverlust, „Nächste Frage →“ und größere Darstellung.</p>
+    </a>
+    <a class="karte" href="beamer.html?demo=live-auswertung">
+      <h2>3. Live-Stunde „Gemeinsam üben“ – Auswertung &amp; Musterlösung</h2>
+      <p>Neu: „Schrittweise aufdecken“ (Zeile für Zeile + Erklärung) und „Markieren“ für Belegstellen und Musterlösungs-Zeilen.</p>
+    </a>
+    <a class="karte" href="beamer.html?demo=lzk-beleg">
+      <h2>4a. Lernzielkontrolle – Beleg-Aufgabe am Beamer besprechen</h2>
+      <p>Neu: „Schrittweise“ (Zeile für Zeile aufdecken) und „Markieren“ direkt im Beamer-Dialog.</p>
+    </a>
+    <a class="karte" href="beamer.html?demo=lzk-theorie">
+      <h2>4b. Lernzielkontrolle – Theoriefrage am Beamer besprechen</h2>
+      <p>Neu: A/B/C/D-Kennzeichnung und lokale Handzeichen-Abstimmung („Abstimmen“) vor dem Auflösen.</p>
+    </a>
+    <a class="karte" href="beamer.html?demo=ohne-beleg">
+      <h2>5. Aufgabe ohne Beleg am Beamer</h2>
+      <p>Neu: dieselben Werkzeuge wie bei der Beleg-Übung – „Schrittweise“ und „Markieren“ (für den Aufgabentext und die Buchungszeilen).</p>
+    </a>
+    <a class="karte" href="beamer.html?demo=lzk-ohne-beleg">
+      <h2>6. Lernzielkontrolle – Aufgabe ohne Beleg am Beamer besprechen</h2>
+      <p>Neu: „Schrittweise“ und „Markieren“ in der rechten Spalte.</p>
+    </a>
+  </nav>
+  <p class="hinw">Nur für die Vorschau – am Live-System wurde nichts verändert.</p>
+</main>
+</body>
+</html>
