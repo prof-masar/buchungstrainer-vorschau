@@ -250,8 +250,10 @@ html.bf-ruhig #lehrerstart .zr-gruppe *{transition:none !important;animation:non
 }
 #lehrerstart #dp-karte .dp-eigen-punkte[hidden]{display:none!important}
 #lehrerstart #dp-karte .dp-eigen-punkte legend{font-weight:700;padding:0 6px;color:#1f2e40}
+#lehrerstart #dp-karte .dp-eigen-hinweis[hidden],#lehrerstart #dp-karte .dp-eigen-leer[hidden]{display:none!important}
+#lehrerstart #dp-karte .dp-eigen-leer{margin:0;color:#1f2e40;line-height:1.4}
 #lehrerstart #dp-karte .dp-eigen-hinweis{margin:0 0 12px;font-size:14px;line-height:1.4;color:#3f4d5a}
-#lehrerstart #dp-karte .dp-eigen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+#lehrerstart #dp-karte .dp-eigen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
 #lehrerstart #dp-karte .dp-eigen-feld{display:flex;flex-direction:column;min-width:0;gap:6px}
 #lehrerstart #dp-karte .dp-eigen-feld label{
   display:block;min-height:2.8em;font-size:14px;font-weight:600;line-height:1.4;

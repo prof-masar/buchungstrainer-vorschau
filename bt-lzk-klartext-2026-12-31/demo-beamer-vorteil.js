@@ -67,7 +67,7 @@
       S.lsDP = null;
       lsDigitalePruefungOeffnen();
       Object.assign(S.lsDP, { punkte: modus, n: { "qs-01": 2 }, obCount: 1, obEinfach: 1, theorie: 1,
-        eigenPunkte: { beleg: "3,5", obRechnen: "5", obEinfach: "2,5", theorie: "1,5" } });
+        eigenPunkte: { beleg2: "2,5", beleg3: "3,5", beleg4: "4,5", obRechnen: "5", obEinfach: "2,5", theorie: "1,5" } });
       renderDigitalePruefung();
       // Nur das selbstständige Testen erzeugt hier die Beispielaufgaben; kein Serverzugriff.
       const hub = LS_HUB.status;
