@@ -694,5 +694,435 @@ window.KW_DATEN = (function () {
     return n;
   }
 
+  /* Namen der Personenkonten aus dem jeweiligen Beleg bzw. Fall */
+  Object.keys(KONTEN).forEach(function (k) { if (/^(200|330)\d\d$/.test(k)) delete KONTEN[k]; });
+  Object.assign(KONTEN, {
+  "20010": "Kundenkonto Bergland Wohnen GmbH",
+  "20020": "Kundenkonto Seeblick Freizeit GmbH",
+  "33010": "Lieferantenkonto Holzfachhandel Nordwald GmbH",
+  "33020": "Lieferantenkonto Farbenhandel Steinbach GmbH",
+  "33030": "Lieferantenkonto Nadelstrom Elektronik Großhandel GmbH",
+  "33040": "Lieferantenkonto Alpenkamm Sportgroßhandel GmbH",
+  "33050": "Lieferantenkonto Wachau Genuss Großhandel",
+  "33060": "Lieferantenkonto Bohnenwerk Kaffeehandel GmbH",
+  "33070": "Lieferantenkonto Schallkern Bürotechnik GmbH",
+  "33080": "Lieferantenkonto Nutzfahrzeugzentrum Spurweite GmbH",
+  "33090": "Lieferantenkonto Maschinenhandel Steinbach GmbH"
+});
+  [
+  {
+    "id": "beleg-bar",
+    "i": 0,
+    "text": "Die Stadtbäckerei Kornfeld e.U. braucht Allzweckreiniger und Spülmittel für ihre Backstube. Sie geht in die Drogerie und bezahlt gleich bar. Buchen Sie den Kassabeleg.",
+    "wir": "Stadtbäckerei Kornfeld e.U., Linz"
+  },
+  {
+    "id": "beleg-bar",
+    "i": 1,
+    "text": "Die Gärtnerei Blütenweg e.U. kauft Allzweckreiniger und Scheuermilch, um den Verkaufsraum zu putzen. Sie bezahlt bar. Buchen Sie den Kassabeleg.",
+    "wir": "Gärtnerei Blütenweg e.U., Wels"
+  },
+  {
+    "id": "beleg-bar",
+    "i": 2,
+    "text": "Für das Putzen der Backstube erwirbt die Stadtbäckerei Kornfeld e.U. Reinigungsmittel gegen Bargeld. Verbuchen Sie den Kassabeleg.",
+    "wir": "Stadtbäckerei Kornfeld e.U., Linz"
+  },
+  {
+    "id": "beleg-ziel",
+    "i": 0,
+    "text": "In der Werkstatt der Tischlerei Ahorn e.U. gehen Schleifpapier und Holzleim aus. Der Betrieb bestellt neue Ware und darf die Rechnung später bezahlen. Buchen Sie die Rechnung.",
+    "wir": "Tischlerei Ahorn e.U., St. Pölten",
+    "partner": "Holzfachhandel Nordwald GmbH",
+    "partnerKonto": "33010"
+  },
+  {
+    "id": "beleg-ziel",
+    "i": 1,
+    "text": "Der Malerbetrieb Farbklang e.U. bestellt Abdeckfolie und Malerkrepp für seine Malerarbeiten. Er überweist den Betrag erst in den nächsten zwei Wochen. Buchen Sie die Rechnung.",
+    "wir": "Malerbetrieb Farbklang e.U., Krems",
+    "partner": "Farbenhandel Steinbach GmbH",
+    "partnerKonto": "33020"
+  },
+  {
+    "id": "beleg-ziel",
+    "i": 2,
+    "text": "Die Tischlerei Ahorn e.U. bestellt Schleifpapier und Holzleim für ihren Betrieb. Bezahlt wird innerhalb von 14 Tagen. Verbuchen Sie die erhaltene Rechnung.",
+    "wir": "Tischlerei Ahorn e.U., St. Pölten",
+    "partner": "Holzfachhandel Nordwald GmbH",
+    "partnerKonto": "33010"
+  },
+  {
+    "id": "einkauf-20",
+    "i": 0,
+    "text": "Die Ohmreich Elektrofachhandel GmbH kauft Ladekabel für den Verkauf im Geschäft ein. Sie erhält vom Großhändler eine Rechnung mit 30 Tagen Zahlungsziel. Buchen Sie die Rechnung.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "partner": "Nadelstrom Elektronik Großhandel GmbH",
+    "partnerKonto": "33030"
+  },
+  {
+    "id": "einkauf-20",
+    "i": 1,
+    "text": "Gipfelgriff Sport e.U. stellt Trinkflaschen und Stirnlampen ins Geschäft, um sie an Kundinnen und Kunden zu verkaufen. Die Rechnung des Großhändlers ist in 30 Tagen fällig. Buchen Sie die Rechnung.",
+    "wir": "Gipfelgriff Sport e.U., Innsbruck",
+    "partner": "Alpenkamm Sportgroßhandel GmbH",
+    "partnerKonto": "33040"
+  },
+  {
+    "id": "einkauf-20",
+    "i": 2,
+    "text": "Die Ohmreich Elektrofachhandel GmbH bestellt neue Ladekabel, die im Geschäft verkauft werden. Bezahlt wird später. Verbuchen Sie die Rechnung des Lieferanten.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "partner": "Nadelstrom Elektronik Großhandel GmbH",
+    "partnerKonto": "33030"
+  },
+  {
+    "id": "einkauf-10",
+    "i": 0,
+    "text": "Kornblatt Feinkost e.U. kauft Winzersekt für den Verkauf im Geschäft ein. Die Rechnung überweist der Betrieb später. Buchen Sie die Rechnung.",
+    "wir": "Kornblatt Feinkost e.U., Salzburg",
+    "partner": "Wachau Genuss Großhandel",
+    "partnerKonto": "33050"
+  },
+  {
+    "id": "einkauf-10",
+    "i": 1,
+    "text": "Kornblatt Feinkost e.U. füllt das Kaffeeregal im Geschäft auf. Die Rechnung des Großhändlers wird erst später bezahlt. Buchen Sie die Rechnung.",
+    "wir": "Kornblatt Feinkost e.U., Salzburg",
+    "partner": "Bohnenwerk Kaffeehandel GmbH",
+    "partnerKonto": "33060"
+  },
+  {
+    "id": "einkauf-10",
+    "i": 2,
+    "text": "Für das Sortiment im Geschäft bestellt Kornblatt Feinkost e.U. Winzersekt und bezahlt die Rechnung in 30 Tagen. Verbuchen Sie die erhaltene Rechnung.",
+    "wir": "Kornblatt Feinkost e.U., Salzburg",
+    "partner": "Wachau Genuss Großhandel",
+    "partnerKonto": "33050"
+  },
+  {
+    "id": "verkauf-ziel",
+    "i": 0,
+    "text": "Die Innquell Möbelmanufaktur GmbH liefert einen Esstisch und vier Stühle an Bergland Wohnen GmbH. Bergland Wohnen GmbH zahlt erst nach Rechnungsstellung. Buchen Sie die Rechnung.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "partner": "Bergland Wohnen GmbH",
+    "partnerKonto": "20010"
+  },
+  {
+    "id": "verkauf-ziel",
+    "i": 1,
+    "text": "Speichenwerk Fahrradhandel e.U. liefert drei Fahrräder und drei Helme an Seeblick Freizeit GmbH. Der Kunde bezahlt innerhalb von 14 Tagen. Buchen Sie die Rechnung.",
+    "wir": "Speichenwerk Fahrradhandel e.U., Graz",
+    "partner": "Seeblick Freizeit GmbH",
+    "partnerKonto": "20020"
+  },
+  {
+    "id": "verkauf-ziel",
+    "i": 2,
+    "text": "Bergland Wohnen GmbH bestellt bei der Innquell Möbelmanufaktur GmbH einen Esstisch und vier Stühle und erhält 14 Tage Zeit zum Bezahlen. Verbuchen Sie die Rechnung der Innquell Möbelmanufaktur GmbH.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "partner": "Bergland Wohnen GmbH",
+    "partnerKonto": "20010"
+  },
+  {
+    "id": "verkauf-bar",
+    "i": 0,
+    "text": "Eine Kundin nimmt bei Kornblatt Feinkost e.U. Käse und Weckerl mit. An der Kassa bezahlt sie bar. Buchen Sie den Kassabeleg.",
+    "wir": "Kornblatt Feinkost e.U., Salzburg"
+  },
+  {
+    "id": "verkauf-bar",
+    "i": 1,
+    "text": "Ein Kunde kauft in der Buchhandlung Seitenlicht e.U. Romane und weitere Bücher. Er zahlt mit Bargeld. Buchen Sie den Kassabeleg.",
+    "wir": "Buchhandlung Seitenlicht e.U., Klagenfurt",
+    "positionen": [
+      {
+        "menge": 4,
+        "bez": "Roman, gebunden",
+        "ep": 22
+      },
+      {
+        "menge": 6,
+        "bez": "Sachbuch, Taschenbuch",
+        "ep": 6.5
+      }
+    ]
+  },
+  {
+    "id": "verkauf-bar",
+    "i": 2,
+    "text": "Im Geschäft von Kornblatt Feinkost e.U. kauft eine Kundin Bergkäse und Weckerl gegen Bargeld. Verbuchen Sie den Kassabeleg.",
+    "wir": "Kornblatt Feinkost e.U., Salzburg"
+  },
+  {
+    "id": "rabatt-sofort",
+    "i": 0,
+    "text": "Gipfelgriff Sport e.U. bestellt Rucksäcke und Trinkflaschen für den Verkauf im Geschäft. Weil es eine größere Bestellung ist, gibt der Großhändler gleich auf der Rechnung einen Nachlass. Bezahlt wird in 30 Tagen. Buchen Sie die Rechnung.",
+    "wir": "Gipfelgriff Sport e.U., Innsbruck",
+    "partner": "Alpenkamm Sportgroßhandel GmbH",
+    "partnerKonto": "33040"
+  },
+  {
+    "id": "rabatt-sofort",
+    "i": 1,
+    "text": "Die Ohmreich Elektrofachhandel GmbH kauft Lautsprecher und HDMI-Kabel für den Verkauf im Geschäft ein. Der Großhändler zieht auf der Rechnung einen Mengenrabatt ab. Bezahlt wird in 30 Tagen. Buchen Sie die Rechnung.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "partner": "Nadelstrom Elektronik Großhandel GmbH",
+    "partnerKonto": "33030"
+  },
+  {
+    "id": "rabatt-sofort",
+    "i": 2,
+    "text": "Gipfelgriff Sport e.U. kauft für den Verkauf im Geschäft Rucksäcke und Trinkflaschen ein und bekommt beim Kauf einen Preisnachlass. Die Rechnung wird später bezahlt. Verbuchen Sie die Rechnung.",
+    "wir": "Gipfelgriff Sport e.U., Innsbruck",
+    "partner": "Alpenkamm Sportgroßhandel GmbH",
+    "partnerKonto": "33040"
+  },
+  {
+    "id": "skonto-lieferant",
+    "i": 0,
+    "text": "Die Innquell Möbelmanufaktur GmbH bezahlt die Rechnung für Sofas, die sie im Geschäft verkauft. Sie überweist früh und nutzt das vereinbarte Skonto. Buchen Sie die Zahlung.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "fall": "Lieferant: Holzfachhandel Nordwald GmbH. Rechnung für Sofas: € 1.200,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 3 % Skonto per Banküberweisung.",
+    "partner": "Holzfachhandel Nordwald GmbH",
+    "partnerKonto": "33010"
+  },
+  {
+    "id": "skonto-lieferant",
+    "i": 1,
+    "text": "Speichenwerk Fahrradhandel e.U. bezahlt Fahrräder, die im Geschäft verkauft werden. Wegen der frühen Überweisung zieht der Betrieb Skonto ab. Buchen Sie die Zahlung.",
+    "wir": "Speichenwerk Fahrradhandel e.U., Graz",
+    "fall": "Lieferant: Alpenkamm Sportgroßhandel GmbH. Rechnung für Fahrräder: € 2.000,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 2 % Skonto per Banküberweisung.",
+    "partner": "Alpenkamm Sportgroßhandel GmbH",
+    "partnerKonto": "33040"
+  },
+  {
+    "id": "skonto-lieferant",
+    "i": 2,
+    "text": "Die Innquell Möbelmanufaktur GmbH überweist eine Rechnung für Sofas rechtzeitig, um Skonto zu erhalten. Verbuchen Sie diese Überweisung.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "fall": "Lieferant: Holzfachhandel Nordwald GmbH. Rechnung für Sofas: € 1.200,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 3 % Skonto per Banküberweisung.",
+    "partner": "Holzfachhandel Nordwald GmbH",
+    "partnerKonto": "33010"
+  },
+  {
+    "id": "gwg",
+    "i": 0,
+    "text": "Die Kanzlei Leitner kauft zwei Monitore für ihre Arbeitsplätze und bezahlt die Rechnung später. Buchen Sie den Kauf und schreiben Sie die Monitore sofort voll ab.",
+    "wir": "Kanzlei Leitner, Graz",
+    "partner": "Schallkern Bürotechnik GmbH",
+    "partnerKonto": "33070"
+  },
+  {
+    "id": "gwg",
+    "i": 1,
+    "text": "Das Architekturbüro Planquadrat e.U. kauft einen Drucker für sein Büro und bezahlt die Rechnung später. Buchen Sie den Kauf und schreiben Sie den Drucker sofort voll ab.",
+    "wir": "Architekturbüro Planquadrat e.U., Wien",
+    "partner": "Schallkern Bürotechnik GmbH",
+    "partnerKonto": "33070"
+  },
+  {
+    "id": "gwg",
+    "i": 2,
+    "text": "Für ihre Arbeitsplätze schafft die Kanzlei Leitner zwei Monitore an. Die Rechnung ist in 14 Tagen fällig. Verbuchen Sie den Kauf. Die Monitore sind sofort voll abzuschreiben.",
+    "wir": "Kanzlei Leitner, Graz",
+    "partner": "Schallkern Bürotechnik GmbH",
+    "partnerKonto": "33070"
+  },
+  {
+    "id": "anlage",
+    "i": 0,
+    "text": "Die Tauernlogistik Spedition GmbH schafft einen neuen Lkw für ihre Transporte an. Sie möchte ihn viele Jahre verwenden und bezahlt die Rechnung in 30 Tagen. Buchen Sie den Kauf.",
+    "wir": "Tauernlogistik Spedition GmbH, Salzburg",
+    "partner": "Nutzfahrzeugzentrum Spurweite GmbH",
+    "partnerKonto": "33080"
+  },
+  {
+    "id": "anlage",
+    "i": 1,
+    "text": "Die Tischlerei Ahorn e.U. kauft eine Formatkreissäge, die viele Jahre in der Werkstatt bleiben soll. Die Rechnung wird später bezahlt. Buchen Sie den Kauf.",
+    "wir": "Tischlerei Ahorn e.U., St. Pölten",
+    "partner": "Maschinenhandel Steinbach GmbH",
+    "partnerKonto": "33090"
+  },
+  {
+    "id": "anlage",
+    "i": 2,
+    "text": "Für den Fuhrpark der Tauernlogistik Spedition GmbH kommt ein neuer Lkw, der mehrere Jahre genutzt werden soll. Bezahlt wird innerhalb von 30 Tagen. Verbuchen Sie den Kauf.",
+    "wir": "Tauernlogistik Spedition GmbH, Salzburg",
+    "partner": "Nutzfahrzeugzentrum Spurweite GmbH",
+    "partnerKonto": "33080"
+  },
+  {
+    "id": "gehalt",
+    "i": 0,
+    "text": "Ende des Monats rechnet die Ohmreich Elektrofachhandel GmbH das Gehalt von Frau M. ab. Berechnen Sie das Nettogehalt. Buchen Sie die Gehaltsabrechnung und die Überweisung an Frau M.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "fall": "Bruttogehalt € 2.400,00. Sozialversicherung Dienstnehmer € 434,88. Lohnsteuer € 186,40. Das Nettogehalt wird per Bank überwiesen."
+  },
+  {
+    "id": "gehalt",
+    "i": 1,
+    "text": "Ende des Monats rechnet die Innquell Möbelmanufaktur GmbH das Gehalt von Herrn K. ab. Berechnen Sie das Nettogehalt. Buchen Sie die Gehaltsabrechnung und die Überweisung an Herrn K.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "fall": "Bruttogehalt € 2.800,00. Sozialversicherung Dienstnehmer € 507,36. Lohnsteuer € 268,15. Das Nettogehalt wird per Bank überwiesen."
+  },
+  {
+    "id": "gehalt",
+    "i": 2,
+    "text": "Frau M. bekommt bei der Ohmreich Elektrofachhandel GmbH ihr Monatsgehalt. Berechnen Sie den Auszahlungsbetrag. Verbuchen Sie die Abrechnung und die Überweisung an Frau M.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "fall": "Bruttogehalt € 2.400,00. Sozialversicherung Dienstnehmer € 434,88. Lohnsteuer € 186,40. Das Nettogehalt wird per Bank überwiesen."
+  },
+  {
+    "id": "dg-anteil",
+    "i": 0,
+    "text": "Für die Angestellten der Tauernlogistik Spedition GmbH zahlt auch der Betrieb selbst Beiträge zur Sozialversicherung. Buchen Sie diese Beiträge.",
+    "wir": "Tauernlogistik Spedition GmbH, Salzburg",
+    "fall": "Dienstgeberanteil zur Sozialversicherung der Angestellten: € 612,40."
+  },
+  {
+    "id": "dg-anteil",
+    "i": 1,
+    "text": "Die Tischlerei Ahorn e.U. muss für ihre Arbeiter zusätzlich zum Lohn Sozialversicherungsbeiträge tragen. Buchen Sie diese Beiträge des Betriebs.",
+    "wir": "Tischlerei Ahorn e.U., St. Pölten",
+    "fall": "Dienstgeberanteil zur Sozialversicherung der Arbeiter: € 488,70."
+  },
+  {
+    "id": "dg-anteil",
+    "i": 2,
+    "text": "Die Tauernlogistik Spedition GmbH erhält die Abrechnung ihrer eigenen Sozialversicherungsbeiträge für die Angestellten. Verbuchen Sie den Vorgang.",
+    "wir": "Tauernlogistik Spedition GmbH, Salzburg",
+    "fall": "Dienstgeberanteil zur Sozialversicherung der Angestellten: € 612,40."
+  },
+  {
+    "id": "zahlung-lieferant",
+    "i": 0,
+    "text": "Die Ohmreich Elektrofachhandel GmbH überweist den vollen Betrag einer Rechnung für früher gekaufte Ladekabel. Buchen Sie den Vorgang laut Kontoauszug.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "fall": "Kontoauszug: Überweisung an die Nadelstrom Elektronik Großhandel GmbH € 661,20. Kein Skonto.",
+    "partner": "Nadelstrom Elektronik Großhandel GmbH",
+    "partnerKonto": "33030"
+  },
+  {
+    "id": "zahlung-lieferant",
+    "i": 1,
+    "text": "Gipfelgriff Sport e.U. überweist den vollen Betrag einer Rechnung für früher gekaufte Sportartikel. Buchen Sie den Vorgang laut Kontoauszug.",
+    "wir": "Gipfelgriff Sport e.U., Innsbruck",
+    "fall": "Kontoauszug: Überweisung an die Alpenkamm Sportgroßhandel GmbH € 984,00. Kein Skonto.",
+    "partner": "Alpenkamm Sportgroßhandel GmbH",
+    "partnerKonto": "33040"
+  },
+  {
+    "id": "zahlung-lieferant",
+    "i": 2,
+    "text": "Die Ohmreich Elektrofachhandel GmbH begleicht die gesamte Rechnung für die früher gekauften Ladekabel per Überweisung. Verbuchen Sie den Kontoauszug.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "fall": "Kontoauszug: Überweisung an die Nadelstrom Elektronik Großhandel GmbH € 661,20. Kein Skonto.",
+    "partner": "Nadelstrom Elektronik Großhandel GmbH",
+    "partnerKonto": "33030"
+  },
+  {
+    "id": "zahlung-kunde",
+    "i": 0,
+    "text": "Bergland Wohnen GmbH überweist der Innquell Möbelmanufaktur GmbH den vollen Betrag für einen Esstisch mit Stühlen. Buchen Sie den Vorgang laut Kontoauszug.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "fall": "Kontoauszug: Zahlungseingang von der Bergland Wohnen GmbH € 1.764,00. Kein Skonto.",
+    "partner": "Bergland Wohnen GmbH",
+    "partnerKonto": "20010"
+  },
+  {
+    "id": "zahlung-kunde",
+    "i": 1,
+    "text": "Seeblick Freizeit GmbH überweist an Speichenwerk Fahrradhandel e.U. den vollen Betrag für gekaufte Fahrräder und Helme. Buchen Sie den Vorgang laut Kontoauszug.",
+    "wir": "Speichenwerk Fahrradhandel e.U., Graz",
+    "fall": "Kontoauszug: Zahlungseingang von der Seeblick Freizeit GmbH € 2.466,00. Kein Skonto.",
+    "partner": "Seeblick Freizeit GmbH",
+    "partnerKonto": "20020"
+  },
+  {
+    "id": "zahlung-kunde",
+    "i": 2,
+    "text": "Auf dem Bankkonto der Innquell Möbelmanufaktur GmbH geht der vollständige Betrag für die Möbel von Bergland Wohnen GmbH ein. Verbuchen Sie den Kontoauszug.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "fall": "Kontoauszug: Zahlungseingang von der Bergland Wohnen GmbH € 1.764,00. Kein Skonto.",
+    "partner": "Bergland Wohnen GmbH",
+    "partnerKonto": "20010"
+  },
+  {
+    "id": "mahnung-kunde",
+    "i": 0,
+    "text": "Bergland Wohnen GmbH hat noch nicht für ihre Möbel bezahlt. Die Innquell Möbelmanufaktur GmbH schickt eine Mahnung und stellt dafür € 12,00 in Rechnung. Buchen Sie diesen Vorgang.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "fall": "Mahnung an die Bergland Wohnen GmbH: € 12,00. Der Betrag ersetzt nur die Kosten der Mahnung; es fällt keine Umsatzsteuer an.",
+    "partner": "Bergland Wohnen GmbH",
+    "partnerKonto": "20010"
+  },
+  {
+    "id": "mahnung-kunde",
+    "i": 1,
+    "text": "Seeblick Freizeit GmbH bezahlt die gekauften Fahrräder zu spät. Speichenwerk Fahrradhandel e.U. verschickt eine Mahnung und verlangt dafür € 15,00. Buchen Sie diesen Vorgang.",
+    "wir": "Speichenwerk Fahrradhandel e.U., Graz",
+    "fall": "Mahnung an die Seeblick Freizeit GmbH: € 15,00. Der Betrag ersetzt nur die Kosten der Mahnung; es fällt keine Umsatzsteuer an.",
+    "partner": "Seeblick Freizeit GmbH",
+    "partnerKonto": "20020"
+  },
+  {
+    "id": "mahnung-kunde",
+    "i": 2,
+    "text": "Weil Bergland Wohnen GmbH die Zahlungsfrist versäumt, schickt die Innquell Möbelmanufaktur GmbH eine Mahnung und verlangt € 12,00. Verbuchen Sie den Vorgang.",
+    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
+    "fall": "Mahnung an die Bergland Wohnen GmbH: € 12,00. Der Betrag ersetzt nur die Kosten der Mahnung; es fällt keine Umsatzsteuer an.",
+    "partner": "Bergland Wohnen GmbH",
+    "partnerKonto": "20010"
+  },
+  {
+    "id": "mahnung-lieferant",
+    "i": 0,
+    "text": "Die Ohmreich Elektrofachhandel GmbH hat eine Rechnung des Großhändlers zu spät bezahlt. Nun schickt der Großhändler eine Mahnung und verlangt dafür € 18,00. Buchen Sie diesen Vorgang.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "fall": "Mahnung der Nadelstrom Elektronik Großhandel GmbH: € 18,00. Es fällt keine Umsatzsteuer an.",
+    "partner": "Nadelstrom Elektronik Großhandel GmbH",
+    "partnerKonto": "33030"
+  },
+  {
+    "id": "mahnung-lieferant",
+    "i": 1,
+    "text": "Gipfelgriff Sport e.U. hat eine Rechnung zu spät bezahlt. Der Großhändler schickt eine Mahnung und verlangt dafür € 20,00 sowie Verzugszinsen. Buchen Sie diesen Vorgang.",
+    "wir": "Gipfelgriff Sport e.U., Innsbruck",
+    "fall": "Mahnung der Alpenkamm Sportgroßhandel GmbH: € 20,00 und Verzugszinsen € 14,50. Es fällt keine Umsatzsteuer an.",
+    "partner": "Alpenkamm Sportgroßhandel GmbH",
+    "partnerKonto": "33040"
+  },
+  {
+    "id": "mahnung-lieferant",
+    "i": 2,
+    "text": "Wegen einer verspäteten Zahlung erhält die Ohmreich Elektrofachhandel GmbH eine Mahnung des Großhändlers über € 18,00. Verbuchen Sie den Vorgang.",
+    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
+    "fall": "Mahnung der Nadelstrom Elektronik Großhandel GmbH: € 18,00. Es fällt keine Umsatzsteuer an.",
+    "partner": "Nadelstrom Elektronik Großhandel GmbH",
+    "partnerKonto": "33030"
+  }
+].forEach(function (u) {
+    const a = aufgabe(u.id), f = a.fassungen[u.i];
+    f.text = u.text; f.wir = u.wir;
+    if (u.fall) f.fall = u.fall;
+    if (u.positionen) f.beleg.positionen = u.positionen;
+    if (u.partner) { f.partner = u.partner; f.partnerKonto = u.partnerKonto; }
+  });
+  AUFGABEN.forEach(function (a) {
+    const original = a.loesung;
+    a.loesung = function (f) {
+      const daten = f.partnerKonto ? f : a.fassungen.find(function (x) { return x.beleg && x.beleg === f.beleg || x.fall && x.fall === f.fall; }) || f;
+      const eingabe = Object.assign({}, f);
+      if (f.beleg) eingabe.beleg = Object.assign({}, f.beleg, { konto: "Lieferantennummer" });
+      return original(eingabe).map(function (z) {
+        const ersetze = function (k) { return /^(200|330)\d\d$/.test(k) && daten.partnerKonto ? daten.partnerKonto : k; };
+        return Z(ersetze(z.soll), ersetze(z.haben), z.betrag);
+      });
+    };
+  });
+  AUFGABEN.forEach(function (a) { a.fassungen.forEach(function (f) { if (f.beleg) delete f.beleg.konto; }); });
+
   return { KAPITEL: KAPITEL, KONTEN: KONTEN, AUFGABEN: AUFGABEN, VARIANTEN: VARIANTEN, summen: summen, euro: euro, rund: rund, aufgabe: aufgabe, punkte: punkte };
 })();

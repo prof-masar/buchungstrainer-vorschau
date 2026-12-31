@@ -247,7 +247,7 @@
       '<button type="button" class="knopf" data-akt="umformulieren" data-i="' + i + '">Umformulieren</button>' +
       '<button type="button" class="knopf" data-akt="bearbeiten" data-i="' + i + '">' + (karte.bearbeitet ? "Bearbeiten beenden" : "Bearbeiten") + "</button>" +
       "</div>";
-    const foerder = optionen.foerder ? '<p class="foerder"><strong>Hinweis:</strong> ' + esc(D.aufgabe(karte.vorlageId).hinweisLoesung) + "</p>" : "";
+    const foerder = optionen.foerder ? '<p class="foerder"><strong>Hinweis:</strong> ' + esc("Überlegen Sie Schritt für Schritt: Welches Unternehmen bucht? Wird bar, per Bank oder erst später bezahlt? Schreiben Sie sich die Beträge auf und finden Sie dann die passenden Konten.") + "</p>" : "";
     return '<article class="aufgabe">' +
       '<div class="aufgabe-kopf"><h2>Aufgabe ' + (i + 1) + " · " + esc(kapitelName(karte.kapitel)) + '</h2><span class="siegel">Rechenweg und Buchung vom Regelwerk geprüft</span></div>' +
       '<p class="meta">' + esc(karte.branche) + " · " + esc(karte.wir) + " · " + punkteVon(karte) + " Punkte nach festem Schlüssel</p>" +
@@ -319,12 +319,16 @@
     if (art === "nach") return baueSatz(1, zustand.schwierigkeit, 0).map(k => { k.text = "Nachtermin: " + k.text; return k; });
     if (art === "foerder") return baueSatz(0, "leicht", 0);
     if (art === "einfach") {
-      return baueSatz(2, zustand.schwierigkeit, 0).map(k => {
+      return baueSatz(0, zustand.schwierigkeit, 0).map(k => {
         k.text = k.text
-          .replace(/Buchen Sie/g, "Schreiben Sie die Buchung für")
-          .replace(/Verbuchen Sie/g, "Schreiben Sie die Buchung für")
-          .replace(/Eingangsrechnung/g, "Rechnung vom Lieferanten")
-          .replace(/Ausgangsrechnung/g, "Rechnung an die Kundin oder den Kunden");
+          .replace("Die Rechnung überweist der Betrieb später.", "Der Betrieb bezahlt die Rechnung später.")
+          .replace("Er überweist den Betrag erst in den nächsten zwei Wochen.", "Er bezahlt innerhalb von zwei Wochen.")
+          .replace(/Buchen Sie die Eingangsrechnung\./g, "Schreiben Sie diese Rechnung in die Buchhaltung.")
+          .replace(/Buchen Sie die Rechnung\./g, "Schreiben Sie diese Rechnung in die Buchhaltung.")
+          .replace(/Buchen Sie den Kassabeleg\./g, "Schreiben Sie diesen Kassabeleg in die Buchhaltung.")
+          .replace(/Buchen Sie den Vorgang laut Kontoauszug\./g, "Lesen Sie den Kontoauszug. Schreiben Sie die Buchung auf.")
+          .replace(/Buchen Sie diesen Vorgang\./g, "Schreiben Sie die Buchung auf.")
+          .replace(/Lesen Sie/, "Lesen Sie");
         return k;
       });
     }
@@ -382,7 +386,7 @@
     s += "<p>" + esc(karte.text) + "</p>";
     if (karte.beleg) s += belegHtml(karte.beleg);
     if (karte.fall) s += '<p class="fall">' + esc(karte.fall) + "</p>";
-    if (optionen.foerder) s += '<p class="foerder"><strong>Hinweis:</strong> ' + esc(D.aufgabe(karte.vorlageId).hinweisLoesung) + "</p>";
+    if (optionen.foerder) s += '<p class="foerder"><strong>Hinweis:</strong> ' + esc("Überlegen Sie Schritt für Schritt: Welches Unternehmen bucht? Wird bar, per Bank oder erst später bezahlt? Schreiben Sie sich die Beträge auf und finden Sie dann die passenden Konten.") + "</p>";
     if (loesung) s += loesungHtml(karte);
     else s += '<div class="linien"></div><div class="linien"></div><div class="linien"></div>';
     s += "</div>";
