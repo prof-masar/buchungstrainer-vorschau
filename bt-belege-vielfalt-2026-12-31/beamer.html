@@ -16124,7 +16124,82 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   };
   const WG_EINKAUF = ["E1_wareneinkauf_ziel","E1_wareneinkauf_bar","E1_ruecksendung_einkauf","E5_sofortrabatt","E7_eigene_firmenkarte","E19_er_teilzahlung","E16_material_weiterverkauf","E19_er_ware_verpackung","E19_er_zwei_steuersaetze"];
   const WG_VERKAUF = ["E2_warenverkauf_ziel","E2_warenverkauf_bar","E2_ruecksendung_verkauf","E5_sofortrabatt_verkauf","E7_kunde_kreditkarte","E7_kunde_debitkarte","E19_ar_teilzahlung"];
-  const WG_EIN_10 = ["E1_wareneinkauf_ziel","E1_wareneinkauf_bar","E1_ruecksendung_einkauf","E5_sofortrabatt","E7_eigene_firmenkarte","E19_er_teilzahlung"];
+  /* 10 % nur bei einfachen Einkäufen; dazu keine Korrektur- oder Folgefälle außer Zahlung ohne Skonto. */
+  const WG_EIN_10 = ["E1_wareneinkauf_ziel","E1_wareneinkauf_bar"];
+  const WG_FOLGE_LIEFERANT = ["E1_ruecksendung_einkauf","E5_nachlass_lieferant","E8_lieferantenskonto","E10_mahnung_lieferant"];
+
+  function wgNurZehn(key, name) {
+    const r = wgLieferRegel(key, name);
+    if (!r || !r.gruppen.length) return false;
+    const l = wgArtikel(r.gruppen);
+    return l.length > 0 && l.every(function (n) { return WG_ARTIKEL[n].ust === 10; });
+  }
+
+  function wgZehnVerstoesse(f, aufgabe) {
+    const out = [];
+    if (!f) return out;
+    const typ = String(f.geschaeftstyp_id || f.typId || "");
+    const wir = f.wir || (aufgabe && aufgabe.wir) || "";
+    const key = pkWeltKey(wir || (f.__wgWelt || ""));
+    const wirName = pkWirName(wir);
+    const ls = [].concat(f.loesung || [], (aufgabe && aufgabe.loesung) || []);
+    const belege = [f.beleg, f.zusatzbeleg, aufgabe && aufgabe.beleg, aufgabe && aufgabe.zusatzbeleg].filter(Boolean);
+    const objekte = [f].concat(belege);
+    const positionen = [].concat(f.positionen || [], ...belege.map(function (b) { return b.positionen || []; }));
+    const add = function (d) { if (out.indexOf(d) < 0) out.push(d); };
+
+    let zehn = false;
+    objekte.forEach(function (o) {
+      if (Number(o.ust_satz) === 10) zehn = true;
+      if (Number(o.ust_satz) === 4.9) add("4,9 %");
+      (o.steuerzeilen || []).forEach(function (z0) {
+        if (Number(z0.satz) === 10) zehn = true;
+        if (Number(z0.satz) === 4.9) add("4,9 %");
+      });
+    });
+    positionen.forEach(function (q) {
+      if (!q) return;
+      const n = wgRein(q.bezeichnung);
+      if (Number(q.ust_satz) === 10) zehn = true;
+      if (Number(q.ust_satz) === 4.9) add("4,9 %");
+      if ((WG_ARTIKEL[n] && WG_ARTIKEL[n].ust === 10) || /Bergkäse|Almkäse|Marmelade|Marillenröster|Tiroler Speck|Kürbiskernöl/.test(n)) zehn = true;
+    });
+    const texte = [f.text, f.angabe, f.angabeOhneWir, f.rechenweg, aufgabe && aufgabe.text].filter(function (x) { return typeof x === "string"; }).join(" ");
+    if (/(?:^|[^0-9])10\s*%\s*(?:USt|VSt|Vorsteuer|Umsatzsteuer)/i.test(texte)) zehn = true;
+    if (/4,9\s*%|4\.9\s*%/.test(texte)) add("4,9 %");
+    ls.forEach(function (l) {
+      const k = String(l.konto);
+      if (k === "5001") zehn = true;
+      if (k === "4001") add("Konto 4001");
+    });
+
+    const namen = [];
+    if (f.partner && f.partner.name) namen.push(f.partner.name);
+    ls.forEach(function (l) {
+      if (pkIstPerson(l.konto)) {
+        if (l.bezeichnung) namen.push(String(l.bezeichnung));
+        const welt = PK_WELTEN[f.__wgWelt || pkWeltKey(wir)] || {};
+        if ((wir || f.__wgWelt) && welt[String(l.konto)]) namen.push(welt[String(l.konto)].name);
+      }
+    });
+
+    const folge = WG_FOLGE_LIEFERANT.indexOf(typ) >= 0 ||
+      ["E2_ruecksendung_verkauf","E5_nachlass_kunde","E9_kundenskonto","E2_eigenverbrauch","ob_rabatt","ob_skonto","ob_verzug","ob_privat"].indexOf(typ) >= 0 ||
+      ls.some(function (l) { return ["5880","5881","4400","4401","4410","4411","4900","4901","9600"].indexOf(String(l.konto)) >= 0; });
+    if (folge && namen.some(function (n) { return /^(Alpenkäserei|Almkäserei)/.test(n) || ((wir || f.__wgWelt) && n !== wirName && wgNurZehn(key === "ohmreich" && f.__wgWelt ? f.__wgWelt : key, n)); }))
+      add("Folgefübung mit Lieferant, der nur 10-%-Waren liefert: " + typ);
+
+    if (zehn) {
+      const leerZahlung = typ === "E6_zahlung_lieferant" && !ls.some(function (l) { return String(l.konto) === "5880"; });
+      const einfach = WG_EIN_10.indexOf(typ) >= 0 && (!f.zahlungsweg || f.zahlungsweg === "ziel" || f.zahlungsweg === "bar");
+      /* Bestehendes eigenes Thema: ursprünglicher Einkauf auf Ziel mit zwei Steuersätzen. */
+      const gemischt = typ === "E19_er_zwei_steuersaetze";
+      if (folge || !(einfach || leerZahlung || gemischt)) add("10-%-Ware außerhalb eines einfachen Einkaufs: " + typ);
+      if (leerZahlung && Number(f.ust_satz || 0) !== 0) add("Zahlung zu 10 %");
+    }
+    return out;
+  }
+
   let WG_CTX = null;
 
   function wgRein(n) { return String(n || "").replace(/^Eigenverbrauch\s+/, "").replace(/^Rücksendung\s+/, ""); }
@@ -16165,11 +16240,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return l;
   }
   function wgIstEinkaufspartner(typ) {
-    return WG_EINKAUF.indexOf(typ) >= 0 || ["E5_nachlass_lieferant","E8_lieferantenskonto"].indexOf(typ) >= 0;
+    return WG_EINKAUF.indexOf(typ) >= 0 || ["E5_nachlass_lieferant","E8_lieferantenskonto"].indexOf(typ) >= 0 || typ === "E10_mahnung_lieferant";
   }
   function wgPartnerMoeglich(key, typ, nr) {
     const p = PK_WELTEN[key] && PK_WELTEN[key][nr];
     if (!p) return false;
+    if (typ === "E10_mahnung_lieferant") return !wgNurZehn(key, p.name);
     if (wgIstEinkaufspartner(typ)) {
       if (typ === "E19_er_zwei_steuersaetze" && key === "kornblatt") return /Marillen/.test(p.name);
       const r = wgLieferRegel(key, p.name);
@@ -16354,6 +16430,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
           (r.gruppen.length && !wgArtikel(r.gruppen).some(function (n) { return WG_ARTIKEL[n].ust === Number(f.ust_satz || 20); }))))
         add(r.warengruppe === "Transport" ? "Spedition" : (/Nadelstrom/.test(partner) ? "Nadelstrom" : "Lieferant & Ware"), partner + " / " + typ);
     }
+    wgZehnVerstoesse(f, aufgabe).forEach(function (d) { add("10-%-Folgefälle", d); });
     if (WG_EIN_10.indexOf(typ) >= 0 && Number(f.ust_satz) === 10 &&
         !ls.some(function (l) { return String(l.konto) === "5001"; }))
       add("Umsatzsteuer & Eigenverbrauch", "10 % ohne Konto 5001");
@@ -16457,7 +16534,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         if (typ === "ob_transport") neuKonto = "33030";
         else {
           const text = String(f.text || "");
-          const satz = /10\s*%\s*(USt|VSt|Vorsteuer)/.test(text) ? 10 : 20;
+          const satz = 20;
           const kandidat = welt[neuKonto];
           const r = kandidat && wgLieferRegel(key, kandidat.name);
           const passt = function (nr2) {
@@ -19668,6 +19745,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
   global.BEMA = {
     warengruppenPruefen: wgVerstoesse,
+    zehnProzentPruefen: wgZehnVerstoesse,
     warengruppenTabelle: { lieferanten: WG_LIEFERANTEN_TABELLE, kunden: WG_KUNDEN_TABELLE, gruppen: WG_GRUPPEN, artikel: WG_ARTIKEL },
     r2: r2, cents: cents, euro: euro, kontoName: kontoName, pkPlan: pkPlan, pkName: pkName, pkWeltKey: pkWeltKey, pkRwStatisch: pkRwStatisch,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
