@@ -309,8 +309,16 @@
     return "Noch keine Klasse gewählt – wähle die gewünschten Themen einfach durch Antippen aus.";
   }
 
+  function vorauswahlMitMarkierung(st, klasse) {
+    const text = vorauswahlText(st, klasse);
+    if (klasse && Array.isArray(klasse.themen)) {
+      return text + " Themen mit Punkt hat deine Klasse noch nicht freigeschaltet.";
+    }
+    return text;
+  }
+
   function vorauswahlHinweisHtml(prefix, st, klasse) {
-    return '<p class="bt-aw-vorauswahl" id="' + prefix + '-aw-vorauswahl">' + esc(vorauswahlText(st, klasse)) + '</p>';
+    return '<p class="bt-aw-vorauswahl" id="' + prefix + '-aw-vorauswahl">' + esc(vorauswahlMitMarkierung(st, klasse)) + '</p>';
   }
 
   function ausAlterVorlage(v, alleThemen) {
@@ -760,6 +768,7 @@
     init: init,
     vorauswahlAnwenden: vorauswahlAnwenden,
     vorauswahlText: vorauswahlText,
+    vorauswahlMitMarkierung: vorauswahlMitMarkierung,
     vorauswahlHinweisHtml: vorauswahlHinweisHtml,
     ausAlterVorlage: ausAlterVorlage,
     kennzahlen: kennzahlen,

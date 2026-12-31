@@ -3288,7 +3288,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <link rel="stylesheet" href="beamer-neu.css?v=paket-20261229b">
 <link rel="stylesheet" href="kontrast.css?v=20261230-hilfe2" id="kontrast-css">
 <link rel="stylesheet" href="themenauswahl.css?v=20261231-themen1">
-<link rel="stylesheet" href="auswahl-einheitlich.css?v=20261231-aw1">
+<link rel="stylesheet" href="auswahl-einheitlich.css?v=20261231-aw2">
 <link rel="stylesheet" href="beamer-vorteil.css?v=20261230-3">
 <style id="dp-lzk-layout">
 /* Lernzielkontrolle: Auswertung und Besprechung am Beamer */
@@ -12394,7 +12394,7 @@ function renderSchularbeit() {
   const zeigen = () => {
     const kz = window.BT_AUSWAHL ? BT_AUSWAHL.renderBlock("sa", se, nutzbar, saAwHinweis) : { beleg: 0, ob: 0, theorie: 0, gesamt: 0 };
     const vorEl = $i("sa-aw-vorauswahl");
-    if (vorEl && window.BT_AUSWAHL) vorEl.textContent = BT_AUSWAHL.vorauswahlText(se, k);
+    if (vorEl && window.BT_AUSWAHL) vorEl.textContent = BT_AUSWAHL.vorauswahlMitMarkierung(se, k);
     document.querySelectorAll("#sa-stufe-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.saSt === se.schwierigkeit ? "true" : "false"));
     document.querySelectorAll("#sa-spr-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tfSpr === se.sprache ? "true" : "false"));
     document.querySelectorAll(".sa-zeile[data-sa]").forEach(z => {
@@ -22524,7 +22524,7 @@ const BVT = (() => {
   else boot();
 })();
 </script>
-<script src="auswahl-einheitlich.js?v=20261231-aw1"></script>
+<script src="auswahl-einheitlich.js?v=20261231-aw2"></script>
 <script src="themenauswahl.js?v=20261231-themen1"></script>
 <script src="beamer-vorteil.js?v=20261230-3"></script>
 <script src="demo-beamer-vorteil.js?v=aw1"></script>

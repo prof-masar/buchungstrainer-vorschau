@@ -341,3 +341,37 @@ html.bf-kontrast .ls-erkl-status {
   border-color: #000000 !important;
 }
 
+
+/* Dezente Markierung noch nicht freigeschalteter Themen in LZK und Schularbeit */
+#lehrerstart #dp-karte .ta-einzeln-thema .ls-lw-zu-tx,
+#lehrerstart #sa-karte .ta-einzeln-thema .ls-lw-zu-tx {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+#lehrerstart #dp-karte .ta-einzeln-thema.gesperrt .ls-lw-name::after,
+#lehrerstart #sa-karte .ta-einzeln-thema.gesperrt .ls-lw-name::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #a15c07;
+  vertical-align: middle;
+}
+#lehrerstart #dp-karte .ta-einzeln-thema.gesperrt:not(.an) .ls-lw-name,
+#lehrerstart #sa-karte .ta-einzeln-thema.gesperrt:not(.an) .ls-lw-name {
+  color: #4b453a;
+}
+html.bf-kontrast #lehrerstart #dp-karte .ta-einzeln-thema.gesperrt .ls-lw-name::after,
+html.bf-kontrast #lehrerstart #sa-karte .ta-einzeln-thema.gesperrt .ls-lw-name::after {
+  background: #000 !important;
+}
