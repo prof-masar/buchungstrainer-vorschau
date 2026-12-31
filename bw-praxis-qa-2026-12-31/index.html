@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2e1e16">
+<title>BW-Praxis · Kaufvertrag – Grätzl-Café Lindenhof</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%23235b41%22/><text x=%2232%22 y=%2246%22 text-anchor=%22middle%22 font-size=%2238%22>☕</text></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="kopf-innen">
+    <div class="marke">
+      <span class="marke-icon" id="marke-icon" aria-hidden="true"></span>
+      <div class="marke-texte">
+        <p class="marke-klein">BW-Praxis · Kaufvertrag</p>
+        <p class="marke-titel">Grätzl-Café Lindenhof</p>
+      </div>
+    </div>
+    <nav class="kopf-nav" aria-label="App-Funktionen">
+      <button type="button" class="knopf knopf-kopf" id="btn-start">Übersicht</button>
+      <button type="button" class="knopf knopf-kopf" id="btn-glossar" aria-haspopup="dialog">Glossar</button>
+      <button type="button" class="knopf knopf-kopf" id="btn-beamer" aria-pressed="false">Beamer</button>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt" tabindex="-1">
+  <section class="szene-bereich" aria-labelledby="szene-titel">
+    <div class="szene-kopf">
+      <div class="szene-meta">
+        <p class="szene-titel" id="szene-titel">Grätzl-Café Lindenhof</p>
+      </div>
+      <button type="button" class="knopf knopf-hell szene-klapp" id="btn-szene-klapp" aria-expanded="true" aria-controls="szene-inhalt">Café ausblenden</button>
+    </div>
+    <div id="szene-inhalt">
+      <div class="szene-bild" id="szene-bild"></div>
+      <p class="szene-neu" id="szene-neu" hidden></p>
+      <p class="szene-beschreibung" id="szene-beschreibung"></p>
+      <div class="stufen-balken" id="stufen-balken" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-label="Ausbau des Grätzl-Cafés" aria-valuetext="Stufe 0 von 6">
+        <span class="stufen-seg" data-seg="1"></span>
+        <span class="stufen-seg" data-seg="2"></span>
+        <span class="stufen-seg" data-seg="3"></span>
+        <span class="stufen-seg" data-seg="4"></span>
+        <span class="stufen-seg" data-seg="5"></span>
+        <span class="stufen-seg" data-seg="6"></span>
+      </div>
+    </div>
+  </section>
+
+  <div id="ansicht"></div>
+</main>
+
+<footer class="fuss">
+  <div class="fuss-innen">
+    <p>BW-Praxis · Bereich 2: Kaufvertrag · Lindengasse 42, 1070 Wien</p>
+    <nav class="fuss-links" aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="barrierefreiheit.html">Barrierefreiheit</a>
+      <button type="button" class="fuss-reset" id="btn-reset">Zurücksetzen</button>
+    </nav>
+  </div>
+</footer>
+
+<div class="live-bereich" id="live" aria-live="polite" aria-atomic="true"></div>
+
+<dialog id="dlg-glossar" class="dialog" aria-labelledby="glossar-titel">
+  <div class="dialog-kopf">
+    <h2 id="glossar-titel">Glossar</h2>
+    <button type="button" class="knopf knopf-hell" data-schliessen>Schließen</button>
+  </div>
+  <label class="feld-label" for="glossar-suche">Begriff suchen</label>
+  <input type="search" id="glossar-suche" class="eingabe" autocomplete="off">
+  <dl class="glossar-liste" id="glossar-liste"></dl>
+</dialog>
+
+<dialog id="dlg-begriff" class="dialog dialog-klein" aria-labelledby="begriff-titel">
+  <div class="dialog-kopf">
+    <h2 id="begriff-titel"></h2>
+    <button type="button" class="knopf knopf-hell" data-schliessen>Schließen</button>
+  </div>
+  <p id="begriff-text"></p>
+</dialog>
+
+<dialog id="dlg-datenschutz" class="dialog" aria-labelledby="datenschutz-titel">
+  <div class="dialog-kopf">
+    <h2 id="datenschutz-titel">Datenschutz</h2>
+    <button type="button" class="knopf knopf-hell" data-schliessen>Schließen</button>
+  </div>
+  <p>Diese Lernapp speichert keine personenbezogenen Daten und verwendet kein Tracking, keine Cookies und keine externen Dienste.</p>
+  <p>Dein Lernfortschritt bleibt ausschließlich lokal im Browser dieses Geräts (localStorage) und lässt sich jederzeit zurücksetzen.</p>
+</dialog>
+
+<dialog id="dlg-reset" class="dialog dialog-klein" aria-labelledby="reset-titel">
+  <div class="dialog-kopf">
+    <h2 id="reset-titel">Fortschritt zurücksetzen?</h2>
+  </div>
+  <p>Alle erledigten Aufträge werden wieder auf offen gesetzt und dein Café startet wieder bei Stufe 0.</p>
+  <div class="dialog-aktionen">
+    <button type="button" class="knopf knopf-hell" id="reset-nein" data-schliessen>Abbrechen</button>
+    <button type="button" class="knopf knopf-gefahr-voll" id="reset-ja">Ja, zurücksetzen</button>
+  </div>
+</dialog>
+
+<script src="daten.js"></script>
+<script src="szene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
