@@ -3537,7 +3537,7 @@ function kleinbetragHtml(b) {
   "<h4>Kleinbetragsrechnung</h4>" +
   "<table class=\"meta kb-meta\"><tr><td>Rechnungsnummer</td><td><b>" + esc(b.nummer) + "</b></td></tr><tr><td>Rechnungsdatum</td><td>" + esc(b.datum) + "</td></tr><tr><td>Liefer-/Leistungsdatum</td><td>" + esc(b.leistungsdatum || b.datum) + "</td></tr></table>" +
   "<table class=\"pos\"><thead><tr><th style=\"width:34px\">Pos.</th><th>Bezeichnung</th><th class=\"num\">Menge</th><th class=\"num\">Betrag brutto</th></tr></thead><tbody>" + rows + "</tbody></table>" +
-  (b.rabatt ? "<div class=\"kb-rabatt\">− " + menge(b.rabatt.prozent) + " % Rabatt " + "−" + eur(vfRabattBrutto(b)) + "</div>" : "") +
+  (b.rabatt ? "<div class=\"kb-rabatt\">abzüglich " + menge(b.rabatt.prozent) + " % Rabatt " + "−" + eur(vfRabattBrutto(b)) + "</div>" : "") +
   "<table class=\"sum\"><tr class=\"tot\"><td>Gesamtbetrag inkl. " + satzText + " USt</td><td class=\"num\">" + eur(b.brutto) + "</td></tr><tr><td>enthaltene USt " + satzText + "</td><td class=\"num\">" + eur(b.ust) + "</td></tr></table>" +
   (b.zahlungsbedingungen ? "<div class=\"zb\">" + esc(b.zahlungsbedingungen) + "</div>" : "") +
   (f.fn ? "<div class=\"fuss\"><span>" + esc(f.fn) + "</span></div>" : "") +
@@ -3721,7 +3721,7 @@ function a4Html(b) {
   let sum = "";
   if (b.rabatt) {
     sum += `<tr${btTipAttr("summe_pos")}><td>Summe Positionen</td><td class="num">${eur(summe)}</td></tr>`;
-    sum += `<tr${btTipAttr("rabatt")}><td>− ${menge(b.rabatt.prozent)} % Rabatt</td><td class="num">−${eur(b.rabatt.betrag)}</td></tr>`;
+    sum += `<tr${btTipAttr("rabatt")}><td>abzüglich ${menge(b.rabatt.prozent)} % Rabatt</td><td class="num">−${eur(b.rabatt.betrag)}</td></tr>`;
   }
   if (b.skonto) sum += `<tr${btTipAttr("skonto_zeile")}><td>− ${menge(b.skonto.prozent)} % Skonto</td><td class="num">−${eur(b.skonto.betrag)}</td></tr>`;
   sum += `<tr${btTipAttr("netto")}><td>${gs ? "Gutschrift netto" : "Nettobetrag"}</td><td class="num">${eur(b.netto)}</td></tr>`;
@@ -3830,11 +3830,36 @@ function abrechnungHtml(b) {
   <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${f.iban ? `<span${btTipAttr("bankverbindung")}>${b.typ === "Bankabrechnung" ? "Bankverbindung der Bank" : "Bankverbindung"}<br>IBAN ${esc(f.iban)}${f.bic ? `<br>BIC ${esc(f.bic)}` : ""}</span>` : ""}</div>
 </div>`;
 }
+function bonBruttoWerte(b, p) {
+  const ps = b.positionen || [];
+  const r = x => Math.round((Number(x) || 0) * 100) / 100;
+  const summe = ps.reduce((s, x) => s + (Number(x.menge) || 0) * (Number(x.einzelpreis) || 0), 0);
+  const rabatt = b.rabatt ? Number(b.rabatt.betrag) || 0 : 0;
+  const schonBrutto = Math.abs(r(summe - rabatt) - Number(b.brutto || 0)) < 0.015;
+  const satz = p.ust_satz != null ? Number(p.ust_satz) : Number(b.ust_satz || 0);
+  const faktor = schonBrutto ? 1 : 1 + satz / 100;
+  const einzel = r(Number(p.einzelpreis) * faktor);
+  let gesamt = r(Number(p.menge) * einzel);
+  if (!schonBrutto) {
+    const zeile = r(Number(p.menge) * Number(p.einzelpreis) * faktor);
+    if (ps.length === 1 && !b.rabatt) gesamt = r(b.brutto);
+    else if (Math.abs(gesamt - zeile) > 0.015) gesamt = zeile;
+  }
+  if (!schonBrutto && ps.length > 1 && !b.rabatt && p === ps[ps.length - 1]) {
+    let vorher = 0;
+    for (let i = 0; i < ps.length - 1; i++) {
+      const x = ps[i], sx = x.ust_satz != null ? Number(x.ust_satz) : Number(b.ust_satz || 0);
+      vorher += r(Number(x.menge) * r(Number(x.einzelpreis) * (1 + sx / 100)));
+    }
+    gesamt = r(Number(b.brutto) - vorher);
+  }
+  return { einzel: einzel, gesamt: gesamt, rabatt: schonBrutto ? rabatt : r(rabatt * (1 + Number(b.ust_satz || 0) / 100)) };
+}
 function bonHtml(b) {
   const f = FIRMEN[b.aussteller.name] || {};
   const k = b.kasse || {};
   const kz = b.ust_satz ? "A" : "D";   // Steuerkennzeichen wie auf Registrierkassen-Belegen
-  const rows = (b.positionen || []).map(p => `<tr${btTipAttr(btPosTipId(p.bezeichnung, b.typ))}><td class="bez">${esc(p.bezeichnung)}${p.menge !== 1 ? `<div class="kl">${menge(p.menge)} × ${eur(p.einzelpreis, false)}</div>` : ""}</td><td class="num">${eur(p.menge * p.einzelpreis, false)} ${kz}</td></tr>`).join("");
+  const rows = (b.positionen || []).map(p => `<tr${btTipAttr(btPosTipId(p.bezeichnung, b.typ))}><td class="bez">${esc(p.bezeichnung)}${p.menge !== 1 ? `<div class="kl">${menge(p.menge)} × ${eur(bonBruttoWerte(b, p).einzel, false)}</div>` : ""}</td><td class="num">${eur(bonBruttoWerte(b, p).gesamt, false)} ${kz}</td></tr>`).join("");
   const e = b.empfaenger || {};
   const qr = k.rksv && QR && QR[b.nummer];
   const istKarte = /karte/i.test(b.typ || "");
@@ -3845,7 +3870,7 @@ function bonHtml(b) {
   <table>${k.id ? `<tr${btTipAttr("kassen_id")}><td>Kassen-ID</td><td class="num">${esc(k.id)}</td></tr>` : ""}<tr${btTipAttr("belegnummer")}><td>Beleg-Nr.</td><td class="num">${esc(b.nummer)}</td></tr><tr${btTipAttr("datum")}><td>Datum</td><td class="num">${esc(b.datum)}${k.zeit ? " " + esc(k.zeit) : ""}</td></tr>${b.brutto > 400 && (b.leistungsdatum || b.datum) ? `<tr${btTipAttr("leistungsdatum")}><td>Liefer-/Leistungsdatum</td><td class="num">${esc(b.leistungsdatum || b.datum)}</td></tr>` : ""}</table>
   ${e.name ? `<div class="kl" style="margin-top:4px"${btTipAttr("empfaenger_re")}>Kunde: ${esc(e.name)}, ${esc(e.adresse)}${b.brutto > 400 && e.uid ? `, UID: ${esc(e.uid)}` : ""}</div>` : ""}
   <hr><table>${rows}</table><hr>
-  <table>${b.rabatt ? `<tr${btTipAttr("rabatt")}><td>Rabatt ${menge(b.rabatt.prozent)} %</td><td class="num">−${eur(b.rabatt.betrag, false)}</td></tr>` : ""}
+  <table>${b.rabatt ? `<tr${btTipAttr("rabatt")}><td>Rabatt ${menge(b.rabatt.prozent)} %</td><td class="num">−${eur((b.positionen || []).length ? bonBruttoWerte(b, b.positionen[0]).rabatt : b.rabatt.betrag, false)}</td></tr>` : ""}
   <tr class="tot"${btTipAttr("brutto")}><td>SUMME EUR</td><td class="num">${eur(b.brutto, false)}</td></tr>${(b.zahlung || []).map(z => "<tr class=\"zahl\"><td>" + esc(z.art) + "</td><td class=\"num\">" + eur(z.betrag, false) + "</td></tr>").join("")}</table>
   <table class="steuer"${btTipAttr("steuer_tabelle")}><tr><td>Satz</td><td class="num">Netto</td><td class="num">USt</td><td class="num">Brutto</td></tr>
   <tr><td>${kz} ${menge(b.ust_satz)} %</td><td class="num">${eur(b.netto, false)}</td><td class="num">${eur(b.ust, false)}</td><td class="num">${eur(b.brutto, false)}</td></tr></table>

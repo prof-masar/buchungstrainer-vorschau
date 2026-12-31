@@ -58,9 +58,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
   const WAREN = {
     elektronik: {
-      "33010": ["Fernseher Nadelstrom Bild 55 (NB-55)", "Fernseher Nadelstrom Bild 65 (NB-65)", "Nadelstrom Soundbar NS-210", "Spielkonsole", "Nadelstrom Smartphone", "HDMI-Kabel 2 m", "USB-C-Ladekabel"],
+      "33010": ["Fernseher Nadelstrom Bild 55 (NB-55)", "Fernseher Nadelstrom Bild 65 (NB-65)", "Nadelstrom Soundbar NS-210", "Spielkonsole", "Nadelstrom Smartphone", "HDMI-Kabel 2 m", "USB-C-Ladekabel", "Powerbank 20.000 mAh", "Ladegerät 65 W", "Mechanische Tastatur", "Webcam Full HD", "Externe SSD 2 TB"],
       "33020": ["Schallkern Kopfhörer SK-300, kabellos", "Schallkern Kopfhörer SK-300, Sport", "Kopfhörer-Ersatzkabel"],
-      verkauf: ["Fernseher 55 Zoll", "Fernseher 65 Zoll", "Soundbar", "Kopfhörer, kabellos", "Funk-Lautsprecher", "Funk-Kopfhörer", "Smartphone", "Laptop 15 Zoll", "Spielkonsole", "HDMI-Kabel 2 m", "USB-C-Ladekabel"]
+      verkauf: ["Fernseher 55 Zoll", "Fernseher 65 Zoll", "Soundbar", "Kopfhörer, kabellos", "Funk-Lautsprecher", "Funk-Kopfhörer", "Smartphone", "Laptop 15 Zoll", "Spielkonsole", "HDMI-Kabel 2 m", "USB-C-Ladekabel", "Powerbank 20.000 mAh", "Ladegerät 65 W", "Mechanische Tastatur", "Webcam Full HD", "Externe SSD 2 TB"]
     },
     outdoor: {
       "33010": ["Tourenrucksack 35 l", "Trekkingstöcke Carbon", "Regenjacke Alpin", "Klettergurt Pro", "Kletterseil 60 m", "Kletterhelm"],
@@ -213,7 +213,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   function warenartVon(name) {
     const n = warenNameRein(name);
     if (/Fernseher/i.test(n)) return "Fernseher";
-    if (/Kabel|Zubehör|Zubehoer|HDMI|USB-C|USB /i.test(n)) return "Zubehoer_Kabel";
+    if (/Kabel|Zubehör|Zubehoer|HDMI|USB-C|USB |Powerbank|Ladegerät/i.test(n)) return "Zubehoer_Kabel";
     if (/Kopfhörer|Kopfhoerer/i.test(n)) return "Kopfhoerer";
     if (/Smartphone|\bHandy\b/i.test(n)) return "Smartphone";
     if (/Laptop|Notebook/i.test(n)) return "Laptop";
@@ -221,8 +221,45 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (/Lautsprecher|Soundbar/i.test(n)) return "Lautsprecher";
     return "";
   }
+  /* Feste Nettopreise je Artikel in Euro. */
+  const VF_PREISE = {"Fernseher Nadelstrom Bild 55 (NB-55)": 650, "Fernseher Nadelstrom Bild 65 (NB-65)": 900, "LED-Fernseher 55 Zoll": 650, "LED-Fernseher 65 Zoll": 900, "Fernseher 55 Zoll": 650, "Fernseher 65 Zoll": 900, "Nadelstrom Soundbar NS-210": 160, "Soundbar mit Bluetooth": 160, "Soundbar": 160, "Spielkonsole": 400, "Nadelstrom Smartphone": 450, "Smartphone 128 GB": 450, "Smartphone": 450, "HDMI-Kabel 2 m": 10, "USB-C-Ladekabel": 6, "Schallkern Kopfhörer SK-300, kabellos": 80, "Kopfhörer kabellos mit Bluetooth": 80, "Kopfhörer, kabellos": 80, "Schallkern Kopfhörer SK-300, Sport": 110, "Kopfhörer Sport, kabellos": 110, "Kopfhörer-Ersatzkabel": 10, "Funk-Lautsprecher": 65, "Funk-Kopfhörer": 160, "Laptop 15 Zoll": 650, "Powerbank 20.000 mAh": 40, "Ladegerät 65 W": 35, "Tourenrucksack 35 l": 110, "Trekkingstöcke Carbon": 80, "Regenjacke Alpin": 160, "Klettergurt Pro": 65, "Kletterseil 60 m": 120, "Kletterhelm": 55, "Wanderschuhe Gore-Tex": 130, "Wanderschuhe wasserdicht": 130, "Schlafsack Daune": 160, "Isomatte Therm": 65, "Yogamatte Kork": 40, "Kettlebell 16 kg": 50, "Karabiner Schraubverschluss": 15, "Esstisch Eiche massiv": 900, "Polsterstuhl Samt": 160, "Sideboard Wildeiche": 650, "Stehleuchte Messing": 160, "Wollteppich 200×300 cm": 450, "Couchtisch Nussbaum": 320, "Regalwand Eiche": 750, "Armlehnstuhl Leder": 320, "Tischlampe Keramik": 65, "Sitzbank Massivholz": 250, "Kopierpapier A4 80 g (500 Blatt)": 5, "Kopierpapier A4, 500 Blatt": 5, "Kopierpapier A4 500 Bl.": 5, "Tintenpatrone Schwarz XL": 35, "Ringordner A4 8 cm": 5, "Ordner A4, breit": 2.5, "Schreibtischlampe LED": 65, "Kugelschreiber blau": 1, "Kassenrollen Thermopapier 80 mm": 4, "Tischrechner Solar 12-stellig": 30, "Aktenvernichter P-4": 110, "Etikettendrucker Kompakt": 80, "Laminiergerät A4": 65, "Präsentationsmappe Leder": 40, "Locher Metall schwer": 20, "Zweigelt Reserve 0,75 l": 20, "Grüner Veltliner DAC 0,75 l": 16, "Winzersekt Brut 0,75 l": 25, "Blaufränkisch Reserve 0,75 l": 25, "Riesling Wachau DAC 0,75 l": 32, "Marillenbrand 0,5 l": 40, "Apfelsaft naturtrüb 1 l": 4, "Traubensaft rot 1 l": 4, "Geschenkkorb Holz geflochten": 65, "Schneidebrett Olivenholz": 40, "Espressokocher Edelstahl": 40, "Karaffe Kristallglas 1 l": 40, "Käsemesser-Set Edelstahl": 40, "Olivenöl extra vergine 0,5 l": 15, "Bergkäse gereift 1 kg": 25, "Bio-Blütenhonig 500 g": 10, "Sauerteig-Knäckebrot 250 g": 5, "Kaffeebohnen Arabica 1 kg": 25, "Bio-Kräutertee 100 g": 5, "Produktkartons 25 × 25 cm": 1.5, "Papiertragtaschen": 1, "Luftpolsterbeutel 16 × 20 cm": 1, "Warnaufkleber": 1, "Allzweckreiniger Profi, Kanister 10 l": 15, "Glasreiniger 1 l": 4, "Heizöl extra leicht im Tank, Liter": 1, "Buchenholz-Scheiter für die Betriebslokal-Heizung, Raummeter": 80, "Versandkartons 40 × 30 × 20 cm": 1, "Paketklebeband braun 50 m": 2, "Luftpolsterfolie Rolle 100 m": 25, "Bodenreiniger 5 l": 10, "Mikrofasertücher 10er-Pack": 5, "Heizöl extra leicht, Liter": 1, "Holzpellets, 15-kg-Sack": 6, "Holzbriketts, 10-kg-Packung": 5, "Buchenholz-Scheiter, Raummeter": 80, "Aktenordner A4 breit": 2.5, "Tonerkartusche schwarz": 75, "Lasertoner schwarz": 75, "Versandkartons 60 × 40 × 40 cm": 1.5, "Packband braun 50 m": 2, "Karton Kopierpapier A4 (5 × 500 Bl.)": 25, "Allzweckreiniger 1 l": 5, "Glasreiniger 750 ml": 2.5, "Wischtücher 10er-Pack": 2.5, "Fachbuch „Smart Home & Netzwerktechnik“": 30, "Bildband „Wohnen mit Massivholz“": 30, "Fachbuch „Praxis-Ratgeber Buchhaltung“": 40, "Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)": 20, "Boxen Energieriegel Hafer (à 12 Stk.)": 20, "USB-C-Hub 7-in-1 Aluminium": 30, "Sport-Trinkflasche 750 ml BPA-frei": 15, "Business-Laptop ProBook 16\"": 1350, "Business-Laptop 16\"": 1350, "All-in-One-PC 27\"": 1450, "Notebook UltraSlim 14\"": 1150, "Notebook flach 14\"": 1150, "Laserdrucker Kompakt M404": 480, "Laserdrucker ProPrint M404": 480, "Laserdrucker M404": 480, "Dokumentenscanner DS-30": 350, "Monitor 27\" Full HD": 250, "Empfangs- und Verkaufstresen „Alpin“": 2600, "Ladenregal-System Eiche (6 Elemente)": 1800, "Vitrine Glas mit LED-Beleuchtung": 2200, "Kassenterminal Touch-PC": 1100, "Server Tower 2U": 1500, "Workstation mit Monitor": 1300, "Ergonomischer Bürostuhl ErgoLine": 450, "Ergonomischer Bürostuhl mit Netzrücken": 450, "Akku-Bohrschrauber Profi 18 V": 250, "Dokumentenscanner Kompakt S2": 320, "Klein-Lkw Kastenwagen 3,5 t, neu": 32000, "Desktop-PC Kompakt": 1200, "Workstation Grafik 16 Zoll": 1500, "Mini-PC Büro": 1100, "Farb-Multifunktionsdrucker": 420, "Grafiktablett 16 Zoll": 300, "Beamer Full HD": 550, "Konferenzkamera 4K": 380, "Aktenvernichter P-5 Großvolumen": 290, "Multifunktionsdrucker A3": 720, "Lagerregal Stahl": 1600, "Kühlvitrine Getränke": 2800, "Werkbank Stahl 2 m": 1500, "Theke Holz mit Glasaufsatz": 2400, "Sitzbank Garderobe 3 m": 1200, "Netzwerkspeicher 8 TB": 1250, "Laserdrucker Farbe A3": 1400, "Kopiergerät Büro": 1800, "Farbplotter A1": 1650, "Tablet 13 Zoll mit Tastatur": 1150, "Hochdruckreiniger Profi": 780, "Kaffeemaschine Büro vollautomatisch": 890, "Tischfräse Kompakt": 640, "Standventilator Industrie": 180, "Etikettendrucker Thermo Pro": 260, "WLAN-Router Wi-Fi 7": 220, "Mechanische Tastatur": 80, "Webcam Full HD": 65, "Bluetooth-Tastatur mit Maus": 65, "Externe SSD 2 TB": 160, "WLAN-Mesh-Set": 110};
+  let VF_PREIS_KONTEXT = "";
+  let VF_PREIS_ZAEHLER = 0;
+  function vfFestpreis(name) {
+    const n = String(name || "").replace(/^Eigenverbrauch\s+/, "").replace(/^Rücksendung\s+/, "");
+    return Object.prototype.hasOwnProperty.call(VF_PREISE, n) ? VF_PREISE[n] : null;
+  }
+  function vfVariationswert(salz) {
+    let s = VF_PREIS_KONTEXT + "|" + salz + "|" + (VF_PREIS_ZAEHLER++);
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 16; h = Math.imul(h, 2246822507); h ^= h >>> 13;
+    return (h >>> 0) / 4294967296;
+  }
+  function vfWahlZahl(von, bis, salz) {
+    return von + Math.floor(vfVariationswert(salz) * (bis - von + 1));
+  }
+  function vfFestPosition(name, menge, satz) {
+    const p = vfFestpreis(name);
+    const o = { bezeichnung: name, menge: menge, einzelpreis: p };
+    if (satz != null) o.ust_satz = satz;
+    return o;
+  }
+  function vfSummePositionen(ps) {
+    return Math.round(ps.reduce(function (s, p) { return s + p.menge * p.einzelpreis; }, 0) * 100) / 100;
+  }
+  function vfMaxMenge(ware, standard) {
+    const p = vfFestpreis(ware);
+    if (p == null) return standard;
+    const n = String(ware || "");
+    if (/Fernseher|Kabel|Zubehör|Zubehoer|HDMI|USB-C|USB |Kopfhörer|Kopfhoerer|Smartphone|\bHandy\b|Laptop|Notebook|Spielkonsole|Powerbank|Ladegerät|Lautsprecher|Soundbar/i.test(n)) return standard;
+    return Math.max(standard, Math.min(400, Math.ceil(1500 / p)));
+  }
+
   function preisspanneFuer(name) {
     const n = warenNameRein(name);
+    const fest = vfFestpreis(n);
+    if (fest != null) return [fest, fest];
     const P = preisregeln();
     const art = warenartVon(n);
     if (art && P.stueck[art]) return P.stueck[art];
@@ -259,7 +296,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     let uMin = s[0], uMax = s[1];
     if (bar) uMax = Math.min(uMax, P.bar[1] / P.menge[0]);
     if (uMin > uMax + 1e-9) return false;
-    const qMin = P.menge[0], qMax = P.menge[1];
+    const qMin = vfFestpreis(ware) != null && !warenartVon(ware) ? 1 : P.menge[0];
+    const qMax = vfMaxMenge(ware, P.menge[1]);
     return qMin * uMin <= maxNet + 1e-9 && qMax * uMax >= minNet - 1e-9;
   }
   function istHandelsErAr(id) {
@@ -472,7 +510,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const barfit = alle.filter(function (w) { return warePasstInRahmen(w, minN, maxN, true); });
       if (barfit.length) liste = barfit;
     }
-    return pick(rng, liste);
+    const bisher = pick(rng, liste);
+    if (!VF_PREIS_KONTEXT || !liste.length) return bisher;
+    return liste[Math.floor(vfVariationswert("artikel|" + typId) * liste.length)];
   }
   function partnerWarePasst(fall) {
     const errs = [];
@@ -521,7 +561,35 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const qMin = offiziell ? P.menge[0] : 1;
     const qMax = offiziell ? P.menge[1] : 30;
     const avoid = new Set((vermeide || []).map(cents));
+    const festPreis = ware ? vfFestpreis(ware) : null;
     const cands = [];
+    if (festPreis != null) {
+      const u = Math.round(festPreis * 100);
+      if (festPreis >= unitMin - 1e-9 && festPreis <= unitMax + 1e-9) {
+        const fqMax = vfMaxMenge(ware, qMax);
+        for (let q = qMin; q <= fqMax; q++) {
+          const n = Math.round(q * u);
+          if (n < minC || n > maxC) continue;
+          const aktuellerTyp = VF_PREIS_KONTEXT.split("|")[0];
+          if (!bar && festPreis < 25 && /^(E1_wareneinkauf_ziel|E2_warenverkauf_ziel|E5_sofortrabatt|E5_sofortrabatt_verkauf)$/.test(aktuellerTyp) && n * 1.2 <= 44500 + 1) continue;
+          if (satz === 20 && n % 5) continue;
+          if (satz === 10 && n % 10) continue;
+          if (avoid.has(n)) continue;
+          cands.push({ menge: q, einzelpreis: festPreis, netto: n / 100 });
+        }
+      }
+      if (!cands.length) return null;
+      let poolFest = cands;
+      if (AKT_SCHWIERIGKEIT === "leicht") {
+        const leicht = cands.filter(function (c) {
+          return [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400].indexOf(c.menge) >= 0 && Math.round(c.netto * 100) % 100 === 0;
+        });
+        if (leicht.length) poolFest = leicht;
+      }
+      // Verbrauchte Zufallszahl beibehalten; Auswahl hängt zusätzlich vom Thema ab.
+      rng();
+      return poolFest[Math.floor(vfVariationswert("menge|" + ware) * poolFest.length)];
+    }
     if (unitMax >= unitMin && stepC > 0) {
       const uLo = Math.ceil(unitMin * 100 / stepC) * stepC;
       const uHi = Math.floor(unitMax * 100 / stepC) * stepC;
@@ -553,6 +621,38 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   }
   function positionFuer(rng, min, max, satz, vermeide, wirStr, kto, typId, fallback, opts) {
     opts = opts || {};
+    const ziel = /^(E1_wareneinkauf_ziel|E2_warenverkauf_ziel|E5_sofortrabatt|E5_sofortrabatt_verkauf)$/.test(typId || "");
+    if (ziel && !VF_PREIS_KEIN_KLEIN && vfVariationswert("klein|" + typId) < 0.22) {
+      const rabatt = /E5_sofortrabatt/.test(typId);
+      const kandidaten = [];
+      const b = brancheKey(wirStr), kat = WAREN[b] || WAREN.elektronik;
+      let liste = [];
+      if (String(kto) === "33010") liste = kat["33010"] || [];
+      else if (String(kto) === "33020") liste = kat["33020"] || [];
+      else liste = kat.verkauf || [];
+      for (const w of liste) {
+        const p = vfFestpreis(w);
+        if (p == null || p < 25) continue;
+        const qMin = warenartVon(w) ? preisregeln().menge[0] : 1;
+        for (let q = qMin; q <= 8; q++) {
+          const n = r2(q * p);
+          if (n < min || n > max) continue;
+          const prozente = rabatt ? [5, 10] : [0];
+          for (const pr of prozente) {
+            if (rabatt && VF_PREIS_RABATT && (pr < VF_PREIS_RABATT[0] || pr > VF_PREIS_RABATT[1])) continue;
+            const nach = r2(n * (1 - pr / 100));
+            const br = r2(nach * (1 + satz / 100));
+            if (br >= 360 && br <= 400 && (vermeide || []).every(function (x) { return cents(x) !== cents(n); }))
+              kandidaten.push({ ware: w, posi: { menge: q, einzelpreis: p, netto: n, kleinRabatt: rabatt ? pr : null } });
+          }
+        }
+      }
+      if (kandidaten.length) {
+        const bevorzugt = kandidaten.filter(function (c) { return /^(Powerbank 20.000 mAh|Ladegerät 65 W)$/.test(c.ware); });
+        const pool = bevorzugt.length && vfVariationswert("elektronik klein") < 0.5 ? bevorzugt : kandidaten;
+        return pool[Math.floor(vfVariationswert("kleine Auswahl") * pool.length)];
+      }
+    }
     for (let i = 0; i < 16; i++) {
       const ware = wareFuer(rng, wirStr, kto, typId, fallback, opts);
       const posi = glattePosition(rng, min, max, satz, vermeide, { ware: ware, bar: !!opts.bar });
@@ -560,6 +660,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
     return null;
   }
+  let VF_PREIS_KEIN_KLEIN = false;
+  let VF_PREIS_RABATT = null;
 
   function rabattSauber(rng, listNetto, minP, maxP, satz) {
     const listC = cents(listNetto);
@@ -586,7 +688,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const hat = p.betrag != null ? r2(p.betrag) : null;
       if (hat != null && cents(hat) !== cents(soll))
         errs.push("Position " + (i + 1) + ": " + p.menge + " × " + p.einzelpreis + " ≠ " + p.betrag);
-      if (p.bezeichnung && !preisPasst(p.bezeichnung, p.einzelpreis))
+      const pruefPreis = /^(E19_bar_buero_reinigung|E19_bar_debit_split)$/.test(fall.geschaeftstyp_id || "")
+        ? r2(Number(p.einzelpreis) / (1 + Number(fall.ust_satz || 20) / 100))
+        : p.einzelpreis;
+      if (p.bezeichnung && !preisPasst(p.bezeichnung, pruefPreis))
         errs.push("Unrealistischer Preis: " + p.bezeichnung + " à " + p.einzelpreis);
       const art = warenartVon(p.bezeichnung);
       if (art && typIstHandelsware(fall.geschaeftstyp_id || "")) {
@@ -1652,6 +1757,56 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       };
       neutral(erg.fall); neutral(a);
     }
+    /* Jedes eigene Unternehmen hat eine feste Hausbank, dieselbe wie auf seinen Ausgangsrechnungen. */
+    if (erg.fall.wir && erg.fall.wir.name) {
+      const wirBankName = erg.fall.wir.name;
+      const haus = vfBankName(wirBankName);
+      const hausDaten = {
+        "Saumland Bank AG": { name: "Saumland Bank AG", adresse: "Kärntner Ring 31, 1010 Wien", uid: "ATU90800055", bic: "SAUMATWW" }
+      };
+      ((stamm() || {}).banken ? Object.keys((stamm() || {}).banken) : []).forEach(function (n) {
+        const x = stamm().banken[n];
+        hausDaten[n] = { name: x.name || n, adresse: x.adresse || "", uid: x.uid || "", bic: x.bic || (VF_BANKEN[n] || {}).bic };
+      });
+      (VF_ALT["Saumland Bank AG"] || []).concat(VF_ALT["Praterbank AG"] || []).forEach(function (x) { hausDaten[x.name] = x; });
+      const gefundeneBanken = [];
+      [a.beleg, a.zusatzbeleg].forEach(function (b) {
+        if (!b) return;
+        const aus = (b.aussteller && b.aussteller.name) || "";
+        if (VF_BANKEN[aus]) {
+          const inhaber = b.konto && b.konto.inhaber;
+          if (!inhaber || inhaber === wirBankName) gefundeneBanken.push(aus);
+        }
+      });
+      if (erg.fall.partner && VF_BANKEN[erg.fall.partner.name]) {
+        const fremd = [a.beleg, a.zusatzbeleg].some(function (b) {
+          return b && b.bankverbindung && b.aussteller && b.aussteller.name !== wirBankName && !VF_BANKEN[b.aussteller.name];
+        });
+        if (!fremd) gefundeneBanken.push(erg.fall.partner.name);
+      }
+      const paareBank = [];
+      gefundeneBanken.forEach(function (alt) {
+        if (alt === haus || paareBank.some(function (p) { return p.alt === alt; })) return;
+        const ziel = hausDaten[haus];
+        if (!ziel) return;
+        const vorher = hausDaten[alt] || {};
+        paareBank.push({ alt: alt, neu: ziel, altAdr: vorher.adresse || "", altUid: vorher.uid || "" });
+      });
+      if (paareBank.length) {
+        vfErsetzen(erg.fall, paareBank, 0);
+        if (a !== erg.fall) vfErsetzen(a, paareBank, 0);
+      }
+      [a.beleg, a.zusatzbeleg].forEach(function (b) {
+        if (b && b.konto && b.konto.iban) {
+          const inhaber = b.konto.inhaber || wirBankName;
+          if (inhaber === wirBankName) {
+            b.konto.inhaber = b.konto.inhaber || wirBankName;
+            b.konto.iban = vfIban("re|" + wirBankName, haus);
+            b.konto.bic = VF_BANKEN[haus].bic;
+          }
+        }
+      });
+    }
     [a.beleg, a.zusatzbeleg].forEach(function (b) {
       if (!b) return;
       b.layout = vfLayout(b, basis) || "standard";
@@ -1679,7 +1834,30 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return banken[vfHash("bank|" + name) % banken.length];
   }
 
+  const VF_LETZTE_BELEGE = new Map();
+  function vfBelegSignatur(erg) {
+    if (!erg || !erg.ok || !erg.fall || !erg.aufgabe || !erg.aufgabe.beleg) return null;
+    const ps = erg.aufgabe.beleg.positionen || [];
+    if (!ps.length || !ps.some(function (p) { return p.einzelpreis != null; })) return null;
+    return JSON.stringify([ps, erg.fall.brutto]);
+  }
+  function vfKontoSignatur(erg) {
+    const f = erg.fall || {};
+    return JSON.stringify([
+      f.wir && f.wir.name,
+      (f.loesung || []).map(function (l) { return [l.seite, String(l.konto)]; }),
+      erg.aufgabe && erg.aufgabe.beleg && erg.aufgabe.beleg.typ
+    ]);
+  }
+
   function generate(typId, opts) {
+    const prevPreisKontext = VF_PREIS_KONTEXT, prevPreisZaehler = VF_PREIS_ZAEHLER;
+    const prevKeinKlein = VF_PREIS_KEIN_KLEIN, prevPreisRabatt = VF_PREIS_RABATT;
+    VF_PREIS_KONTEXT = [typId, opts && opts.seed != null ? opts.seed : Date.now(), opts && opts.wir || ""].join("|");
+    VF_PREIS_ZAEHLER = 0;
+    const vv = (opts && opts.variierbar) || {};
+    VF_PREIS_KEIN_KLEIN = !!(vv.netto_eur || vv.listenpreis_netto_eur);
+    VF_PREIS_RABATT = vv.rabatt_prozent || null;
     const prevStufe = AKT_SCHWIERIGKEIT, prevBr = AKT_BRANCHE;
     const prevVon = AKT_DATUM_VON, prevBis = AKT_DATUM_BIS, prevJahr = AKT_JAHR;
     AKT_SCHWIERIGKEIT = (opts && (opts.schwierigkeit === "leicht" || opts.schwierigkeit === "schwer")) ? opts.schwierigkeit : "mittel";
@@ -1688,8 +1866,64 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       AKT_DATUM_BIS = opts.zeitraum.bis;
       AKT_JAHR = opts.zeitraum.jahr || opts.zeitraum.von.getFullYear();
     }
-    try { const erg = generateCore(typId, opts); if (!(opts && opts.sieForm)) duFormWert(erg); vielfaltAnwenden(erg, opts); return erg; } finally {
-      AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
+    try {
+      let erg = generateCore(typId, opts);
+      const signatur = vfBelegSignatur(erg);
+      if (signatur != null && !/^E11_/.test(typId)) {
+        const gruppe = typId + "|" + erg.fall.wir.name;
+        const seedKey = String(opts && opts.seed != null ? opts.seed : "");
+        const letzte = VF_LETZTE_BELEGE.get(gruppe) || [];
+        const doppelt = function (sig) {
+          return letzte.some(function (x) { return x.sig === sig && (seedKey === "" || x.seed !== seedKey); });
+        };
+        if (doppelt(signatur)) {
+          const basisKontext = VF_PREIS_KONTEXT;
+          const kontoStand = vfKontoSignatur(erg);
+          const anfangBrutto = erg.aufgabe.beleg.brutto;
+          for (let versuch = 1; versuch <= 12; versuch++) {
+            const kopie = Object.assign({}, opts || {});
+            kopie.nummern = new Set(opts && opts.nummern ? opts.nummern : []);
+            // Die Nummern des bisherigen Versuchs dürfen beim Ersatz erneut verwendet werden.
+            [erg.aufgabe.beleg, erg.aufgabe.zusatzbeleg].forEach(function (b) {
+              if (b && b.nummer) kopie.nummern.delete(b.nummer);
+            });
+            VF_PREIS_KONTEXT = basisKontext + "|variante" + versuch;
+            VF_PREIS_ZAEHLER = 0;
+            AKT_BRANCHE = prevBr;
+            const kandidat = generateCore(typId, kopie);
+            const neuSig = vfBelegSignatur(kandidat);
+            if (neuSig == null || doppelt(neuSig) || vfKontoSignatur(kandidat) !== kontoStand) continue;
+            const p0 = (erg.fall.positionen || [])[0] || {};
+            if (p0 && erg.fall.rabatt && /^(E5_sofortrabatt)/.test(typId)) {
+              const warKlein = anfangBrutto >= 360 && anfangBrutto <= 400;
+              const istKlein = kandidat.aufgabe.beleg.brutto >= 360 && kandidat.aufgabe.beleg.brutto <= 400;
+              if (warKlein !== istKlein) continue;
+            }
+            if (opts && opts.nummern) {
+              [erg.aufgabe.beleg, erg.aufgabe.zusatzbeleg].forEach(function (b) {
+                if (b && b.nummer) opts.nummern.delete(b.nummer);
+              });
+              kopie.nummern.forEach(function (n) { opts.nummern.add(n); });
+            }
+            if (opts) {
+              Object.keys(kopie).forEach(function (k) {
+                if (k.charAt(0) === "_") opts[k] = kopie[k];
+              });
+            }
+            erg = kandidat;
+            break;
+          }
+        }
+        const endSig = vfBelegSignatur(erg);
+        const behalten = letzte.filter(function (x) { return seedKey === "" || x.seed !== seedKey; });
+        behalten.push({ seed: seedKey, sig: endSig });
+        VF_LETZTE_BELEGE.set(gruppe, behalten.slice(-30));
+      }
+      if (!(opts && opts.sieForm)) duFormWert(erg);
+      vielfaltAnwenden(erg, opts);
+      return erg;
+    } finally {
+      VF_PREIS_KONTEXT = prevPreisKontext; VF_PREIS_ZAEHLER = prevPreisZaehler; VF_PREIS_KEIN_KLEIN = prevKeinKlein; VF_PREIS_RABATT = prevPreisRabatt; AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
       AKT_DATUM_VON = prevVon; AKT_DATUM_BIS = prevBis; AKT_JAHR = prevJahr;
     }
   }
@@ -1740,6 +1974,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
      sodass jeder Betrag glatt durch den Preis teilbar ist: ganze Menge, bei Maß-/Gewichtsartikeln
      (dezimal erlaubt) Menge mit höchstens 2 Nachkommastellen. null, wenn es keinen gibt. */
   function praxisPreis(art, betraege, dezimal) {
+    const fest = vfFestpreis(art.bez);
+    if (fest != null) art = Object.assign({}, art, { min: fest, max: fest });
     const ziel = betraege.map(b => Math.round(r2(b) * 100));
     if (ziel.some(c => c <= 0)) return null;
     const mitte = (art.min + art.max) / 2;
@@ -2067,7 +2303,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const posPack = positionFuer(rng, bereich[0], bereich[1], 20, vermeide, wir.wir, verkauf ? null : kto, typId, "Handelsware", { min: bereich[0], max: bereich[1] });
       if (!posPack) return { ok: false, fehler: "Keine gültige Position für das Thema „" + genThemenName(typId) + "“" };
       const ware = posPack.ware, posi = posPack.posi;
-      const rab = rabattSauber(rng, posi.netto, (v.rabatt_prozent || [5, 15])[0], (v.rabatt_prozent || [5, 15])[1], 20);
+      const rab = posi.kleinRabatt != null
+        ? { prozent: posi.kleinRabatt, betrag: r2(posi.netto * posi.kleinRabatt / 100) }
+        : rabattSauber(rng, posi.netto, (v.rabatt_prozent || [5, 15])[0], (v.rabatt_prozent || [5, 15])[1], 20);
       setSteuer(r2(posi.netto - rab.betrag), 20);
       zahlungsweg = "ziel";
       beleggruppe = verkauf ? "AR" : "ER";
@@ -2542,16 +2780,23 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const pkw = typId === "E14_pkw_betrieb";
       if (pkw) setBrutto(betragMitAbstand(rng, basis, 36, 240, 0, vermeide), 0);
       else setSteuer(nettoIm("netto_eur", 50, 400, 20), 20);
+      const kraftstoffLiter = pkw ? vfWahlZahl(25, 140, "pkw liter") : vfWahlZahl(40, 310, "lkw liter");
+      const kraftstoffPreis = pkw ? 1.5 : 1.25;
+      const kraftstoffAnpassen = !pkw ? !(opts.variierbar && opts.variierbar.netto_eur) : true;
+      if (kraftstoffAnpassen && basis == null) {
+        if (pkw) setBrutto(r2(kraftstoffLiter * kraftstoffPreis), 0);
+        else setSteuer(r2(kraftstoffLiter * kraftstoffPreis), 20);
+      }
       partner = partnerOhneKonto(pick(rng, ["Tankhain Tankstellen GmbH", "Glutader Energiehandel GmbH"]));
       zahlungsweg = "debitkarte"; beleggruppe = "S"; belegtyp = "Kartenbeleg";
       if (twist && v.zahlungsweg_twist) { zahlungsweg = "bank"; beleggruppe = "B"; belegtyp = "Kontoauszug"; twistName = "Bank statt Karte"; }
       const habenKto = zahlungsweg === "bank" ? "2800" : "3190";
       if (pkw) {
         loesung = [z("Soll", "7320", brutto), z("Haben", habenKto, brutto)];
-        positionen = [{ bezeichnung: "Treibstoff Pkw (Benzin/Diesel), nicht Elektro", menge: 1, einzelpreis: brutto }];
+        positionen = [{ bezeichnung: "Treibstoff Pkw (Benzin/Diesel), nicht Elektro", menge: (kraftstoffAnpassen && basis == null) ? kraftstoffLiter : 1, einzelpreis: (kraftstoffAnpassen && basis == null) ? kraftstoffPreis : brutto }];
       } else {
         loesung = [z("Soll", "7330", netto), z("Soll", "2500", ust), z("Haben", habenKto, brutto)];
-        positionen = [{ bezeichnung: "Treibstoff Lkw", menge: 1, einzelpreis: netto }];
+        positionen = [{ bezeichnung: "Treibstoff Lkw", menge: (kraftstoffAnpassen && basis == null) ? kraftstoffLiter : 1, einzelpreis: (kraftstoffAnpassen && basis == null) ? kraftstoffPreis : netto }];
       }
       if (beleggruppe === "S") {
         beleg = erBeleg(partner, positionen, "Firmen-Debitkarte");
@@ -2599,10 +2844,14 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
 
     else if (typId === "E15_lkw_kauf") {
-      setSteuer(nettoIm("netto_eur", 20000, 60000, 20), 20);
+      const lkwBasis = nettoIm("netto_eur", 20000, 60000, 20);
+      const lkwModelle = [["Klein-Lkw Kastenwagen 3,5 t, neu", 32000], ["Klein-Lkw Pritschenwagen 3,5 t, neu", 28500], ["Klein-Lkw Kühlkoffer 3,5 t, neu", 44000], ["Klein-Lkw Kastenwagen Hochdach 3,5 t, neu", 36000], ["Klein-Lkw Doppelkabine 3,5 t, neu", 39000], ["Klein-Lkw Kipper 3,5 t, neu", 41500], ["Klein-Lkw Kastenwagen lang 3,5 t, neu", 37500], ["Klein-Lkw Allrad 3,5 t, neu", 48000], ["Klein-Lkw Koffer mit Ladebordwand 3,5 t, neu", 52000], ["Klein-Lkw Pritschenwagen 7,5 t, neu", 58000], ["Klein-Lkw Kastenwagen Allrad 3,5 t, neu", 46000], ["Klein-Lkw Kühlkoffer 7,5 t, neu", 60000]];
+      const lkwModell = lkwModelle[Math.floor(vfVariationswert("lkw") * lkwModelle.length)];
+      const lkwFest = !(opts.variierbar && opts.variierbar.netto_eur);
+      setSteuer(lkwFest ? lkwModell[1] : lkwBasis, 20);
       partner = partnerOhneKonto("Autohaus Spurweite GmbH");
       zahlungsweg = "bank"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [{ bezeichnung: "Klein-Lkw Kastenwagen 3,5 t, neu", menge: 1, einzelpreis: netto }];
+      positionen = [{ bezeichnung: lkwFest ? lkwModell[0] : "Klein-Lkw Kastenwagen 3,5 t, neu", menge: 1, einzelpreis: netto }];
       loesung = [z("Soll", "0640", netto), z("Soll", "2500", ust), z("Haben", "2800", brutto)];
       beleg = erBeleg(partner, positionen, "Sofort per Bank überwiesen");
       g = { was: "Wir kaufen einen eindeutigen Lkw bei " + partner.name + " und überweisen.",
@@ -2615,8 +2864,34 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
     else if (typId === "E16_material_verbrauch") {
       const aufw = pick(rng, v.konto_aufwand || ["5340", "5450", "7240", "7280", "7600"]);
-      setSteuer(nettoIm("netto_eur", 15, 600, 20), 20);
-      const artikel = praxisWahl(rng, aufw, [netto]);
+      let artikel;
+      if (opts.variierbar && opts.variierbar.netto_eur) {
+        setSteuer(nettoIm("netto_eur", 15, 600, 20), 20);
+        artikel = praxisWahl(rng, aufw, [netto]);
+      } else {
+        const materialListe = (PRAXIS_ARTIKEL[aufw] || PRAXIS_ARTIKEL["7600"]).filter(function (x) { return vfFestpreis(x.bez) != null; });
+        const moeglich = [];
+        materialListe.forEach(function (x) {
+          const preis = vfFestpreis(x.bez);
+          const minQ = Math.max(1, Math.ceil(15 / preis));
+          const maxQ = Math.floor(Math.min(600, Math.max(preis * 30, Math.min(600, preis * 100))) / preis);
+          const qs = [];
+          for (let q = minQ; q <= maxQ; q++) {
+            const n = r2(q * preis);
+            if (Math.abs(n - Math.round(n)) < 1e-8 && Math.round(n) % 5 === 0 && vermeide.every(function (v0) { return cents(v0) !== cents(n); })) qs.push(q);
+          }
+          if (qs.length) moeglich.push({ art: x, preis: preis, qs: qs });
+        });
+        if (moeglich.length) {
+          const m = moeglich[Math.floor(vfVariationswert("material") * moeglich.length)];
+          const q = m.qs[Math.floor(vfVariationswert("material menge") * m.qs.length)];
+          artikel = { bez: m.art.bez, preis: m.preis };
+          setSteuer(r2(q * m.preis), 20);
+        } else {
+          setSteuer(nettoIm("netto_eur", 15, 600, 20), 20);
+          artikel = praxisWahl(rng, aufw, [netto]);
+        }
+      }
       const artikelBez = artikel.bez;
       const ktoP = pickKonto(["33050"]);
       partner = partnerVonKonto(ktoP) || partnerOhneKonto("Kammerstapel Großhandel GmbH");
@@ -2664,7 +2939,19 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       let ende = betragMitAbstand(rng, anfang, 100, 3000, 0, [anfang, r2(anfang * 2), r2(anfang / 2)]);
       if (cents(anfang) === cents(ende)) ende = r2(anfang + (rng() < 0.5 ? 200 : -200));
       if (ende < 100) ende = r2(anfang + 150);
-      const artikelInv = praxisWahl(rng, pa.aufw, [anfang, ende]);
+      const invListeArt = (PRAXIS_ARTIKEL[pa.aufw] || []).filter(function (x) { return vfFestpreis(x.bez) != null; });
+      const invArt = invListeArt[Math.floor(vfVariationswert("inventur") * invListeArt.length)];
+      const artikelInv = { bez: invArt.bez, preis: vfFestpreis(invArt.bez) };
+      const invRunden = function (wert) {
+        // Ganze Stückzahlen und volle Euro; bei halben Europreisen gerade Stückzahl.
+        const pr = artikelInv.preis;
+        let st = Math.max(1, Math.round(wert / pr));
+        while (Math.abs(st * pr - Math.round(st * pr)) > 1e-8) st++;
+        return r2(st * pr);
+      };
+      anfang = invRunden(anfang);
+      ende = invRunden(ende);
+      if (cents(anfang) === cents(ende)) ende = invRunden(r2(ende + Math.max(10, artikelInv.preis * 2)));
       const diff = r2(ende - anfang);
       const vermehrung = diff > 0;
       const bet = Math.abs(diff);
@@ -2738,14 +3025,14 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
 
     else if (typId === "E18_gwg") {
-      const gueter = [
-        "Laserdrucker ProPrint M404",
+      const gueter = ["Laserdrucker ProPrint M404",
         "Ergonomischer Bürostuhl ErgoLine",
         "Akku-Bohrschrauber Profi 18 V",
-        "Dokumentenscanner Kompakt S2"
-      ];
-      const gut = pick(rng, gueter);
-      const n = pick(rng, [320, 450, 580, 680, 790, 850, 920]);
+        "Dokumentenscanner Kompakt S2", "Hochdruckreiniger Profi", "Kaffeemaschine Büro vollautomatisch", "Tischfräse Kompakt", "Aktenvernichter P-5 Großvolumen", "Etikettendrucker Thermo Pro", "WLAN-Router Wi-Fi 7"];
+      pick(rng, gueter);
+      const gut = gueter[Math.floor(vfVariationswert("gwg artikel") * gueter.length)];
+      pick(rng, [320, 450, 580, 680, 790, 850, 920]);
+      const n = vfFestpreis(gut);
       const u = r2(n * 0.2);
       const b = r2(n + u);
       netto = n; ust = u; brutto = b; ustSatz = 20;
@@ -2859,77 +3146,83 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
 
     else if (typId === "E19_er_ware_verpackung") {
       partner = { name: "Kammerstapel Großhandel GmbH", konto: "33050", adresse: "Großmarktstraße 6, 1230 Wien", uid: "ATU90800153" };
-      const wNet = [1000, 1200, 1500, 1800, 2000][Math.floor(rng() * 5)];
-      const vNet = [150, 200, 250, 300][Math.floor(rng() * 4)];
+      const wArt19 = wareFuer(rng, wir.wir, "33010", typId, "Handelsware", { min: 1000, max: 2000 });
+      const wP19 = vfFestpreis(wArt19) || 100;
+      const wQ19 = vfWahlZahl(Math.max(2, Math.ceil(800 / wP19)), Math.max(2, Math.min(vfMaxMenge(wArt19, 30), Math.floor(2400 / wP19))), "verpackung ware");
+      const wNet = r2(wQ19 * wP19);
+      const karton19 = vfFestPosition("Versandkartons 60 × 40 × 40 cm", 10 * vfWahlZahl(6, 20, "kartons"));
+      const band19 = vfFestPosition("Packband braun 50 m", vfWahlZahl(10, 30, "packband"));
+      const vNet = vfSummePositionen([karton19, band19]);
       setSteuer(r2(wNet + vNet), 20);
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      const wArt19 = wareFuer(rng, wir.wir, "33010", typId, "Handelsware", { min: wNet, max: wNet });
-      const wSp19 = preisspanneFuer(wArt19) || [20, 200];
-      const wEp19 = wSp19[1] >= 100 ? 100 : (wSp19[1] >= 50 ? 50 : (wSp19[1] >= 25 ? 25 : (wSp19[1] >= 20 ? 20 : 10)));
-      const wMenge19 = Math.max(1, Math.round(wNet / wEp19));
-      positionen = [
-        { bezeichnung: wArt19, menge: wMenge19, einzelpreis: r2(wNet / wMenge19) },
-        { bezeichnung: "Versandkartons 60 × 40 × 40 cm", menge: Math.round(vNet * 0.8 / 1.6), einzelpreis: 1.6 },
-        { bezeichnung: "Packband braun 50 m", menge: Math.round(vNet * 0.2 / 2), einzelpreis: 2 }
-      ];
+      positionen = [vfFestPosition(wArt19, wQ19), karton19, band19];
       loesung = [z("Soll", "5000", wNet), z("Soll", "5340", vNet), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
       g = { was: "Eingangsrechnung über Handelswaren und Verpackungsmaterial für den sofortigen Verbrauch auf Ziel.",
         konten: "Soll 5000, 5340 und 2500; Haben 33050.", art: "", steuer: "20 % Vorsteuer vom Gesamtnetto.", bg: "ER", warum: "Beide Nettobeträge werden getrennt gebucht." };
     } else if (typId === "E19_bar_buero_reinigung") {
       partner = { name: "Pultmacher Bürobedarf GmbH", konto: null, adresse: "Mariahilfer Straße 190, 1150 Wien", uid: "ATU90800171" };
-      const bNet = [100, 150, 200, 250][Math.floor(rng() * 4)];
-      const rNet = [50, 100, 150][Math.floor(rng() * 3)];
+      const pg = function (name, menge) {
+        return { bezeichnung: name, menge: menge, einzelpreis: r2(vfFestpreis(name) * 1.2) };
+      };
+      // Gerade Mengen ergeben glatte Nettosummen je Buchungszeile.
+      const bPs = [
+        pg("Kopierpapier A4 500 Bl.", 2 * vfWahlZahl(3, 10, "papier")),
+        pg("Lasertoner schwarz", vfWahlZahl(1, 2, "toner")),
+        pg("Aktenordner A4 breit", 2 * vfWahlZahl(3, 10, "ordner"))
+      ];
+      const rPs = [
+        pg("Allzweckreiniger 1 l", vfWahlZahl(3, 10, "reiniger")),
+        pg("Glasreiniger 750 ml", 2 * vfWahlZahl(2, 5, "glasreiniger")),
+        pg("Wischtücher 10er-Pack", 2 * vfWahlZahl(2, 5, "wischtuecher"))
+      ];
+      const bNet = r2(vfSummePositionen(bPs) / 1.2);
+      const rNet = r2(vfSummePositionen(rPs) / 1.2);
       setSteuer(r2(bNet + rNet), 20);
       zahlungsweg = "bar"; beleggruppe = "K"; belegtyp = "Kassabeleg";
-      positionen = [
-        { bezeichnung: "Kopierpapier A4 500 Bl.", menge: Math.round(bNet * 1.2 * 0.3 / 6), einzelpreis: 6 },
-        { bezeichnung: "Lasertoner schwarz", menge: 1, einzelpreis: r2(bNet * 1.2 * 0.5) },
-        { bezeichnung: "Aktenordner A4 breit", menge: Math.round(bNet * 1.2 * 0.2 / 3), einzelpreis: 3 },
-        { bezeichnung: "Allzweckreiniger 1 l", menge: Math.round(rNet * 1.2 * 0.45 / 4.5), einzelpreis: 4.5 },
-        { bezeichnung: "Glasreiniger 750 ml", menge: Math.round(rNet * 1.2 * 0.35 / 3.5), einzelpreis: 3.5 },
-        { bezeichnung: "Wischtücher 10er-Pack", menge: Math.round(rNet * 1.2 * 0.2 / 3), einzelpreis: 3 }
-      ];
+      positionen = bPs.concat(rPs);
       loesung = [z("Soll", "7600", bNet), z("Soll", "5450", rNet), z("Soll", "2500", ust), z("Haben", "2700", brutto)];
       beleg = a4Beleg("Kassabeleg", partner, wir, { nummer: neueNummer("M", rng, opts, wir), datum: datum, leistungsdatum: datum, positionen: positionen, ust_satz: 20, netto: netto, ust: ust, brutto: brutto, zahlungsbedingungen: "Bar bezahlt" }); beleg.symbol = "K";
       g = { was: "Bareinkauf von Büromaterial und Reinigungsmitteln für den sofortigen Verbrauch.",
         konten: "Soll 7600, 5450 und 2500; Haben 2700 Kassa.", art: "", steuer: "20 % Vorsteuer.", bg: "K", warum: "Beide Aufwände getrennt im Soll, Gesamtbetrag im Haben auf Kassa." };
     } else if (typId === "E19_er_teilzahlung") {
       partner = partnerVonKonto("33010");
-      const wNet = [1200, 1500, 1800, 2400][Math.floor(rng() * 4)];
+      const tArt = wareFuer(rng, wir.wir, "33010", typId, "Handelsware", { min: 1200, max: 2400 });
+      const teilPreis = vfFestpreis(tArt) || 100;
+      const teilMin = Math.max(2, Math.ceil(1200 / teilPreis));
+      const teilMax = Math.max(teilMin, Math.min(vfMaxMenge(tArt, 30), Math.floor(2400 / teilPreis)));
+      const tMenge = vfWahlZahl(teilMin, teilMax, "teilzahlung");
+      const wNet = r2(tMenge * teilPreis);
       setSteuer(wNet, 20);
       const bar = [300, 400, 500, 600][Math.floor(rng() * 4)];
       const rest = r2(brutto - bar);
       zahlungsweg = "teilzahlung"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      const tArt = wareFuer(rng, wir.wir, "33010", typId, "Handelsware", { min: wNet, max: wNet });
-      const tSp = preisspanneFuer(tArt) || [20, 200];
-      const tEp = tSp[1] >= 100 ? 100 : (tSp[1] >= 60 ? 60 : (tSp[1] >= 50 ? 50 : (tSp[1] >= 30 ? 30 : 20)));
-      const tMenge = Math.max(1, Math.round(wNet / tEp));
-      positionen = [{ bezeichnung: tArt, menge: tMenge, einzelpreis: r2(wNet / tMenge) }];
+      positionen = [{ bezeichnung: tArt, menge: tMenge, einzelpreis: teilPreis }];
       loesung = [z("Soll", "5000", wNet), z("Soll", "2500", ust), z("Haben", "2700", bar), z("Haben", "33010", rest)];
       beleg = erBeleg(partner, positionen, "Offener Restbetrag zahlbar innerhalb von 30 Tagen ohne Abzug."); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER"; beleg.teilzahlung = { bar: bar, rest: rest };
       g = { was: "Wareneinkauf mit Teilzahlung (bar und auf Ziel).",
         konten: "Soll 5000 und 2500; Haben 2700 Kassa und 33010 Lieferant.", art: "", steuer: "20 % Vorsteuer.", bg: "ER", warum: "Der Bruttobetrag teilt sich auf Kassa und Lieferantenkonto auf." };
     } else if (typId === "E19_ar_teilzahlung") {
       partner = partnerVonKonto("20030");
-      const wNet = [1200, 1500, 1800, 2400][Math.floor(rng() * 4)];
+      const aArt = wareFuer(rng, wir.wir, null, "E2_warenverkauf_ziel", "Handelsware", { min: 1200, max: 2400 });
+      const teilPreis = vfFestpreis(aArt) || 100;
+      const teilMin = Math.max(2, Math.ceil(1200 / teilPreis));
+      const teilMax = Math.max(teilMin, Math.min(vfMaxMenge(aArt, 30), Math.floor(2400 / teilPreis)));
+      const aMenge = vfWahlZahl(teilMin, teilMax, "teilzahlung");
+      const wNet = r2(aMenge * teilPreis);
       setSteuer(wNet, 20);
       const bar = [300, 400, 500, 600][Math.floor(rng() * 4)];
       const rest = r2(brutto - bar);
       zahlungsweg = "teilzahlung"; beleggruppe = "AR"; belegtyp = "Ausgangsrechnung";
-      const aArt = wareFuer(rng, wir.wir, null, "E2_warenverkauf_ziel", "Handelsware", { min: wNet, max: wNet });
-      const aSp = preisspanneFuer(aArt) || [20, 200];
-      const aEp = aSp[1] >= 100 ? 100 : (aSp[1] >= 60 ? 60 : (aSp[1] >= 50 ? 50 : (aSp[1] >= 30 ? 30 : 20)));
-      const aMenge = Math.max(1, Math.round(wNet / aEp));
-      positionen = [{ bezeichnung: aArt, menge: aMenge, einzelpreis: r2(wNet / aMenge) }];
+      positionen = [{ bezeichnung: aArt, menge: aMenge, einzelpreis: teilPreis }];
       loesung = [z("Soll", "2700", bar), z("Soll", "20030", rest), z("Haben", "4000", wNet), z("Haben", "3500", ust)];
       beleg = a4Beleg("Ausgangsrechnung", wir, partner, { nummer: neueNummer("M", rng, opts, wir), datum: datum, leistungsdatum: datum, positionen: positionen, ust_satz: 20, netto: netto, ust: ust, brutto: brutto, zahlungsbedingungen: "Offener Restbetrag zahlbar innerhalb von 30 Tagen ohne Abzug." }); beleg.symbol = "AR"; beleg.teilzahlung = { bar: bar, rest: rest };
       g = { was: "Warenverkauf mit Teilzahlung (bar und auf Ziel).",
         konten: "Soll 2700 Kassa und 20030 Kunde; Haben 4000 und 3500.", art: "", steuer: "20 % Umsatzsteuer.", bg: "AR", warum: "Kassa und Kundenforderung teilen sich den Bruttobetrag im Soll." };
     } else if (typId === "E19_werkstatt_pkw_lkw") {
       partner = { name: "Autohaus Spurweite GmbH", konto: null, adresse: "Leopoldauer Straße 112, 1210 Wien", uid: "ATU90800180" };
-      const pkwNet = [400, 500, 600][Math.floor(rng() * 3)];
-      const lkwNet = [800, 1000, 1200][Math.floor(rng() * 3)];
+      const pkwNet = [400, 450, 500, 550, 600, 650][Math.floor(vfVariationswert('pkw service') * 6)];
+      const lkwNet = [800, 900, 1000, 1100, 1200, 1300][Math.floor(vfVariationswert('lkw service') * 6)];
       const pkwBrutto = r2(pkwNet * 1.2);
       const lkwUst = r2(lkwNet * 0.2);
       setSteuer(r2(pkwNet + lkwNet), 20);
@@ -2944,10 +3237,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         konten: "Soll 7320 brutto, 7330 netto und 2500 (nur Lkw-VSt); Haben 2800 Bank.", art: "", steuer: "Kein Vorsteuerabzug beim Pkw, 20 % Vorsteuer beim Lkw.", bg: "B", warum: "Pkw brutto auf 7320, Lkw netto auf 7330 + VSt auf 2500." };
     } else if (typId === "E19_er_zwei_steuersaetze") {
       partner = { name: "Kammerstapel Großhandel GmbH", konto: "33050", adresse: "Großmarktstraße 6, 1230 Wien", uid: "ATU90800153" };
-      const n10 = [300, 400, 500][Math.floor(rng() * 3)];
-      const n20 = [400, 600, 800][Math.floor(rng() * 3)];
-      setSteuer(r2(n10 + n20), 20);
-      ust = r2(n10 * 0.1 + n20 * 0.2); brutto = r2(netto + ust);
+      let n10 = 0, n20 = 0;
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
       const b19 = brancheKey(wir.wir || wir.name);
       const paar19 = ({
@@ -2958,11 +3248,15 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         feinkost: [pick(rng, ["Olivenöl extra vergine 0,5 l", "Bergkäse gereift 1 kg", "Bio-Blütenhonig 500 g", "Kaffeebohnen Arabica 1 kg"]),
                    pick(rng, ["Zweigelt Reserve 0,75 l", "Grüner Veltliner DAC 0,75 l", "Winzersekt Brut 0,75 l", "Schneidebrett Olivenholz", "Espressokocher Edelstahl"])]
       })[b19] || ["Boxen Energieriegel „Alpenkraft“ (à 12 Stk.)", "Sport-Trinkflasche 750 ml BPA-frei"];
-      const ep10 = b19 === "feinkost" ? 20 : 10;
-      const ep20 = b19 === "feinkost" ? 25 : 20;
+      const ep10 = vfFestpreis(paar19[0]), ep20 = vfFestpreis(paar19[1]);
+      const q10 = vfWahlZahl(Math.ceil(300 / ep10), Math.max(Math.ceil(300 / ep10), Math.floor(500 / ep10)), "10 prozent");
+      const q20 = vfWahlZahl(Math.ceil(400 / ep20), Math.max(Math.ceil(400 / ep20), Math.floor(800 / ep20)), "20 prozent");
+      n10 = r2(q10 * ep10); n20 = r2(q20 * ep20);
+      setSteuer(r2(n10 + n20), 20);
+      ust = r2(n10 * 0.1 + n20 * 0.2); brutto = r2(netto + ust);
       positionen = [
-        { bezeichnung: paar19[0], menge: Math.round(n10 / ep10), einzelpreis: ep10, ust_satz: 10 },
-        { bezeichnung: paar19[1], menge: Math.round(n20 / ep20), einzelpreis: ep20, ust_satz: 20 }
+        { bezeichnung: paar19[0], menge: q10, einzelpreis: ep10, ust_satz: 10 },
+        { bezeichnung: paar19[1], menge: q20, einzelpreis: ep20, ust_satz: 20 }
       ];
       loesung = [z("Soll", "5000", n20), z("Soll", "5001", n10), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
@@ -2971,40 +3265,47 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         konten: "Soll 5000 (20 %), 5001 (10 %) und 2500; Haben 33050 Lieferant.", art: "", steuer: "10 % und 20 % Vorsteuer, zusammen auf 2500.", bg: "ER", warum: "Jeder Steuersatz hat sein eigenes Wareneinsatzkonto." };
     } else if (typId === "E19_er_anlage_gwg") {
       partner = { name: "Nadelstrom Elektronik Großhandel GmbH", konto: "33010", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" };
-      const aNet = [1150, 1250, 1350, 1450][Math.floor(rng() * 4)];
-      const gNet = [250, 350, 480, 690][Math.floor(rng() * 4)];
+      const aListe = ["Business-Laptop ProBook 16\"", "All-in-One-PC 27\"", "Notebook UltraSlim 14\"", "Desktop-PC Kompakt", "Workstation Grafik 16 Zoll", "Mini-PC Büro", "Tablet 13 Zoll mit Tastatur"];
+      const gListe = ["Laserdrucker Kompakt M404", "Dokumentenscanner DS-30", "Monitor 27\" Full HD", "Farb-Multifunktionsdrucker", "Grafiktablett 16 Zoll", "Beamer Full HD", "Konferenzkamera 4K"];
+      const aArt19 = aListe[Math.floor(vfVariationswert("anlage") * aListe.length)];
+      const gArt19 = gListe[Math.floor(vfVariationswert("gwg") * gListe.length)];
+      const aNet = vfFestpreis(aArt19), gNet = vfFestpreis(gArt19);
       setSteuer(r2(aNet + gNet), 20);
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [
-        { bezeichnung: ["Business-Laptop ProBook 16\"", "All-in-One-PC 27\"", "Notebook UltraSlim 14\""][Math.floor(rng() * 3)], menge: 1, einzelpreis: aNet },
-        { bezeichnung: ["Laserdrucker Kompakt M404", "Dokumentenscanner DS-30", "Monitor 27\" Full HD"][Math.floor(rng() * 3)], menge: 1, einzelpreis: gNet }
-      ];
+      positionen = [vfFestPosition(aArt19, 1), vfFestPosition(gArt19, 1)];
       loesung = [z("Soll", "0620", aNet), z("Soll", "7060", gNet), z("Soll", "2500", ust), z("Haben", "33010", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
       g = { was: "Kauf eines Anlageguts über 1.000,00 € netto und eines geringwertigen Wirtschaftsguts auf Ziel.",
         konten: "Soll 0620 (Anlage), 7060 (GWG) und 2500; Haben 33010 Lieferant.", art: "", steuer: "20 % Vorsteuer auf den Gesamtbetrag.", bg: "ER", warum: "Über 1.000,00 € netto aktivieren, bis 1.000,00 € netto sofort abschreiben." };
     } else if (typId === "E19_er_zwei_anlagen") {
       partner = { name: "Kammerstapel Großhandel GmbH", konto: "33050", adresse: "Großmarktstraße 6, 1230 Wien", uid: "ATU90800153" };
-      const tNet = [1800, 2200, 2600][Math.floor(rng() * 3)];
-      const kNet = [1100, 1300, 1500][Math.floor(rng() * 3)];
+      const tListe = ["Empfangs- und Verkaufstresen „Alpin“", "Ladenregal-System Eiche (6 Elemente)", "Vitrine Glas mit LED-Beleuchtung", "Lagerregal Stahl", "Kühlvitrine Getränke", "Werkbank Stahl 2 m", "Theke Holz mit Glasaufsatz", "Sitzbank Garderobe 3 m"];
+      const kListe = ["Kassenterminal Touch-PC", "Server Tower 2U", "Workstation mit Monitor", "Netzwerkspeicher 8 TB", "Laserdrucker Farbe A3", "Kopiergerät Büro", "Farbplotter A1"];
+      const tArt19 = tListe[Math.floor(vfVariationswert("tresen") * tListe.length)];
+      const kArt19 = kListe[Math.floor(vfVariationswert("kasse") * kListe.length)];
+      const tQ19 = 1, kQ19 = 1;
+      const tNet = vfFestpreis(tArt19), kNet = vfFestpreis(kArt19);
       setSteuer(r2(tNet + kNet), 20);
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [
-        { bezeichnung: ["Empfangs- und Verkaufstresen „Alpin“", "Ladenregal-System Eiche (6 Elemente)", "Vitrine Glas mit LED-Beleuchtung"][Math.floor(rng() * 3)], menge: 1, einzelpreis: tNet },
-        { bezeichnung: ["Kassenterminal Touch-PC", "Server Tower 2U", "Workstation mit Monitor"][Math.floor(rng() * 3)], menge: 1, einzelpreis: kNet }
-      ];
+      positionen = [vfFestPosition(tArt19, tQ19), vfFestPosition(kArt19, kQ19)];
       loesung = [z("Soll", "0660", tNet), z("Soll", "0620", kNet), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
       g = { was: "Kauf von Einrichtung und EDV-Gerät auf Ziel.",
         konten: "Soll 0660 und 0620 sowie 2500; Haben 33050 Lieferant.", art: "", steuer: "20 % Vorsteuer auf den Gesamtbetrag.", bg: "ER", warum: "Zwei Anlagegüter über 1.000,00 € netto, jedes auf sein eigenes Anlagekonto." };
     } else if (typId === "E19_bar_debit_split") {
       partner = { name: "Bürowelt Floridsdorf GmbH", konto: null, adresse: "Brünner Straße 57, 1210 Wien", uid: "ATU90800227" };
-      const nNet = [200, 250, 300][Math.floor(rng() * 3)];
+      const psSplit = [
+        { bezeichnung: "Kopierpapier A4 500 Bl.", menge: 2 * vfWahlZahl(3, 12, "split papier") },
+        { bezeichnung: "Lasertoner schwarz", menge: vfWahlZahl(1, 2, "split toner") },
+        { bezeichnung: "Aktenordner A4 breit", menge: 2 * vfWahlZahl(2, 10, "split ordner") }
+      ];
+      psSplit.forEach(function (p) { p.einzelpreis = r2(vfFestpreis(p.bezeichnung) * 1.2); });
+      const nNet = r2(vfSummePositionen(psSplit) / 1.2);
       setSteuer(nNet, 20);
       const bar = [50, 80, 100][Math.floor(rng() * 3)];
       const karte = r2(brutto - bar);
       zahlungsweg = "bar"; beleggruppe = "S"; belegtyp = "Kassabeleg";
-      positionen = [{ bezeichnung: "Kopierpapier A4 500 Bl.", menge: Math.round(brutto / 3 / 4), einzelpreis: 4 }, { bezeichnung: "Lasertoner schwarz", menge: 1, einzelpreis: r2(brutto - Math.round(brutto / 3 / 4) * 4 - Math.round(brutto / 6 / 2.5) * 2.5) }, { bezeichnung: "Aktenordner A4 breit", menge: Math.round(brutto / 6 / 2.5), einzelpreis: 2.5 }];
+      positionen = psSplit;
       loesung = [z("Soll", "7600", netto), z("Soll", "2500", ust), z("Haben", "2700", bar), z("Haben", "3190", karte)];
       beleg = a4Beleg("Kassabeleg", partner, wir, { nummer: neueNummer("M", rng, opts, wir), datum: datum, leistungsdatum: datum, positionen: positionen, ust_satz: 20, netto: netto, ust: ust, brutto: brutto, zahlungsbedingungen: "Bezahlt bar und mit Debitkarte" });
       beleg.empfaenger = {}; beleg.kasse = { id: "BF-W21-K01", zeit: "09:42", rksv: "RKSV-Muster" }; beleg.symbol = "S";
@@ -3013,16 +3314,18 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         konten: "Soll 7600 und 2500; Haben 2700 Kassa und 3190 Debitkarten.", art: "", steuer: "20 % Vorsteuer.", bg: "S", warum: "Jede Zahlungsart bekommt ihr eigenes Haben-Konto." };
     } else if (typId === "E19_er_vorraete") {
       partner = { name: "Kammerstapel Großhandel GmbH", konto: "33050", adresse: "Großmarktstraße 6, 1230 Wien", uid: "ATU90800153" };
-      const vNet = [600, 800, 1000][Math.floor(rng() * 3)];
-      const bNet = [300, 400, 500][Math.floor(rng() * 3)];
+      const vPs = [
+        vfFestPosition("Versandkartons 60 × 40 × 40 cm", 10 * vfWahlZahl(30, 60, "vorrat kartons")),
+        vfFestPosition("Luftpolsterfolie Rolle 100 m", vfWahlZahl(4, 12, "vorrat folie"))
+      ];
+      const bPs = [
+        vfFestPosition("Karton Kopierpapier A4 (5 × 500 Bl.)", vfWahlZahl(6, 14, "vorrat papier")),
+        vfFestPosition("Aktenordner A4 breit", 2 * vfWahlZahl(12, 30, "vorrat ordner"))
+      ];
+      const vNet = vfSummePositionen(vPs), bNet = vfSummePositionen(bPs);
       setSteuer(r2(vNet + bNet), 20);
       zahlungsweg = "ziel"; beleggruppe = "ER"; belegtyp = "Eingangsrechnung";
-      positionen = [
-        { bezeichnung: "Versandkartons 60 × 40 × 40 cm", menge: Math.round(vNet * 0.75 / 1.5), einzelpreis: 1.5 },
-        { bezeichnung: "Luftpolsterfolie Rolle 100 m", menge: Math.round(vNet * 0.25 / 25), einzelpreis: 25 },
-        { bezeichnung: "Karton Kopierpapier A4 (5 × 500 Bl.)", menge: Math.round(bNet * 0.7 / 35), einzelpreis: 35 },
-        { bezeichnung: "Aktenordner A4 breit", menge: Math.round(bNet * 0.3 / 3), einzelpreis: 3 }
-      ];
+      positionen = vPs.concat(bPs);
       loesung = [z("Soll", "5340", vNet), z("Soll", "7600", bNet), z("Soll", "2500", ust), z("Haben", "33050", brutto)];
       beleg = erBeleg(partner, positionen, "Zahlbar innerhalb von 30 Tagen netto"); beleg.nummer = beleg.nummer.replace(/^[A-Z]+-/, ""); beleg.symbol = "ER";
       g = { was: "Eingangsrechnung über Versandkartons, Luftpolsterfolie, Kopierpapier und Aktenordner für den laufenden Verbrauch, auf Ziel.",
