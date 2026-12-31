@@ -275,6 +275,19 @@
       box.appendChild(chips);
       rasterEl.appendChild(box);
     });
+    if (karte.classList.contains("ta-einzeln")) {
+      // Nur die Themen selbst; Bereiche bleiben für Screenreader benannt.
+      [].slice.call(rasterEl.querySelectorAll(".ta-gebiet")).forEach(function (box) {
+        var bName = box.querySelector(".ta-gebiet-kopf > span");
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", bName ? text(bName) : "");
+        box.querySelectorAll(".ta-gebiet-kopf").forEach(function (k) { k.remove(); });
+        [].slice.call(box.querySelector(".ta-chips").children).forEach(function (li) {
+          if (!li.classList.contains("ls-lw-stn")) li.remove();
+        });
+      });
+      rest.length = 0;
+    }
     rest.forEach(function (li) { rasterEl.appendChild(li); });
     bahn.appendChild(rasterEl);
     leiste(karte);
@@ -284,6 +297,11 @@
     else if (!seite) weiterLeiste(karte);
     zahlAktualisieren(karte);
     karte.addEventListener("click", function () { setTimeout(function () { zahlAktualisieren(karte); }, 0); });
+    if (karte.classList.contains("ta-einzeln")) {
+      karte.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") setTimeout(function () { zahlAktualisieren(karte); }, 0);
+      });
+    }
   }
 
   function auswahl() {

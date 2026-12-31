@@ -3289,7 +3289,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <link rel="stylesheet" href="spielwelt.css?v=paket-20261229b">
 <link rel="stylesheet" href="beamer-neu.css?v=paket-20261229b">
 <link rel="stylesheet" href="kontrast.css?v=20261230-hilfe2" id="kontrast-css">
-<link rel="stylesheet" href="themenauswahl.css?v=20261230-1">
+<link rel="stylesheet" href="themenauswahl.css?v=20261231-themen1">
 <link rel="stylesheet" href="beamer-vorteil.css?v=20261230-3">
 <style id="dp-lzk-layout">
 /* Lernzielkontrolle: Auswertung und Besprechung am Beamer */
@@ -7223,6 +7223,7 @@ function lsLwPfadHtml(freiIds, opt) {
   const ordM = LS_THEMEN_ORD.holen().some(LS_THEMEN_ORD.istBoss);
   const bw = !!(wahl && opt && opt.bossWahl), kst = bw && opt.bossSelIdx === undefined && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer ? BT_KLASSENBOSS.setupFuer(S.lehrerModus) : null;
   const mengen = (wahl && opt && opt.mengen) ? opt.mengen : null;
+  const einzeln = !!(mengen && mengen.einzeln);
   const istAnFn = (opt && typeof opt.istAn === "function") ? opt.istAn : (id => typeof lsThemaAn === "function" && lsThemaAn(id));
   const bLbl = (opt && opt.bossLabel) || { an: "Klassen-Boss · gewählt", aus: "Klassen-Boss am Beamer · antippen" };
   if (wahl && E.length) {   /* 22.12.2026: Bosse an den echten (ggf. verschobenen) Positionen wie in „Themen freigeben“ und index.html */
@@ -7272,20 +7273,24 @@ function lsLwPfadHtml(freiIds, opt) {
       const t = byId.get(id); const x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
       if (wahl && mengen) {
         const cnt = (mengen.counts && mengen.counts[id]) || 0, an = cnt > 0, zu = freiSet ? !freiSet.has(id) : false;
+          if (einzeln) {
+        h += '<li class="ls-lw-stn ls-lw-menge sa-zeile ta-einzeln-thema' + (an ? ' sa-aktiv an' : '') + (zu ? ' gesperrt' : '') + '" style="--x:' + x + '" data-lw-id="' + esc(id) + '" ' + mengen.attr + '="' + esc(id) + '" role="button" tabindex="0" aria-pressed="' + (an ? 'true' : 'false') + '">' + '<span class="ta-schalter" aria-hidden="true"></span><span class="ls-lw-name">' + esc(t ? t.titel : btFallThemenName(id)) + (zu ? ' <small class="ls-lw-zu-tx">nicht freigegeben</small>' : '') + '</span></li>';
+          } else {
         h += '<li class="ls-lw-stn ls-lw-menge sa-zeile' + (an ? ' sa-aktiv an' : '') + (zu ? ' gesperrt' : '') + '" style="--x:' + x + '" data-lw-id="' + esc(id) + '" ' + mengen.attr + '="' + esc(id) + '" role="button" tabindex="0" aria-pressed="' + (an ? 'true' : 'false') + '">'
           + '<span class="ls-lw-dot"><span class="ls-lw-nr">' + i + '</span><span class="ls-lw-haken" aria-hidden="true">✓</span></span><span class="ls-lw-name">' + esc(t ? t.titel : btFallThemenName(id)) + (zu ? ' <small class="ls-lw-zu-tx">nicht freigegeben</small>' : '') + '</span>'
           + '<span class="sa-schritt"' + (an ? '' : ' hidden') + '><button type="button" class="sa-b sa-minus" ' + mengen.deltaAttr + '="-1" aria-label="Weniger">−</button><output class="sa-n">' + cnt + '</output><button type="button" class="sa-b sa-plus" ' + mengen.deltaAttr + '="1" aria-label="Mehr">+</button></span></li>';
+          }
       } else if (wahl) {
         const an = !!istAnFn(id), zu = freiSet ? !freiSet.has(id) : false;
         h += '<li class="ls-lw-stn ls-thema' + (an ? ' an' : '') + (zu ? ' gesperrt' : '') + '" style="--x:' + x + '" data-lw-id="' + esc(id) + '"><button type="button" class="ls-lw-wahl" data-thema="' + esc(id) + '" aria-pressed="' + (an ? 'true' : 'false') + '"' + (zu ? ' title="Für die Klasse nicht freigegeben"' : '') + '><span class="ls-lw-dot"><span class="ls-lw-nr">' + i + '</span><span class="ls-lw-haken" aria-hidden="true">✓</span></span><span class="ls-lw-name">' + esc(t ? t.titel : btFallThemenName(id)) + (zu ? ' <small class="ls-lw-zu-tx">nicht freigegeben</small>' : '') + '</span></button></li>';
       } else
       h += '<li class="ls-lw-stn" style="--x:' + x + '" data-lw-id="' + esc(id) + '"><span class="ls-lw-dot">' + i + '</span><span class="ls-lw-name">' + esc(t ? t.titel : btFallThemenName(id)) + '</span></li>';
     });
-    if (g.boss && g.themen.some(id => !freiSet || freiSet.has(id) || wahl)) {
+    if (!einzeln && g.boss && g.themen.some(id => !freiSet || freiSet.has(id) || wahl)) {
       const tfNr = lkTfNr++;
       h += lkTfZeileHtml(String(tfNr), lkTfMonster(tfNr), wahl && !mengen && lkTfStartbar());
     }
-    if (g.boss) {
+    if (!einzeln && g.boss) {
       nBoss++;
       const m = g.boss.monster || {};
       const svg = window.BT_BOSS && BT_BOSS.svg ? BT_BOSS.svg(g.boss, 40) : "";
@@ -7295,7 +7300,7 @@ function lsLwPfadHtml(freiIds, opt) {
         + (bw ? '<button type="button" class="ls-lw-bosswahl" data-lw-boss="' + g.boss.lwIdx + '" data-lw-bossid="' + esc(g.boss.id) + '" data-lw-figur="' + esc(m.id || "") + '"' + (g.boss.thematisch === false ? ' data-lw-name="' + esc(m.name || "") + '" data-lw-artikel="' + esc(m.artikel || "Der") + '"' : '') + ' data-lw-themen="' + esc((g.boss.lwThemen || []).join(",")) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + innen + '</button>' : innen) + '</li>';
     }
   });
-  if (sortiert.length >= 5 || (!ordAn && frei.length >= reihe.length)) {
+  if (!einzeln && (sortiert.length >= 5 || (!ordAn && frei.length >= reihe.length))) {
     nBoss++;
     if (lkTfNr > 2) h += lkTfZeileHtml("alle", { name: "Theorie-Leviathan", svg: "leviathan" }, wahl && !mengen && lkTfStartbar());
     h += '<li class="ls-lw-boss ls-lw-super"><span class="ls-lw-boss-ico"><img class="lk-mon-img" src="monster/bilanz-koloss.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ls-lw-boss-tx"><small>Superboss · Alle Themen</small><b>Bilanz-Koloss</b></span></li>';
@@ -10267,6 +10272,16 @@ function dpKlasseAuswerten(pl, st) {
   };
 }
 
+function btEineAufgabeJeThema(werte) {
+  const neu = {};
+  if (!werte || typeof werte !== "object" || Array.isArray(werte)) return neu;
+  Object.keys(werte).forEach(id => {
+    const v = werte[id];
+    if (v === true || Number(v) > 0) neu[id] = 1;
+  });
+  return neu;
+}
+
 function lsDigitalePruefungOeffnen() {
   S.lsDP = S.lsDP || {
     punkte: "vorschlag",
@@ -10291,12 +10306,13 @@ function lsZeitraumMonateSync(sel, dauer) {
 function renderDigitalePruefung() {
   const cfg = S.lsDP;
   if (!cfg) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
+  cfg.n = btEineAufgabeJeThema(cfg.n);
   lsSetHubClass(true);
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
   const alle = LS_THEMEN_ORD.sortieren(lsSaThemen().filter(t => t.typIds.length));
   const k = lsHubKlasse();
   const dpFrei = k && Array.isArray(k.themen) ? k.themen : null;
-  const stufen = '<div class="ls-th-karte ls-lw-wahlkarte">' + lsLwPfadHtml(dpFrei, { wahl: true, liste: alle, bossWahl: false, mengen: { attr: "data-dp-t", deltaAttr: "data-dp-d", counts: cfg.n }, meta: "Tippe ein Thema an, um 1 Beleg aufzunehmen, und passe die Anzahl mit −/+ an." }) + '</div>';
+  const stufen = '<div class="ls-th-karte ls-lw-wahlkarte ta-einzeln">' + lsLwPfadHtml(dpFrei, { wahl: true, liste: alle, bossWahl: false, mengen: { attr: "data-dp-t", einzeln: true, counts: cfg.n }, meta: "Tippen Sie auf ein Thema, um es auszuwählen oder abzuwählen. Pro Thema gibt es 1 Aufgabe." }) + '</div>';
   const gespeicherte = dpGespeicherteLaden(k);
   const reopenHtml = gespeicherte ? dpReopenBannerHtml(gespeicherte) : "";
   app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
@@ -10337,7 +10353,7 @@ function renderDigitalePruefung() {
           '</div>' +
         '</div>' +
       '</div>' +
-      '<fieldset class="sa-themen"><legend>Themen und Anzahl der Belege</legend>' + stufen + '</fieldset>' +
+      '<fieldset class="sa-themen"><legend>Themen</legend>' + stufen + '</fieldset>' +
       '<div class="sa-niveau-panel" style="margin-top:12px"><div class="sa-niveau-grid">' +
         '<div class="sa-niveau-grp"><label class="sa-niveau-lbl" for="dp-ob-sel">Ohne Beleg mit Rechenaufgabe (optional)</label><select class="sa-firma-sel" id="dp-ob-sel">' +
           [0,1,2,3,4,5].map(n => '<option value="' + n + '">' + (n === 0 ? "0 (keine)" : n + (n === 1 ? " Aufgabe" : " Aufgaben")) + '</option>').join("") +
@@ -10424,6 +10440,7 @@ function renderDigitalePruefung() {
     return min === max ? " · zusammen " + text + " Punkte" : " · " + text + " Punkte";
   }
   function dpSync() {
+    cfg.n = btEineAufgabeJeThema(cfg.n);
     const wahl = dpPunkteWahl(cfg);
     $i("dp-punkte-hint").textContent = wahl === "ohne"
       ? "Die Auswertung zeigt nur, welcher Anteil der Aufgaben richtig gelöst wurde."
@@ -10442,10 +10459,6 @@ function renderDigitalePruefung() {
       const id = row.dataset.dpT, c = cfg.n[id] || 0;
       row.classList.toggle("sa-aktiv", c > 0);
       row.setAttribute("aria-pressed", c > 0 ? "true" : "false");
-      const sc = row.querySelector(".sa-schritt");
-      if (sc) sc.hidden = c === 0;
-      const out = row.querySelector(".sa-n");
-      if (out) out.textContent = String(c);
     });
   }
 
@@ -10510,26 +10523,23 @@ function renderDigitalePruefung() {
 
   document.querySelectorAll("#dp-karte .sa-zeile[data-dp-t]").forEach(row => {
     const id = row.dataset.dpT;
-    row.onclick = ev => {
-      const btn = ev.target.closest("[data-dp-d]");
-      if (btn) {
-        ev.stopPropagation();
-        const neu = Math.max(0, Math.min(5, (cfg.n[id] || 0) + (+btn.dataset.dpD)));
-        if (neu === 0) delete cfg.n[id]; else cfg.n[id] = neu;
-      } else if ((cfg.n[id] || 0) === 0) {
-        cfg.n[id] = 1;
-      } else {
-        delete cfg.n[id];
-        if (row.blur) row.blur();
-      }
+    const umschalten = () => {
+      cfg.n = btEineAufgabeJeThema(cfg.n);
+      if (cfg.n[id]) delete cfg.n[id]; else cfg.n[id] = 1;
       dpSync();
+    };
+    row.onclick = umschalten;
+    row.onkeydown = ev => {
+      if (ev.target !== row) return;
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); umschalten(); }
     };
   });
 
   const dpStarten = modus => {
     if (dpStartPending) return;
+    cfg.n = btEineAufgabeJeThema(cfg.n);
     const errEl = $i("dp-err"); errEl.hidden = true; errEl.textContent = "";
-    const themen = alle.filter(t => (cfg.n[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: cfg.n[t.id], typIds: t.typIds }));
+    const themen = alle.filter(t => (cfg.n[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: 1, typIds: t.typIds }));
     const obList = (window.BEMA && BEMA.OHNE_BELEG_THEMEN) ? BEMA.OHNE_BELEG_THEMEN : [];
     const obTh = [];
     for (let i = 0; i < (cfg.obCount || 0) && obList.length; i++) {
@@ -11692,6 +11702,7 @@ function lsSaGesamt() { const se = S.lsSA; return Object.keys(se.n || {}).reduce
 function lsSaObGesamt() { const se = S.lsSA; return Object.keys(se.ob || {}).reduce((a, id) => a + (se.ob[id] || 0), 0); }
 function renderSchularbeit() {
   const se = S.lsSA; if (!se) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
+  se.n = btEineAufgabeJeThema(se.n);
   lsSetHubClass(true);
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
   const alle = LS_THEMEN_ORD.sortieren(lsSaThemen());
@@ -11699,10 +11710,10 @@ function renderSchularbeit() {
   const fehlt = alle.filter(t => !t.typIds.length).map(t => t.titel);
   const k = typeof lsHubKlasse === "function" ? lsHubKlasse() : null;
   const saFrei = k && Array.isArray(k.themen) ? k.themen : null;
-  const stufen = '<div class="ls-th-karte ls-lw-wahlkarte">' + lsLwPfadHtml(saFrei, { wahl: true, liste: nutzbar, bossWahl: false, mengen: { attr: "data-sa", deltaAttr: "data-sa-d", counts: se.n }, meta: "Tippe ein Thema an, um 1 Beleg aufzunehmen, und passe die Anzahl mit −/+ an. Aufgaben ohne Beleg und Theorie findest du darunter." }) + '</div>';
+  const stufen = '<div class="ls-th-karte ls-lw-wahlkarte ta-einzeln">' + lsLwPfadHtml(saFrei, { wahl: true, liste: nutzbar, bossWahl: false, mengen: { attr: "data-sa", einzeln: true, counts: se.n }, meta: "Wählen Sie die Themen an oder ab. Pro Thema gibt es 1 Aufgabe. Aufgaben ohne Beleg und Theorie finden Sie darunter." }) + '</div>';
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">
     <div class="ls-kopf"><h2 class="ls-h1">Schularbeitsgenerator</h2>
-      <p class="ls-lead">Wähle die Themen und wie viele Belege je Thema. Du bekommst die <b>Angabe</b> und die <b>Lösung</b> als zwei Word-Dokumente mit gleichem Aufbau; die Aufträge stehen in der Sie-Form. Bei jedem Klick entstehen neue Belege.</p>
+      <p class="ls-lead">Wählen Sie die Themen aus. Pro Thema gibt es 1 Beleg. Sie bekommen die <b>Angabe</b> und die <b>Lösung</b> als zwei Word-Dokumente mit gleichem Aufbau; die Aufträge stehen in der Sie-Form. Bei jedem Klick entstehen neue Belege.</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="sa-zurueck">${k ? "Zurück zur Klasse" : "Zurück"}</button></div></div>
     <section class="leb-karte sa-karte" id="sa-karte">
       <div class="sa-fmt-bar" id="sa-fmt-bar">
@@ -11762,7 +11773,7 @@ function renderSchularbeit() {
         <p class="sa-niveau-hint" id="sa-niveau-hint" aria-live="polite"></p>
       </div>
       <div class="sa-firma-box" id="sa-firma-box" hidden></div>
-      <fieldset class="sa-themen"><legend>Themen und Anzahl der Belege</legend>${stufen}</fieldset>
+      <fieldset class="sa-themen"><legend>Themen</legend>${stufen}</fieldset>
       ${fehlt.length ? `<p class="ls-mini-hinweis">Nicht dabei: ${esc(fehlt.join(", "))}. Dafür gibt es keine erzeugten Belege.</p>` : ""}
       <fieldset class="sa-ob-fieldset" id="sa-ob-fieldset">
         <div class="sa-ob-head">
@@ -11886,7 +11897,7 @@ function renderSchularbeit() {
   if ($i("sa-sprache")) $i("sa-sprache").value = se.sprache === "fach" ? "fach" : "einfach";
   const melden = t => { const m = $i("sa-msg"); m.hidden = !t; m.textContent = t || ""; };
   const tfTypLabel = t => ({ rf: "Richtig / Falsch", sc: "Auswahl", luecke: "Lückentext", zuordnung: "Zuordnung" }[t] || "Theoriefrage");
-  const gewaehlteBelegThemen = () => nutzbar.filter(t => se.n[t.id] > 0).map(t => ({ id: t.id, titel: t.titel, n: se.n[t.id], typIds: t.typIds }));
+  const gewaehlteBelegThemen = () => nutzbar.filter(t => se.n[t.id] > 0).map(t => ({ id: t.id, titel: t.titel, n: 1, typIds: t.typIds }));
   const gewaehlteObThemen = () => (window.BEMA && BEMA.OHNE_BELEG_THEMEN ? BEMA.OHNE_BELEG_THEMEN : []).filter(t => (se.ob[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: se.ob[t.id] }));
   const berechneBelegPunkte = () => {
     if (se.punkte === "frei") return 0;
@@ -12063,13 +12074,11 @@ function renderSchularbeit() {
         (zrInfo ? ('<span class="sa-firma-meta">Zeitraum: ' + esc(zrInfo.label) + '</span>') : '') + '</div>' +
         '<p class="sa-firma-desc">' + esc(info.beschreibung) + '</p>' + euNote + '</div>';
     }
+    se.n = btEineAufgabeJeThema(se.n);
     document.querySelectorAll(".sa-zeile[data-sa]").forEach(z => {
       const n = se.n[z.dataset.sa] || 0;
-      z.querySelector(".sa-n").textContent = String(n);
       z.classList.toggle("sa-aktiv", n > 0);
       z.setAttribute("aria-pressed", n > 0 ? "true" : "false");
-      const sch = z.querySelector(".sa-schritt");
-      if (sch) sch.hidden = !(n > 0);
     });
     document.querySelectorAll(".sa-ob-zeile[data-ob]").forEach(z => {
       const n = se.ob[z.dataset.ob] || 0;
@@ -12102,17 +12111,6 @@ function renderSchularbeit() {
   document.querySelectorAll(".sa-zeile[data-sa]").forEach(z => {
     z.onclick = () => toggleZeile(z);
     z.onkeydown = ev => { if (ev.target !== z) return; if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleZeile(z); } };
-  });
-  document.querySelectorAll(".sa-zeile[data-sa] .sa-b").forEach(b => {
-    b.onclick = ev => {
-      ev.stopPropagation();
-      const id = b.closest(".sa-zeile").dataset.sa, d = +b.dataset.saD, alt = se.n[id] || 0;
-      let neu = Math.max(0, alt + d);
-      melden("");
-      if (neu > LS_SA_MAX_JE) { neu = LS_SA_MAX_JE; melden("Je Thema sind höchstens " + LS_SA_MAX_JE + " Belege möglich."); }
-      else if (d > 0 && lsSaGesamt() - alt + neu > LS_SA_MAX_GESAMT) { neu = alt; melden("Insgesamt sind höchstens " + LS_SA_MAX_GESAMT + " Belege möglich."); }
-      se.n[id] = neu; zeigen();
-    };
   });
   const toggleObZeile = z => {
     const id = z.dataset.ob, alt = se.ob[id] || 0;
@@ -12192,7 +12190,8 @@ function renderSchularbeit() {
   }
   function saPackBauen(variante, refSrc) {
     const src = refSrc || se;
-    const themen = nutzbar.filter(t => (src.n && src.n[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: src.n[t.id], typIds: t.typIds }));
+    const eineAuswahl = btEineAufgabeJeThema(src.n);
+    const themen = nutzbar.filter(t => eineAuswahl[t.id]).map(t => ({ id: t.id, titel: t.titel, n: 1, typIds: t.typIds }));
     const obAll = (window.BEMA && BEMA.OHNE_BELEG_THEMEN) ? BEMA.OHNE_BELEG_THEMEN : [];
     const obTh = obAll.filter(t => (src.ob && src.ob[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: src.ob[t.id] }));
     if (!themen.length && !obTh.length) return { ok: false, fehler: "Bitte wähle mindestens einen Beleg oder eine Aufgabe ohne Beleg." };
@@ -12275,7 +12274,7 @@ function renderSchularbeit() {
     if (!box) return;
     if ($i("sa-vorl-name") && !$i("sa-vorl-name").value) $i("sa-vorl-name").value = vorlVorschlagName();
     box.innerHTML = list.map(v => {
-      const bn = Object.values(v.n || {}).reduce((a, b) => a + (b || 0), 0);
+      const bn = Object.keys(btEineAufgabeJeThema(v.n)).length;
       const on = Object.values(v.ob || {}).reduce((a, b) => a + (b || 0), 0);
       const fLbl = v.format === "wiederholung" ? ("Wiederholung" + (v.nr ? " " + v.nr : "")) : v.format === "lernzielkontrolle" ? ("LZK" + (v.nr ? " " + v.nr : "")) : "Schularbeit";
       return '<div class="sa-vorl-item" data-vid="' + esc(v.id) + '">' +
@@ -12295,7 +12294,7 @@ function renderSchularbeit() {
         if (!v) return;
         const act = btn.dataset.va;
         if (act === "laden") {
-          Object.assign(se, { format: v.format || "schularbeit", nr: v.nr || "", n: Object.assign({}, v.n || {}), ob: Object.assign({}, v.ob || {}), punkte: v.punkte || "jefall", je: v.je || 3, theorie: v.theorie || 0, theorieFill50: !!v.theorieFill50, schwierigkeit: v.schwierigkeit || "mittel", sprache: v.sprache || "einfach", firma: v.firma || "auto", monat: v.monat || 11, dauer: v.dauer || 1, jahr: v.jahr || 2026, belegSeed: v.belegSeed, obSeed: v.obSeed, tfSeed: v.tfSeed, lastRef: { belegSeed: v.belegSeed, obSeed: v.obSeed, tfSeed: v.tfSeed, theorieIds: v.refTheorieIds || [] } });
+          Object.assign(se, { format: v.format || "schularbeit", nr: v.nr || "", n: btEineAufgabeJeThema(v.n), ob: Object.assign({}, v.ob || {}), punkte: v.punkte || "jefall", je: v.je || 3, theorie: v.theorie || 0, theorieFill50: !!v.theorieFill50, schwierigkeit: v.schwierigkeit || "mittel", sprache: v.sprache || "einfach", firma: v.firma || "auto", monat: v.monat || 11, dauer: v.dauer || 1, jahr: v.jahr || 2026, belegSeed: v.belegSeed, obSeed: v.obSeed, tfSeed: v.tfSeed, lastRef: { belegSeed: v.belegSeed, obSeed: v.obSeed, tfSeed: v.tfSeed, theorieIds: v.refTheorieIds || [] } });
           saFormatSync(); zeigen(); $i("sa-status").textContent = "Vorlage „" + v.name + "“ geladen.";
         } else if (act === "gruppeB") { saExportieren("gruppeB", v); }
         else if (act === "nachtermin") { saExportieren("nachtermin", v); }
@@ -12317,7 +12316,7 @@ function renderSchularbeit() {
     const item = {
       id: "v_" + Date.now(), name: nm, gespeichertAm: new Date().toISOString(),
       format: se.format || "schularbeit", nr: se.nr || "",
-      n: Object.assign({}, se.n || {}), ob: Object.assign({}, se.ob || {}),
+      n: btEineAufgabeJeThema(se.n), ob: Object.assign({}, se.ob || {}),
       punkte: se.punkte || "jefall", je: se.je || 3, theorie: se.theorie || 0, theorieFill50: !!se.theorieFill50,
       schwierigkeit: se.schwierigkeit || "mittel", sprache: se.sprache || "einfach",
       firma: se.firma || "auto", monat: se.monat || 11, dauer: se.dauer || 1, jahr: se.jahr || 2026,
@@ -21456,7 +21455,7 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
         { ziele: ["#buchung"], titel: "Der Buchungssatz", text: "Hier tragt ihr gemeinsam Soll und Haben ein. Mit „Prüfen“ seht ihr, ob der Satz stimmt, mit „Tipp“ gibt es eine kleine Hilfe." },
         { ziele: ["#bmchrome-mitte", "#vor", "#bmchrome"], titel: "Weiter und zurück", text: "Hier siehst du, bei welcher Aufgabe ihr seid. Mit „Vor“ und „Zurück“ blätterst du durch die Belege." }];
       case "sa": return [
-        { ziele: [".sa-themen"], titel: "Themen und Anzahl", text: "Wähle mit Plus und Minus, wie viele Belege du je Thema haben möchtest." },
+        { ziele: [".sa-themen"], titel: "Themen", text: "Wählen Sie die Themen an oder ab. Pro Thema gibt es 1 Aufgabe." },
         { ziele: [".sa-opt", "#sa-summe"], titel: "Punkte festlegen", text: "Hier legst du fest, wie viele Punkte es je Beleg gibt." },
         { ziele: ["#sa-los"], titel: "Angabe und Lösung", text: "Mit diesem Knopf bekommst du Angabe und Lösung als zwei Word-Dokumente." }];
       case "hue": return [
@@ -22030,7 +22029,7 @@ const BVT = (() => {
   else boot();
 })();
 </script>
-<script src="themenauswahl.js?v=20261230-1"></script>
+<script src="themenauswahl.js?v=20261231-themen1"></script>
 <script src="beamer-vorteil.js?v=20261230-3"></script>
 <script src="demo-beamer-vorteil.js?v=punkte2"></script>
 </body>
