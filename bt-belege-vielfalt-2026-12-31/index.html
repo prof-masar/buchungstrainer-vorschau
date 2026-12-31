@@ -2451,7 +2451,7 @@ html.bf-ruhig .lw-bar.lw-fb-fehler{border-color:#e11d48}
 <script src="kopf.js?v=paket-20261229b"></script>
 <script src="tastatur.js?v=paket-20261229b"></script>
 <script src="pruefung-buchung.js?v=20261231-punkte2"></script>
-<script src="bema-gen.js?v=belege-kontrast-20261229-3"></script>
+<script src="bema-gen.js?v=erster-partner-20261231"></script>
 <script src="startlektion.js?v=paket-20261229b"></script>
 <script src="lizenz-test.js?v=paket-20261229b"></script>
 <script>
@@ -4900,7 +4900,122 @@ function qsOhneBelegText(aufg) {
 /* Durchlauf für ein Thema in der gewählten Art: immer möglichst 3 Aufgaben.
    Zu wenige eigene Fälle: ähnliche Fälle aus dem Generator (mit bzw. ohne Beleg). Geht auch das nicht, kommen Aufgaben der anderen Art dazu
    und werden in ersatz gemeldet (die App zeigt dazu einen Hinweis). */
+/* Freies Üben: Der erste Geschäftspartner wird bei jedem neuen Start gleichmäßig
+   aus den passenden Partnern der Firmenwelt gezogen. Die gespeicherten Belege
+   enthalten nur wenige Partner und dürfen den Start deshalb nicht festlegen. */
+function qsErstenPartnerZiehen(id, r) {
+  try {
+    const k = qsKachel(id);
+    if (!k || k.typ === "auswahl" || !r || !r.ids || !r.ids.length) return r;
+    if (typeof BEMA !== "object" || typeof BEMA.generate !== "function") return r;
+    const erste = qsAufgById(r.ids[0]);
+    if (!erste) return r;
+    const ohne = !qsHatBeleg(erste);
+    const quellen = qsVorrat([id]);
+    const passende = quellen.filter(a => ohne ? !qsHatBeleg(a) : qsHatBeleg(a));
+    const typListe = qsTypenDerQuellen(passende.length ? passende : quellen);
+    if (!typListe.length) return r;
+    const artListe = qsMahnungArten(quellen);
+    const nurOhne = /^E10_mahnung_/.test(typListe[0]) && artListe.length;
+    const arten = artListe.filter(a => a !== "beide");
+
+    /* Bisher vorgesehene Firmenwelten: die des Generators und die der eigenen Aufgaben dieses Themas. */
+    const profile = Object.values(BEMA.UNTERNEHMEN_PROFILE || {});
+    const eigeneWelten = [];
+    (passende.length ? passende : quellen).forEach(a => {
+      const p = profile.find(x => x.name === qsAufgWir(a));
+      if (p && eigeneWelten.indexOf(p.wir) < 0) eigeneWelten.push(p.wir);
+    });
+
+    const typen = qsShuffle(typListe);
+    for (let versuch = 0; versuch < 12; versuch++) {
+      const typId = typen[versuch % typen.length];
+      let seed = 10007 + Math.floor(Math.random() * 1000003);
+      let vid = "QV-" + typId + "-" + seed + (ohne ? "-ob" : "");
+      if (qsAufgById(vid) || r.ids.indexOf(vid) >= 0) continue;
+      const basis = { seed: seed, twist: false };
+      if (typId === "E6_zahlung_lieferant") basis.pkAlleLieferanten = true;
+      if (nurOhne && /^E10_mahnung_/.test(typId)) {
+        if (!arten.length) return r;
+        basis.art = arten;
+      }
+      let g = BEMA.generate(typId, Object.assign({}, basis));
+      if (!g || !g.ok || !g.aufgabe || !g.fall) continue;
+      if (!g.pkAuswahl || !g.pkAuswahl.length || !g.fall.partner) {
+        if (versuch + 1 < typen.length) continue;
+        return r;
+      }
+
+      /* Handelsgeschäfte sind im Generator auf Ohmreich festgelegt: vorhandene
+         Firmenwelten der eigenen Aufgaben ergänzen. Andere Themen wechseln bereits zufällig. */
+      const handel = typeof BEMA.typIstHandelsware === "function" && BEMA.typIstHandelsware(typId);
+      const welten = handel ? eigeneWelten.slice() : [];
+      const defaultProfil = profile.find(x => x.name === (g.fall.wir && g.fall.wir.name) || (g.fall.wir && x.euName === g.fall.wir.name));
+      if (defaultProfil && welten.indexOf(defaultProfil.wir) < 0) welten.push(defaultProfil.wir);
+      let opts = Object.assign({}, basis);
+      if (welten.length > 1) {
+        opts.wir = welten[Math.floor(Math.random() * welten.length)];
+        opts.fixWir = true;
+        if (!defaultProfil || opts.wir !== defaultProfil.wir || (g.fall.wir && g.fall.wir.name !== defaultProfil.name)) {
+          g = BEMA.generate(typId, Object.assign({}, opts));
+          if (!g || !g.ok || !g.aufgabe || !g.fall || !g.pkAuswahl || !g.pkAuswahl.length) continue;
+        }
+      }
+      const auswahl = g.pkAuswahl;
+      const partnerKonto = auswahl[Math.floor(Math.random() * auswahl.length)];
+      if (!g.fall.partner || String(g.fall.partner.konto) !== String(partnerKonto)) {
+        opts.pkPartnerKonto = partnerKonto;
+        g = BEMA.generate(typId, Object.assign({}, opts));
+        if (!g || !g.ok || !g.aufgabe || !g.fall) continue;
+      }
+      if (typeof BEMA.pruefeFall === "function") {
+        const errs = BEMA.pruefeFall(g.fall || {});
+        if (errs && errs.length) continue;
+      }
+      const aufg = g.aufgabe;
+      if (basis.art && g.fall.mahnung_art) {
+        vid = "QV-" + typId + "-" + seed + "-" + g.fall.mahnung_art + (ohne ? "-ob" : "");
+        if (qsAufgById(vid) || r.ids.indexOf(vid) >= 0) continue;
+      }
+      aufg.id = vid;
+      if (!qsVariantePasstZumTyp(aufg, typListe, basis.art || artListe)) continue;
+      if (ohne) {
+        const text = qsOhneBelegText(aufg);
+        if (!text) continue;
+        aufg.text = text;
+        aufg.beleg = null;
+        aufg.zusatzbeleg = null;
+      } else if (!qsHatBeleg(aufg)) continue;
+
+      const p = g.fall.partner && g.fall.partner.name;
+      const rest = r.ids.slice(1);
+      /* Die direkt folgende Aufgabe soll möglichst einen anderen Partner zeigen. */
+      const partnerVon = x => {
+        const a = qsAufgById(x);
+        if (!a) return "";
+        const l = (a.loesung || []).find(z => /^(20|33)\d{3}$/.test(String(z.konto)));
+        if (l) return BEMA.pkName(String(l.konto), a.wir) || l.bezeichnung || "";
+        return "";
+      };
+      if (p && rest.length > 1 && partnerVon(rest[0]) === p) {
+        const j = rest.findIndex((x, i) => i > 0 && partnerVon(x) !== p);
+        if (j > 0) { const t = rest[0]; rest[0] = rest[j]; rest[j] = t; }
+      }
+      DATA.aufgaben.push(aufg);
+      AUFG[vid] = aufg;
+      const ersatz = (r.ersatz || []).slice();
+      const ei = ersatz.indexOf(r.ids[0]);
+      if (ei >= 0) ersatz[ei] = vid;
+      return Object.assign({}, r, { ids: [vid].concat(rest), ersatz: ersatz });
+    }
+  } catch (e) { /* bisheriger Plan bleibt nutzbar */ }
+  return r;
+}
 function laufPlanArt(id, n, art) {
+  return qsErstenPartnerZiehen(id, laufPlanArtBasis(id, n, art));
+}
+
+function laufPlanArtBasis(id, n, art) {
   if (!qsKachel(id)) return { ids: [], ersatz: [] };
   const want = n || LAUF_BELEGE;
   const pool = a => {
@@ -7240,7 +7355,7 @@ function laufPlan(id, n) {
   const want = n || LAUF_BELEGE;
   const eigene = qsVorrat([id]).length;
   const plan = qsMischPlanKarten([id], eigene >= 2 * want ? want : Math.max(6, 2 * want), true);
-  return qsShuffle(plan).slice(0, want);
+  return qsErstenPartnerZiehen(id, { ids: qsShuffle(plan).slice(0, want), ersatz: [] }).ids;
 }
 function lwStufeHinweisSchliessen() {
   const ov = document.getElementById("lw-stufe-ov");
@@ -7261,7 +7376,7 @@ function lwBeideModi(id) {   // beide Modi = für „mit“ und „ohne“ je ei
   if (id in _lwBeideCache) return _lwBeideCache[id];
   let ok = false;
   try {
-    const m = laufPlanArt(id, null, "mit"), o = laufPlanArt(id, null, "ohne");
+    const m = laufPlanArtBasis(id, null, "mit"), o = laufPlanArtBasis(id, null, "ohne");
     ok = m.ids.length >= LAUF_BELEGE && !m.ersatz.length && o.ids.length >= LAUF_BELEGE && !o.ersatz.length;
   } catch (e) { ok = false; }
   return (_lwBeideCache[id] = ok);

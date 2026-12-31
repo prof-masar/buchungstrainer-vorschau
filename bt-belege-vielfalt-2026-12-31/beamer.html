@@ -16012,6 +16012,17 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const altKonto = gebucht[0];
     const typ = String(fall.geschaeftstyp_id || "");
     let neuKonto = pkZielKonto(key, altKonto, typ, pkIndex(opts, fall));
+    let auswahl = [];
+    if (!(key !== "ohmreich" && altKonto === "33010" && typ === "E19_er_anlage_gwg")) {
+      if (altKonto.indexOf("20") === 0) auswahl = (PK_KUNDEN[key] || PK_KUNDEN.ohmreich).slice();
+      else if (altKonto === "33010" || altKonto === "33020") auswahl = (PK_WAREN[key] || PK_WAREN.ohmreich).slice();
+    }
+    if (!auswahl.length && welt[neuKonto]) auswahl = [neuKonto];
+    if (opts && opts.pkAlleLieferanten && typ === "E6_zahlung_lieferant" && gebucht.length <= 1)
+      auswahl = (PK_WAREN[key] || PK_WAREN.ohmreich).concat(["33030"]);
+    erg.pkAuswahl = auswahl;
+    if (opts && opts.pkPartnerKonto && auswahl.indexOf(String(opts.pkPartnerKonto)) >= 0 && gebucht.length <= 1)
+      neuKonto = String(opts.pkPartnerKonto);
     const ziel = welt[neuKonto] || welt[altKonto];
     if (!ziel) return erg;
     const quellen = pkSammelnNamen(altKonto);
