@@ -131,3 +131,7 @@ select,input[type="text"]{
   body{background:#fff}
   .seite{box-shadow:none;border:none;width:auto}
 }
+.personennummer{margin:6px 0 10px;font-size:.92rem}
+.teil{margin-top:14px;padding-top:10px;border-top:1px solid #c5d2de}
+.teil>h3,.teil>h4{margin:0 0 6px;font-size:1rem}
+.frage{margin:8px 0}

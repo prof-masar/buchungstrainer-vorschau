@@ -1,7 +1,5 @@
-/* KI-Werkstatt · vorbereitete Beispielaufgaben (Demo, keine echte KI) */
 window.KW_DATEN = (function () {
   "use strict";
-
   const KAPITEL = [
     { id: "beleg", name: "Beleg und Buchung" },
     { id: "einkauf", name: "Wareneinkauf mit Umsatzsteuer" },
@@ -12,664 +10,77 @@ window.KW_DATEN = (function () {
     { id: "zahlung", name: "Zahlungsverkehr und Kontoauszug" },
     { id: "mahnung", name: "Mahnspesen und Verzugszinsen" }
   ];
-
   const KONTEN = {
-    "0600": "Betriebs- und Geschäftsausstattung",
-    "0620": "Büromaschinen, EDV-Anlagen",
-    "0640": "Lkw",
-    "0670": "Geringwertige Betriebs- und Geschäftsausstattung",
-    "0672": "Geringwertige Büromaschinen, EDV-Anlagen",
-    "20010": "Kundenkonto Bergland",
-    "20020": "Kundenkonto Seeblick",
-    "2500": "Vorsteuer",
-    "2700": "Kassa",
-    "2800": "Bank",
-    "33010": "Lieferantenkonto Nordwald",
-    "33020": "Lieferantenkonto Steinbach",
-    "3500": "Umsatzsteuer",
-    "3540": "Verbindlichkeiten Finanzamt",
-    "3600": "Verbindlichkeiten Gesundheitskasse",
-    "3850": "Verbindlichkeiten gegen Mitarbeiter aus der Bezugsverrechnung",
-    "4000": "Handelswarenerlöse 20 %",
-    "4001": "Handelswarenerlöse 10 %",
-    "4890": "Mahnspesenvergütungen",
-    "5000": "Handelswareneinsatz 20 %",
-    "5001": "Handelswareneinsatz 10 %",
-    "6200": "Gehälter",
-    "6500": "Gesetzlicher Sozialaufwand Arbeiter",
-    "6560": "Gesetzlicher Sozialaufwand Angestellte",
-    "7010": "Abschreibungen von Sachanlagen",
-    "7060": "Abschreibungen geringwertiger Wirtschaftsgüter",
-    "7600": "Büromaterial",
-    "7790": "Spesen des Geldverkehrs",
-    "8055": "Verzugszinsenerträge",
-    "8321": "Mahnspesenaufwand",
-    "0400": "Maschinen",
-    "5300": "Hilfsstoffverbrauch",
-    "5450": "Reinigungsmaterialverbrauch",
-    "5880": "Lieferantenskonti auf Wareneinkauf (Materialaufwand) 20 %",
-    "8320": "Verzugszinsenaufwand"
-  };
-
-  function P(menge, bez, ep) { return { menge: menge, bez: bez, ep: ep }; }
-  function Z(soll, haben, betrag) { return { soll: soll, haben: haben, betrag: betrag }; }
-
-  /* Jede Aufgabe hat drei Fassungen: original, neu erzeugt, umformuliert.
-     Gruppe B, Nachtermin, leichter und schwerer verwenden eigene Aufgaben. */
-  const AUFGABEN = [
-    /* ---------- Beleg und Buchung ---------- */
-    {
-      id: "beleg-bar", kapitel: "beleg", stufe: "leicht", art: "beleg",
-      fassungen: [
-        {
-          branche: "Bäckerei",
-          wir: "Stadtbäckerei Kornfeld e.U., Linz",
-          text: "Die Stadtbäckerei Kornfeld e.U. kauft Reinigungsmittel für die Backstube und bezahlt bar. Buchen Sie den Kassabeleg.",
-          beleg: { typ: "Kassabeleg", titel: "Kassabeleg", nr: "K 118", datum: "04.03.2027",
-            von: "Drogerie Lindenblatt GmbH, Landstraße 22, 4020 Linz",
-            an: "Stadtbäckerei Kornfeld e.U., Herrenstraße 9, 4020 Linz",
-            positionen: [P(6, "Allzweckreiniger 1 l", 3.50), P(4, "Spülmittel 1 l", 2.75)],
-            ust: 20, hinweis: "Bar bezahlt." }
-        },
-        {
-          branche: "Gärtnerei",
-          wir: "Gärtnerei Blütenweg e.U., Wels",
-          text: "Die Gärtnerei Blütenweg e.U. kauft Reinigungsmittel für den Verkaufsraum und bezahlt bar. Buchen Sie den Kassabeleg.",
-          beleg: { typ: "Kassabeleg", titel: "Kassabeleg", nr: "K 64", datum: "11.03.2027",
-            von: "Werkzeughandel Steinbach GmbH, Salzburger Straße 40, 4600 Wels",
-            an: "Gärtnerei Blütenweg e.U., Blütenweg 3, 4600 Wels",
-            positionen: [P(10, "Allzweckreiniger 1 l", 3.80), P(5, "Scheuermilch 500 ml", 2.40)],
-            ust: 20, hinweis: "Bar bezahlt." }
-        },
-        {
-          branche: "Bäckerei",
-          wir: "Stadtbäckerei Kornfeld e.U., Linz",
-          text: "Für die Backstube werden Reinigungsmittel gekauft. Die Zahlung erfolgt bar. Verbuchen Sie den vorliegenden Kassabeleg.",
-          beleg: { typ: "Kassabeleg", titel: "Kassabeleg", nr: "K 118", datum: "04.03.2027",
-            von: "Drogerie Lindenblatt GmbH, Landstraße 22, 4020 Linz",
-            an: "Stadtbäckerei Kornfeld e.U., Herrenstraße 9, 4020 Linz",
-            positionen: [P(6, "Allzweckreiniger 1 l", 3.50), P(4, "Spülmittel 1 l", 2.75)],
-            ust: 20, hinweis: "Bar bezahlt." }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        return [Z("5450", "2700", s.netto), Z("2500", "2700", s.ust)];
-      },
-      hinweisLoesung: "Reinigungsmittel für den eigenen Betrieb sind Aufwand. Die Vorsteuer wird getrennt gebucht. Gegenkonto ist die Kassa."
-    },
-    {
-      id: "beleg-ziel", kapitel: "beleg", stufe: "mittel", art: "beleg",
-      fassungen: [
-        {
-          branche: "Tischlerei",
-          wir: "Tischlerei Ahorn e.U., St. Pölten",
-          text: "Die Tischlerei Ahorn e.U. erhält eine Eingangsrechnung über Schleifpapier und Holzleim für die eigene Werkstatt. Die Rechnung wird auf Ziel ausgestellt. Buchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-0318", datum: "09.03.2027",
-            von: "Holzfachhandel Nordwald GmbH, Gewerbepark 6, 3100 St. Pölten",
-            an: "Tischlerei Ahorn e.U., Linzer Straße 18, 3100 St. Pölten",
-            positionen: [P(20, "Schleifpapier Körnung 120, Bogen", 1.40), P(8, "Holzleim 1 kg", 6.50)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        },
-        {
-          branche: "Malerbetrieb",
-          wir: "Malerbetrieb Farbklang e.U., Krems",
-          text: "Der Malerbetrieb Farbklang e.U. erhält eine Eingangsrechnung über Abdeckfolie und Malerkrepp für die eigenen Aufträge. Die Rechnung wird auf Ziel ausgestellt. Buchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-0441", datum: "16.03.2027",
-            von: "Farbenhandel Steinbach GmbH, Ringstraße 12, 3500 Krems",
-            an: "Malerbetrieb Farbklang e.U., Obere Landstraße 7, 3500 Krems",
-            positionen: [P(15, "Abdeckfolie 4 × 5 m", 3.20), P(24, "Malerkrepp 30 mm", 2.10)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Lieferantennummer: 33020" }
-        },
-        {
-          branche: "Tischlerei",
-          wir: "Tischlerei Ahorn e.U., St. Pölten",
-          text: "Schleifpapier und Holzleim werden für die eigene Werkstatt eingekauft. Die Eingangsrechnung ist auf Ziel ausgestellt. Verbuchen Sie diesen Beleg.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-0318", datum: "09.03.2027",
-            von: "Holzfachhandel Nordwald GmbH, Gewerbepark 6, 3100 St. Pölten",
-            an: "Tischlerei Ahorn e.U., Linzer Straße 18, 3100 St. Pölten",
-            positionen: [P(20, "Schleifpapier Körnung 120, Bogen", 1.40), P(8, "Holzleim 1 kg", 6.50)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        const lief = f.beleg.konto.indexOf("33020") >= 0 ? "33020" : "33010";
-        const aufwand = "5300";
-        return [Z(aufwand, lief, s.netto), Z("2500", lief, s.ust)];
-      },
-      hinweisLoesung: "Verbrauchsmaterial für den eigenen Betrieb wird beim Einkauf als Aufwand gebucht. Auf Ziel ist das Gegenkonto das Lieferantenkonto."
-    },
-
-    /* ---------- Wareneinkauf ---------- */
-    {
-      id: "einkauf-20", kapitel: "einkauf", stufe: "mittel", art: "beleg",
-      fassungen: [
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Der Elektrofachhandel Ohmreich GmbH kauft Handelswaren ein, die unverändert weiterverkauft werden. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "AT-26-63353", datum: "30.11.2026",
-            von: "Nadelstrom Elektronik Großhandel GmbH, Gewerbepark Süd 7, 2351 Wiener Neudorf",
-            an: "Ohmreich Elektrofachhandel GmbH, Wagramer Straße 188, 1220 Wien",
-            positionen: [P(19, "USB-C-Ladekabel 1 m", 29.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        },
-        {
-          branche: "Sporthandel",
-          wir: "Gipfelgriff Sport e.U., Innsbruck",
-          text: "Gipfelgriff Sport e.U. kauft Handelswaren ein, die unverändert weiterverkauft werden. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-1184", datum: "05.03.2027",
-            von: "Alpenkamm Sportgroßhandel GmbH, Haller Straße 90, 6020 Innsbruck",
-            an: "Gipfelgriff Sport e.U., Maria-Theresien-Straße 21, 6020 Innsbruck",
-            positionen: [P(12, "Trinkflasche 0,75 l", 8.50), P(6, "Stirnlampe", 24.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33020" }
-        },
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Es werden Waren eingekauft, die unverändert weiterverkauft werden. Die Eingangsrechnung lautet auf Ziel. Verbuchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "AT-26-63353", datum: "30.11.2026",
-            von: "Nadelstrom Elektronik Großhandel GmbH, Gewerbepark Süd 7, 2351 Wiener Neudorf",
-            an: "Ohmreich Elektrofachhandel GmbH, Wagramer Straße 188, 1220 Wien",
-            positionen: [P(19, "USB-C-Ladekabel 1 m", 29.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        const lief = f.beleg.konto.indexOf("33020") >= 0 ? "33020" : "33010";
-        return [Z("5000", lief, s.netto), Z("2500", lief, s.ust)];
-      },
-      hinweisLoesung: "Handelswaren werden beim Einkauf aufwandsorientiert auf 5000 Handelswareneinsatz 20 % gebucht, dazu 2500 Vorsteuer. Gegenkonto ist das Lieferantenkonto."
-    },
-    {
-      id: "einkauf-10", kapitel: "einkauf", stufe: "leicht", art: "beleg",
-      fassungen: [
-        {
-          branche: "Lebensmittelhandel",
-          wir: "Kornblatt Feinkost e.U., Salzburg",
-          text: "Kornblatt Feinkost e.U. kauft Lebensmittel ein, die unverändert weiterverkauft werden. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "AT-26-17219", datum: "18.12.2026",
-            von: "Wachau Genuss Großhandel, Kremser Landstraße 44, 3500 Krems",
-            an: "Kornblatt Feinkost e.U., Getreidegasse 38, 5020 Salzburg",
-            positionen: [P(27, "Winzersekt Brut 0,75 l", 18.60)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        },
-        {
-          branche: "Lebensmittelhandel",
-          wir: "Kornblatt Feinkost e.U., Salzburg",
-          text: "Kornblatt Feinkost e.U. kauft Kaffeebohnen ein, die unverändert weiterverkauft werden. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-2208", datum: "08.03.2027",
-            von: "Bohnenwerk Kaffeehandel GmbH, Vogelweiderstraße 15, 5020 Salzburg",
-            an: "Kornblatt Feinkost e.U., Getreidegasse 38, 5020 Salzburg",
-            positionen: [P(20, "Kaffeebohnen Arabica 1 kg", 14.50), P(10, "Espressobohnen 1 kg", 16.00)],
-            ust: 10, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33020" }
-        },
-        {
-          branche: "Lebensmittelhandel",
-          wir: "Kornblatt Feinkost e.U., Salzburg",
-          text: "Lebensmittel werden eingekauft und unverändert weiterverkauft. Die Eingangsrechnung ist auf Ziel ausgestellt. Verbuchen Sie diesen Beleg.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "AT-26-17219", datum: "18.12.2026",
-            von: "Wachau Genuss Großhandel, Kremser Landstraße 44, 3500 Krems",
-            an: "Kornblatt Feinkost e.U., Getreidegasse 38, 5020 Salzburg",
-            positionen: [P(27, "Winzersekt Brut 0,75 l", 18.60)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        const lief = f.beleg.konto.indexOf("33020") >= 0 ? "33020" : "33010";
-        const einsatz = f.beleg.ust === 10 ? "5001" : "5000";
-        return [Z(einsatz, lief, s.netto), Z("2500", lief, s.ust)];
-      },
-      hinweisLoesung: "Der Steuersatz steht auf dem Beleg. Bei 10 % wird 5001 Handelswareneinsatz 10 % verwendet, bei 20 % das Konto 5000."
-    },
-
-    /* ---------- Warenverkauf ---------- */
-    {
-      id: "verkauf-ziel", kapitel: "verkauf", stufe: "mittel", art: "beleg",
-      fassungen: [
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Die Innquell Möbelmanufaktur GmbH verkauft einen Esstisch an eine Kundin auf Ziel. Buchen Sie die Ausgangsrechnung.",
-          beleg: { typ: "Ausgangsrechnung", titel: "Rechnung", nr: "AR-2027-0086", datum: "10.03.2027",
-            von: "Innquell Möbelmanufaktur GmbH, Leopoldstraße 4, 6020 Innsbruck",
-            an: "Bergland Wohnen GmbH, Museumstraße 12, 6020 Innsbruck",
-            positionen: [P(1, "Esstisch Eiche 180 × 90 cm", 890.00), P(4, "Esszimmerstuhl Eiche", 145.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Kundennummer: 20010" }
-        },
-        {
-          branche: "Fahrradhandel",
-          wir: "Speichenwerk Fahrradhandel e.U., Graz",
-          text: "Speichenwerk Fahrradhandel e.U. verkauft Fahrräder an einen Kunden auf Ziel. Buchen Sie die Ausgangsrechnung.",
-          beleg: { typ: "Ausgangsrechnung", titel: "Rechnung", nr: "AR-2027-0144", datum: "17.03.2027",
-            von: "Speichenwerk Fahrradhandel e.U., Annenstraße 28, 8020 Graz",
-            an: "Seeblick Freizeit GmbH, Herrengasse 9, 8010 Graz",
-            positionen: [P(3, "Trekkingrad 28 Zoll", 640.00), P(3, "Fahrradhelm", 45.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Kundennummer: 20020" }
-        },
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Ein Esstisch und vier Stühle werden auf Ziel verkauft. Verbuchen Sie die Ausgangsrechnung.",
-          beleg: { typ: "Ausgangsrechnung", titel: "Rechnung", nr: "AR-2027-0086", datum: "10.03.2027",
-            von: "Innquell Möbelmanufaktur GmbH, Leopoldstraße 4, 6020 Innsbruck",
-            an: "Bergland Wohnen GmbH, Museumstraße 12, 6020 Innsbruck",
-            positionen: [P(1, "Esstisch Eiche 180 × 90 cm", 890.00), P(4, "Esszimmerstuhl Eiche", 145.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Kundennummer: 20010" }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        const kunde = f.beleg.konto.indexOf("20020") >= 0 ? "20020" : "20010";
-        return [Z(kunde, "4000", s.netto), Z(kunde, "3500", s.ust)];
-      },
-      hinweisLoesung: "Beim Verkauf auf Ziel steht das Kundenkonto im Soll. Im Haben stehen der Erlös netto und die Umsatzsteuer."
-    },
-    {
-      id: "verkauf-bar", kapitel: "verkauf", stufe: "leicht", art: "beleg",
-      fassungen: [
-        {
-          branche: "Lebensmittelhandel",
-          wir: "Kornblatt Feinkost e.U., Wien",
-          text: "Kornblatt Feinkost e.U. verkauft Lebensmittel an eine Privatkundin und erhält den Betrag bar. Buchen Sie den Kassabeleg.",
-          beleg: { typ: "Kassabeleg", titel: "Kassabeleg", nr: "K 207", datum: "12.03.2027",
-            von: "Kornblatt Feinkost e.U., Getreidegasse 38, 5020 Salzburg",
-            an: "Barverkauf",
-            positionen: [P(6, "Bergkäse 250 g", 4.80), P(10, "Vollkornweckerl", 0.90)],
-            ust: 10, hinweis: "Bar bezahlt." }
-        },
-        {
-          branche: "Buchhandlung",
-          wir: "Buchhandlung Seitenlicht e.U., Klagenfurt",
-          text: "Die Buchhandlung Seitenlicht e.U. verkauft Bücher an einen Privatkunden und erhält den Betrag bar. Buchen Sie den Kassabeleg.",
-          beleg: { typ: "Kassabeleg", titel: "Kassabeleg", nr: "K 91", datum: "19.03.2027",
-            von: "Buchhandlung Seitenlicht e.U., Alter Platz 6, 9020 Klagenfurt",
-            an: "Barverkauf",
-            positionen: [P(4, "Roman, gebunden", 22.00), P(6, "Notizbuch A5", 6.50)],
-            ust: 10, hinweis: "Bar bezahlt." }
-        },
-        {
-          branche: "Lebensmittelhandel",
-          wir: "Kornblatt Feinkost e.U., Wien",
-          text: "Lebensmittel werden bar verkauft. Verbuchen Sie den Kassabeleg.",
-          beleg: { typ: "Kassabeleg", titel: "Kassabeleg", nr: "K 207", datum: "12.03.2027",
-            von: "Kornblatt Feinkost e.U., Getreidegasse 38, 5020 Salzburg",
-            an: "Barverkauf",
-            positionen: [P(6, "Bergkäse 250 g", 4.80), P(10, "Vollkornweckerl", 0.90)],
-            ust: 10, hinweis: "Bar bezahlt." }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        const erloes = f.beleg.ust === 10 ? "4001" : "4000";
-        return [Z("2700", erloes, s.netto), Z("2700", "3500", s.ust)];
-      },
-      hinweisLoesung: "Beim Barverkauf steht die Kassa im Soll. Lebensmittel und Bücher unterliegen dem Steuersatz von 10 %."
-    },
-
-    /* ---------- Rabatte und Skonto ---------- */
-    {
-      id: "rabatt-sofort", kapitel: "rabatt", stufe: "mittel", art: "beleg",
-      fassungen: [
-        {
-          branche: "Sporthandel",
-          wir: "Gipfelgriff Sport e.U., Innsbruck",
-          text: "Gipfelgriff Sport e.U. kauft Handelswaren mit 10 % Sofortrabatt. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-1502", datum: "03.03.2027",
-            von: "Alpenkamm Sportgroßhandel GmbH, Haller Straße 90, 6020 Innsbruck",
-            an: "Gipfelgriff Sport e.U., Maria-Theresien-Straße 21, 6020 Innsbruck",
-            positionen: [P(10, "Wanderrucksack 40 l", 62.00), P(20, "Trinkflasche 1 l", 7.50)],
-            rabatt: 10, ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        },
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Der Elektrofachhandel Ohmreich GmbH kauft Handelswaren mit 5 % Sofortrabatt. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie die Eingangsrechnung.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-7710", datum: "15.03.2027",
-            von: "Nadelstrom Elektronik Großhandel GmbH, Gewerbepark Süd 7, 2351 Wiener Neudorf",
-            an: "Ohmreich Elektrofachhandel GmbH, Wagramer Straße 188, 1220 Wien",
-            positionen: [P(8, "Bluetooth-Lautsprecher", 48.00), P(15, "HDMI-Kabel 2 m", 9.00)],
-            rabatt: 5, ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33020" }
-        },
-        {
-          branche: "Sporthandel",
-          wir: "Gipfelgriff Sport e.U., Innsbruck",
-          text: "Beim Einkauf von Handelswaren wird ein Sofortrabatt gewährt. Die Eingangsrechnung ist auf Ziel ausgestellt. Verbuchen Sie die Eingangsrechnung zum Betrag nach Abzug des Rabatts.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-1502", datum: "03.03.2027",
-            von: "Alpenkamm Sportgroßhandel GmbH, Haller Straße 90, 6020 Innsbruck",
-            an: "Gipfelgriff Sport e.U., Maria-Theresien-Straße 21, 6020 Innsbruck",
-            positionen: [P(10, "Wanderrucksack 40 l", 62.00), P(20, "Trinkflasche 1 l", 7.50)],
-            rabatt: 10, ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        const lief = f.beleg.konto.indexOf("33020") >= 0 ? "33020" : "33010";
-        return [Z("5000", lief, s.netto), Z("2500", lief, s.ust)];
-      },
-      hinweisLoesung: "Der Sofortrabatt wird sofort vom Listenpreis abgezogen. Gebucht wird der Nettobetrag nach Rabatt, die Vorsteuer vom Betrag nach Rabatt."
-    },
-    {
-      id: "skonto-lieferant", kapitel: "rabatt", stufe: "schwer", art: "fall",
-      fassungen: [
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Die Innquell Möbelmanufaktur GmbH hat eine Eingangsrechnung über Handelswaren von € 1.200,00 netto zuzüglich 20 % USt erhalten. Sie überweist innerhalb der Skontofrist und zieht 3 % Skonto ab. Buchen Sie die Zahlung per Bank.",
-          fall: "Eingangsrechnung: € 1.200,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 3 % Skonto per Banküberweisung. Lieferantenkonto 33010."
-        },
-        {
-          branche: "Fahrradhandel",
-          wir: "Speichenwerk Fahrradhandel e.U., Graz",
-          text: "Speichenwerk Fahrradhandel e.U. hat eine Eingangsrechnung über Handelswaren von € 2.000,00 netto zuzüglich 20 % USt erhalten. Die Zahlung erfolgt innerhalb der Skontofrist mit 2 % Skonto per Bank. Buchen Sie die Zahlung.",
-          fall: "Eingangsrechnung: € 2.000,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 2 % Skonto per Banküberweisung. Lieferantenkonto 33020."
-        },
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Eine Eingangsrechnung über Handelswaren wird innerhalb der Skontofrist per Bank bezahlt. Das Skonto wird abgezogen. Verbuchen Sie die Zahlung.",
-          fall: "Eingangsrechnung: € 1.200,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 3 % Skonto per Banküberweisung. Lieferantenkonto 33010."
-        }
-      ],
-      loesung: function (f) {
-        const b = f.branche === "Fahrradhandel";
-        const netto = b ? 2000 : 1200;
-        const satz = b ? 0.02 : 0.03;
-        const brutto = rund(netto * 1.2);
-        const skontoBrutto = rund(brutto * satz);
-        const skontoNetto = rund(skontoBrutto / 1.2);
-        const skontoUst = rund(skontoBrutto - skontoNetto);
-        const zahlung = rund(brutto - skontoBrutto);
-        const lief = b ? "33020" : "33010";
-        return [Z(lief, "2800", zahlung), Z(lief, "5880", skontoNetto), Z(lief, "2500", skontoUst)];
-      },
-      hinweisLoesung: "Das Skonto wird vom Bruttobetrag berechnet und in Netto und Vorsteuer aufgeteilt. Die Vorsteuer wird um den Steueranteil des Skontos vermindert."
-    },
-
-    /* ---------- Anlagen und GWG ---------- */
-    {
-      id: "gwg", kapitel: "anlagen", stufe: "mittel", art: "beleg",
-      fassungen: [
-        {
-          branche: "Steuerberatung",
-          wir: "Kanzlei Leitner, Graz",
-          text: "Die Kanzlei Leitner kauft zwei Monitore für die eigenen Arbeitsplätze. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie den Kauf. Die Monitore sind sofort voll abzuschreiben.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-0904", datum: "02.03.2027",
-            von: "Schallkern Bürotechnik GmbH, Conrad-von-Hötzendorf-Straße 18, 8010 Graz",
-            an: "Kanzlei Leitner, Herrengasse 14, 8010 Graz",
-            positionen: [P(2, "Monitor 24 Zoll", 189.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Lieferantennummer: 33020" }
-        },
-        {
-          branche: "Architekturbüro",
-          wir: "Architekturbüro Planquadrat e.U., Wien",
-          text: "Das Architekturbüro Planquadrat e.U. kauft einen Drucker für das eigene Büro. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie den Kauf. Der Drucker ist sofort voll abzuschreiben.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-3321", datum: "18.03.2027",
-            von: "Schallkern Bürotechnik GmbH, Landstraßer Hauptstraße 70, 1030 Wien",
-            an: "Architekturbüro Planquadrat e.U., Burggasse 22, 1070 Wien",
-            positionen: [P(1, "Laserdrucker", 420.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        },
-        {
-          branche: "Steuerberatung",
-          wir: "Kanzlei Leitner, Graz",
-          text: "Für die eigenen Arbeitsplätze werden zwei Monitore auf Ziel gekauft. Verbuchen Sie den Kauf und schreiben Sie die Monitore sofort voll ab.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-0904", datum: "02.03.2027",
-            von: "Schallkern Bürotechnik GmbH, Conrad-von-Hötzendorf-Straße 18, 8010 Graz",
-            an: "Kanzlei Leitner, Herrengasse 14, 8010 Graz",
-            positionen: [P(2, "Monitor 24 Zoll", 189.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 14 Tagen ohne Abzug.", konto: "Lieferantennummer: 33020" }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        const lief = f.beleg.konto.indexOf("33020") >= 0 ? "33020" : "33010";
-        const gwg = "0672";
-        const zeilen = [Z(gwg, lief, s.netto), Z("2500", lief, s.ust)];
-        zeilen.push(Z("7060", gwg, s.netto));
-        return zeilen;
-      },
-      hinweisLoesung: "Ein Wirtschaftsgut bis € 1.000,00 netto ist ein geringwertiges Wirtschaftsgut. Es wird auf das GWG-Konto gebucht und sofort voll abgeschrieben: 7060 an das GWG-Konto."
-    },
-    {
-      id: "anlage", kapitel: "anlagen", stufe: "schwer", art: "beleg",
-      fassungen: [
-        {
-          branche: "Spedition",
-          wir: "Tauernlogistik Spedition GmbH, Salzburg",
-          text: "Die Tauernlogistik Spedition GmbH kauft einen Lkw für den eigenen Fuhrpark. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie den Kauf. Der Lkw ist kein geringwertiges Wirtschaftsgut.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-0512", datum: "01.03.2027",
-            von: "Nutzfahrzeugzentrum Spurweite GmbH, Innsbrucker Bundesstraße 95, 5020 Salzburg",
-            an: "Tauernlogistik Spedition GmbH, Vogelweiderstraße 60, 5020 Salzburg",
-            positionen: [P(1, "Lkw 7,5 t", 48600.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        },
-        {
-          branche: "Tischlerei",
-          wir: "Tischlerei Ahorn e.U., St. Pölten",
-          text: "Die Tischlerei Ahorn e.U. kauft eine Formatkreissäge für die eigene Werkstatt. Die Eingangsrechnung ist auf Ziel ausgestellt. Buchen Sie den Kauf. Die Säge ist kein geringwertiges Wirtschaftsgut.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-0660", datum: "22.03.2027",
-            von: "Maschinenhandel Steinbach GmbH, Traisenpark 2, 3100 St. Pölten",
-            an: "Tischlerei Ahorn e.U., Linzer Straße 18, 3100 St. Pölten",
-            positionen: [P(1, "Formatkreissäge", 7450.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33020" }
-        },
-        {
-          branche: "Spedition",
-          wir: "Tauernlogistik Spedition GmbH, Salzburg",
-          text: "Ein Lkw wird für den eigenen Fuhrpark auf Ziel gekauft. Verbuchen Sie den Anlagenkauf. Eine sofortige Vollabschreibung ist nicht vorzunehmen.",
-          beleg: { typ: "Eingangsrechnung", titel: "Rechnung", nr: "2027-0512", datum: "01.03.2027",
-            von: "Nutzfahrzeugzentrum Spurweite GmbH, Innsbrucker Bundesstraße 95, 5020 Salzburg",
-            an: "Tauernlogistik Spedition GmbH, Vogelweiderstraße 60, 5020 Salzburg",
-            positionen: [P(1, "Lkw 7,5 t", 48600.00)],
-            ust: 20, hinweis: "Zahlbar innerhalb von 30 Tagen ohne Abzug.", konto: "Lieferantennummer: 33010" }
-        }
-      ],
-      loesung: function (f) {
-        const s = summen(f.beleg);
-        const lief = f.beleg.konto.indexOf("33020") >= 0 ? "33020" : "33010";
-        const anlage = f.branche === "Tischlerei" ? "0400" : "0640";
-        return [Z(anlage, lief, s.netto), Z("2500", lief, s.ust)];
-      },
-      hinweisLoesung: "Liegt der Nettopreis über € 1.000,00, wird das Wirtschaftsgut auf dem Anlagenkonto aktiviert. Die Abschreibung erfolgt erst am Jahresende."
-    },
-
-    /* ---------- Personalverrechnung ---------- */
-    {
-      id: "gehalt", kapitel: "personal", stufe: "mittel", art: "fall",
-      fassungen: [
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Für die Angestellte Frau M. wird das Monatsgehalt abgerechnet. Buchen Sie die Gehaltsverrechnung und die Überweisung des Nettogehalts per Bank.",
-          fall: "Bruttogehalt € 2.400,00. Sozialversicherung Dienstnehmer € 434,88. Lohnsteuer € 186,40. Das Nettogehalt wird per Bank überwiesen."
-        },
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Für den Angestellten Herrn K. wird das Monatsgehalt abgerechnet. Buchen Sie die Gehaltsverrechnung und die Überweisung des Nettogehalts per Bank.",
-          fall: "Bruttogehalt € 2.800,00. Sozialversicherung Dienstnehmer € 507,36. Lohnsteuer € 268,15. Das Nettogehalt wird per Bank überwiesen."
-        },
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Das Monatsgehalt einer Angestellten wird abgerechnet und das Nettogehalt per Bank überwiesen. Verbuchen Sie beide Schritte.",
-          fall: "Bruttogehalt € 2.400,00. Sozialversicherung Dienstnehmer € 434,88. Lohnsteuer € 186,40. Das Nettogehalt wird per Bank überwiesen."
-        }
-      ],
-      loesung: function (f) {
-        const b = f.branche === "Möbelhandel";
-        const brutto = b ? 2800 : 2400;
-        const sv = b ? 507.36 : 434.88;
-        const lst = b ? 268.15 : 186.40;
-        const netto = rund(brutto - sv - lst);
-        return [Z("6200", "3600", sv), Z("6200", "3540", lst), Z("6200", "3850", netto), Z("3850", "2800", netto)];
-      },
-      hinweisLoesung: "Das Bruttogehalt wird auf 6200 Gehälter gebucht. Sozialversicherung und Lohnsteuer der Dienstnehmerin bzw. des Dienstnehmers sind Abzüge. Das Nettogehalt wird über 3850 an die Bank überwiesen."
-    },
-    {
-      id: "dg-anteil", kapitel: "personal", stufe: "schwer", art: "fall",
-      fassungen: [
-        {
-          branche: "Spedition",
-          wir: "Tauernlogistik Spedition GmbH, Salzburg",
-          text: "Die Tauernlogistik Spedition GmbH bucht den Dienstgeberanteil zur Sozialversicherung für die Angestellten. Buchen Sie den Dienstgeberanteil.",
-          fall: "Dienstgeberanteil zur Sozialversicherung der Angestellten: € 612,40."
-        },
-        {
-          branche: "Tischlerei",
-          wir: "Tischlerei Ahorn e.U., St. Pölten",
-          text: "Die Tischlerei Ahorn e.U. bucht den Dienstgeberanteil zur Sozialversicherung für die Arbeiter. Buchen Sie den Dienstgeberanteil.",
-          fall: "Dienstgeberanteil zur Sozialversicherung der Arbeiter: € 488,70."
-        },
-        {
-          branche: "Spedition",
-          wir: "Tauernlogistik Spedition GmbH, Salzburg",
-          text: "Der Anteil des Dienstgebers an der Sozialversicherung der Angestellten ist zu verbuchen.",
-          fall: "Dienstgeberanteil zur Sozialversicherung der Angestellten: € 612,40."
-        }
-      ],
-      loesung: function (f) {
-        if (f.branche === "Tischlerei") return [Z("6500", "3600", 488.70)];
-        return [Z("6560", "3600", 612.40)];
-      },
-      hinweisLoesung: "Der Dienstgeberanteil ist Aufwand des Unternehmens und wird auf 6560 bzw. 6500 gebucht. Gegenkonto ist 3600 Verbindlichkeiten Gesundheitskasse."
-    },
-
-    /* ---------- Zahlungsverkehr ---------- */
-    {
-      id: "zahlung-lieferant", kapitel: "zahlung", stufe: "leicht", art: "fall",
-      fassungen: [
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Der Elektrofachhandel Ohmreich GmbH überweist eine offene Lieferantenrechnung ohne Abzug. Buchen Sie die Zahlung laut Kontoauszug.",
-          fall: "Kontoauszug: Überweisung an den Lieferanten € 661,20. Kein Skonto. Lieferantenkonto 33010."
-        },
-        {
-          branche: "Sporthandel",
-          wir: "Gipfelgriff Sport e.U., Innsbruck",
-          text: "Gipfelgriff Sport e.U. überweist eine offene Lieferantenrechnung ohne Abzug. Buchen Sie die Zahlung laut Kontoauszug.",
-          fall: "Kontoauszug: Überweisung an den Lieferanten € 984,00. Kein Skonto. Lieferantenkonto 33020."
-        },
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Eine offene Lieferantenrechnung wird ohne Abzug per Bank bezahlt. Verbuchen Sie die Zahlung.",
-          fall: "Kontoauszug: Überweisung an den Lieferanten € 661,20. Kein Skonto. Lieferantenkonto 33010."
-        }
-      ],
-      loesung: function (f) {
-        if (f.branche === "Sporthandel") return [Z("33020", "2800", 984.00)];
-        return [Z("33010", "2800", 661.20)];
-      },
-      hinweisLoesung: "Die Zahlung vermindert die Lieferverbindlichkeit und das Bankguthaben: Lieferantenkonto an Bank."
-    },
-    {
-      id: "zahlung-kunde", kapitel: "zahlung", stufe: "mittel", art: "fall",
-      fassungen: [
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Eine Kundin überweist den offenen Rechnungsbetrag ohne Abzug. Buchen Sie den Zahlungseingang laut Kontoauszug.",
-          fall: "Kontoauszug: Zahlungseingang der Kundin € 1.764,00. Kein Skonto. Kundenkonto 20010."
-        },
-        {
-          branche: "Fahrradhandel",
-          wir: "Speichenwerk Fahrradhandel e.U., Graz",
-          text: "Ein Kunde überweist den offenen Rechnungsbetrag ohne Abzug. Buchen Sie den Zahlungseingang laut Kontoauszug.",
-          fall: "Kontoauszug: Zahlungseingang des Kunden € 2.466,00. Kein Skonto. Kundenkonto 20020."
-        },
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Der offene Rechnungsbetrag einer Kundin geht ohne Abzug auf dem Bankkonto ein. Verbuchen Sie den Zahlungseingang.",
-          fall: "Kontoauszug: Zahlungseingang der Kundin € 1.764,00. Kein Skonto. Kundenkonto 20010."
-        }
-      ],
-      loesung: function (f) {
-        if (f.branche === "Fahrradhandel") return [Z("2800", "20020", 2466.00)];
-        return [Z("2800", "20010", 1764.00)];
-      },
-      hinweisLoesung: "Der Zahlungseingang erhöht die Bank und vermindert die Forderung: Bank an Kundenkonto."
-    },
-
-    /* ---------- Mahnspesen ---------- */
-    {
-      id: "mahnung-kunde", kapitel: "mahnung", stufe: "mittel", art: "fall",
-      fassungen: [
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Eine Kundin zahlt trotz Fälligkeit nicht. Die Innquell Möbelmanufaktur GmbH schickt eine Mahnung und verrechnet Mahnspesen. Buchen Sie die Mahnspesen.",
-          fall: "Mahnspesen an die Kundin: € 12,00. Kundenkonto 20010. Mahnspesen sind nicht umsatzsteuerpflichtig."
-        },
-        {
-          branche: "Fahrradhandel",
-          wir: "Speichenwerk Fahrradhandel e.U., Graz",
-          text: "Ein Kunde zahlt trotz Fälligkeit nicht. Speichenwerk Fahrradhandel e.U. schickt eine Mahnung und verrechnet Mahnspesen. Buchen Sie die Mahnspesen.",
-          fall: "Mahnspesen an den Kunden: € 15,00. Kundenkonto 20020. Mahnspesen sind nicht umsatzsteuerpflichtig."
-        },
-        {
-          branche: "Möbelhandel",
-          wir: "Innquell Möbelmanufaktur GmbH, Innsbruck",
-          text: "Wegen einer verspäteten Zahlung werden einer Kundin Mahnspesen verrechnet. Verbuchen Sie die Mahnspesen.",
-          fall: "Mahnspesen an die Kundin: € 12,00. Kundenkonto 20010. Mahnspesen sind nicht umsatzsteuerpflichtig."
-        }
-      ],
-      loesung: function (f) {
-        if (f.branche === "Fahrradhandel") return [Z("20020", "4890", 15.00)];
-        return [Z("20010", "4890", 12.00)];
-      },
-      hinweisLoesung: "Verrechnete Mahnspesen sind ein Ertrag: Kundenkonto an 4890 Mahnspesenvergütungen."
-    },
-    {
-      id: "mahnung-lieferant", kapitel: "mahnung", stufe: "schwer", art: "fall",
-      fassungen: [
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Der Elektrofachhandel Ohmreich GmbH hat eine Lieferantenrechnung zu spät bezahlt. Der Lieferant verrechnet Mahnspesen. Buchen Sie die Mahnspesen des Lieferanten.",
-          fall: "Mahnspesen des Lieferanten: € 18,00. Lieferantenkonto 33010. Mahnspesen sind nicht umsatzsteuerpflichtig."
-        },
-        {
-          branche: "Sporthandel",
-          wir: "Gipfelgriff Sport e.U., Innsbruck",
-          text: "Gipfelgriff Sport e.U. hat eine Lieferantenrechnung zu spät bezahlt. Der Lieferant verrechnet Mahnspesen und Verzugszinsen. Buchen Sie Mahnspesen und Verzugszinsen.",
-          fall: "Mahnspesen des Lieferanten: € 20,00. Verzugszinsen: € 14,50. Lieferantenkonto 33020. Beide Beträge sind nicht umsatzsteuerpflichtig."
-        },
-        {
-          branche: "Elektrofachhandel",
-          wir: "Elektrofachhandel Ohmreich GmbH, Wien",
-          text: "Wegen verspäteter Zahlung verrechnet der Lieferant Mahnspesen. Verbuchen Sie diese Mahnspesen.",
-          fall: "Mahnspesen des Lieferanten: € 18,00. Lieferantenkonto 33010. Mahnspesen sind nicht umsatzsteuerpflichtig."
-        }
-      ],
-      loesung: function (f) {
-        if (f.branche === "Sporthandel") return [Z("8321", "33020", 20.00), Z("8320", "33020", 14.50)];
-        return [Z("8321", "33010", 18.00)];
-      },
-      hinweisLoesung: "Mahnspesen, die der Lieferant verrechnet, sind Aufwand: 8321 Mahnspesenaufwand an Lieferantenkonto."
-    }
-  ];
-
-  /* Zusätzliche Aufgaben für leichtere und schwerere Varianten sowie für Gruppe B und den Nachtermin. */
-  const VARIANTEN = {
-    leichter: {
-      beleg: "beleg-bar", einkauf: "einkauf-10", verkauf: "verkauf-bar", rabatt: "rabatt-sofort",
-      anlagen: "gwg", personal: "gehalt", zahlung: "zahlung-lieferant", mahnung: "mahnung-kunde"
-    },
-    schwerer: {
-      beleg: "beleg-ziel", einkauf: "einkauf-20", verkauf: "verkauf-ziel", rabatt: "skonto-lieferant",
-      anlagen: "anlage", personal: "dg-anteil", zahlung: "zahlung-kunde", mahnung: "mahnung-lieferant"
-    }
-  };
-
+  "0200": "Unbebaute Grundstücke",
+  "0400": "Maschinen",
+  "0620": "Büromaschinen, EDV-Anlagen",
+  "0630": "Pkw und Kombis",
+  "0640": "Lkw",
+  "0660": "Betriebs- und Geschäftsausstattung",
+  "1340": "Vorrat Verpackungsmaterial",
+  "1360": "Vorrat Heizöl",
+  "1364": "Vorrat feste Brennstoffe",
+  "1370": "Vorrat Reinigungsmaterial",
+  "1390": "Vorrat Büromaterial",
+  "20010": "Kammfeder Fitness e.U.",
+  "20020": "Atemweide Yoga & Pilates e.U.",
+  "20030": "Innquell Möbelmanufaktur GmbH",
+  "2500": "Vorsteuer",
+  "2700": "Kassa",
+  "2800": "Bank (Guthaben bei Kreditinstituten)",
+  "2870": "Barverkehr mit Banken",
+  "2880": "Forderungen Kreditkartenunternehmen",
+  "2885": "Forderungen Debitkarten",
+  "3180": "Verbindlichkeiten Kreditkartenunternehmen",
+  "3190": "Verbindlichkeiten Debitkarten",
+  "33010": "Nadelstrom Elektronik Großhandel GmbH",
+  "33020": "Schallkern Audio GmbH",
+  "33030": "Tauernlogistik Spedition GmbH",
+  "33040": "Wachaustern Transport AG",
+  "33050": "Kammerstapel Großhandel GmbH",
+  "33070": "Pultmacher Bürobedarf GmbH",
+  "33080": "Murbogen Frachtlogistik GmbH",
+  "33090": "Kieselfahrt Transporte e.U.",
+  "3500": "Umsatzsteuer",
+  "3520": "USt-Zahllast",
+  "4000": "Handelswarenerlöse 20 %",
+  "4400": "Erlösberichtigungen 20 %",
+  "4410": "Kundenskonti 20 %",
+  "4890": "Mahnspesenvergütungen",
+  "4900": "Eigenverbrauch 20 %",
+  "5000": "Handelswareneinsatz 20 %",
+  "5001": "Handelswareneinsatz 10 %",
+  "5340": "Verpackungsmaterialverbrauch",
+  "5450": "Reinigungsmaterialverbrauch",
+  "5880": "Lieferantenskonti auf Wareneinkauf (Materialaufwand) 20 %",
+  "7010": "Abschreibungen von Sachanlagen (Absetzung für Abnutzung, AfA)",
+  "7060": "Abschreibungen geringwertiger Wirtschaftsgüter",
+  "7100": "Grundsteuer",
+  "7180": "Gebühren",
+  "7240": "Heizölverbrauch",
+  "7280": "Heizmaterialverbrauch (feste Brennstoffe)",
+  "7300": "Ausgangsfrachten 20 % (Transporte durch Dritte)",
+  "7310": "Paketgebühren 20 %",
+  "7311": "Paketgebühren 0 %",
+  "7320": "Pkw- und Kombi-Betriebsaufwand",
+  "7330": "Lkw-Betriebsaufwand",
+  "7600": "Büromaterial (Büroaufwand, Bürobedarf)",
+  "7780": "Kammerumlage",
+  "7790": "Spesen des Geldverkehrs",
+  "7792": "Provisionen, Gebühren Kredit- und Debitkarten",
+  "8050": "Zinsenerträge aus Bankguthaben",
+  "8055": "Verzugszinsenerträge",
+  "8310": "Zinsenaufwand für Bankkredite",
+  "8320": "Verzugszinsenaufwand",
+  "8321": "Mahnspesenaufwand",
+  "9600": "Privat"
+};
+  const AUFGABEN = [];
   function rund(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
-
+  function euro(n) { return n.toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function EUR(n) { return "€ " + euro(n); }
+  function Z(soll, haben, betrag) { return { soll: soll, haben: haben, betrag: rund(betrag) }; }
+  function K(n) { return n + " " + KONTEN[n]; }
   function summen(beleg) {
     let liste = 0;
     beleg.positionen.forEach(function (p) { liste = rund(liste + rund(p.menge * p.ep)); });
@@ -678,451 +89,502 @@ window.KW_DATEN = (function () {
     const ust = rund(netto * beleg.ust / 100);
     return { liste: liste, rabatt: rabatt, netto: netto, ust: ust, brutto: rund(netto + ust) };
   }
+  const BETRIEBE = [
+    { name: "Ohmreich Elektrofachhandel GmbH", ort: "Wien", adr: "Wagramer Straße 188, 1220 Wien", branche: "Elektronikhandel" },
+    { name: "Gipfelgriff Sport e.U.", ort: "Wien", adr: "Hernalser Hauptstraße 97, 1170 Wien", branche: "Sporthandel" },
+    { name: "Wohnwelt Lärchenhof GmbH", ort: "Linz", adr: "4020 Linz", branche: "Wohn- und Geschenkhandel" }
+  ];
+  const ADRESSEN = {
+    "33010": "Gewerbepark Süd 7, 2351 Wiener Neudorf",
+    "33020": "Wienerbergstraße 49, 1120 Wien",
+    "33030": "Ostbahnstraße 14, 2320 Schwechat",
+    "33040": "Hafenstraße 22, 3500 Krems an der Donau",
+    "33050": "Großmarktstraße 6, 1230 Wien",
+    "33070": "Mariahilfer Straße 190, 1150 Wien",
+    "20010": "Meidlinger Hauptstraße 40, 1120 Wien",
+    "20020": "Neubaugasse 33, 1070 Wien",
+    "20030": "Innstraße 27, 4910 Ried im Innkreis"
+  };
+  function adr(n) { return KONTEN[n] + (ADRESSEN[n] ? ", " + ADRESSEN[n] : ""); }
+  const L = ["33010", "33020", "33050"];
+  const F = ["33030", "33040", "33080"];
+  const C = ["20010", "20020", "20030"];
+  const ARTIKEL = [
+    [["USB-C-Ladekabel 1 m", 10], ["Funkmaus", 20]],
+    [["Kopfhörer", 25], ["Bluetooth-Lautsprecher", 30]],
+    [["Trinkflasche 1 l", 18], ["Tischleuchte", 75]]
+  ];
+  let nr = 100;
 
-  function euro(n) {
-    return n.toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function basis(v, text) {
+    const b = BETRIEBE[v];
+    return { branche: b.branche, wir: b.name + ", " + b.ort, text: text, beleg: null, fall: null, zeilen: [], rechnungen: [], zusatzOptionen: [] };
   }
+  function erklaere(zeilen) {
+    return zeilen.map(function (z) { return K(z.soll) + " an " + K(z.haben); }).join("; ") + ".";
+  }
+  function person(n) {
+    return (n.startsWith("33") ? "Lieferant" : "Kunde") + " (" + n + "): " + KONTEN[n];
+  }
+  function beleg(f, v, opt) {
+    const b = BETRIEBE[v];
+    const wir = b.name + ", " + b.adr;
+    const verkauf = !!opt.verkauf;
+    const bar = opt.zahlung === "bar";
+    const karte = opt.zahlung === "karte";
+    const partner = opt.partner;
+    const fremd = partner ? adr(partner) : opt.fremd;
+    f.beleg = {
+      typ: bar ? "Kassabeleg" : karte ? "Kartenbeleg" : verkauf ? "Ausgangsrechnung" : "Eingangsrechnung",
+      titel: bar ? "Kassabeleg" : karte ? "Kartenbeleg" : "Rechnung",
+      nr: (bar ? "K-" : verkauf ? "AR-" : "ER-") + "2027-" + (++nr),
+      datum: String(3 + v * 7 + (nr % 5)).padStart(2, "0") + "." + String(3 + v).padStart(2, "0") + ".2027",
+      von: verkauf ? wir : fremd,
+      an: verkauf ? (partner ? adr(partner) : karte ? "Kartenzahlung" : "Barverkauf") : wir,
+      richtung: verkauf ? "verkauf" : "einkauf",
+      positionen: opt.positionen.map(function (p) { return { menge: p[0], bez: p[1], ep: p[2] }; }),
+      ust: opt.ust == null ? 20 : opt.ust,
+      hinweis: bar ? "Bar bezahlt." : karte ? "Mit Kreditkarte bezahlt." : "Zahlbar innerhalb von 14 Tagen ohne Abzug."
+    };
+    if (opt.rabatt) f.beleg.rabatt = opt.rabatt;
+    if (partner) f.beleg.konto = partner;
+    const s = summen(f.beleg);
+    const gegen = bar ? "2700" : karte ? "2880" : partner;
+    f.zeilen = verkauf
+      ? [Z(gegen, opt.konto, s.netto), Z(gegen, "3500", s.ust)]
+      : [Z(opt.konto, gegen, s.netto), Z("2500", gegen, s.ust)];
+    if (!bar && !karte) {
+      const teil = Math.floor(s.brutto / 4);
+      f.zusatzOptionen.push({
+        frage: verkauf
+          ? "Angenommen, der Kunde zahlt zunächst " + EUR(teil) + ". Berechnen Sie, wie viel von dieser Rechnung noch offen ist."
+          : "Angenommen, der Betrieb zahlt zunächst " + EUR(teil) + ". Berechnen Sie, wie viel von dieser Rechnung noch offen ist.",
+        label: "Noch offener Betrag", betrag: rund(s.brutto - teil)
+      });
+    } else if (bar) {
+      const gegeben = Math.ceil((s.brutto + 10) / 50) * 50;
+      f.zusatzOptionen.push({
+        frage: (verkauf ? "Die Kundin gibt " : "Beim Bezahlen geben Sie ") + EUR(gegeben) + " in bar. Berechnen Sie das Wechselgeld.",
+        label: "Wechselgeld", betrag: rund(gegeben - s.brutto)
+      });
+    } else {
+      const teil = Math.floor(s.brutto / 4);
+      f.zusatzOptionen.push({
+        frage: "Angenommen, das Kartenunternehmen zahlt zunächst " + EUR(teil) + ". Berechnen Sie den verbleibenden Betrag ohne Gebühren.",
+        label: "Verbleibender Betrag", betrag: rund(s.brutto - teil)
+      });
+    }
+    return f;
+  }
+
+  function einkaufOption(v, stufe, extra) {
+    const a = ARTIKEL[v];
+    const pos = [[4, a[0][0], a[0][1]]];
+    if (stufe !== "leicht") pos.push([3, a[1][0], a[1][1]]);
+    return Object.assign({ partner: L[v], konto: "5000", positionen: pos, rabatt: stufe === "schwer" ? [10, 15, 20][v] : 0 }, extra || {});
+  }
+  function kaufText(v, stufe, satz) {
+    return BETRIEBE[v].name + " " + satz + " " + (stufe === "schwer" ? "Berücksichtigen Sie den Rabatt auf der Rechnung. " : "") + "Buchen Sie die Eingangsrechnung.";
+  }
+
+  function add(base, kapitel, bauen) {
+    ["leicht", "mittel", "schwer"].forEach(function (stufe) {
+      const id = stufe === "mittel" ? base : base + "-" + stufe;
+      const fs = [0, 1, 2].map(function (v) {
+        const f = bauen(v, stufe);
+        if (!f.hinweis) f.hinweis = "Buchung: " + erklaere(f.zeilen);
+        f.basis = base;
+        return f;
+      });
+      const um = JSON.parse(JSON.stringify(fs[0]));
+      if (base !== "gwg") {
+        um.text = "Sehen Sie sich die folgenden Angaben an. " + um.text
+          .replace("Buchen Sie die Eingangsrechnung.", "Erfassen Sie die Eingangsrechnung in der Buchhaltung.")
+          .replace("Buchen Sie den Kassabeleg.", "Erfassen Sie den Kassabeleg in der Buchhaltung.")
+          .replace("Buchen Sie die Ausgangsrechnung.", "Erfassen Sie die Ausgangsrechnung in der Buchhaltung.");
+      }
+      fs.push(um);
+      AUFGABEN.push({
+        id: id, basis: base, kapitel: kapitel, stufe: stufe, fassungen: fs,
+        hinweisLoesung: fs[0].hinweis,
+        loesung: function (f) { return f.zeilen || []; }
+      });
+    });
+  }
+  add("beleg-bar", "beleg", function (v, st) {
+    const liefer = ["33050", "33070", "33010"][v];
+    const items = [
+      [["Allzweckreiniger 1 l", 4], ["Spülmittel 1 l", 3]],
+      [["Kopierpapier A4, 500 Blatt", 6], ["Kugelschreiber, 10 Stück", 8]],
+      [["Sanitärreiniger 1 l", 12], ["Flüssigseife 1 l", 10]]
+    ][v];
+    const konto = v === 1 ? "7600" : "5450";
+    const pos = [[5, items[0][0], items[0][1]]];
+    if (st !== "leicht") pos.push([4, items[1][0], items[1][1]]);
+    const f = basis(v, BETRIEBE[v].name + " kauft die angeführten Dinge für den eigenen Gebrauch und bezahlt bar. " +
+      (st === "schwer" ? "Berücksichtigen Sie den Rabatt auf dem Kassabeleg. " : "") + "Buchen Sie den Kassabeleg.");
+    beleg(f, v, { partner: null, fremd: adr(liefer), konto: konto, positionen: pos, zahlung: "bar", rabatt: st === "schwer" ? 10 : 0 });
+    f.hinweis = "Was der Betrieb selbst verbraucht, wird sofort als Aufwand gebucht: " + K(konto) + " und " + K("2500") + " an " + K("2700") + ".";
+    return f;
+  });
+
+  add("beleg-ziel", "beleg", function (v, st) {
+    const liefer = ["33050", "33070", "33020"][v];
+    const items = [
+      [["Versandkarton 30 × 20 × 15 cm", 2], ["Klebebandrolle 50 mm", 3]],
+      [["Luftpolsterfolie 10 m", 8], ["Füllpapier 5 kg", 12]],
+      [["Giftband, satin, 25 m", 11], ["Geschenkpapier, Rolle", 7]]
+    ][v];
+    if (v === 2) items[0][0] = "Geschenkband, Satin, 25 m";
+    const pos = [[10, items[0][0], items[0][1]]];
+    if (st !== "leicht") pos.push([5, items[1][0], items[1][1]]);
+    const f = basis(v, kaufText(v, st, "verwendet die angeführten Dinge im eigenen Betrieb. Der Betrieb bestellt neues Material und darf die Rechnung später bezahlen."));
+    beleg(f, v, { partner: liefer, konto: "5340", positionen: pos, rabatt: st === "schwer" ? 10 : 0 });
+    f.hinweis = "Material für den eigenen Betrieb wird beim Einkauf sofort als Aufwand gebucht: " + K("5340") + " und " + K("2500") + " an das Lieferantenkonto.";
+    return f;
+  });
+
+  add("beleg-versand", "beleg", function (v, st) {
+    const pos = [[1, ["Transport einer Palette zum Kunden", "Transport von zwei Kartons zum Kunden", "Transport von drei Kisten zum Kunden"][v], [80, 120, 260][v]]];
+    if (st !== "leicht") pos.push([1, ["Hebebühnenservice", "Zustellung am Vormittag", "Abholung auf Abruf"][v], [20, 30, 50][v]]);
+    const f = basis(v, kaufText(v, st, "lässt verkaufte Ware durch einen Spediteur zum Kunden bringen. Der Spediteur stellt seine Leistung in Rechnung und gewährt 14 Tage Zahlungsziel."));
+    return beleg(f, v, { partner: F[v], konto: "7300", positionen: pos, rabatt: st === "schwer" ? 10 : 0 });
+  });
+
+  add("einkauf-20", "einkauf", function (v, st) {
+    const f = basis(v, kaufText(v, st, "kauft die angeführten Artikel für den Verkauf im Geschäft ein. Die Rechnung wird später bezahlt."));
+    return beleg(f, v, einkaufOption(v, st));
+  });
+
+  add("einkauf-10", "einkauf", function (v, st) {
+    const partner = ["33050", "33070", null][v];
+    const items = [
+      [["Bergkäse 250 g", 5], ["Apfelstrudel 400 g", 3]],
+      [["Sachbuch", 14], ["Roman", 10]],
+      [["Apfelsaft 1 l", 3], ["Haferkekse 300 g", 8]]
+    ][v];
+    const pos = [[10, items[0][0], items[0][1]]];
+    if (st !== "leicht") pos.push([6, items[1][0], items[1][1]]);
+    const zahlung = v === 2 ? "bar" : "ziel";
+    let f;
+    if (v === 2) {
+      f = basis(v, BETRIEBE[v].name + " kauft die angeführten Artikel für den Verkauf im Geschäft ein und bezahlt bar. " +
+        (st === "schwer" ? "Berücksichtigen Sie den Rabatt auf dem Kassabeleg. " : "") + "Buchen Sie den Kassabeleg.");
+    } else {
+      f = basis(v, kaufText(v, st, "kauft die angeführten Artikel für den Verkauf im Geschäft ein. Die Rechnung wird später bezahlt."));
+    }
+    beleg(f, v, { partner: partner, fremd: "Feinkost Traunbrücke GmbH, 4020 Linz", konto: "5001", positionen: pos, ust: 10, zahlung: zahlung, rabatt: st === "schwer" ? 10 : 0 });
+    f.hinweis = "Bei 10 % Umsatzsteuer wird der Einkauf auf " + K("5001") + " gebucht, die Steuer auf " + K("2500") + ".";
+    return f;
+  });
+
+  add("einkauf-bezug", "einkauf", function (v, st) {
+    const pos = [[1, "Transport der eingekauften Ware in das Lager des Betriebs", [100, 160, 350][v]]];
+    if (st !== "leicht") pos.push([1, "Transportversicherung für diese Lieferung", [20, 40, 70][v]]);
+    const f = basis(v, kaufText(v, st, "lässt eingekaufte Artikel, die im Geschäft verkauft werden, in das eigene Lager bringen. Der Betrieb trägt diese Transportkosten und bezahlt den Spediteur später."));
+    return beleg(f, v, { partner: ["33040", "33030", "33090"][v], konto: "5000", positionen: pos, rabatt: st === "schwer" ? 10 : 0 });
+  });
+
+  function verkaufOption(v, st, extra) {
+    return einkaufOption(v, st, Object.assign({ verkauf: true, konto: "4000", partner: C[v] }, extra || {}));
+  }
+  add("verkauf-bar", "verkauf", function (v, st) {
+    const f = basis(v, BETRIEBE[v].name + " verkauft die angeführten Artikel im Geschäft. Die Kundin bezahlt bar. " +
+      (st === "schwer" ? "Berücksichtigen Sie den Rabatt auf dem Kassabeleg. " : "") + "Buchen Sie den Kassabeleg.");
+    return beleg(f, v, verkaufOption(v, st, { partner: null, zahlung: "bar" }));
+  });
+  add("verkauf-ziel", "verkauf", function (v, st) {
+    const f = basis(v, BETRIEBE[v].name + " verkauft die angeführten Artikel. Der Kunde bezahlt erst in 14 Tagen. " +
+      (st === "schwer" ? "Berücksichtigen Sie den Rabatt auf der Rechnung. " : "") + "Buchen Sie die Ausgangsrechnung.");
+    return beleg(f, v, verkaufOption(v, st));
+  });
+  add("verkauf-karte", "verkauf", function (v, st) {
+    const f = basis(v, BETRIEBE[v].name + " verkauft die angeführten Artikel. Die Kundin bezahlt mit Kreditkarte. Gebühren werden gesondert abgerechnet. " +
+      (st === "schwer" ? "Berücksichtigen Sie den Rabatt auf dem Kartenbeleg. " : "") + "Buchen Sie den Kartenbeleg.");
+    return beleg(f, v, verkaufOption(v, st, { partner: null, zahlung: "karte" }));
+  });
+
+  add("rabatt-sofort", "rabatt", function (v, st) {
+    const verkauf = st === "mittel" || st === "schwer";
+    const o = verkauf ? verkaufOption(v, st) : einkaufOption(v, st);
+    o.rabatt = st === "leicht" ? [5, 10, 15][v] : st === "mittel" ? [10, 15, 20][v] : [12, 15, 20][v];
+    const f = basis(v, BETRIEBE[v].name + (verkauf
+      ? " verkauft die angeführten Artikel mit einem sofortigen Rabatt. Der Kunde bezahlt später. Buchen Sie die Ausgangsrechnung."
+      : " kauft die angeführten Artikel für den Verkauf im Geschäft mit einem sofortigen Rabatt. Der Betrieb bezahlt später. Buchen Sie die Eingangsrechnung."));
+    beleg(f, v, o);
+    f.hinweis = "Der Sofortrabatt wird sofort abgezogen. Gebucht werden der Nettobetrag nach Rabatt und die Steuer davon: " + erklaere(f.zeilen);
+    return f;
+  });
+
+  function skonto(v, st, kunde) {
+    const p = kunde ? C[v] : L[v];
+    const netto = [1200, 1800, 3200][v] + (kunde ? 200 : 0);
+    const satz = [3, 2, 3][v];
+    const brutto = rund(netto * 1.2);
+    const sn = rund(netto * satz / 100);
+    const su = rund(sn * .2);
+    let f;
+    if (st === "leicht") {
+      f = basis(v, BETRIEBE[v].name + (kunde
+        ? " gewährt einem Kunden nachträglich einen Rabatt. Die Ware bleibt beim Kunden."
+        : " erhält nachträglich einen Rabatt für eingekaufte Artikel, die im Geschäft verkauft werden. Die Ware bleibt im Betrieb.") + " Buchen Sie die Gutschrift.");
+      f.fall = person(p) + ". Gutschrift: " + EUR(sn) + " netto + 20 % USt " + EUR(su) + " = " + EUR(sn + su) + " brutto.";
+      f.zeilen = kunde ? [Z("4400", p, sn), Z("3500", p, su)] : [Z(p, "5000", sn), Z(p, "2500", su)];
+      f.zusatzOptionen = [
+        { frage: "Berechnen Sie, wie viel die Gutschrift bei einer doppelt so großen Menge brutto betragen würde.", label: "Doppelte Gutschrift", betrag: rund(2 * (sn + su)) }
+      ];
+    } else {
+      const teilweise = st === "schwer";
+      const skBasis = teilweise ? netto / 2 : netto;
+      const n2 = rund(skBasis * satz / 100), u2 = rund(n2 * .2);
+      const zahl = rund(brutto - n2 - u2);
+      f = basis(v, BETRIEBE[v].name + (kunde
+        ? " erhält die vollständige Zahlung einer Rechnung per Bank."
+        : " bezahlt eine Rechnung für Artikel, die im Geschäft verkauft werden, vollständig per Bank.") + " Buchen Sie die Zahlung.");
+      f.fall = person(p) + ". Rechnung: " + EUR(netto) + " netto + 20 % USt. " +
+        (teilweise ? "Laut Vereinbarung gibt es " + satz + " % Skonto nur auf die Hälfte dieser Rechnung. Für die andere Hälfte gibt es keinen Skonto. "
+          : "Bei Zahlung innerhalb der Frist gibt es " + satz + " % Skonto auf die ganze Rechnung. ") +
+        "Die gesamte Rechnung wird innerhalb der Skontofrist per Bank ausgeglichen.";
+      f.zeilen = kunde
+        ? [Z("2800", p, zahl), Z("4410", p, n2), Z("3500", p, u2)]
+        : [Z(p, "2800", zahl), Z(p, "5880", n2), Z(p, "2500", u2)];
+      f.zusatzOptionen = [
+        { frage: "Berechnen Sie den Bruttobetrag der ursprünglichen Rechnung vor Skonto.", label: "Ursprünglicher Rechnungsbetrag", betrag: brutto }
+      ];
+    }
+    f.hinweis = "Beim Nachlass wird auch die Steuer berichtigt: " + erklaere(f.zeilen);
+    return f;
+  }
+  // Zwei Buchungszeilen bei leichter Stufe, drei bei mittlerer und schwerer Stufe:
+  // Schwere Skontoaufgaben bleiben eigenständig; die Auswahl berücksichtigt die tatsächlichen Punkte.
+  add("skonto-lieferant", "rabatt", function (v, st) { return skonto(v, st, false); });
+  add("skonto-kunde", "rabatt", function (v, st) { return skonto(v, st, true); });
+  add("gwg", "anlagen", function (v, st) {
+    const f = basis(v, "Buchen Sie die Eingangsrechnung. GWGs sind sofort voll abzuschreiben.");
+    const partner = v === 2 ? "33010" : "33070";
+    let pos, rabatt = 0;
+    if (v < 2) {
+      if (st === "leicht") pos = [[1, "Monitor 24 Zoll", [378, 420][v]]];
+      else if (st === "mittel") pos = [[2, "Monitor 24 Zoll", [189, 210][v]]];
+      else { pos = [[2, "Monitor 24 Zoll", [236.25, 262.50][v]]]; rabatt = 20; }
+    } else {
+      if (st === "leicht") pos = [[1, "Monitor 27 Zoll", 315]];
+      else if (st === "mittel") pos = [[3, "Monitor 27 Zoll", 315]];
+      else { pos = [[3, "Monitor 27 Zoll", 350]]; rabatt = 10; }
+    }
+    beleg(f, v, { partner: partner, konto: "7060", positionen: pos, rabatt: rabatt });
+    f.zusatzOptionen = [];
+    f.hinweis = "Liegt der Nettobetrag bei höchstens € 1.000,00, ist es ein geringwertiges Wirtschaftsgut. Es wird sofort als Aufwand gebucht: 7060 Abschreibungen geringwertiger Wirtschaftsgüter und 2500 Vorsteuer an das Lieferantenkonto.";
+    return f;
+  });
+
+  add("anlage", "anlagen", function (v, st) {
+    const partner = ["33070", "33050", "33020"][v];
+    const items = [
+      [["Aktenschrank aus Holz", 1400], ["Empfangstheke", 1600]],
+      [["Verkaufsregal aus Metall", 1800], ["Verkaufstisch", 1200]],
+      [["Präsentationsschrank", 2800], ["Lagerregal", 2400]]
+    ][v];
+    const pos = [[1, items[0][0], items[0][1]]];
+    if (st !== "leicht") pos.push([1, items[1][0], items[1][1]]);
+    const f = basis(v, kaufText(v, st, "kauft neue Möbel für die eigenen Geschäftsräume. Die Möbel werden viele Jahre verwendet. Die Rechnung wird später bezahlt."));
+    beleg(f, v, { partner: partner, konto: "0660", positionen: pos, rabatt: st === "schwer" ? 10 : 0 });
+    f.hinweis = "Ein Wirtschaftsgut, das länger als ein Jahr verwendet wird und mehr als € 1.000,00 netto kostet, wird aktiviert: " + K("0660") + " und " + K("2500") + " an das Lieferantenkonto.";
+    return f;
+  });
+
+  add("abschreibung", "anlagen", function (v, st) {
+    const werte = [[2400, 3600], [3000, 4800], [6000, 8400]][v];
+    const jahre = [4, 6];
+    const konten = ["0660", "0620"];
+    const namen = [["Verkaufsregal", "Computer"], ["Empfangstheke", "Kopiergerät"], ["Lagerregal", "Server"]][v];
+    const f = basis(v, BETRIEBE[v].name + " erstellt den Jahresabschluss am 31.12.2027. Buchen Sie die Abschreibungen für beide Wirtschaftsgüter.");
+    const teile = [];
+    for (let i = 0; i < 2; i++) {
+      let betrag = werte[i] / jahre[i];
+      if (st === "schwer" && i === 1) betrag /= 2;
+      if (st === "leicht") teile.push(namen[i] + ": Abschreibung für dieses Jahr " + EUR(betrag) + ".");
+      else teile.push(namen[i] + ": Anschaffungskosten " + EUR(werte[i]) + ", Nutzungsdauer " + jahre[i] + " Jahre, lineare Abschreibung. " +
+        (st === "schwer" && i === 1 ? "Im Juli 2027 angeschafft; im ersten Jahr halbe Jahresabschreibung." : "Volle Jahresabschreibung."));
+      f.zeilen.push(Z("7010", konten[i], betrag));
+    }
+    f.fall = teile.join(" ");
+    f.zusatzOptionen = [{
+      frage: "Berechnen Sie die Summe beider Abschreibungen.",
+      label: "Summe der Abschreibungen", betrag: rund(f.zeilen[0].betrag + f.zeilen[1].betrag)
+    }];
+    return f;
+  });
+
+  /* Der Kontenplan des Buchungstrainers enthält keine Konten der Personalverrechnung.
+     In diesem Kapitel werden daher nur Beträge berechnet. */
+  function gehalt(v, st, anzahl, abw) {
+    const f = basis(v, "");
+    const personen = ["A.", "B.", "C.", "D.", "E.", "F."];
+    const teile = [];
+    let nettoSumme = 0;
+    for (let i = 0; i < anzahl; i++) {
+      const brutto = [2400, 2800, 3600][v] + i * 200 + abw;
+      const sv = rund(brutto * .18);
+      const lst = [180, 240, 410][v] + i * 30;
+      const dg = rund(brutto * .2);
+      const name = "Frau " + personen[(i + abw / 300 + v * 2) % personen.length];
+      let fall = name + ": Bruttogehalt " + EUR(brutto) + ". ";
+      fall += st === "schwer" ? "Sozialversicherung Dienstnehmer 18 % des Bruttogehalts. " : "Sozialversicherung Dienstnehmer " + EUR(sv) + ". ";
+      fall += "Lohnsteuer " + EUR(lst) + ".";
+      if (st === "leicht") {
+        fall += " " + name + " erhält 14 gleiche Monatsgehälter im Jahr; dieses Bruttogehalt gilt vereinfacht auch für das 13. und 14. Gehalt.";
+        f.rechnungen.push({ frage: "Berechnen Sie das Nettogehalt von " + name + ".", label: "Nettogehalt " + name, betrag: rund(brutto - sv - lst) });
+        f.rechnungen.push({ frage: "Berechnen Sie die Summe der Abzüge von " + name + ".", label: "Abzüge " + name, betrag: rund(sv + lst) });
+        f.rechnungen.push({ frage: "Berechnen Sie das Jahresbruttogehalt von " + name + ".", label: "Jahresbruttogehalt " + name, betrag: rund(brutto * 14) });
+      } else if (st === "mittel") {
+        fall += " Dienstgeberbeitrag " + EUR(dg) + ".";
+        f.rechnungen.push({ frage: "Berechnen Sie die Summe der Abzüge von " + name + ".", label: "Abzüge " + name, betrag: rund(sv + lst) });
+        f.rechnungen.push({ frage: "Berechnen Sie das Nettogehalt von " + name + ".", label: "Nettogehalt " + name, betrag: rund(brutto - sv - lst) });
+        f.rechnungen.push({ frage: "Berechnen Sie die Personalkosten: Bruttogehalt von " + name + " plus Dienstgeberbeitrag.", label: "Personalkosten " + name, betrag: rund(brutto + dg) });
+      } else {
+        fall += " Dienstgeberbeitrag 20 % des Bruttogehalts.";
+        f.rechnungen.push({ frage: "Berechnen Sie den Dienstnehmeranteil zur Sozialversicherung von " + name + ".", label: "Sozialversicherung " + name, betrag: sv });
+        f.rechnungen.push({ frage: "Berechnen Sie das Nettogehalt von " + name + ".", label: "Nettogehalt " + name, betrag: rund(brutto - sv - lst) });
+        f.rechnungen.push({ frage: "Berechnen Sie den Dienstgeberbeitrag für " + name + ".", label: "Dienstgeberbeitrag " + name, betrag: dg });
+      }
+      nettoSumme = rund(nettoSumme + brutto - sv - lst);
+      teile.push(fall);
+    }
+    f.text = BETRIEBE[v].name + " rechnet die Gehälter ab. Berechnen Sie die folgenden Beträge. Verwenden Sie die angegebenen vereinfachten Werte.";
+    f.fall = teile.join(" ");
+    f.hinweis = "Das Nettogehalt ist das Bruttogehalt abzüglich Sozialversicherung und Lohnsteuer der Dienstnehmerin. Der Dienstgeberbeitrag ist eine zusätzliche Ausgabe des Betriebs.";
+    f.zusatzOptionen = [{
+      frage: "Berechnen Sie die Summe der Nettogehälter beider Mitarbeiterinnen.",
+      label: "Summe der Nettogehälter", betrag: nettoSumme
+    }];
+    return f;
+  }
+  add("gehalt", "personal", function (v, st) { return gehalt(v, st, 2, 0); });
+  add("gehalt-team", "personal", function (v, st) { return gehalt(v, st, 2, 600); });
+
+  function summenFrage(f, frage) {
+    f.zusatzOptionen = [{ frage: frage, label: "Summe", betrag: rund(f.zeilen.reduce(function (s, z) { return s + z.betrag; }, 0)) }];
+    return f;
+  }
+
+  add("zahlung-lieferant", "zahlung", function (v, st) {
+    const ps = [L[v], ["33070", "33050", "33020"][v]];
+    const netto = [[300, 500], [440, 760], [900, 1250]][v];
+    const f = basis(v, BETRIEBE[v].name + " bezahlt zwei offene Rechnungen per Bank. Buchen Sie beide Vorgänge laut Kontoauszug.");
+    f.fall = ps.map(function (p, i) {
+      const n = netto[i], br = rund(n * 1.2);
+      let betrag = br, txt;
+      if (st === "leicht") txt = "Überweisung " + EUR(br) + ". ";
+      else if (st === "mittel") txt = "Die Rechnung über " + EUR(n) + " netto + 20 % USt wird per Bank vollständig bezahlt. ";
+      else {
+        const frueher = [100, 150, 200][v];
+        betrag = rund(br - frueher);
+        txt = "Rechnung " + EUR(n) + " netto + 20 % USt. Davon wurden bereits " + EUR(frueher) + " bezahlt. Nun wird der Rest per Bank überwiesen. ";
+      }
+      f.zeilen.push(Z(p, "2800", betrag));
+      return (i + 1) + ". " + person(p) + ". " + txt + "Kein Skonto.";
+    }).join(" ");
+    return summenFrage(f, "Berechnen Sie die Summe der beiden jetzt gebuchten Überweisungen.");
+  });
+
+  add("zahlung-kunde", "zahlung", function (v, st) {
+    const p = C[v];
+    const werte = [[240, 360], [480, 600], [1320, 1560]][v];
+    const f = basis(v, "Ein Kunde bezahlt bei " + BETRIEBE[v].name + " zwei offene Rechnungen. Buchen Sie beide Zahlungen.");
+    f.fall = person(p) + ". " + werte.map(function (br, i) {
+      let betrag = br, txt;
+      if (i === 0) {
+        if (st === "leicht") txt = EUR(br) + ": Zahlungseingang auf der Bank.";
+        else if (st === "mittel") txt = "Die Rechnung lautet auf " + EUR(br / 1.2) + " netto + 20 % USt. Der ganze Betrag geht auf der Bank ein.";
+        else {
+          betrag = br - 120;
+          txt = "Rechnung über " + EUR(br) + ". Bereits bezahlt: " + EUR(120) + ". Der Rest geht jetzt auf der Bank ein.";
+        }
+        f.zeilen.push(Z("2800", p, betrag));
+      } else {
+        f.zeilen.push(Z(st === "leicht" ? "2800" : "2700", p, betrag));
+        txt = EUR(br) + (st === "leicht" ? ": Zahlungseingang auf der Bank." : ": Zahlung in bar.");
+      }
+      return (i + 1) + ". " + txt + " Kein Skonto.";
+    }).join(" ");
+    return summenFrage(f, "Berechnen Sie die Summe beider jetzt erhaltenen Zahlungen.");
+  });
+
+  add("zahlung-bar", "zahlung", function (v, st) {
+    const betrag = [800, 1200, 2250][v];
+    const bank = v === 2 ? "Praterbank AG" : "Saumland Bank AG";
+    const f = basis(v, "");
+    if (st !== "schwer") {
+      const ein = st === "leicht" || v !== 1;
+      f.text = BETRIEBE[v].name + (ein ? " bringt Bargeld zur " + bank + "." : " hebt Bargeld bei der " + bank + " ab.") + " Buchen Sie den Kassabeleg und den Kontoauszug getrennt.";
+      f.fall = (ein ? "Bareinzahlung: " : "Barbehebung: ") + EUR(betrag) + ".";
+      f.zeilen = ein ? [Z("2870", "2700", betrag), Z("2800", "2870", betrag)] : [Z("2700", "2870", betrag), Z("2870", "2800", betrag)];
+      f.hinweis = "Für Bargeld zwischen Kassa und Bank wird das Zwischenkonto " + K("2870") + " verwendet: " + erklaere(f.zeilen);
+      f.zusatzOptionen = [{ frage: "Vor diesem Vorgang waren " + EUR(betrag + 500) + " in der Kassa. Berechnen Sie den Kassabestand danach.", label: "Kassabestand danach", betrag: ein ? 500 : 2 * betrag + 500 }];
+    } else {
+      const zins = [48, 72, 128][v];
+      const kest = rund(zins * .25);
+      f.wir = ["Fahrradhandel Auer e.U., Graz", "Blumenladen Wieser e.U., Salzburg", "Spielwaren Huber e.U., Linz"][v];
+      f.branche = ["Fahrradhandel", "Blumenhandel", "Spielwarenhandel"][v];
+      f.text = f.wir.split(",")[0] + " erhält von der " + bank + " eine Abrechnung über Habenzinsen. Buchen Sie die Zinsen und die Kapitalertragsteuer.";
+      f.fall = "Habenzinsen brutto " + EUR(zins) + ". Die Bank behält 25 % Kapitalertragsteuer (KESt) ein und schreibt den Rest gut. Die KESt ist eine Privatsteuer der Inhaberin.";
+      f.zeilen = [Z("2800", "8050", rund(zins - kest)), Z("9600", "8050", kest)];
+      f.zusatzOptionen = [{ frage: "Berechnen Sie die Habenzinsen für ein doppelt so hohes Guthaben bei gleichem Zinssatz und gleicher Dauer.", label: "Doppelte Habenzinsen", betrag: zins * 2 }];
+    }
+    return f;
+  });
+
+  add("bank-zinsen", "zahlung", function (v, st) {
+    const bank = v === 2 ? "Praterbank AG" : "Saumland Bank AG";
+    const a = [24, 36, 64][v], b = [12, 18, 30][v];
+    const f = basis(v, BETRIEBE[v].name + " erhält einen Kontoauszug der " + bank + ". Buchen Sie beide Abbuchungen.");
+    if (st === "leicht") {
+      f.fall = "Kontoauszug: Sollzinsen " + EUR(a) + ". Spesen für die Kontoführung " + EUR(b) + ". Keine Umsatzsteuer.";
+      f.zeilen = [Z("8310", "2800", a), Z("7790", "2800", b)];
+    } else if (st === "mittel") {
+      const kredit = [6000, 9000, 12000][v];
+      f.fall = "Kontoauszug: Die Bank bucht Sollzinsen für einen Kredit über " + EUR(kredit) + " für ein ganzes Jahr ab. Zinssatz 4 % pro Jahr. Außerdem bucht die Bank " + EUR(b) + " für die Kontoführung ab. Keine Umsatzsteuer.";
+      f.zeilen = [Z("8310", "2800", kredit * .04), Z("7790", "2800", b)];
+    } else {
+      const kredit = [6000, 9000, 12000][v];
+      f.fall = "Kontoauszug: Die Bank bucht Sollzinsen für einen Kredit über " + EUR(kredit) + " ab. Zinssatz 4 % pro Jahr, Dauer 90 Tage, ein Jahr hat 360 Tage. Außerdem bucht die Bank " + EUR(b) + " für die Kontoführung ab. Keine Umsatzsteuer.";
+      f.zeilen = [Z("8310", "2800", kredit * .04 * 90 / 360), Z("7790", "2800", b)];
+    }
+    return summenFrage(f, "Berechnen Sie die Summe beider Abbuchungen.");
+  });
+
+  function mahnung(v, st, kunde) {
+    const p = kunde ? C[v] : L[v];
+    const offen = [1200, 1800, 3600][v];
+    const spesen = [10, 15, 25][v];
+    const zinsSatz = [5, 6, 8][v];
+    const tage = [36, 60, 90][v];
+    const zinsen = rund(offen * zinsSatz / 100 * tage / 360);
+    const f = basis(v, "");
+    if (st === "leicht") {
+      f.text = BETRIEBE[v].name + (kunde ? " verschickt zwei Mahnungen an denselben Kunden." : " erhält zwei Mahnungen vom selben Lieferanten.") + " Buchen Sie beide Mahnungen.";
+      const zweite = spesen + 5;
+      f.fall = person(p) + ". Erste Mahnung " + EUR(spesen) + ". Zweite Mahnung zusätzlich " + EUR(zweite) + ". Keine Umsatzsteuer.";
+      f.zeilen = kunde ? [Z(p, "4890", spesen), Z(p, "4890", zweite)] : [Z("8321", p, spesen), Z("8321", p, zweite)];
+    } else {
+      f.text = BETRIEBE[v].name + (kunde ? " verrechnet einem Kunden Mahnspesen und Verzugszinsen." : " erhält von einem Lieferanten eine Mahnung mit Mahnspesen und Verzugszinsen.") + " Buchen Sie die Mahnspesen und die Verzugszinsen.";
+      f.fall = person(p) + ". Mahnspesen " + EUR(spesen) + ". " +
+        (st === "mittel" ? "Verzugszinsen " + EUR(zinsen) + "." :
+          "Verzugszinsen auf " + EUR(offen) + " für " + tage + " Tage zu " + zinsSatz + " % pro Jahr. Rechnen Sie mit 360 Tagen pro Jahr.") +
+        " Keine Umsatzsteuer.";
+      f.zeilen = kunde ? [Z(p, "4890", spesen), Z(p, "8055", zinsen)] : [Z("8321", p, spesen), Z("8321", p, 0)];
+      if (!kunde) f.zeilen[1] = Z("8320", p, zinsen);
+    }
+    return summenFrage(f, "Berechnen Sie die Summe der beiden Beträge in dieser Aufgabe.");
+  }
+  add("mahnung-kunde", "mahnung", function (v, st) { return mahnung(v, st, true); });
+  add("mahnung-lieferant", "mahnung", function (v, st) { return mahnung(v, st, false); });
 
   function aufgabe(id) {
     for (let i = 0; i < AUFGABEN.length; i++) if (AUFGABEN[i].id === id) return AUFGABEN[i];
     return null;
   }
-
-  function punkte(zeilen) {
-    let n = 0;
-    zeilen.forEach(function (z) { n += 3; });
-    return n;
-  }
-
-  /* Namen der Personenkonten aus dem jeweiligen Beleg bzw. Fall */
-  Object.keys(KONTEN).forEach(function (k) { if (/^(200|330)\d\d$/.test(k)) delete KONTEN[k]; });
-  Object.assign(KONTEN, {
-  "20010": "Kundenkonto Bergland Wohnen GmbH",
-  "20020": "Kundenkonto Seeblick Freizeit GmbH",
-  "33010": "Lieferantenkonto Holzfachhandel Nordwald GmbH",
-  "33020": "Lieferantenkonto Farbenhandel Steinbach GmbH",
-  "33030": "Lieferantenkonto Nadelstrom Elektronik Großhandel GmbH",
-  "33040": "Lieferantenkonto Alpenkamm Sportgroßhandel GmbH",
-  "33050": "Lieferantenkonto Wachau Genuss Großhandel",
-  "33060": "Lieferantenkonto Bohnenwerk Kaffeehandel GmbH",
-  "33070": "Lieferantenkonto Schallkern Bürotechnik GmbH",
-  "33080": "Lieferantenkonto Nutzfahrzeugzentrum Spurweite GmbH",
-  "33090": "Lieferantenkonto Maschinenhandel Steinbach GmbH"
-});
-  [
-  {
-    "id": "beleg-bar",
-    "i": 0,
-    "text": "Die Stadtbäckerei Kornfeld e.U. braucht Allzweckreiniger und Spülmittel für ihre Backstube. Sie geht in die Drogerie und bezahlt gleich bar. Buchen Sie den Kassabeleg.",
-    "wir": "Stadtbäckerei Kornfeld e.U., Linz"
-  },
-  {
-    "id": "beleg-bar",
-    "i": 1,
-    "text": "Die Gärtnerei Blütenweg e.U. kauft Allzweckreiniger und Scheuermilch, um den Verkaufsraum zu putzen. Sie bezahlt bar. Buchen Sie den Kassabeleg.",
-    "wir": "Gärtnerei Blütenweg e.U., Wels"
-  },
-  {
-    "id": "beleg-bar",
-    "i": 2,
-    "text": "Für das Putzen der Backstube erwirbt die Stadtbäckerei Kornfeld e.U. Reinigungsmittel gegen Bargeld. Verbuchen Sie den Kassabeleg.",
-    "wir": "Stadtbäckerei Kornfeld e.U., Linz"
-  },
-  {
-    "id": "beleg-ziel",
-    "i": 0,
-    "text": "In der Werkstatt der Tischlerei Ahorn e.U. gehen Schleifpapier und Holzleim aus. Der Betrieb bestellt neue Ware und darf die Rechnung später bezahlen. Buchen Sie die Rechnung.",
-    "wir": "Tischlerei Ahorn e.U., St. Pölten",
-    "partner": "Holzfachhandel Nordwald GmbH",
-    "partnerKonto": "33010"
-  },
-  {
-    "id": "beleg-ziel",
-    "i": 1,
-    "text": "Der Malerbetrieb Farbklang e.U. bestellt Abdeckfolie und Malerkrepp für seine Malerarbeiten. Er überweist den Betrag erst in den nächsten zwei Wochen. Buchen Sie die Rechnung.",
-    "wir": "Malerbetrieb Farbklang e.U., Krems",
-    "partner": "Farbenhandel Steinbach GmbH",
-    "partnerKonto": "33020"
-  },
-  {
-    "id": "beleg-ziel",
-    "i": 2,
-    "text": "Die Tischlerei Ahorn e.U. bestellt Schleifpapier und Holzleim für ihren Betrieb. Bezahlt wird innerhalb von 14 Tagen. Verbuchen Sie die erhaltene Rechnung.",
-    "wir": "Tischlerei Ahorn e.U., St. Pölten",
-    "partner": "Holzfachhandel Nordwald GmbH",
-    "partnerKonto": "33010"
-  },
-  {
-    "id": "einkauf-20",
-    "i": 0,
-    "text": "Die Ohmreich Elektrofachhandel GmbH kauft Ladekabel für den Verkauf im Geschäft ein. Sie erhält vom Großhändler eine Rechnung mit 30 Tagen Zahlungsziel. Buchen Sie die Rechnung.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "partner": "Nadelstrom Elektronik Großhandel GmbH",
-    "partnerKonto": "33030"
-  },
-  {
-    "id": "einkauf-20",
-    "i": 1,
-    "text": "Gipfelgriff Sport e.U. stellt Trinkflaschen und Stirnlampen ins Geschäft, um sie an Kundinnen und Kunden zu verkaufen. Die Rechnung des Großhändlers ist in 30 Tagen fällig. Buchen Sie die Rechnung.",
-    "wir": "Gipfelgriff Sport e.U., Innsbruck",
-    "partner": "Alpenkamm Sportgroßhandel GmbH",
-    "partnerKonto": "33040"
-  },
-  {
-    "id": "einkauf-20",
-    "i": 2,
-    "text": "Die Ohmreich Elektrofachhandel GmbH bestellt neue Ladekabel, die im Geschäft verkauft werden. Bezahlt wird später. Verbuchen Sie die Rechnung des Lieferanten.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "partner": "Nadelstrom Elektronik Großhandel GmbH",
-    "partnerKonto": "33030"
-  },
-  {
-    "id": "einkauf-10",
-    "i": 0,
-    "text": "Kornblatt Feinkost e.U. kauft Winzersekt für den Verkauf im Geschäft ein. Die Rechnung überweist der Betrieb später. Buchen Sie die Rechnung.",
-    "wir": "Kornblatt Feinkost e.U., Salzburg",
-    "partner": "Wachau Genuss Großhandel",
-    "partnerKonto": "33050"
-  },
-  {
-    "id": "einkauf-10",
-    "i": 1,
-    "text": "Kornblatt Feinkost e.U. füllt das Kaffeeregal im Geschäft auf. Die Rechnung des Großhändlers wird erst später bezahlt. Buchen Sie die Rechnung.",
-    "wir": "Kornblatt Feinkost e.U., Salzburg",
-    "partner": "Bohnenwerk Kaffeehandel GmbH",
-    "partnerKonto": "33060"
-  },
-  {
-    "id": "einkauf-10",
-    "i": 2,
-    "text": "Für das Sortiment im Geschäft bestellt Kornblatt Feinkost e.U. Winzersekt und bezahlt die Rechnung in 30 Tagen. Verbuchen Sie die erhaltene Rechnung.",
-    "wir": "Kornblatt Feinkost e.U., Salzburg",
-    "partner": "Wachau Genuss Großhandel",
-    "partnerKonto": "33050"
-  },
-  {
-    "id": "verkauf-ziel",
-    "i": 0,
-    "text": "Die Innquell Möbelmanufaktur GmbH liefert einen Esstisch und vier Stühle an Bergland Wohnen GmbH. Bergland Wohnen GmbH zahlt erst nach Rechnungsstellung. Buchen Sie die Rechnung.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "partner": "Bergland Wohnen GmbH",
-    "partnerKonto": "20010"
-  },
-  {
-    "id": "verkauf-ziel",
-    "i": 1,
-    "text": "Speichenwerk Fahrradhandel e.U. liefert drei Fahrräder und drei Helme an Seeblick Freizeit GmbH. Der Kunde bezahlt innerhalb von 14 Tagen. Buchen Sie die Rechnung.",
-    "wir": "Speichenwerk Fahrradhandel e.U., Graz",
-    "partner": "Seeblick Freizeit GmbH",
-    "partnerKonto": "20020"
-  },
-  {
-    "id": "verkauf-ziel",
-    "i": 2,
-    "text": "Bergland Wohnen GmbH bestellt bei der Innquell Möbelmanufaktur GmbH einen Esstisch und vier Stühle und erhält 14 Tage Zeit zum Bezahlen. Verbuchen Sie die Rechnung der Innquell Möbelmanufaktur GmbH.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "partner": "Bergland Wohnen GmbH",
-    "partnerKonto": "20010"
-  },
-  {
-    "id": "verkauf-bar",
-    "i": 0,
-    "text": "Eine Kundin nimmt bei Kornblatt Feinkost e.U. Käse und Weckerl mit. An der Kassa bezahlt sie bar. Buchen Sie den Kassabeleg.",
-    "wir": "Kornblatt Feinkost e.U., Salzburg"
-  },
-  {
-    "id": "verkauf-bar",
-    "i": 1,
-    "text": "Ein Kunde kauft in der Buchhandlung Seitenlicht e.U. Romane und weitere Bücher. Er zahlt mit Bargeld. Buchen Sie den Kassabeleg.",
-    "wir": "Buchhandlung Seitenlicht e.U., Klagenfurt",
-    "positionen": [
-      {
-        "menge": 4,
-        "bez": "Roman, gebunden",
-        "ep": 22
-      },
-      {
-        "menge": 6,
-        "bez": "Sachbuch, Taschenbuch",
-        "ep": 6.5
-      }
-    ]
-  },
-  {
-    "id": "verkauf-bar",
-    "i": 2,
-    "text": "Im Geschäft von Kornblatt Feinkost e.U. kauft eine Kundin Bergkäse und Weckerl gegen Bargeld. Verbuchen Sie den Kassabeleg.",
-    "wir": "Kornblatt Feinkost e.U., Salzburg"
-  },
-  {
-    "id": "rabatt-sofort",
-    "i": 0,
-    "text": "Gipfelgriff Sport e.U. bestellt Rucksäcke und Trinkflaschen für den Verkauf im Geschäft. Weil es eine größere Bestellung ist, gibt der Großhändler gleich auf der Rechnung einen Nachlass. Bezahlt wird in 30 Tagen. Buchen Sie die Rechnung.",
-    "wir": "Gipfelgriff Sport e.U., Innsbruck",
-    "partner": "Alpenkamm Sportgroßhandel GmbH",
-    "partnerKonto": "33040"
-  },
-  {
-    "id": "rabatt-sofort",
-    "i": 1,
-    "text": "Die Ohmreich Elektrofachhandel GmbH kauft Lautsprecher und HDMI-Kabel für den Verkauf im Geschäft ein. Der Großhändler zieht auf der Rechnung einen Mengenrabatt ab. Bezahlt wird in 30 Tagen. Buchen Sie die Rechnung.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "partner": "Nadelstrom Elektronik Großhandel GmbH",
-    "partnerKonto": "33030"
-  },
-  {
-    "id": "rabatt-sofort",
-    "i": 2,
-    "text": "Gipfelgriff Sport e.U. kauft für den Verkauf im Geschäft Rucksäcke und Trinkflaschen ein und bekommt beim Kauf einen Preisnachlass. Die Rechnung wird später bezahlt. Verbuchen Sie die Rechnung.",
-    "wir": "Gipfelgriff Sport e.U., Innsbruck",
-    "partner": "Alpenkamm Sportgroßhandel GmbH",
-    "partnerKonto": "33040"
-  },
-  {
-    "id": "skonto-lieferant",
-    "i": 0,
-    "text": "Die Innquell Möbelmanufaktur GmbH bezahlt die Rechnung für Sofas, die sie im Geschäft verkauft. Sie überweist früh und nutzt das vereinbarte Skonto. Buchen Sie die Zahlung.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "fall": "Lieferant: Holzfachhandel Nordwald GmbH. Rechnung für Sofas: € 1.200,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 3 % Skonto per Banküberweisung.",
-    "partner": "Holzfachhandel Nordwald GmbH",
-    "partnerKonto": "33010"
-  },
-  {
-    "id": "skonto-lieferant",
-    "i": 1,
-    "text": "Speichenwerk Fahrradhandel e.U. bezahlt Fahrräder, die im Geschäft verkauft werden. Wegen der frühen Überweisung zieht der Betrieb Skonto ab. Buchen Sie die Zahlung.",
-    "wir": "Speichenwerk Fahrradhandel e.U., Graz",
-    "fall": "Lieferant: Alpenkamm Sportgroßhandel GmbH. Rechnung für Fahrräder: € 2.000,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 2 % Skonto per Banküberweisung.",
-    "partner": "Alpenkamm Sportgroßhandel GmbH",
-    "partnerKonto": "33040"
-  },
-  {
-    "id": "skonto-lieferant",
-    "i": 2,
-    "text": "Die Innquell Möbelmanufaktur GmbH überweist eine Rechnung für Sofas rechtzeitig, um Skonto zu erhalten. Verbuchen Sie diese Überweisung.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "fall": "Lieferant: Holzfachhandel Nordwald GmbH. Rechnung für Sofas: € 1.200,00 netto + 20 % USt. Zahlung innerhalb der Skontofrist mit 3 % Skonto per Banküberweisung.",
-    "partner": "Holzfachhandel Nordwald GmbH",
-    "partnerKonto": "33010"
-  },
-  {
-    "id": "gwg",
-    "i": 0,
-    "text": "Die Kanzlei Leitner kauft zwei Monitore für ihre Arbeitsplätze und bezahlt die Rechnung später. Buchen Sie den Kauf und schreiben Sie die Monitore sofort voll ab.",
-    "wir": "Kanzlei Leitner, Graz",
-    "partner": "Schallkern Bürotechnik GmbH",
-    "partnerKonto": "33070"
-  },
-  {
-    "id": "gwg",
-    "i": 1,
-    "text": "Das Architekturbüro Planquadrat e.U. kauft einen Drucker für sein Büro und bezahlt die Rechnung später. Buchen Sie den Kauf und schreiben Sie den Drucker sofort voll ab.",
-    "wir": "Architekturbüro Planquadrat e.U., Wien",
-    "partner": "Schallkern Bürotechnik GmbH",
-    "partnerKonto": "33070"
-  },
-  {
-    "id": "gwg",
-    "i": 2,
-    "text": "Für ihre Arbeitsplätze schafft die Kanzlei Leitner zwei Monitore an. Die Rechnung ist in 14 Tagen fällig. Verbuchen Sie den Kauf. Die Monitore sind sofort voll abzuschreiben.",
-    "wir": "Kanzlei Leitner, Graz",
-    "partner": "Schallkern Bürotechnik GmbH",
-    "partnerKonto": "33070"
-  },
-  {
-    "id": "anlage",
-    "i": 0,
-    "text": "Die Tauernlogistik Spedition GmbH schafft einen neuen Lkw für ihre Transporte an. Sie möchte ihn viele Jahre verwenden und bezahlt die Rechnung in 30 Tagen. Buchen Sie den Kauf.",
-    "wir": "Tauernlogistik Spedition GmbH, Salzburg",
-    "partner": "Nutzfahrzeugzentrum Spurweite GmbH",
-    "partnerKonto": "33080"
-  },
-  {
-    "id": "anlage",
-    "i": 1,
-    "text": "Die Tischlerei Ahorn e.U. kauft eine Formatkreissäge, die viele Jahre in der Werkstatt bleiben soll. Die Rechnung wird später bezahlt. Buchen Sie den Kauf.",
-    "wir": "Tischlerei Ahorn e.U., St. Pölten",
-    "partner": "Maschinenhandel Steinbach GmbH",
-    "partnerKonto": "33090"
-  },
-  {
-    "id": "anlage",
-    "i": 2,
-    "text": "Für den Fuhrpark der Tauernlogistik Spedition GmbH kommt ein neuer Lkw, der mehrere Jahre genutzt werden soll. Bezahlt wird innerhalb von 30 Tagen. Verbuchen Sie den Kauf.",
-    "wir": "Tauernlogistik Spedition GmbH, Salzburg",
-    "partner": "Nutzfahrzeugzentrum Spurweite GmbH",
-    "partnerKonto": "33080"
-  },
-  {
-    "id": "gehalt",
-    "i": 0,
-    "text": "Ende des Monats rechnet die Ohmreich Elektrofachhandel GmbH das Gehalt von Frau M. ab. Berechnen Sie das Nettogehalt. Buchen Sie die Gehaltsabrechnung und die Überweisung an Frau M.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "fall": "Bruttogehalt € 2.400,00. Sozialversicherung Dienstnehmer € 434,88. Lohnsteuer € 186,40. Das Nettogehalt wird per Bank überwiesen."
-  },
-  {
-    "id": "gehalt",
-    "i": 1,
-    "text": "Ende des Monats rechnet die Innquell Möbelmanufaktur GmbH das Gehalt von Herrn K. ab. Berechnen Sie das Nettogehalt. Buchen Sie die Gehaltsabrechnung und die Überweisung an Herrn K.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "fall": "Bruttogehalt € 2.800,00. Sozialversicherung Dienstnehmer € 507,36. Lohnsteuer € 268,15. Das Nettogehalt wird per Bank überwiesen."
-  },
-  {
-    "id": "gehalt",
-    "i": 2,
-    "text": "Frau M. bekommt bei der Ohmreich Elektrofachhandel GmbH ihr Monatsgehalt. Berechnen Sie den Auszahlungsbetrag. Verbuchen Sie die Abrechnung und die Überweisung an Frau M.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "fall": "Bruttogehalt € 2.400,00. Sozialversicherung Dienstnehmer € 434,88. Lohnsteuer € 186,40. Das Nettogehalt wird per Bank überwiesen."
-  },
-  {
-    "id": "dg-anteil",
-    "i": 0,
-    "text": "Für die Angestellten der Tauernlogistik Spedition GmbH zahlt auch der Betrieb selbst Beiträge zur Sozialversicherung. Buchen Sie diese Beiträge.",
-    "wir": "Tauernlogistik Spedition GmbH, Salzburg",
-    "fall": "Dienstgeberanteil zur Sozialversicherung der Angestellten: € 612,40."
-  },
-  {
-    "id": "dg-anteil",
-    "i": 1,
-    "text": "Die Tischlerei Ahorn e.U. muss für ihre Arbeiter zusätzlich zum Lohn Sozialversicherungsbeiträge tragen. Buchen Sie diese Beiträge des Betriebs.",
-    "wir": "Tischlerei Ahorn e.U., St. Pölten",
-    "fall": "Dienstgeberanteil zur Sozialversicherung der Arbeiter: € 488,70."
-  },
-  {
-    "id": "dg-anteil",
-    "i": 2,
-    "text": "Die Tauernlogistik Spedition GmbH erhält die Abrechnung ihrer eigenen Sozialversicherungsbeiträge für die Angestellten. Verbuchen Sie den Vorgang.",
-    "wir": "Tauernlogistik Spedition GmbH, Salzburg",
-    "fall": "Dienstgeberanteil zur Sozialversicherung der Angestellten: € 612,40."
-  },
-  {
-    "id": "zahlung-lieferant",
-    "i": 0,
-    "text": "Die Ohmreich Elektrofachhandel GmbH überweist den vollen Betrag einer Rechnung für früher gekaufte Ladekabel. Buchen Sie den Vorgang laut Kontoauszug.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "fall": "Kontoauszug: Überweisung an die Nadelstrom Elektronik Großhandel GmbH € 661,20. Kein Skonto.",
-    "partner": "Nadelstrom Elektronik Großhandel GmbH",
-    "partnerKonto": "33030"
-  },
-  {
-    "id": "zahlung-lieferant",
-    "i": 1,
-    "text": "Gipfelgriff Sport e.U. überweist den vollen Betrag einer Rechnung für früher gekaufte Sportartikel. Buchen Sie den Vorgang laut Kontoauszug.",
-    "wir": "Gipfelgriff Sport e.U., Innsbruck",
-    "fall": "Kontoauszug: Überweisung an die Alpenkamm Sportgroßhandel GmbH € 984,00. Kein Skonto.",
-    "partner": "Alpenkamm Sportgroßhandel GmbH",
-    "partnerKonto": "33040"
-  },
-  {
-    "id": "zahlung-lieferant",
-    "i": 2,
-    "text": "Die Ohmreich Elektrofachhandel GmbH begleicht die gesamte Rechnung für die früher gekauften Ladekabel per Überweisung. Verbuchen Sie den Kontoauszug.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "fall": "Kontoauszug: Überweisung an die Nadelstrom Elektronik Großhandel GmbH € 661,20. Kein Skonto.",
-    "partner": "Nadelstrom Elektronik Großhandel GmbH",
-    "partnerKonto": "33030"
-  },
-  {
-    "id": "zahlung-kunde",
-    "i": 0,
-    "text": "Bergland Wohnen GmbH überweist der Innquell Möbelmanufaktur GmbH den vollen Betrag für einen Esstisch mit Stühlen. Buchen Sie den Vorgang laut Kontoauszug.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "fall": "Kontoauszug: Zahlungseingang von der Bergland Wohnen GmbH € 1.764,00. Kein Skonto.",
-    "partner": "Bergland Wohnen GmbH",
-    "partnerKonto": "20010"
-  },
-  {
-    "id": "zahlung-kunde",
-    "i": 1,
-    "text": "Seeblick Freizeit GmbH überweist an Speichenwerk Fahrradhandel e.U. den vollen Betrag für gekaufte Fahrräder und Helme. Buchen Sie den Vorgang laut Kontoauszug.",
-    "wir": "Speichenwerk Fahrradhandel e.U., Graz",
-    "fall": "Kontoauszug: Zahlungseingang von der Seeblick Freizeit GmbH € 2.466,00. Kein Skonto.",
-    "partner": "Seeblick Freizeit GmbH",
-    "partnerKonto": "20020"
-  },
-  {
-    "id": "zahlung-kunde",
-    "i": 2,
-    "text": "Auf dem Bankkonto der Innquell Möbelmanufaktur GmbH geht der vollständige Betrag für die Möbel von Bergland Wohnen GmbH ein. Verbuchen Sie den Kontoauszug.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "fall": "Kontoauszug: Zahlungseingang von der Bergland Wohnen GmbH € 1.764,00. Kein Skonto.",
-    "partner": "Bergland Wohnen GmbH",
-    "partnerKonto": "20010"
-  },
-  {
-    "id": "mahnung-kunde",
-    "i": 0,
-    "text": "Bergland Wohnen GmbH hat noch nicht für ihre Möbel bezahlt. Die Innquell Möbelmanufaktur GmbH schickt eine Mahnung und stellt dafür € 12,00 in Rechnung. Buchen Sie diesen Vorgang.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "fall": "Mahnung an die Bergland Wohnen GmbH: € 12,00. Der Betrag ersetzt nur die Kosten der Mahnung; es fällt keine Umsatzsteuer an.",
-    "partner": "Bergland Wohnen GmbH",
-    "partnerKonto": "20010"
-  },
-  {
-    "id": "mahnung-kunde",
-    "i": 1,
-    "text": "Seeblick Freizeit GmbH bezahlt die gekauften Fahrräder zu spät. Speichenwerk Fahrradhandel e.U. verschickt eine Mahnung und verlangt dafür € 15,00. Buchen Sie diesen Vorgang.",
-    "wir": "Speichenwerk Fahrradhandel e.U., Graz",
-    "fall": "Mahnung an die Seeblick Freizeit GmbH: € 15,00. Der Betrag ersetzt nur die Kosten der Mahnung; es fällt keine Umsatzsteuer an.",
-    "partner": "Seeblick Freizeit GmbH",
-    "partnerKonto": "20020"
-  },
-  {
-    "id": "mahnung-kunde",
-    "i": 2,
-    "text": "Weil Bergland Wohnen GmbH die Zahlungsfrist versäumt, schickt die Innquell Möbelmanufaktur GmbH eine Mahnung und verlangt € 12,00. Verbuchen Sie den Vorgang.",
-    "wir": "Innquell Möbelmanufaktur GmbH, Innsbruck",
-    "fall": "Mahnung an die Bergland Wohnen GmbH: € 12,00. Der Betrag ersetzt nur die Kosten der Mahnung; es fällt keine Umsatzsteuer an.",
-    "partner": "Bergland Wohnen GmbH",
-    "partnerKonto": "20010"
-  },
-  {
-    "id": "mahnung-lieferant",
-    "i": 0,
-    "text": "Die Ohmreich Elektrofachhandel GmbH hat eine Rechnung des Großhändlers zu spät bezahlt. Nun schickt der Großhändler eine Mahnung und verlangt dafür € 18,00. Buchen Sie diesen Vorgang.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "fall": "Mahnung der Nadelstrom Elektronik Großhandel GmbH: € 18,00. Es fällt keine Umsatzsteuer an.",
-    "partner": "Nadelstrom Elektronik Großhandel GmbH",
-    "partnerKonto": "33030"
-  },
-  {
-    "id": "mahnung-lieferant",
-    "i": 1,
-    "text": "Gipfelgriff Sport e.U. hat eine Rechnung zu spät bezahlt. Der Großhändler schickt eine Mahnung und verlangt dafür € 20,00 sowie Verzugszinsen. Buchen Sie diesen Vorgang.",
-    "wir": "Gipfelgriff Sport e.U., Innsbruck",
-    "fall": "Mahnung der Alpenkamm Sportgroßhandel GmbH: € 20,00 und Verzugszinsen € 14,50. Es fällt keine Umsatzsteuer an.",
-    "partner": "Alpenkamm Sportgroßhandel GmbH",
-    "partnerKonto": "33040"
-  },
-  {
-    "id": "mahnung-lieferant",
-    "i": 2,
-    "text": "Wegen einer verspäteten Zahlung erhält die Ohmreich Elektrofachhandel GmbH eine Mahnung des Großhändlers über € 18,00. Verbuchen Sie den Vorgang.",
-    "wir": "Ohmreich Elektrofachhandel GmbH, Wien",
-    "fall": "Mahnung der Nadelstrom Elektronik Großhandel GmbH: € 18,00. Es fällt keine Umsatzsteuer an.",
-    "partner": "Nadelstrom Elektronik Großhandel GmbH",
-    "partnerKonto": "33030"
-  }
-].forEach(function (u) {
-    const a = aufgabe(u.id), f = a.fassungen[u.i];
-    f.text = u.text; f.wir = u.wir;
-    if (u.fall) f.fall = u.fall;
-    if (u.positionen) f.beleg.positionen = u.positionen;
-    if (u.partner) { f.partner = u.partner; f.partnerKonto = u.partnerKonto; }
-  });
-  AUFGABEN.forEach(function (a) {
-    const original = a.loesung;
-    a.loesung = function (f) {
-      const daten = f.partnerKonto ? f : a.fassungen.find(function (x) { return x.beleg && x.beleg === f.beleg || x.fall && x.fall === f.fall; }) || f;
-      const eingabe = Object.assign({}, f);
-      if (f.beleg) eingabe.beleg = Object.assign({}, f.beleg, { konto: "Lieferantennummer" });
-      return original(eingabe).map(function (z) {
-        const ersetze = function (k) { return /^(200|330)\d\d$/.test(k) && daten.partnerKonto ? daten.partnerKonto : k; };
-        return Z(ersetze(z.soll), ersetze(z.haben), z.betrag);
-      });
-    };
-  });
-  AUFGABEN.forEach(function (a) { a.fassungen.forEach(function (f) { if (f.beleg) delete f.beleg.konto; }); });
-
-  return { KAPITEL: KAPITEL, KONTEN: KONTEN, AUFGABEN: AUFGABEN, VARIANTEN: VARIANTEN, summen: summen, euro: euro, rund: rund, aufgabe: aufgabe, punkte: punkte };
+  function punkte(zeilen) { return zeilen.length * 3; }
+  return { KAPITEL: KAPITEL, KONTEN: KONTEN, AUFGABEN: AUFGABEN, summen: summen, euro: euro, rund: rund, aufgabe: aufgabe, punkte: punkte };
 })();
