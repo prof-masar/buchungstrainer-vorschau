@@ -197,8 +197,7 @@ html.bf-kontrast body .bl button.bm-hit:focus {
     grid-template-columns:minmax(0,1fr) 88px;
     grid-template-areas:
       "label label"
-      "monat jahr"
-      "dauer dauer";
+      "monat jahr";
     gap:8px;
   }
   #lehrerstart .zr-gruppe > .sa-niveau-lbl{grid-area:label}
@@ -232,12 +231,12 @@ html.bf-ruhig #lehrerstart .zr-gruppe *{transition:none !important;animation:non
 @media (min-width:1000px){
   #lehrerstart #dp-karte .sa-niveau-grp.zr-gruppe{
     display:grid;
-    grid-template-columns:minmax(180px,250px) auto 96px;
+    grid-template-columns:auto minmax(180px,250px) 96px;
     justify-content:start;
     align-items:center;
     gap:8px;
   }
-  #lehrerstart #dp-karte .zr-gruppe > .sa-niveau-lbl{grid-column:1 / -1}
+  #lehrerstart #dp-karte .zr-gruppe > .sa-niveau-lbl{grid-column:auto}
   #lehrerstart #dp-karte .zr-gruppe > select.sa-firma-sel{width:100%}
 }
 
@@ -302,3 +301,34 @@ html.bf-ruhig #lehrerstart #dp-karte .dp-eigen-punkte *{transition:none!importan
 #lehrerstart #dp-karte .sa-niveau-grp > select.sa-firma-sel:not(.zr-gruppe *){
   box-sizing:border-box;height:auto;min-height:44px;max-width:100%;
 }
+
+@media (min-width:360px) and (max-width:699px){
+  #lehrerstart .sa-niveau-grp.zr-gruppe{
+    grid-template-columns:auto minmax(0,1fr) 88px;
+    grid-template-areas:"label monat jahr";
+    align-items:center;
+  }
+}
+
+/* Zielsumme und automatische Ergänzung */
+#lehrerstart .bt-ziel{flex:1 1 100%;width:100%;min-width:0;border-top:1px solid #b8c5d1;padding-top:12px;margin-top:2px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;color:#1f2e40;font-size:14px;line-height:1.45}
+#lehrerstart .bt-ziel[hidden]{display:none!important}
+#lehrerstart .bt-ziel-feld{display:flex;flex-direction:column;gap:4px;flex:0 0 150px;max-width:100%}
+#lehrerstart .bt-ziel-feld label{font-size:14px;font-weight:700;color:#1f2e40}
+#lehrerstart .bt-ziel-feld input{box-sizing:border-box;width:100%;height:44px;min-height:44px;padding:6px 10px;border:1px solid #7d6a55;border-radius:8px;background:#fff;color:#1f2e40;font:inherit;font-size:16px}
+#lehrerstart .bt-ziel-feld input[aria-invalid="true"]{border:2px solid #a3261b}
+#lehrerstart .bt-ziel-inhalt{flex:1 1 280px;min-width:0;align-self:center}
+#lehrerstart .bt-ziel-text{margin:0;display:flex;flex-wrap:wrap;gap:4px 12px;color:#1f2e40;font-size:14px;font-weight:400;overflow-wrap:anywhere}
+#lehrerstart .bt-ziel-fehler{color:#a3261b}
+#lehrerstart .bt-ziel-extra{margin-top:10px;padding:10px 12px;border:1px solid #3d7854;border-radius:10px;background:#f0f8f2;color:#1f2e40}
+#lehrerstart .bt-ziel-extra-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+#lehrerstart .bt-ziel-extra-kopf strong{color:#174e30}
+#lehrerstart .bt-ziel button{min-height:44px;min-width:44px;white-space:normal;max-width:100%}
+#lehrerstart .bt-ziel-frage{margin:8px 0 0;font-size:14px;font-weight:400;color:#1f2e40;overflow-wrap:anywhere}
+#lehrerstart .bt-ziel-entfernt{margin-top:6px;font-size:14px;color:#1f2e40}
+#lehrerstart .bt-ziel :focus-visible{outline:3px solid #1f4e79;outline-offset:2px}
+@media (max-width:699px){
+ #lehrerstart .bt-ziel-feld{flex:1 1 100%}
+ #lehrerstart .bt-ziel-inhalt{flex:1 1 100%}
+}
+html.bf-kontrast #lehrerstart .bt-ziel,html.bf-kontrast #lehrerstart .bt-ziel *{color:#000!important}
