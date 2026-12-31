@@ -3294,33 +3294,32 @@ const KONTO = new Proxy(KONTO_BASIS, {
     if (typeof nr === "string" && pkIstPersonUi(nr)) {
       const n = pkNameUi(nr);
       if (n) return n;
-      if (nr === "33060") return undefined;
+      if (!(nr in t)) return undefined;
     }
     return t[nr];
   },
   has(t, nr) {
     if (typeof nr === "string" && pkIstPersonUi(nr)) {
       if (pkNameUi(nr)) return true;
-      if (nr === "33060") return false;
+      if (!(nr in t)) return false;
     }
     return nr in t;
   },
   ownKeys(t) {
-    const keys = Object.keys(t).filter(k => k !== "33060");
     const plan = pkPlanUi();
+    const erlaubt = new Set(plan.map(p => p.nr));
+    const keys = Object.keys(t).filter(k => !pkIstPersonUi(k) || !erlaubt.size || erlaubt.has(k));
     plan.forEach(p => { if (!keys.includes(p.nr)) keys.push(p.nr); });
     return keys;
   },
   getOwnPropertyDescriptor(t, nr) {
-    if (typeof nr === "string" && nr === "33060") {
-      const n = pkNameUi(nr);
-      if (!n) return undefined;
-      return { value: n, enumerable: true, configurable: true, writable: true };
-    }
     const d = Object.getOwnPropertyDescriptor(t, nr);
-    if (d && typeof nr === "string" && pkIstPersonUi(nr)) {
+    if (typeof nr === "string" && pkIstPersonUi(nr)) {
       const n = pkNameUi(nr);
-      if (n) return Object.assign({}, d, { value: n });
+      if (n) return { value: n, enumerable: true, configurable: true, writable: true };
+      if (!d) return undefined;
+      if (!(nr in t)) return undefined;
+      return undefined;
     }
     return d;
   }
@@ -3350,9 +3349,13 @@ function pkStatischeAufgabenAnpassen() {
     BEMA.pkPlan(wir).forEach(p => { plan[p.nr] = p.name; });
     const gebucht = [...new Set((a.loesung || []).map(l => String(l.konto)).filter(k => /^(20|33)\d{3}$/.test(k)))];
     gebucht.forEach(konto => {
-      const ziel = plan[konto];
+      let neuKonto = konto;
+      if (konto === "33040" || konto === "33080" || konto === "33090") neuKonto = "33030";
+      if (konto === "33070") neuKonto = "33050";
+      const ziel = plan[neuKonto];
       const alt = basis[konto];
-      if (!ziel || !alt || ziel === alt) return;
+      if (!ziel || !alt) return;
+      if (ziel === alt && neuKonto === konto) return;
       const paare = [[alt, ziel]];
       const ak = kurz(alt), zk = kurz(ziel);
       if (ak && ak !== alt && ak !== wirName && ziel.indexOf(ak) !== 0) paare.push([ak, zk || ziel]);
@@ -3375,7 +3378,24 @@ function pkStatischeAufgabenAnpassen() {
         });
       };
       walk(a, 0);
-      (a.loesung || []).forEach(l => { if (String(l.konto) === konto) l.bezeichnung = ziel; });
+      (a.loesung || []).forEach(l => {
+        if (String(l.konto) === konto) {
+          l.konto = neuKonto;
+          l.bezeichnung = ziel;
+        }
+      });
+      if (neuKonto !== konto) {
+        const swapNr = (x, tiefe) => {
+          if (!x || typeof x !== "object" || tiefe > 6) return;
+          if (Array.isArray(x)) { x.forEach(y => swapNr(y, tiefe + 1)); return; }
+          Object.keys(x).forEach(k => {
+            const v = x[k];
+            if (typeof v === "string" && k !== "wir") x[k] = v.replace(new RegExp("\b" + konto + "\b", "g"), neuKonto);
+            else if (v && typeof v === "object") swapNr(v, tiefe + 1);
+          });
+        };
+        swapNr(a, 0);
+      }
     });
   });
 }
@@ -3389,10 +3409,9 @@ function pkKontenNummern() {
     const nr = String(k.nummer);
     if (pkIstPersonUi(nr) && erlaubt.size && !erlaubt.has(nr)) return;
     out.push(nr);
-    if (nr === "33050" && erlaubt.has("33060") && !out.includes("33060")) out.push("33060");
   });
-  if (erlaubt.has("33060") && !out.includes("33060")) out.push("33060");
-  return out;
+  plan.forEach(p => { if (!out.includes(p.nr)) out.push(p.nr); });
+  return out.sort(kontoSort);
 }
 
 const KONTO_POS = {}; DATA.konten.forEach((k, i) => KONTO_POS[k.nummer] = i);
@@ -7098,9 +7117,18 @@ function kpHtml() {
         const name = pkNameUi(k[0]);
         if (!name) return;
         zeilen.push([k[0], name, k[2], typ]);
-        if (k[0] === "33050" && pkNameUi("33060")) zeilen.push(["33060", pkNameUi("33060"), "Personenkonto eines Lieferanten.", "person"]);
       } else zeilen.push(k);
     });
+    const hatKunde = zeilen.some(z => String(z[0]) === "2000");
+    const hatLief = zeilen.some(z => String(z[0]) === "3300");
+    if (hatKunde || hatLief) {
+      pkPlanUi().forEach(p => {
+        if (zeilen.some(z => String(z[0]) === p.nr)) return;
+        if (hatKunde && p.nr.indexOf("20") === 0) zeilen.push([p.nr, p.name, "Personenkonto eines Kunden.", "person"]);
+        if (hatLief && p.nr.indexOf("33") === 0) zeilen.push([p.nr, p.name, "Personenkonto eines Lieferanten.", "person"]);
+      });
+      zeilen.sort((a, b) => String(a[0]).localeCompare(String(b[0]), "de"));
+    }
     zeilen.forEach(k => {
       const typ = k[3] || "", nr = typ === "sammel" ? (k[0] + " ◇") : k[0];
       h += `<li class="${typ === "sammel" ? "kpsammel" : typ === "person" ? "kppers" : ""}"><span class="kpnr">${esc(nr)}</span><div><div class="kpname">${esc(k[1])}</div><p class="kpverw">${esc(k[2])}</p></div></li>`;

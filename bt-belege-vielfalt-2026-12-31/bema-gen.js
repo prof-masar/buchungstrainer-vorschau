@@ -1730,12 +1730,131 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return o;
   }
   const PK_WELTEN = {
-    ohmreich: pkKopie(PK_BASIS),
-    gipfelgriff: pkAusBranche("outdoor", { "33060": PK_EDV }),
-    innquell: pkAusBranche("moebel", { "33060": PK_EDV }),
-    federwerk: pkAusBranche("buero", { "33060": PK_EDV }),
-    kornblatt: pkAusBranche("feinkost", { "33060": PK_EDV })
+    ohmreich: {
+    "20010": { name: "Kammfeder Fitness e.U.", adresse: "Meidlinger Hauptstraße 40, 1120 Wien", uid: "ATU90800313" },
+    "20020": { name: "Atemweide Yoga & Pilates e.U.", adresse: "Neubaugasse 33, 1070 Wien", uid: "ATU90800322" },
+    "20030": { name: "Innquell Möbelmanufaktur GmbH", adresse: "Innstraße 27, 4910 Ried im Innkreis", uid: "ATU90800037" },
+    "20040": { name: "Bewegungsraum Fit & Gesund e.U.", adresse: "Favoritenstraße 88, 1100 Wien", uid: "ATU90820312" },
+    "20050": { name: "Sportstudio Krafthain GmbH", adresse: "Landstraßer Hauptstraße 120, 1030 Wien", uid: "ATU90820321" },
+    "20060": { name: "Yogastudio Atemraum e.U.", adresse: "Neustiftgasse 44, 1070 Wien", uid: "ATU90820330" },
+    "33010": { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" },
+    "33020": { name: "Schallkern Audio GmbH", adresse: "Wienerbergstraße 49, 1120 Wien", uid: "ATU90800126" },
+    "33040": { name: "Stromkante Elektronik Großhandel GmbH", adresse: "Perfektastraße 84, 1230 Wien", uid: "ATU90820118" },
+    "33060": { name: "Silberfunken Technik Vertrieb GmbH", adresse: "Wiener Straße 142, 4020 Linz", uid: "ATU90820127" },
+    "33080": { name: "Klanghof Audio Handels GmbH", adresse: "Triester Straße 66, 1100 Wien", uid: "ATU90820136" },
+    "33090": { name: "Tonbrücke Elektronik GmbH", adresse: "Gürtelstraße 23, 4020 Linz", uid: "ATU90820145" },
+    "33030": { name: "Tauernlogistik Spedition GmbH", adresse: "Ostbahnstraße 14, 2320 Schwechat", uid: "ATU90800135" },
+    "33050": { name: "Kammerstapel Großhandel GmbH", adresse: "Großmarktstraße 6, 1230 Wien", uid: "ATU90800153" }
+  },
+    gipfelgriff: {
+    "20010": { name: "Kammfeder Fitness e.U.", adresse: "Meidlinger Hauptstraße 40, 1120 Wien", uid: "ATU90800313" },
+    "20020": { name: "Atemweide Yoga & Pilates e.U.", adresse: "Neubaugasse 33, 1070 Wien", uid: "ATU90800322" },
+    "20030": { name: "Dachstein Alpinschule GmbH", adresse: "Bahnhofstraße 19, 8970 Schladming", uid: "ATU90810139" },
+    "20040": { name: "Bergschule Steinbock GmbH", adresse: "Ramsauer Straße 22, 8970 Schladming", uid: "ATU90820358" },
+    "20050": { name: "Alpinschule Gipfelrast e.U.", adresse: "Dorfstraße 14, 8972 Ramsau am Dachstein", uid: "ATU90820367" },
+    "33010": { name: "Alpengrat Outdoor Großhandel GmbH", adresse: "Mariahilfer Straße 144, 1150 Wien", uid: "ATU90810112" },
+    "33020": { name: "Bergkamm Sportartikel Vertrieb GmbH", adresse: "Innsbrucker Bundesstraße 62, 5020 Salzburg", uid: "ATU90810121" },
+    "33040": { name: "Felssteig Outdoor Großhandel GmbH", adresse: "Hernalser Hauptstraße 156, 1170 Wien", uid: "ATU90820154" },
+    "33070": { name: "Bergluft Sportartikel GmbH", adresse: "Innsbrucker Straße 71, 6020 Innsbruck", uid: "ATU90820163" },
+    "33080": { name: "Gipfelwind Sportvertrieb GmbH", adresse: "Alpenstraße 112, 5020 Salzburg", uid: "ATU90820172" },
+    "33090": { name: "Wanderpfad Outdoor GmbH", adresse: "Museumstraße 18, 6020 Innsbruck", uid: "ATU90820181" },
+    "33030": { name: "Ostwind Spedition GmbH", adresse: "Ostbahnstraße 39, 2320 Schwechat", uid: "ATU90820598" },
+    "33050": { name: "Bogenlicht Großhandel GmbH", adresse: "Laxenburger Straße 66, 1100 Wien", uid: "ATU90820783" },
+    "33060": { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" }
+  },
+    innquell: {
+    "20010": { name: "Hotel Tannenhof GmbH", adresse: "Hauptplatz 11, 5700 Zell am See", uid: "ATU90810238" },
+    "20020": { name: "Architekturbüro Lindenhof KG", adresse: "Kaiserstraße 48, 1070 Wien", uid: "ATU90810247" },
+    "20030": { name: "Bistro Stadtpark e.U.", adresse: "Herrengasse 16, 8010 Graz", uid: "ATU90810256" },
+    "20040": { name: "Hotel Seeblick GmbH", adresse: "Seestraße 17, 5700 Zell am See", uid: "ATU90820376" },
+    "20050": { name: "Gasthof Lindenwirt GmbH", adresse: "Marktplatz 8, 8970 Schladming", uid: "ATU90820385" },
+    "33010": { name: "Salzkammergut Holzwerk GmbH", adresse: "Linzer Straße 84, 4810 Gmunden", uid: "ATU90810210" },
+    "33020": { name: "Eichenkron Wohnkultur Großhandel GmbH", adresse: "Grieskai 34, 8020 Graz", uid: "ATU90810229" },
+    "33040": { name: "Eichenhain Möbelwerk GmbH", adresse: "Salzburger Straße 95, 4600 Wels", uid: "ATU90820190" },
+    "33070": { name: "Tischlerhof Massivholz GmbH", adresse: "Wiener Straße 38, 3100 St. Pölten", uid: "ATU90820206" },
+    "33080": { name: "Wohnlicht Einrichtung Großhandel GmbH", adresse: "Puchstraße 88, 8020 Graz", uid: "ATU90820215" },
+    "33090": { name: "Lindenraum Möbelvertrieb GmbH", adresse: "Lastenstraße 27, 9020 Klagenfurt am Wörthersee", uid: "ATU90820224" },
+    "33030": { name: "Donauhafen Transport GmbH", adresse: "Hafenstraße 18, 4020 Linz", uid: "ATU90820604" },
+    "33050": { name: "Werkraum Handels GmbH", adresse: "Wiener Straße 91, 4020 Linz", uid: "ATU90820792" },
+    "33060": { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" }
+  },
+    federwerk: {
+    "20010": { name: "Steuerberatung Hofbauer & Partner OG", adresse: "Mozartstraße 22, 4020 Linz", uid: "ATU90810336" },
+    "20020": { name: "Rechtsanwaltskanzlei Dr. Leitner", adresse: "Graben 14, 1010 Wien", uid: "ATU90810345" },
+    "20030": { name: "Volksbildungsverein Donautal", adresse: "Hauptstraße 31, 4040 Linz", uid: "ATU90810354" },
+    "20040": { name: "Steuerberatung Wiesner & Partner OG", adresse: "Mozartstraße 41, 4020 Linz", uid: "ATU90820437" },
+    "20050": { name: "Rechtsanwaltskanzlei Dr. Sommer", adresse: "Graben 27, 1010 Wien", uid: "ATU90820455" },
+    "33010": { name: "Donaupapier Großhandel GmbH", adresse: "Industriezeile 56, 4020 Linz", uid: "ATU90810318" },
+    "33020": { name: "Schreibkultur Austria GmbH", adresse: "Triester Straße 92, 1100 Wien", uid: "ATU90810327" },
+    "33040": { name: "Papierbogen Großhandel GmbH", adresse: "Industriezeile 91, 4020 Linz", uid: "ATU90820233" },
+    "33070": { name: "Schreibfeder Bürohandel GmbH", adresse: "Landstraßer Hauptstraße 74, 1030 Wien", uid: "ATU90820242" },
+    "33080": { name: "Tintenquell Bürobedarf GmbH", adresse: "Favoritenstraße 133, 1100 Wien", uid: "ATU90820251" },
+    "33090": { name: "Ordnerwelt Handels GmbH", adresse: "Wiener Straße 57, 3100 St. Pölten", uid: "ATU90820260" },
+    "33030": { name: "Murtal Frachtlogistik GmbH", adresse: "Puchstraße 63, 8020 Graz", uid: "ATU90820570" },
+    "33050": { name: "Büroquell Handels GmbH", adresse: "Mariahilfer Straße 201, 1150 Wien", uid: "ATU90820808" },
+    "33060": { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" }
+  },
+    kornblatt: {
+    "20010": { name: "Landgasthof Silberbach GmbH", adresse: "Dorfstraße 9, 5301 Eugendorf", uid: "ATU90810434" },
+    "20020": { name: "Café Mirabell e.U.", adresse: "Rainerstraße 15, 5020 Salzburg", uid: "ATU90810443" },
+    "20030": { name: "Hotel Festungsblick GmbH", adresse: "Nonntaler Hauptstraße 28, 5020 Salzburg", uid: "ATU90810452" },
+    "20040": { name: "Landgasthof Erlenbach GmbH", adresse: "Dorfstraße 27, 5301 Eugendorf", uid: "ATU90820491" },
+    "20050": { name: "Café Lindenplatz e.U.", adresse: "Linzer Gasse 26, 5020 Salzburg", uid: "ATU90820516" },
+    "33010": { name: "Wachau Genuss Großhandel GmbH", adresse: "Kremser Landstraße 44, 3100 St. Pölten", uid: "ATU90810416" },
+    "33020": { name: "Alpenkäserei & Delikatessen Vertrieb GmbH", adresse: "Alpenstraße 78, 5020 Salzburg", uid: "ATU90810425" },
+    "33040": { name: "Marillenhof Feinkost Großhandel GmbH", adresse: "Kremser Landstraße 81, 3100 St. Pölten", uid: "ATU90820279" },
+    "33070": { name: "Weinberg Delikatessen Vertrieb GmbH", adresse: "Landstraße 46, 3500 Krems an der Donau", uid: "ATU90820288" },
+    "33080": { name: "Almkäserei Vertrieb GmbH", adresse: "Ignaz-Harrer-Straße 52, 5020 Salzburg", uid: "ATU90820297" },
+    "33090": { name: "Feinkostladen Talquelle GmbH", adresse: "Wiener Straße 29, 4020 Linz", uid: "ATU90820303" },
+    "33030": { name: "Kieselweg Transporte e.U.", adresse: "Salzburger Straße 148, 4600 Wels", uid: "ATU90820552" },
+    "33050": { name: "Schreibtischwelt Bürobedarf GmbH", adresse: "Mariahilfer Straße 122, 1150 Wien", uid: "ATU90820817" },
+    "33060": { name: "Nadelstrom Elektronik Großhandel GmbH", adresse: "Gewerbepark Süd 7, 2351 Wiener Neudorf", uid: "ATU90800117" }
+  }
   };
+
+  const PK_KUNDEN = {
+    ohmreich: ["20010","20020","20030","20040","20050","20060"],
+    gipfelgriff: ["20010","20020","20030","20040","20050"],
+    innquell: ["20010","20020","20030","20040","20050"],
+    federwerk: ["20010","20020","20030","20040","20050"],
+    kornblatt: ["20010","20020","20030","20040","20050"]
+  };
+  const PK_WAREN = {
+    ohmreich: ["33010","33020","33040","33060","33080","33090"],
+    gipfelgriff: ["33010","33020","33040","33070","33080","33090"],
+    innquell: ["33010","33020","33040","33070","33080","33090"],
+    federwerk: ["33010","33020","33040","33070","33080","33090"],
+    kornblatt: ["33010","33020","33040","33070","33080","33090"]
+  };
+  function pkIndex(opts, fall, nr) {
+    let s = opts && opts.seed != null ? Number(opts.seed) : NaN;
+    if (!isFinite(s) && nr != null) s = Number(nr);
+    if (!isFinite(s)) {
+      const txt = String((fall && fall.geschaeftstyp_id) || "") + "|" + String((fall && fall.datum) || "") + "|" + String((fall && fall.beleg && fall.beleg.nummer) || "");
+      s = 0;
+      for (let i = 0; i < txt.length; i++) s = (s * 33 + txt.charCodeAt(i)) >>> 0;
+    }
+    s = Math.abs(Math.floor(s));
+    if (s >= 7919 && s % 7919 === 0) s = s / 7919;
+    return s;
+  }
+  function pkZielKonto(key, altKonto, typ, index) {
+    const welt = PK_WELTEN[key] || PK_WELTEN.ohmreich;
+    altKonto = String(altKonto || "");
+    if (key !== "ohmreich" && altKonto === "33010" && typ === "E19_er_anlage_gwg" && welt["33060"]) return "33060";
+    if (altKonto.indexOf("20") === 0) {
+      const liste = PK_KUNDEN[key] || PK_KUNDEN.ohmreich;
+      return liste[index % liste.length];
+    }
+    if (altKonto === "33010" || altKonto === "33020") {
+      const liste = PK_WAREN[key] || PK_WAREN.ohmreich;
+      return liste[index % liste.length];
+    }
+    if (altKonto === "33030" || altKonto === "33040" || altKonto === "33080" || altKonto === "33090") return welt["33030"] ? "33030" : altKonto;
+    if (altKonto === "33050" || altKonto === "33070") return welt["33050"] ? "33050" : altKonto;
+    if (altKonto === "33060") return welt["33060"] ? "33060" : altKonto;
+    return altKonto;
+  }
   function pkWeltKey(wir) {
     const s = String((wir && (wir.name || wir.wir)) || wir || "");
     if (/Gipfelgriff/i.test(s)) return "gipfelgriff";
@@ -1840,7 +1959,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     paare.sort(function (a, b) { return b.alt.length - a.alt.length; });
     return paare;
   }
-  function personenkontenFestlegen(erg) {
+  function personenkontenFestlegen(erg, opts) {
     if (!erg || !erg.fall) return erg;
     const fall = erg.fall;
     const wirName = pkWirName(fall.wir);
@@ -1850,9 +1969,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (!gebucht.length && fall.partner && pkIstPerson(fall.partner.konto)) gebucht.push(String(fall.partner.konto));
     if (!gebucht.length) return erg;
     const altKonto = gebucht[0];
-    let neuKonto = altKonto;
     const typ = String(fall.geschaeftstyp_id || "");
-    if (key !== "ohmreich" && altKonto === "33010" && typ === "E19_er_anlage_gwg" && welt["33060"]) neuKonto = "33060";
+    let neuKonto = pkZielKonto(key, altKonto, typ, pkIndex(opts, fall));
     const ziel = welt[neuKonto] || welt[altKonto];
     if (!ziel) return erg;
     const quellen = pkSammelnNamen(altKonto);
@@ -1906,7 +2024,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
     return erg;
   }
-  function pkOhneBelegFestlegen(f, wir) {
+  function pkOhneBelegFestlegen(f, wir, nr) {
     if (!f) return f;
     const wirName = pkWirName(wir || f.wir);
     const key = pkWeltKey(wir || f.wir);
@@ -1914,15 +2032,21 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const gebucht = pkGebuchte(f.loesung);
     if (!gebucht.length) return f;
     gebucht.forEach(function (konto) {
-      const ziel = welt[konto];
+      const typ = String(f.geschaeftstyp_id || f.typId || "");
+      const neuKonto = pkZielKonto(key, konto, typ, pkIndex(null, f, nr));
+      const ziel = welt[neuKonto] || welt[konto];
       if (!ziel) return;
       const quellen = pkSammelnNamen(konto);
       (f.loesung || []).forEach(function (l) { if (String(l.konto) === konto && l.bezeichnung) quellen.push(l.bezeichnung); });
       const paare = pkPaare(quellen, ziel, wirName, konto, key);
       if (paare.length) pkWalk(f, paare, ziel, 0, wirName);
       (f.loesung || []).forEach(function (l) {
-        if (String(l.konto) === konto) l.bezeichnung = ziel.name;
+        if (String(l.konto) === konto) {
+          l.konto = neuKonto;
+          l.bezeichnung = ziel.name;
+        }
       });
+      if (neuKonto !== konto) pkKontoErsetzen(f, konto, neuKonto, 0);
     });
     return f;
   }
@@ -2150,7 +2274,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       }
       if (!(opts && opts.sieForm)) duFormWert(erg);
       vielfaltAnwenden(erg, opts);
-      personenkontenFestlegen(erg);
+      personenkontenFestlegen(erg, opts);
       return erg;
     } finally {
       VF_PREIS_KONTEXT = prevPreisKontext; VF_PREIS_ZAEHLER = prevPreisZaehler; VF_PREIS_KEIN_KLEIN = prevKeinKlein; VF_PREIS_RABATT = prevPreisRabatt; AKT_SCHWIERIGKEIT = prevStufe; AKT_BRANCHE = prevBr;
@@ -4646,7 +4770,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const out = [];
     auswahl.forEach(function (t) {
       for (let i = 0; i < t.n; i++) {
-        const f = pkOhneBelegFestlegen(ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr, wir: opts.wir, jahr: opts.jahr }), opts.wir);
+        const f = pkOhneBelegFestlegen(ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr, wir: opts.wir, jahr: opts.jahr }), opts.wir, i + 1);
         f.punkteVergeben = modus === "frei" ? null : f.punkteStandard;
         f.punkte = f.punkteVergeben;
         f.schwierigkeit = stufe;
