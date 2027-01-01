@@ -84,7 +84,7 @@
     add(sterne, "Sterne sammeln", "Bis zu 3 Sterne pro Thema: 1 auf Leicht, 2 auf Mittel, 3 auf Schwer. Schaffst du alle drei?");
 
     const schloss = () => find("#qs-themen .sd-stn [data-qs-kette]", "#qs-themen .sd-stn [data-qs-zu]", "#qs-themen .sd-stn.zu .qs-kachel-wahl");
-    add(schloss, "Gesperrte Themen", "Ein Schloss heißt noch zu. Hol dir 1 Stern beim Thema davor und es springt auf. Manche Themen öffnet deine Lehrkraft mit dem Klassencode.");
+    add(schloss, "Gesperrte Themen", "Ein Schloss heißt noch zu. Buche einen Beleg ohne Tipp richtig – dann geht das nächste Thema auf. Manche Themen öffnet deine Lehrkraft mit dem Klassencode.");
 
     add(() => find("#qs-themen .sw-zone:not(.sw-z-ende) .sd-tf.offen .qs-kachel-wahl", "#qs-themen .sw-zone:not(.sw-z-ende) .sd-tf .qs-kachel-wahl", "#qs-themen .sd-tf .qs-kachel-wahl"),
       "Theorie-Monster", "Hast du überall davor einen Stern, wartet ein Theorie-Monster auf dich. Zeig ihm, was du kannst!");

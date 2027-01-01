@@ -5183,14 +5183,14 @@ function qsStufenHtml() {
   const zuHtml = k => `<div class="qs-kachel zu">
         <button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">
           <h3>${esc(k.titel)}</h3>
-          <p class="qs-zu">${schloss}<span>Gesperrt · Klassencode deiner Lehrkraft eingeben</span></p>
+          <p class="qs-zu">${schloss}<span class="nur-sr">Gesperrt · Klassencode deiner Lehrkraft eingeben</span></p>
         </button>
       </div>`;
   // Gesperrt durch die Sterne-Regel: sichtbar, mit Schloss und kurzem Hinweis; Tippen hebt den Hinweis hervor
   const ketteHtml = (k, v) => `<div class="qs-kachel zu kette" data-kette="${esc(k.id)}">
         <button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-describedby="kh-${esc(k.id)}">
           <h3>${esc(k.titel)}</h3>
-          <p class="qs-zu" id="kh-${esc(k.id)}">${schloss}<span>Schaffe ${FG.KETTE_STERNE} Sterne in „${esc(v.titel)}“, dann geht dieses Thema auf.</span></p>
+          <p class="qs-zu" id="kh-${esc(k.id)}">${schloss}<span class="nur-sr">Buche einen Beleg ohne Tipp richtig – dann geht das nächste Thema auf.</span></p>
         </button>
       </div>`;
   // Nur die Überschrift „Was möchtest du üben?“: keine Gruppen-Überschriften und -Texte, alle Themen in einem Raster (Reihenfolge wie bisher)
@@ -5423,7 +5423,7 @@ const SD = (() => {
   function knopf(k, z, innen) {
     const f = fg();
     if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}" aria-haspopup="dialog" aria-label="${esc(k.titel + ". Gesperrt. Für dieses Thema brauchst du den Klassencode deiner Lehrkraft.")}">${innen.replace("<!--H-->", "")}</button>`;
-    if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-haspopup="dialog" aria-label="${esc(k.titel + ". Gesperrt. Hol dir zuerst 1 Stern bei „" + z.vor.titel + "“.")}">${innen.replace("<!--H-->", "")}</button>`;
+    if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-haspopup="dialog" aria-label="${esc(k.titel + ". Gesperrt. Buche bei „" + z.vor.titel + "“ einen Beleg ohne Tipp richtig – dann geht das nächste Thema auf.")}">${innen.replace("<!--H-->", "")}</button>`;
     innen = innen.replace("<!--H-->", "");
     return `<button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" title="${esc(k.gedanke || k.titel)}" aria-label="${esc(k.titel)}: ${MOT.themaText(k)}. Starten">${innen}</button>`;
   }
@@ -7189,11 +7189,14 @@ function renderStart(opt) {
     if (b.closest("#qs-themen")) {
       const z = SD.zustand(qsKachel(b.dataset.qsKette));
       if (z.art === "kette" && z.vor) {
-        btSperrHinweis.thema("Hol dir zuerst 1 Stern bei „" + z.vor.titel + "“. Dann kannst du dieses Thema öffnen.", b, false);
+        btSperrHinweis.thema("Buche bei „" + z.vor.titel + "“ einen Beleg ohne Tipp richtig – dann geht das nächste Thema auf.", b, false);
         return;
       }
     }
-    const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); const z = t.querySelector(".qs-zu"); if (z) z.setAttribute("role", "status"); }; });
+    const vor = typeof FG === "object" ? FG.kette(b.dataset.qsKette) : null;
+    const t = b.closest(".qs-kachel"); if (!t) return;
+    if (vor) { btSperrHinweis.thema("Buche bei „" + vor.titel + "“ einen Beleg ohne Tipp richtig – dann geht das nächste Thema auf.", b, false); return; }
+    t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); const z = t.querySelector(".qs-zu"); if (z) z.setAttribute("role", "status"); }; });
   const freiB = document.getElementById("sd-frei-btn");
   if (freiB && typeof FG === "object" && FG.setzeFreiUeben) {
     freiB.onclick = () => { FG.setzeFreiUeben(!FG.freiUeben()); renderStart(); };
@@ -7434,7 +7437,7 @@ function laufEndeHtml() {
   const k = qsKachel(e.thema); if (!k) return "";
   const W = lw(e);
   const satz = e.richtig === e.n ? `Alle ${W.m} richtig. Ausgezeichnet!` : e.richtig === 0 ? `Diesmal ${W.e === "Beleg" ? "kein Beleg" : "keine Aufgabe"} richtig. Probier es gleich noch einmal mit neuen ${W.d}.` : `Gut gemacht! Mit neuen ${W.d} kannst du dir noch mehr Sterne holen.`;
-  const auf = typeof FG === "object" && FG.neuOffen ? FG.neuOffen(e.thema, e.vor, e.beste) : "";
+  const auf = typeof FG === "object" && FG.neuOffen ? FG.neuOffen(e.thema, e.vor, e.beste, e.freiVor) : "";
   return `<div class="card lauf-ende" id="lauf-ende" role="status" data-thema="${esc(k.id)}" data-sterne="${e.sterne}" data-beste="${e.beste}">
     <button type="button" class="fbx" id="lauf-zu" aria-label="Ergebnis schließen">✕</button>
     <div class="muted">Thema fertig: ${esc(k.titel)}</div>
@@ -7827,7 +7830,7 @@ function starteThema(id, erzwinge, artFest, vorbereitet) {
   const letzteAufg = qsAufgById(plan[plan.length - 1]);
   starte(plan, true, {
     thema: id, lernweg: true, stufe: aktStufe, n: LAUF_BELEGE, richtig: 0, fehler: 0, ohneTipp: true,
-    vor: vor, belegart: art, ersatz: r.ersatz,
+    vor: vor, freiVor: !!MOT.thema(k).freigespielt, belegart: art, ersatz: r.ersatz,
     wort: (art === "mit" && !r.ersatz.length) ? "Beleg" : "Aufgabe",
     viertelHerzen: 12, viertelMax: 12, letzterHerzVerlust: 0, letzterHerzGrund: "",
     bossReaktion: "ruhig", gesehen: plan.slice(),
@@ -8119,7 +8122,7 @@ const LW = (() => {
       : { beste: Math.max(vor, st) };
     const beste = r.beste;
     if (gewonnen && st >= beste && !(L.ersatz && L.ersatz.length)) lwModusMerken(L.thema, L.belegart, st);
-    const neuThemaTitel = (gewonnen && typeof FG === "object" && FG.neuOffen) ? FG.neuOffen(L.thema, vor, beste) : "";
+    const neuThemaTitel = (typeof FG === "object" && FG.neuOffen) ? FG.neuOffen(L.thema, vor, beste, L.freiVor) : "";
     const neuThemaObj = neuThemaTitel ? QS_KACHELN.find(x => x.titel === neuThemaTitel) : null;
     let neuBossId = "";
     if (gewonnen && !neuThemaObj && vor < 1 && beste >= 1 && typeof BOSS === "object" && BOSS.etappeOffen) {
@@ -8813,7 +8816,7 @@ function bereit() {
 function naechsterTipp() {
   const c = S.cur; if (c.geprueft || c.tipps >= 3) return;
   if (typeof LW === "object" && LW.tippAbzug()) return;
-  c.tipps++; c.tippBlockZu = false;
+  c.tipps++; c.tippFuerFreischaltung = true; c.tippBlockZu = false;
   if (typeof AV === "object" && AV.nachTipp) AV.nachTipp();
   if (typeof KL === "object" && KL.imLzk && KL.imLzk()) KL.versuch(c.a.id, "tipp", false, "");
   drawKeepScroll();
@@ -10091,6 +10094,9 @@ function pruefen() {
   S.besteSerie = Math.max(S.besteSerie, S.serie);
   const punkte = alles ? (tp > 0 ? 0.5 : 1) : (teilerfolg ? 0.5 : 0);
   const L = S.lauf, belegFertig = true;   // im Themen-Durchlauf: ein Versuch pro Beleg, danach Lösung
+  if (alles && !tp && !c.tippFuerFreischaltung && L && L.lernweg && L.thema && !L.hue && !L.boss && !(typeof KL === "object" && KL.imLzk && KL.imLzk()) && typeof MOT === "object") {
+    MOT.themaFreispielen(L.thema);
+  }
   c.belegFertig = belegFertig;
   if (belegFertig) S.ergebnisse.push({ id: a.id, einheit: a.einheit, ok: alles, tipp: tp > 0, tipps: tp, punkte, teil: teilerfolg, versuch: c.versuch });
   if (L && L.boss) {
@@ -10426,7 +10432,7 @@ function laufAbschluss() {
   const falsch = [];
   if (L.hue) (S.ergebnisse || []).forEach(e => { if (!e.ok) { const th = laufThema(L, e.id); if (th && falsch.indexOf(th) < 0) falsch.push(th); } });
   const r = L.ergebnis || (L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n, falsch) : MOT.themaFertig(L.thema, laufSterne(L), false));
-  S.laufEnde = { thema: L.thema, hue: L.hue || "", wort: L.wort || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, vor: L.vor, neu: MOT.neuHtml(S.vorher), neuZeile: MOT.neuZeile(S.vorher) };
+  S.laufEnde = { thema: L.thema, hue: L.hue || "", wort: L.wort || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, vor: L.vor, freiVor: L.freiVor, neu: MOT.neuHtml(S.vorher), neuZeile: MOT.neuZeile(S.vorher) };
   S.lauf = null; S.cur = null;
   renderStart({ oben: true });
 }
@@ -10842,11 +10848,12 @@ const FG = (() => {
     if (mt(id).geuebt) return null;  // schon geübt: bleibt offen
     const r = sichtbareReihe(), i = r.findIndex(k => k.id === id);
     if (i <= 0) return null;
-    return mt(r[i - 1].id).sterne >= KETTE_STERNE ? null : r[i - 1];
+    return mt(r[i - 1].id).freigespielt ? null : r[i - 1];
   };
   /** Nach einem Durchlauf: Titel des Themas, das dadurch aufgegangen ist (sonst "") */
-  const neuOffen = (id, vorher, beste) => {
-    if (!(beste >= KETTE_STERNE && (vorher || 0) < KETTE_STERNE)) return "";
+  const neuOffen = (id, vorher, beste, freiVorher) => {
+    const vorherFrei = typeof freiVorher === "boolean" ? freiVorher : (vorher || 0) >= KETTE_STERNE;
+    if (!(mt(id).freigespielt && !vorherFrei)) return "";
     const r = sichtbareReihe(), i = r.findIndex(k => k.id === id), n = i >= 0 ? r[i + 1] : null;
     return n && !gesperrt(n.id) && !mt(n.id).geuebt && !kette(n.id) ? n.titel : "";
   };
@@ -11622,7 +11629,7 @@ const MOT = (() => {
     let t = null;
     try { t = CONFIG.fortschrittSpeichern ? JSON.parse(localStorage.getItem(KEY_T)) : null; } catch (e) { t = null; }
     const r = {};
-    if (t && typeof t === "object") Object.keys(t).forEach(id => { const x = t[id]; if (qsKachel(id) && x && Number.isInteger(x.s) && x.s >= 0 && x.s <= 3) r[id] = { s: x.s, o: x.o === true }; });
+    if (t && typeof t === "object") Object.keys(t).forEach(id => { const x = t[id]; if (qsKachel(id) && x && Number.isInteger(x.s) && x.s >= 0 && x.s <= 3) r[id] = { s: x.s, o: x.o === true, f: typeof x.f === "boolean" ? x.f : x.s >= 1 }; });
     return r;
   }
   function themenSpeichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY_T, JSON.stringify(T)); } catch (e) { } }
@@ -11644,12 +11651,19 @@ const MOT = (() => {
     speichern();
   }
   migriereXpWennNoetig();
-  function thema(k) { const x = (k && T[k.id]) || null; return { sterne: x ? x.s : 0, geuebt: !!x, ohneTipp: !!(x && x.o) }; }
+  function thema(k) { const x = (k && T[k.id]) || null; return { sterne: x ? x.s : 0, geuebt: !!x, ohneTipp: !!(x && x.o), freigespielt: !!(x && x.f) }; }
   function themaFertig(id, sterne, ohneTipp) {
     const b = T[id] || { s: 0, o: false };
-    T[id] = { s: Math.max(b.s, sterne), o: b.o || !!ohneTipp };
+    T[id] = { s: Math.max(b.s, sterne), o: b.o || !!ohneTipp, f: !!b.f };
     themenSpeichern();
     return { beste: T[id].s };
+  }
+  function themaFreispielen(id) {
+    if (!qsKachel(id)) return;
+    const b = T[id] || { s: 0, o: false, f: false };
+    if (b.f) return;
+    T[id] = Object.assign({}, b, { f: true });
+    themenSpeichern();
   }
   function hatFortschritt() { return Object.keys(T).length > 0 || Object.keys(M.punkte).length > 0; }
   const punkteTxtM = p => Number.isInteger(p) ? String(p) : String(p).replace(".", ",");
@@ -11921,7 +11935,7 @@ const MOT = (() => {
   function hatVideoXp(vidId) { return !!(M.xpVideos && M.xpVideos[String(vidId || "").trim()]); }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
   function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); M.xpMigriert = true; T = {}; }
-  return { ZIEL, RAENGE, rangAb, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, xp: () => M.xp || 0, xpDazu, videoXp, hatVideoXp, rangUpZu, get M() { return M; }, get T() { return T; } };
+  return { ZIEL, RAENGE, rangAb, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, themaFreispielen, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, xp: () => M.xp || 0, xpDazu, videoXp, hatVideoXp, rangUpZu, get M() { return M; }, get T() { return T; } };
 })();
 
 /* ---------- Gemeinsames Klassenziel & Klassen-News (Klassenmodus; Vorschau-Demo via ?demo_klasse=1) ---------- */
@@ -12628,7 +12642,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=tour-kurz-20261229"></script>
+<script src="tour.js?v=lernweg-ohne-tipp-20270101"></script>
 <script src="spielwelt-uebung.js?v=runde2-20261229" defer></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
