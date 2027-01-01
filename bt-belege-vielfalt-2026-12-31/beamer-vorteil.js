@@ -384,9 +384,10 @@
         if (h && frei > 120) s = Math.min(s, frei / h);
       }
       s = Math.max(0.2, s);
+      if (window.kbCap) s = kbCap(sc,w,s,availW);
       sc.style.transformOrigin = "0 0";
       sc.style.marginLeft = "0px";
-      if (desktop) {
+      if (desktop || (window.kbIstBon && kbIstBon(sc))) {
         sc.style.marginLeft = Math.max(0, Math.floor((availW - w * s) / 2)) + "px";
       }
       sc.style.transform = "scale(" + s + ")";
