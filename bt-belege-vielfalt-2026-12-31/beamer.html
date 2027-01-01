@@ -14790,7 +14790,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const art = warenartVon(p.bezeichnung);
       if (art && typIstHandelsware(fall.geschaeftstyp_id || "")) {
         const P = preisregeln();
-        if (p.menge != null && (p.menge < P.menge[0] || p.menge > P.menge[1] || p.menge !== Math.round(p.menge)))
+        if ((fall.geschaeftstyp_id === "E2_ruecksendung_verkauf" || fall.geschaeftstyp_id === "E2_eigenverbrauch") && p.menge != null) {
+        const kleinMin = fall.geschaeftstyp_id === "E2_ruecksendung_verkauf" ? 2 : 1;
+        if (p.menge < kleinMin || p.menge > 4 || p.menge !== Math.round(p.menge)) errs.push("Menge " + p.menge + " liegt nicht in " + kleinMin + "–4");
+      } else if (p.menge != null && (p.menge < P.menge[0] || p.menge > P.menge[1] || p.menge !== Math.round(p.menge)))
           errs.push("Menge " + p.menge + " liegt nicht in " + P.menge[0] + "–" + P.menge[1]);
       }
     });
@@ -14817,7 +14820,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
     if (istGutschriftTyp(typIdEx)) {
       const P = preisregeln();
-      const minGs = ((P.gutschrift && P.gutschrift.min_netto_eur) != null) ? P.gutschrift.min_netto_eur : 20;
+      const minGs = (typIdEx === "E2_ruecksendung_verkauf" || typIdEx === "E5_nachlass_kunde") ? 0.01 :
+        (((P.gutschrift && P.gutschrift.min_netto_eur) != null) ? P.gutschrift.min_netto_eur : 20);
       const ur = fall.ursprungsrechnung_netto;
       if (fall.netto == null || fall.netto < minGs - 0.005)
         errs.push("Gutschrift unter " + minGs + " € netto");
@@ -15004,7 +15008,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     } else if (typ === "E1_ruecksendung_einkauf") {
       s = "Rücksendung an den Lieferanten " + p + " (Gutschrift): " + warenzeileOhnePrefix(/^Rücksendung\s+/i) + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
     } else if (typ === "E2_ruecksendung_verkauf") {
-      s = "Rücksendung vom Kunden " + p + " (Gutschrift an den Kunden): " + warenzeileOhnePrefix(/^Rücksendung\s+/i) + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
+      s = "Rücksendung vom Kunden " + p + " (Gutschrift an den Kunden): " + warenzeileOhnePrefix(/^Rücksendung\s+/i) + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel." + (fall.ruecksendung_grund ? " Grund: " + fall.ruecksendung_grund.replace(/^wegen /, "") + "." : "");
     } else if (typ === "E2_eigenverbrauch") {
       s = "Privatentnahme von Waren durch den Inhaber: " + warenzeileOhnePrefix(/^Eigenverbrauch\s+/i) + ". Warenwert netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E3_bezugskosten") {
@@ -15016,7 +15020,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     } else if (typ === "E4_paket_0") {
       s = "Versand verkaufter Ware an einen Kunden mit " + p + ": " + (listPos ? listPos.bezeichnung : "Paket bis 10 kg") + ", " + euro(fall.brutto) + " ohne USt" + wegText() + ".";
     } else if (typ === "E5_nachlass_kunde") {
-      s = "Nachträglicher Preisnachlass an " + p + " (Ware bleibt beim Kunden): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
+      s = "Nachträglicher Preisnachlass an " + p + " (Ware bleibt beim Kunden): " + (fall.ursprungsrechnung ? fall.positionen[0].bezeichnung + ". " : "") + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
     } else if (typ === "E5_nachlass_lieferant") {
       s = "Nachträglicher Preisnachlass von " + p + " (Ware bleibt bei uns): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
     } else if (typ === "E5_sofortrabatt" || typ === "E5_sofortrabatt_verkauf") {
@@ -16438,7 +16442,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return true;
   }
   function wgRelevanterTyp(key, typ) {
-    if (key === "kornblatt" && (typ === "E9_kundenskonto" || typ === "E5_nachlass_kunde")) return true;
+    if (typ === "E5_nachlass_kunde" || (key === "kornblatt" && typ === "E9_kundenskonto")) return true;
     if (typ === "E19_er_zwei_steuersaetze") return key === "kornblatt";
     return wgIstEinkaufspartner(typ) || WG_VERKAUF.indexOf(typ) >= 0;
   }
@@ -16450,7 +16454,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return l.length ? l : auswahl;
   }
   function wgKontext(typ, opts, wir) {
-    if (WG_EINKAUF.indexOf(typ) < 0 && WG_VERKAUF.indexOf(typ) < 0 && typ !== "E2_eigenverbrauch") {
+    if (WG_EINKAUF.indexOf(typ) < 0 && WG_VERKAUF.indexOf(typ) < 0 && typ !== "E2_eigenverbrauch" && typ !== "E5_nachlass_kunde") {
       if (!(WG_10[typ] && pkWeltKey(wir) === "kornblatt")) return null;
     }
     const key = pkWeltKey(wir);
@@ -16519,6 +16523,150 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
     /* Kleine Belege: passende günstigere Einzelmenge, sofern die Prüfung sie zulässt. */
     return null;
+  }
+
+  /* RW 5: realistische Mengen und nachvollziehbare Korrekturbelege. */
+  const RW8_REGELN = {
+    E2_ruecksendung_verkauf: "Rücksendung Menge & Grund",
+    E5_nachlass_kunde: "Nachträglicher Nachlass",
+    E2_eigenverbrauch: "Eigenverbrauch Menge",
+    E5_sofortrabatt: "Sofortrabatt 5/10/15 %",
+    E5_sofortrabatt_verkauf: "Sofortrabatt 5/10/15 %"
+  };
+  function rw8Wahl(liste, salz) {
+    return liste[vfHash(VF_PREIS_KONTEXT + "|rw8|" + salz) % liste.length];
+  }
+  function rw8Lieferung(preis) {
+    if (preis >= 800) return [1,2];
+    if (preis >= 300) return [1,4];
+    if (preis >= 100) return [2,8];
+    if (preis >= 40) return [3,16];
+    if (preis >= 15) return [10,40];
+    return [20,60];
+  }
+  function rw8Produkt(salz) {
+    return WG_CTX && WG_CTX.liste.length ? rw8Wahl(WG_CTX.liste, salz) : null;
+  }
+  function rw8KleinePosition(typ, fallbackFn) {
+    let n = rw8Produkt(typ);
+    if (n && typ === "E2_eigenverbrauch" && WG_ARTIKEL[n].ek >= 300) {
+      const guenstig = WG_CTX.liste.filter(function (x) { return WG_ARTIKEL[x].ek < 300; });
+      if (guenstig.length) n = rw8Wahl(guenstig, typ + "|guenstig");
+    }
+    if (!n) return fallbackFn();
+    const a = WG_ARTIKEL[n];
+    const verkauf = typ === "E2_ruecksendung_verkauf";
+    const preis = verkauf ? a.vk : a.ek;
+    let qs;
+    if (verkauf) qs = preis >= 800 ? [2] : (preis >= 300 ? [2,3] : [2,3,4]);
+    else qs = preis >= 300 ? [1] : (preis >= 100 ? [1,2] : [1,2,3,4]);
+    const sauber = qs.filter(function (q) {
+      const tc = Math.round(q * preis * 100) * WG_CTX.satz;
+      return tc % 100 === 0;
+    });
+    if (sauber.length) qs = sauber;
+    let unter20 = qs.filter(function (q) { return q * preis >= 20; });
+    if (verkauf && unter20.length) qs = unter20;
+    const q = rw8Wahl(qs, typ + "|menge");
+    const out = { ware: n, posi: { menge: q, einzelpreis: preis, netto: r2(q * preis), kleinRabatt: null } };
+    if (verkauf) {
+      const lim = rw8Lieferung(preis);
+      const orig = [];
+      for (let k = Math.max(q + 1, lim[0]); k <= lim[1]; k++) orig.push(k);
+      out.ursprungMenge = orig.length ? rw8Wahl(orig, typ + "|ursprung") : q + 1;
+      out.ursprung = r2(out.ursprungMenge * preis);
+    }
+    return out;
+  }
+
+  function rw8Verstoesse(f, aufgabe) {
+    const out = [];
+    if (!f) return out;
+    const typ = String(f.geschaeftstyp_id || f.typId || "");
+    const add = function (regel, detail) {
+      if (!out.some(function (x) { return x.regel === regel && x.detail === detail; })) out.push({ regel: regel, detail: detail });
+    };
+    if (typ === "ob_rabatt" || typ === "ob_privat") {
+      const t = String(f.text || "");
+      const ls = f.loesung || [];
+      if (typ === "ob_privat" && ls.some(function (l) { return ["4900","4901"].indexOf(String(l.konto)) >= 0; })) {
+        const m = /(\d+)\s+Stück/.exec(t);
+        if (!m || Number(m[1]) < 1 || Number(m[1]) > 4) add("Eigenverbrauch Menge", t);
+      }
+      if (typ === "ob_rabatt") {
+        if (ls.some(function (l) { return ["4400","4401"].indexOf(String(l.konto)) >= 0; })) {
+          const m = /(5|10) % nachträglicher Nachlass wegen Qualitätsmangel auf Rechnung ([A-Z]+-\d{4}-\d+) über ([\d.]+,\d{2})\s*€ netto/.exec(t);
+          const l = ls.find(function (x) { return ["4400","4401"].indexOf(String(x.konto)) >= 0; });
+          if (!m) add("Nachträglicher Nachlass", t);
+          else {
+            const o = Number(m[3].replace(/\./g,"").replace(",","."));
+            if (cents(l.betrag) !== cents(r2(o * Number(m[1]) / 100)) || o > 4000) add("Nachträglicher Nachlass", "Betrag passt nicht");
+          }
+        } else if (/Sofortrabatt|sofort/i.test(t)) {
+          const rs = f.rechenweg ? /Rabatt \((\d+(?:,\d+)?) %\)/.exec(f.rechenweg) : null;
+          if (!rs || [5,10,15].indexOf(Number(rs[1].replace(",","."))) < 0) add("Sofortrabatt 5/10/15 %", t);
+        }
+      }
+      return out;
+    }
+    const regel = RW8_REGELN[typ];
+    if (!regel) return out;
+    const belege = [aufgabe && aufgabe.beleg, f.beleg].filter(Boolean);
+    const positionen = [].concat(f.positionen || [], ...belege.map(function (b) { return b.positionen || []; })).filter(Boolean);
+    if (typ === "E2_ruecksendung_verkauf" || typ === "E2_eigenverbrauch") {
+      const lo = typ === "E2_ruecksendung_verkauf" ? 2 : 1;
+      if (!positionen.length || positionen.some(function (q) { return !Number.isInteger(Number(q.menge)) || Number(q.menge) < lo || Number(q.menge) > 4; }))
+        add(regel, "Menge " + positionen.map(function (q) { return q.menge; }).join("/"));
+      if (typ === "E2_ruecksendung_verkauf") {
+        const bs = belege.length ? belege : [f];
+        bs.forEach(function (b) {
+          const t = [b.zahlungsbedingungen,b.grund].concat((b.positionen || []).map(function (q) { return q.bezeichnung; })).join(" ");
+          if (!/wegen Verpackungsschaden|falsch geliefert/.test(t)) add(regel, "Grund fehlt auf dem Beleg");
+        });
+        if (f.ursprungsrechnung_netto != null && Number(f.netto) >= Number(f.ursprungsrechnung_netto))
+          add(regel, "Rücksendung nicht kleiner als ursprüngliche Rechnung");
+      }
+    } else if (typ === "E5_nachlass_kunde") {
+      const bs = belege.length ? belege : [f];
+      bs.forEach(function (b) {
+        const t = [b.zahlungsbedingungen].concat((b.positionen || []).map(function (q) { return q.bezeichnung; })).join(" ");
+        const m = /(?:^|[^0-9])(5|10) % nachträglicher Nachlass wegen Qualitätsmangel auf Rechnung ([A-Z]+-\d{4}-\d+) über ([\d.]+,\d{2})\s*€ netto/.exec(t);
+        if (!m) { add(regel, "Prozentsatz, Grund oder Rechnungsbezug fehlt"); return; }
+        const o = Number(m[3].replace(/\./g,"").replace(",","."));
+        const proz = Number(m[1]);
+        if (cents(f.netto) !== cents(r2(o * proz / 100)) || cents(f.ursprungsrechnung_netto) !== cents(o))
+          add(regel, "Nachlass passt nicht zur Rechnung");
+        const ref = f.ursprungsrechnung;
+        if (!ref || !WG_ARTIKEL[ref.ware]) add(regel, "Keine konkrete Lieferung");
+        else {
+          const a = WG_ARTIKEL[ref.ware], lim = rw8Lieferung(a.vk);
+          if (ref.menge < lim[0] || ref.menge > lim[1] || cents(r2(ref.menge * a.vk)) !== cents(o) ||
+              (o > 3000 && ref.menge > 1)) add(regel, "Keine übliche Lieferung");
+          if (a.ust !== Number(f.ust_satz)) add(regel, "Steuersatz passt nicht zur Lieferung");
+          const key = pkWeltKey(f.wir || (aufgabe && aufgabe.wir));
+          if (String(m[2]).indexOf(wirKuerzel(f.wir || (aufgabe && aufgabe.wir)) + "-") !== 0)
+            add(regel, "Rechnungsnummer passt nicht zur Firma");
+          const partner = (f.partner && f.partner.name) || "";
+          const kr = wgKundenRegel(key, partner);
+          if (wgArtikel(kr ? kr.gruppen : WG_WELT_GRUPPEN[key]).indexOf(ref.ware) < 0)
+            add(regel, "Ware passt nicht zum Kunden");
+        }
+      });
+    } else {
+      const rabatte = [f.rabatt].concat(belege.map(function (b) { return b.rabatt; })).filter(Boolean);
+      if (!rabatte.length || rabatte.some(function (r) { return [5,10,15].indexOf(Number(r.prozent)) < 0; }))
+        add(regel, "Sofortrabatt " + (rabatte.length ? rabatte[0].prozent + " %" : "fehlt"));
+      else {
+        const q = (f.positionen || [])[0];
+        if (q) {
+          const brutoListe = r2(Number(q.menge) * Number(q.einzelpreis));
+          const rb = r2(brutoListe * Number(rabatte[0].prozent) / 100);
+          if (cents(rabatte[0].betrag) !== cents(rb) || cents(f.netto) !== cents(r2(brutoListe - rb)))
+            add(regel, "Sofortrabatt falsch berechnet");
+        }
+      }
+    }
+    return out;
   }
 
   /* Prüft fertig erzeugte Aufgaben gegen die hinterlegte Tabelle. */
@@ -16614,6 +16762,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         add(r.warengruppe === "Transport" ? "Spedition" : (/Nadelstrom/.test(partner) ? "Nadelstrom" : "Lieferant & Ware"), partner + " / " + typ);
     }
     wgZehnVerstoesse(f, aufgabe).forEach(function (d) { add("10-%-Folgefälle", d); });
+    rw8Verstoesse(f, aufgabe).forEach(function (v) { add(v.regel, v.detail); });
     return out;
   }
   function wgBasisAlias(n) { return String(n || ""); }
@@ -17400,15 +17549,20 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const gsR = gutschriftRahmen(rng);
       opts._ursprung_netto = gsR.ursprung;
       beleggruppe = "AR"; belegtyp = "Gutschrift"; zahlungsweg = "ziel";
-      const posPack = positionFuer(rng, gsR.min, gsR.max, 20, vermeide, wir.wir, null, typId, "Handelsware", { min: gsR.min, max: gsR.max });
+      const posPack = rw8KleinePosition(typId, function () { return positionFuer(rng, gsR.min, gsR.max, 20, vermeide, wir.wir, null, typId, "Handelsware", { min: gsR.min, max: gsR.max }); });
       if (!posPack) return { ok: false, fehler: "Keine gültige Position für das Thema „" + genThemenName(typId) + "“" };
       const ware = posPack.ware, posi = posPack.posi;
+      const rueckUrsprung = posPack.ursprung || gsR.ursprung;
+      opts._ursprung_netto = rueckUrsprung;
+      const rueckGrund = rw8Wahl(["wegen Verpackungsschaden","falsch geliefert"], "rueckgrund");
       setSteuer(posi.netto, 20);
       positionen = [{ bezeichnung: "Rücksendung " + ware, menge: posi.menge, einzelpreis: posi.einzelpreis }];
       loesung = [z("Soll", "4000", netto), z("Soll", "3500", ust), z("Haben", partner.konto, brutto)];
-      beleg = erBeleg(wir, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
+      const rueckNr = neueNummer("AR", rng, opts, wir);
+      beleg = erBeleg(wir, positionen, "Rücksendung " + (rueckGrund === "falsch geliefert" ? "(falsch geliefert)" : rueckGrund) + ". Wird mit der offenen Rechnung " + rueckNr + " über " + euro(rueckUrsprung) + " netto verrechnet");
+      opts._ruecksendung_grund = rueckGrund;
       beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
-      g = { was: partner.name + " sendet Ware zurück; wir erteilen eine Gutschrift.",
+      g = { was: partner.name + " sendet Ware zurück (" + rueckGrund + "); wir erteilen eine Gutschrift.",
         konten: "Soll 4000 + 3500, Haben " + partner.konto + ". Nicht 2000.",
         art: "Der Verkaufssatz kehrt sich um.",
         steuer: "20 % von " + euro(netto) + " = " + euro(ust) + " Umsatzsteuerkorrektur.",
@@ -17416,7 +17570,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     }
 
     else if (typId === "E2_eigenverbrauch") {
-      const posPackEv = positionFuer(rng, 20, 400, 20, vermeide, wir.wir, null, typId, "Handelsware", { min: 20, max: 400 });
+      const posPackEv = rw8KleinePosition(typId, function () { return positionFuer(rng, 20, 400, 20, vermeide, wir.wir, null, typId, "Handelsware", { min: 20, max: 400 }); });
       if (!posPackEv) return { ok: false, fehler: "Keine gültige Position für das Thema „" + genThemenName(typId) + "“" };
       const wareEv = posPackEv.ware, posiEv = posPackEv.posi;
       setSteuer(posiEv.netto, 20);
@@ -17506,9 +17660,14 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const posPack = positionFuer(rng, bereich[0], bereich[1], 20, vermeide, wir.wir, verkauf ? null : kto, typId, "Handelsware", { min: bereich[0], max: bereich[1] });
       if (!posPack) return { ok: false, fehler: "Keine gültige Position für das Thema „" + genThemenName(typId) + "“" };
       const ware = posPack.ware, posi = posPack.posi;
-      const rab = posi.kleinRabatt != null
-        ? { prozent: posi.kleinRabatt, betrag: r2(posi.netto * posi.kleinRabatt / 100) }
-        : rabattSauber(rng, posi.netto, (v.rabatt_prozent || [5, 15])[0], (v.rabatt_prozent || [5, 15])[1], WG_CTX ? WG_CTX.satz : 20);
+      const rabWahl = [5,10,15].filter(function (x) {
+        const nach = cents(r2(posi.netto - r2(posi.netto * x / 100)));
+        const st = WG_CTX ? WG_CTX.satz : 20;
+        return (cents(posi.netto) * x) % 100 === 0 && (nach * st) % 100 === 0;
+      });
+      const rabProz = rw8Wahl(posi.kleinRabatt != null && [5,10,15].indexOf(Number(posi.kleinRabatt)) >= 0
+        ? [Number(posi.kleinRabatt)] : (rabWahl.length ? rabWahl : [5,10,15]), "sofortrabatt");
+      const rab = { prozent: rabProz, betrag: r2(posi.netto * rabProz / 100) };
       setSteuer(r2(posi.netto - rab.betrag), 20);
       zahlungsweg = "ziel";
       beleggruppe = verkauf ? "AR" : "ER";
@@ -17548,23 +17707,52 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     else if (typId === "E5_nachlass_kunde") {
       const kto = pickKonto(["20010", "20020", "20030"]);
       partner = partnerVonKonto(kto);
-      const gsR = gutschriftRahmen(rng);
-      opts._ursprung_netto = gsR.ursprung;
-      setSteuer(betragMitAbstand(rng, basis, gsR.min, Math.min(gsR.max, 2000), 20, vermeide), 20);
-      beleggruppe = "AR"; belegtyp = "Gutschrift"; zahlungsweg = "ziel";
-      let nachlassText = "Nachträglicher Preisnachlass (Ware bleibt beim Kunden)";
-      if (WG_CTX && WG_CTX.satz === 10) {
-        WG_CTX.ware = WG_CTX.liste[vfHash(VF_PREIS_KONTEXT + "|nachlass10") % WG_CTX.liste.length];
-        nachlassText += ": " + WG_CTX.ware;
+      let nachlassText, nachlassProz, nachlassUrsprung, nachlassNr;
+      const nachWare = rw8Produkt("nachlass");
+      if (nachWare) {
+        const na = WG_ARTIKEL[nachWare];
+        const lim = rw8Lieferung(na.vk);
+        const kandidaten = [], alle = [];
+        [5,10].forEach(function (pr) {
+          for (let q = lim[0]; q <= lim[1]; q++) {
+            const o = r2(q * na.vk);
+            if (o > 3000 && q > 1) continue;
+            const n = r2(o * pr / 100);
+            if (n <= 0 || (o < 200 && q < lim[1])) continue;
+            const x = { pr: pr, q: q, o: o, n: n };
+            alle.push(x);
+            if ((cents(o) * pr) % 100 === 0 && (cents(n) * WG_CTX.satz) % 100 === 0) kandidaten.push(x);
+          }
+        });
+        const moeglich = kandidaten.length ? kandidaten : alle;
+        const prozentMoeglich = wgEinzig(moeglich.map(function (x) { return x.pr; }));
+        const gewaehlt = rw8Wahl(prozentMoeglich, "nachlass-prozent-wahl");
+        const x = rw8Wahl(moeglich.filter(function (x) { return x.pr === gewaehlt; }), "nachlass-betrag");
+        nachlassProz = x.pr; nachlassUrsprung = x.o;
+        nachlassNr = neueNummer("AR", rng, opts, wir);
+        nachlassText = nachlassProz + " % nachträglicher Nachlass wegen Qualitätsmangel auf Rechnung " + nachlassNr + " über " + euro(nachlassUrsprung) + " netto";
+        setSteuer(x.n, 20);
+        opts._ursprungsrechnung = { nummer: nachlassNr, ware: nachWare, menge: x.q, netto: x.o };
+        if (WG_CTX.satz === 10) WG_CTX.ware = nachWare;
+      } else {
+        const gsR = gutschriftRahmen(rng);
+        nachlassUrsprung = gsR.ursprung;
+        nachlassNr = neueNummer("AR", rng, opts, wir);
+        nachlassProz = rw8Wahl([5,10], "nachlass-prozent");
+        nachlassText = nachlassProz + " % nachträglicher Nachlass wegen Qualitätsmangel auf Rechnung " + nachlassNr + " über " + euro(nachlassUrsprung) + " netto";
+        setSteuer(r2(nachlassUrsprung * nachlassProz / 100), 20);
       }
+      opts._ursprung_netto = nachlassUrsprung;
+      beleggruppe = "AR"; belegtyp = "Gutschrift"; zahlungsweg = "ziel";
       positionen = [{ bezeichnung: nachlassText, menge: 1, einzelpreis: netto }];
       loesung = [z("Soll", "4400", netto), z("Soll", "3500", ust), z("Haben", partner.konto, brutto)];
-      beleg = erBeleg(wir, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
+      const nachRef = opts._ursprungsrechnung;
+      beleg = erBeleg(wir, positionen, (nachRef ? "Rechnung " + nachlassNr + ": " + nachRef.menge + " Stück " + nachRef.ware + ". " : "") + "Die Ware bleibt beim Kunden. Wird mit der offenen Rechnung verrechnet");
       beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
       g = { was: "Nachträglicher Preisnachlass an " + partner.name + "; die Ware bleibt beim Kunden.",
         konten: "Soll 4400 + 3500, Haben " + partner.konto + ". Nicht 4000.",
         art: "Erlösberichtigung, keine Rücksendung.",
-        steuer: "USt-Korrektur " + euro(ust) + ".",
+        steuer: nachlassProz + " % von " + euro(nachlassUrsprung) + " = " + euro(netto) + " netto; 20 % USt-Korrektur " + euro(ust) + ".",
         bg: "AR", warum: "Weil die Ware bleibt, steht 4400, nicht 4000." };
     }
 
@@ -18625,6 +18813,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       skonto_prozent: opts._skonto_prozent || undefined,
       karte: opts._karte || undefined,
       ursprungsrechnung_netto: opts._ursprung_netto || undefined,
+      ursprungsrechnung: opts._ursprungsrechnung || undefined,
+      ruecksendung_grund: opts._ruecksendung_grund || undefined,
       mahnung_art: opts._mahnung_art || undefined
     };
     if (WG_CTX && WG_CTX.satz === 10 && WG_CTX.ware) fall.ware10 = WG_CTX.ware;
@@ -18641,8 +18831,6 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       };
       fall.angabe = insert(fall.angabe);
       fall.angabeOhneWir = insert(fall.angabeOhneWir);
-      if (typId === "E5_nachlass_kunde" && beleg)
-        beleg.zahlungsbedingungen += "; " + fall.ware10 + ", 10 % USt";
     }
     fall.wirSatz = ang.wirSatz;
     const stufeAktiv = AKT_SCHWIERIGKEIT;
@@ -19381,7 +19569,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const sofort = stufe === "leicht" ? true : (stufe === "schwer" ? false : (rng() < 0.5));
       if (sofort) {
         const liste = stufe === "leicht" ? pick(rng, [1000, 2000, 3000, 4000]) : pick(rng, [1200, 1500, 2000, 2500, 3000, 4000]);
-        const proz = stufe === "leicht" ? pick(rng, [10, 20]) : pick(rng, [5, 10, 15]);
+        const proz = pick(rng, [5, 10, 15]);
         const rab = r2(liste * proz / 100);
         const netto = r2(liste - rab);
         const ust = r2(netto * 0.2);
@@ -19605,7 +19793,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
           punkteStandard: 3
         };
       }
-      const stk = stufe === "leicht" ? pick(rng, [5, 10]) : (stufe === "schwer" ? pick(rng, [14, 18, 22]) : pick(rng, [8, 10, 12, 15]));
+      const stk = pick(rng, [1, 2, 3, 4]);
       const ep = stufe === "leicht" ? pick(rng, [20, 30, 40]) : (stufe === "schwer" ? pick(rng, [24.5, 32.5, 38.5]) : pick(rng, [25, 30, 35, 40]));
       const netto = r2(stk * ep);
       const ust = r2(netto * 0.2);
@@ -19681,6 +19869,39 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     };
   }
 
+  function rw8OhneBeleg(f, wir, rng, jahr, spr) {
+    if (!f || f.typId !== "ob_rabatt") return f;
+    const rab = (f.loesung || []).find(function (l) { return String(l.konto) === "4400"; });
+    if (!rab) return f;
+    const kunde = (f.loesung || []).find(function (l) { return pkIstPerson(l.konto); });
+    if (!kunde) return f;
+    const key = pkWeltKey(wir || f.wir);
+    const welt = PK_WELTEN[key] || PK_WELTEN.ohmreich;
+    const name = (welt[String(kunde.konto)] || {}).name || kunde.bezeichnung || "";
+    const kr = wgKundenRegel(key, name);
+    const liste = wgArtikel(kr ? kr.gruppen : WG_WELT_GRUPPEN[key]).filter(function (n) { return WG_ARTIKEL[n].ust === 20; });
+    const ware = pick(rng, liste), a = WG_ARTIKEL[ware], lim = rw8Lieferung(a.vk);
+    const qs = [];
+    for (let q = lim[0]; q <= lim[1]; q++) {
+      const o = r2(q * a.vk);
+      if (o <= 3000 || q === 1) qs.push(q);
+    }
+    const glatt = qs.filter(function (q) { return cents(r2(q * a.vk)) % 2000 === 0; });
+    const q = pick(rng, glatt.length ? glatt : qs);
+    const ursprung = r2(q * a.vk), proz = pick(rng, [5,10]);
+    const netto = r2(ursprung * proz / 100), ust = ustVonNetto(netto, 20), brutto = r2(netto + ust);
+    const nr = wirKuerzel(wir ? { name: pkWirName(wir) } : { name: pkWirName(f.wir || "Ohmreich Elektrofachhandel GmbH") }) + "-" + jahr + "-" + randInt(rng,10000,99999);
+    f.text = "Kunde " + name + " (" + kunde.konto + "): " + proz + " % nachträglicher Nachlass wegen Qualitätsmangel auf Rechnung " + nr + " über " + euro(ursprung) + " netto (" + q + " Stück " + ware + ", zuzüglich 20 % USt). Die Ware bleibt beim Kunden. " + (spr === "fach" ? "Ermitteln Sie die Entgeltminderung (Netto) samt Umsatzsteuerberichtigung und verbuchen Sie die Gutschrift." : "Berechnen Sie Nachlass und Umsatzsteuer und verbuchen Sie die Gutschrift.");
+    f.rechenweg = "Nachlass netto = " + euro(ursprung) + " × " + proz + " % = " + euro(netto) + " · USt-Korrektur = " + euro(netto) + " × 20 % = " + euro(ust) + " · Gutschrift brutto = " + euro(brutto) + ".";
+    f.loesung.forEach(function (l) {
+      if (String(l.konto) === "4400") l.betrag = netto;
+      else if (String(l.konto) === "3500") l.betrag = ust;
+      else if (l === kunde) l.betrag = brutto;
+    });
+    f.ursprungsrechnung = { nummer: nr, ware: ware, menge: q, netto: ursprung };
+    return f;
+  }
+
   function ohneBelegErzeugen(opts) {
     opts = opts || {};
     const auswahl = (opts.themen || []).filter(function (t) { return t && t.n > 0; });
@@ -19693,6 +19914,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     auswahl.forEach(function (t) {
       for (let i = 0; i < t.n; i++) {
         const f = pkOhneBelegFestlegen(ohneBelegFallErzeugen(t.id, rng, { schwierigkeit: stufe, sprache: spr, wir: opts.wir, jahr: opts.jahr }), opts.wir, i + 1);
+        rw8OhneBeleg(f, opts.wir, mulberry((vfHash(String(opts.seed || 20261221) + "|rw8|" + t.id + "|" + i) % 1000000000) || 1), parseInt(opts.jahr, 10) || 2026, spr);
+        const mengenFehler = rw8Verstoesse(f);
+        if (mengenFehler.length) f.wgVerstoesse = mengenFehler;
         f.punkteVergeben = modus === "frei" ? null : f.punkteStandard;
         f.punkte = f.punkteVergeben;
         f.schwierigkeit = stufe;
@@ -19967,6 +20191,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   global.BEMA = {
     warengruppenPruefen: wgVerstoesse,
     zehnProzentPruefen: wgZehnVerstoesse,
+    mengenPruefen: rw8Verstoesse,
     warengruppenTabelle: { lieferanten: WG_LIEFERANTEN_TABELLE, kunden: WG_KUNDEN_TABELLE, gruppen: WG_GRUPPEN, artikel: WG_ARTIKEL },
     r2: r2, cents: cents, euro: euro, kontoName: kontoName, pkPlan: pkPlan, pkName: pkName, pkWeltKey: pkWeltKey, pkRwStatisch: pkRwStatisch,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
